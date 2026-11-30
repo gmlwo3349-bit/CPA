@@ -1,20 +1,22 @@
 {
-  "version": "v112.0.0",
+  "version": "v113.0.0-lab",
   "releaseDate": "2026-12-01",
-  "summary": "CPA PASS TRACKER UI/UX 및 운영 개선",
+  "summary": "기록 단위 IndexedDB 보조 저장 및 Supabase 신규 테이블 안전 적재 시험판",
   "changes": [
-    "UI 디자인 토큰 통일",
-    "이미지 지연 로딩",
-    "접근성 포커스 및 모션 감소 지원",
-    "화면 성능 진단"
+    "기존 JSON을 개별 기록 단위로 IndexedDB에 복사",
+    "복사 이후 전체 SHA-256 체크섬 검증",
+    "고유 ID 불안정 기록 차단",
+    "Supabase 신규 cpa_v113_records 테이블 접근 확인",
+    "서버 레코드 충돌 방지형 초기 데이터 적재 RPC (명시적 동의 필요)"
   ],
   "base": "v108.2.0",
-  "storageCompatibility": "기존 user_data.payload / localStorage 유지. 베타 데이터 전환은 별도 승인 필요.",
+  "storageCompatibility": "기존 localStorage / user_data.payload 원본 및 동기화 로직 변경 없음; 신규 테이블은 시험용",
   "deployment": [
     "PC와 아이폰에서 각각 전체 데이터 JSON 백업",
     "GitHub 루트에 index.html·version.json 교체",
     "기존 sw.js 및 Supabase 설정 보존",
     "PC·모바일 탭 전환, 모바일 전체 메뉴, 설정의 동작 효과 기본·최소·끄기 확인",
     "실제 아이폰 PWA·Supabase 동기화는 배포 후 별도로 확인"
-  ]
+  ],
+  "trial": true
 }

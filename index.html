@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v112.0.0</title>
-<meta content="v112.0.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v113.0.0-lab (시험판)</title>
+<meta content="v113.0.0-lab" name="cpa-tracker-version"/>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -3576,7 +3576,16 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 #cpaV112Performance strong{font-size:13px}
 
 </style>
-</head>
+<style id="cpa-v113-trial-style">
+/* v113 lab operates independently of the production localStorage/user_data source */
+#cpaV113Panel{border:1px solid #b5c9df;background:#f6faff;border-radius:15px;padding:13px 16px;margin:14px 0;color:#1b3557}
+#cpaV113Panel>summary{cursor:pointer;font-size:14px;font-weight:780}
+#cpaV113Panel p{font-size:12px;line-height:1.6;color:#506682}
+#cpaV113Panel .cpa113-actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+#cpaV113Panel button{min-height:39px;border-radius:10px!important}
+#cpaV113Status{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:#fff;border:1px solid #d8e3f1;padding:11px;font-size:12px;line-height:1.55}
+#cpaV113Panel .cpa113-danger{color:#a73b32;font-weight:650}
+</style></head>
 <body>
 <header>
 <div class="top"><div class="brand-copy"><span class="brand-eyebrow">CPA · STUDY WORKSPACE</span><h1>CPA <span>PASS TRACKER</span></h1><p><span class="brand-subtitle-primary">2027 공인회계사 1차</span><span class="brand-subtitle-secondary">개인 학습 관리 시스템</span></p></div><div class="actions cpa-v107-header-actions" style="margin:0"><div class="cpa-v107-status-stack"><span class="pill" id="syncStatus" style="background:#dbeafe;color:#1e3a8a">기기 내 저장</span><span class="cpa-v79-save-status" id="cpaV79SaveStatus" role="status" aria-live="polite">기기·서버 저장 상태 확인 중</span></div><details class="cpa-v107-utility-menu" id="cpaV107Utility"><summary aria-label="데이터 및 동기화 관리">관리 <span aria-hidden="true">⌄</span></summary><div class="cpa-v107-utility-popover" role="group" aria-label="데이터 관리 도구"><button class="secondary" id="exportData">데이터 백업</button><label class="secondary" for="importFile" style="margin:0;cursor:pointer">백업 가져오기</label><input accept="application/json" id="importFile" style="display:none" type="file"/><button class="secondary" id="syncSettingsBtn" type="button">클라우드 동기화 설정</button>
@@ -3952,8 +3961,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v112.0.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v112.0.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v113.0.0-lab</span></summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v113.0.0-lab</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -11869,5 +11878,70 @@ activate('subject');
 })();
 
 </script>
-</body>
+<script id="cpa-v113-trial-script">
+/* v113 trial migration: independently verified, record-wise IndexedDB copy.
+   Original localStorage and legacy Supabase user_data are never modified.
+   Server import: opt-in and only when cpa_v113_import_batch RPC is installed. */
+(()=>{'use strict';
+ const host=document.getElementById('v76BackupGroup')?.querySelector('.v76-group-body')||document.getElementById('books');if(!host)return;
+ if(document.getElementById('cpaV113Panel'))return;
+ const panel=document.createElement('details');panel.id='cpaV113Panel';
+ panel.innerHTML=`<summary>v113 · 저장소 구조 전환 실험실 (운영 전환 아님)</summary>
+ <p>현재 학습 원본은 계속 localStorage 및 기존 Supabase user_data에 남습니다. 아래 기능은 기록별 IndexedDB 복사·검증과 <strong>별도 신규 Supabase 테이블에 시험 적재</strong>만 수행합니다. 운영 동기화 경로는 변경하지 않습니다.</p>
+ <p class="cpa113-danger">중요: PC·아이폰에서 전체 JSON 백업한 뒤 시험하세요. 서버 SQL 설치와 양쪽 기기 검사 전에는 정식 동기화 전환 불가.</p>
+ <div class="cpa113-actions"><button type="button" class="secondary" id="cpaV113Stage">① IDB 안전 복사</button><button type="button" class="secondary" id="cpaV113Verify">② 복사 정확성 검증</button><button type="button" class="secondary" id="cpaV113CheckCloud">③ 신규 Supabase 테이블 확인</button><button type="button" class="secondary" id="cpaV113Import">④ 별도 테이블 초기 적재</button></div>
+ <div id="cpaV113Status" role="status" aria-live="polite">아직 전환되지 않았습니다. 기존 저장·동기화는 정상 방식 그대로 동작합니다.</div>`;
+ host.append(panel);
+ const $=id=>document.getElementById(id),status=$('cpaV113Status');
+ const dbName='CPA_PASS_TRACKER_V113_TRIAL',collections=['mistakes','logs','scores','books','aiQuestionSets','yptDaily'];let latestId=null;
+ const tell=(s)=>{status.textContent=s};
+ const digest=async(text)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ const request=(r)=>new Promise((ok,fail)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error||Error('IndexedDB 요청 실패'))});
+ function database(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('IndexedDB를 사용할 수 없습니다'));return}
+  const q=indexedDB.open(dbName,1);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('records'))db.createObjectStore('records',{keyPath:'key'});if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots',{keyPath:'id'})};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('DB 열기 실패'));q.onblocked=()=>reject(Error('다른 탭이 데이터베이스를 점유하고 있습니다.'))});}
+ const waitTransaction=(tx)=>new Promise((ok,fail)=>{tx.oncomplete=()=>ok();tx.onabort=()=>fail(tx.error||Error('트랜잭션 취소'));tx.onerror=()=>{} });
+ async function source(){const plain=cpaV85ReadState();if(!plain)throw Error('이 기기에 기존 학습 원본이 없습니다');const obj=JSON.parse(plain);if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('원본 데이터 형식 오류');return{plain,obj};}
+ function convert(obj,id){const rows=[],counts={},settings={};let unstable=0;
+  for(const collection of collections){const value=obj[collection];if(!Array.isArray(value))continue;counts[collection]=value.length;const seen=new Set();
+   value.forEach((record,index)=>{if(!record||typeof record!=='object'||Array.isArray(record))throw Error(collection+'에 잘못된 기록이 있습니다');
+    let recordId=String(record.id??'').trim();const needsStableId=!recordId;
+    if(needsStableId){unstable++;recordId='legacy-index-'+index;}if(seen.has(recordId))throw Error(collection+'의 고유 ID 중복: '+recordId);seen.add(recordId);
+    rows.push({key:id+'|'+collection+'|'+recordId,batch_id:id,collection,record_id:recordId,original_index:index,needs_stable_id:needsStableId,payload:record});
+   });
+  }
+  for(const key of Object.keys(obj))if(!collections.includes(key))settings[key]=obj[key];
+  rows.push({key:id+'|settings|main',batch_id:id,collection:'settings',record_id:'main',original_index:0,needs_stable_id:false,payload:settings});
+  return{rows,counts,unstable,keys:Object.keys(obj)};
+ }
+ async function stage(){if(!crypto?.subtle)throw Error('HTTPS 환경에서만 데이터 체크섬을 검증할 수 있습니다');
+  const {plain,obj}=await source();const id='snapshot-'+new Date().toISOString()+'-'+Math.random().toString(36).slice(2,8);
+  const {rows,counts,unstable,keys}=convert(obj,id);const hash=await digest(plain);const db=await database();
+  try{const tx=db.transaction(['records','snapshots'],'readwrite');const store=tx.objectStore('records');for(const row of rows)store.put(row);
+   tx.objectStore('snapshots').put({id,hash,keys,counts,unstable,rowCount:rows.length,at:new Date().toISOString()});
+   await waitTransaction(tx);latestId=id;
+  }finally{db.close()}
+  tell('IndexedDB 안전 복사 완료 · '+(rows.length-1)+'건의 개별 기록 + 설정 1건\n고유 ID가 없는 과거 기록 '+unstable+'건\n원본 SHA-256 '+hash.slice(0,20)+'…\n기존 localStorage 원본은 변경하지 않았습니다. ② 검증을 반드시 실행하세요.');
+ }
+ async function all(){const db=await database();try{const tx=db.transaction(['records','snapshots'],'readonly');const [records,snapshots]=await Promise.all([request(tx.objectStore('records').getAll()),request(tx.objectStore('snapshots').getAll())]);await waitTransaction(tx);
+  if(!snapshots.length)throw Error('복사된 스냅샷이 없습니다');const latest=latestId?snapshots.find(x=>x.id===latestId):snapshots.sort((a,b)=>b.at.localeCompare(a.at))[0];latestId=latest.id;return{latest,records:records.filter(x=>x.batch_id===latest.id)};
+ }finally{db.close()}}
+ async function verify(){const {latest,records}=await all();const settings=records.find(x=>x.collection==='settings');if(!settings)throw Error('설정 스냅샷이 없습니다');
+  const rebuilt={};for(const key of latest.keys){if(collections.includes(key)&&Object.prototype.hasOwnProperty.call(latest.counts,key)){const a=records.filter(x=>x.collection===key).sort((a,b)=>a.original_index-b.original_index);if(a.length!==latest.counts[key])throw Error('기록 수 불일치: '+key);rebuilt[key]=a.map(x=>x.payload)}else if(Object.prototype.hasOwnProperty.call(settings.payload,key))rebuilt[key]=settings.payload[key]}
+  const hash=await digest(JSON.stringify(rebuilt));if(hash!==latest.hash)throw Error('원본과 IndexedDB 복사 내용의 체크섬이 다릅니다');
+  tell('복사 검증 성공 · 전체 JSON SHA-256 일치\n개별 기록 '+(records.length-1)+'건 · 고유 ID 없는 기록 '+latest.unstable+'건\n기존 원본은 그대로 유지됩니다. 신규 데이터베이스가 운영 데이터 원본이 된 것은 아닙니다.');return{latest,records};
+ }
+ async function cloudClient(){if(typeof sbClient==='undefined'||!sbClient||typeof sbUser==='undefined'||!sbUser?.id)throw Error('Supabase 로그인 후 실행하세요');return{client:sbClient,userId:sbUser.id}}
+ async function checkCloud(){const {client}=await cloudClient();const {count,error}=await client.from('cpa_v113_records').select('record_id',{count:'exact',head:true});if(error)throw Error('신규 테이블 조회 실패: '+error.message+' · SQL 설치 및 RLS 확인 필요');tell('신규 Supabase 테이블 접근 확인 · 내 기록 '+count+'건\n운영 user_data.payload에는 아무 변경도 하지 않았습니다.');}
+ async function importCloud(){const {latest,records}=await verify();if(latest.unstable>0)throw Error('고유 ID가 없는 과거 기록 '+latest.unstable+'건이 있어 원격 초기 적재를 중단했습니다. 안정적인 ID 매핑이 먼저 필요합니다.');
+  const {client}=await cloudClient();if(!confirm('새 Supabase cpa_v113_records 테이블에 '+records.length+'건을 별도로 적재하시겠습니까? 기존 user_data는 건드리지 않습니다. 중간 실패 시 부분 적재 상태가 남을 수 있습니다.'))return;
+  let total=0;for(let start=0;start<records.length;start+=40){const batch=records.slice(start,start+40).map(r=>({collection:r.collection,record_id:r.record_id,payload:r.payload}));
+   const {data,error}=await client.rpc('cpa_v113_import_batch',{p_rows:batch});if(error)throw Error('적재 '+total+'건 후 중단: '+error.message+' · 재시도 전 서버 기록 확인 필요');
+   total+=batch.length;tell('원격 시험 적재 '+total+'/'+records.length+'건 · 운영 데이터는 변경하지 않습니다.');
+  }
+  tell('신규 테이블에 '+total+'건 초기 적재 완료 (시험용 사본)\n중요: 자동 양방향 동기화 및 운영 원본 전환은 아직 적용되지 않았습니다.');
+ }
+ let busy=false;async function safe(fn){if(busy)return;busy=true;for(const b of panel.querySelectorAll('button'))b.disabled=true;try{await fn()}catch(e){tell('작업 중단 · '+(e?.message||e)+'\n기존 학습 원본과 운영 Supabase user_data는 그대로 유지됩니다.')}finally{busy=false;for(const b of panel.querySelectorAll('button'))b.disabled=false}}
+ $('cpaV113Stage').addEventListener('click',()=>safe(stage));$('cpaV113Verify').addEventListener('click',()=>safe(verify));$('cpaV113CheckCloud').addEventListener('click',()=>safe(checkCloud));$('cpaV113Import').addEventListener('click',()=>safe(importCloud));
+})();
+</script></body>
 </html>
