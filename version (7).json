@@ -1,0 +1,20 @@
+{
+  "version": "v112.0.0",
+  "releaseDate": "2026-12-01",
+  "summary": "CPA PASS TRACKER UI/UX 및 운영 개선",
+  "changes": [
+    "UI 디자인 토큰 통일",
+    "이미지 지연 로딩",
+    "접근성 포커스 및 모션 감소 지원",
+    "화면 성능 진단"
+  ],
+  "base": "v108.2.0",
+  "storageCompatibility": "기존 user_data.payload / localStorage 유지. 베타 데이터 전환은 별도 승인 필요.",
+  "deployment": [
+    "PC와 아이폰에서 각각 전체 데이터 JSON 백업",
+    "GitHub 루트에 index.html·version.json 교체",
+    "기존 sw.js 및 Supabase 설정 보존",
+    "PC·모바일 탭 전환, 모바일 전체 메뉴, 설정의 동작 효과 기본·최소·끄기 확인",
+    "실제 아이폰 PWA·Supabase 동기화는 배포 후 별도로 확인"
+  ]
+}
