@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v113.0.0-lab (시험판)</title>
-<meta content="v113.0.0-lab" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v114.0.0-lab (시험판)</title>
+<meta content="v114.0.0-lab" name="cpa-tracker-version"/>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -3585,7 +3585,19 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 #cpaV113Panel button{min-height:39px;border-radius:10px!important}
 #cpaV113Status{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:#fff;border:1px solid #d8e3f1;padding:11px;font-size:12px;line-height:1.55}
 #cpaV113Panel .cpa113-danger{color:#a73b32;font-weight:650}
-</style></head>
+</style>
+<style id="cpa-v114-lab-style">
+.cpa-v114-lab{border:1px solid #c8d6e9;background:var(--surface,#f8fafc);border-radius:14px;padding:14px;margin:14px 0;color:#243c5d}
+.cpa-v114-lab>summary{font-weight:750;cursor:pointer;font-size:14px}
+.cpa-v114-lab p{font-size:12px;line-height:1.65;color:#50637b}
+.cpa-v114-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cpa-v114-lab button{border-radius:10px!important;min-height:40px}
+.cpa-v114-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #d9e4f0;padding:12px;border-radius:10px;max-height:360px;overflow:auto}
+.cpa-v114-stage{border-top:1px solid #e5e9ef;margin:12px 0;padding-top:9px}
+.cpa-v114-stage>summary{cursor:pointer;font-size:12px;font-weight:650}
+@media(max-width:540px){.cpa-v114-actions button{width:100%}.cpa-v114-lab{padding:11px}}
+</style>
+</head>
 <body>
 <header>
 <div class="top"><div class="brand-copy"><span class="brand-eyebrow">CPA · STUDY WORKSPACE</span><h1>CPA <span>PASS TRACKER</span></h1><p><span class="brand-subtitle-primary">2027 공인회계사 1차</span><span class="brand-subtitle-secondary">개인 학습 관리 시스템</span></p></div><div class="actions cpa-v107-header-actions" style="margin:0"><div class="cpa-v107-status-stack"><span class="pill" id="syncStatus" style="background:#dbeafe;color:#1e3a8a">기기 내 저장</span><span class="cpa-v79-save-status" id="cpaV79SaveStatus" role="status" aria-live="polite">기기·서버 저장 상태 확인 중</span></div><details class="cpa-v107-utility-menu" id="cpaV107Utility"><summary aria-label="데이터 및 동기화 관리">관리 <span aria-hidden="true">⌄</span></summary><div class="cpa-v107-utility-popover" role="group" aria-label="데이터 관리 도구"><button class="secondary" id="exportData">데이터 백업</button><label class="secondary" for="importFile" style="margin:0;cursor:pointer">백업 가져오기</label><input accept="application/json" id="importFile" style="display:none" type="file"/><button class="secondary" id="syncSettingsBtn" type="button">클라우드 동기화 설정</button>
@@ -3961,8 +3973,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v113.0.0-lab</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v113.0.0-lab</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v114.0.0-lab</span></summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v114.0.0-lab</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -11943,5 +11955,275 @@ activate('subject');
  let busy=false;async function safe(fn){if(busy)return;busy=true;for(const b of panel.querySelectorAll('button'))b.disabled=true;try{await fn()}catch(e){tell('작업 중단 · '+(e?.message||e)+'\n기존 학습 원본과 운영 Supabase user_data는 그대로 유지됩니다.')}finally{busy=false;for(const b of panel.querySelectorAll('button'))b.disabled=false}}
  $('cpaV113Stage').addEventListener('click',()=>safe(stage));$('cpaV113Verify').addEventListener('click',()=>safe(verify));$('cpaV113CheckCloud').addEventListener('click',()=>safe(checkCloud));$('cpaV113Import').addEventListener('click',()=>safe(importCloud));
 })();
-</script></body>
+</script><script id="cpa-v114-engine">
+/* CPA PASS TRACKER v114.0.0-lab: isolated, injectible record-wise sync engine.
+ * This module NEVER touches production user_data, app state, localStorage or Supabase itself.
+ * It only accesses stores/adapters explicitly provided by the caller.
+ */
+(function(root,factory){
+ 'use strict';
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.CPAV114=api;
+})(typeof globalThis!=='undefined'?globalThis:null,function(){
+ 'use strict';
+ const COLLECTIONS=Object.freeze(['mistakes','logs','scores','books','aiQuestionSets','yptDaily','settings']);
+ const ALLOWED=new Set(COLLECTIONS);
+ const clone=(v)=>JSON.parse(JSON.stringify(v));
+ const key=(c,id)=>c+'\u001f'+id;
+ function assertIdentity(c,id){
+  if(!ALLOWED.has(c))throw Error('invalid_collection');
+  if(typeof id!=='string'||!id.trim()||id.length>250)throw Error('invalid_record_id');
+ }
+ function assertPayload(p){if(!p||typeof p!=='object'||Array.isArray(p))throw Error('invalid_payload')}
+ function canonical(value){
+  if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
+  if(value!==null&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
+  return JSON.stringify(value);
+ }
+ const equivalent=(a,b)=>Boolean(a)&&Boolean(b)&&a.is_deleted===b.is_deleted&&canonical(a.payload)===canonical(b.payload);
+ function localRow(c,id,payload,deleted=false){
+  assertIdentity(c,id);assertPayload(payload);
+  if(typeof deleted!=='boolean')throw Error('invalid_delete_flag');
+  return {collection:c,record_id:id,payload:clone(payload),is_deleted:deleted,server_version:null,dirty:true,rev:1,conflict:null};
+ }
+ function remoteToLocal(remote){
+  assertIdentity(remote.collection,remote.record_id);assertPayload(remote.payload);
+  if(!Number.isSafeInteger(remote.version)||remote.version<1)throw Error('invalid_remote_version');
+  if(typeof remote.is_deleted!=='boolean')throw Error('invalid_remote_deleted');
+  return {collection:remote.collection,record_id:remote.record_id,payload:clone(remote.payload),is_deleted:remote.is_deleted,server_version:remote.version,dirty:false,rev:0,conflict:null};
+ }
+ class MemoryStore{
+  constructor(rows=[]){this.rows=new Map();for(const row of rows)this.rows.set(key(row.collection,row.record_id),clone(row))}
+  async all(){return Array.from(this.rows.values(),clone)}
+  async get(c,id){const r=this.rows.get(key(c,id));return r?clone(r):null}
+  async put(row){assertIdentity(row.collection,row.record_id);this.rows.set(key(row.collection,row.record_id),clone(row))}
+ }
+ class MemoryServer{
+  constructor(){this.rows=new Map();this.online=true;this.failNext=0;this.failAfter=null;this.calls=[]}
+  check(){if(!this.online||this.failNext-->0)throw Object.assign(Error('network_unavailable'),{code:'OFFLINE'});if(this.failAfter!==null){if(this.failAfter===0)throw Object.assign(Error('network_unavailable'),{code:'OFFLINE'});this.failAfter--}}
+  async list(){this.check();this.calls.push('list');return Array.from(this.rows.values(),clone).sort((a,b)=>key(a.collection,a.record_id).localeCompare(key(b.collection,b.record_id)))}
+  async importBatch(input){this.check();if(!Array.isArray(input)||input.length<1||input.length>40)throw Error('invalid_batch_size');
+   const staged=new Map(this.rows);let inserted=0,unchanged=0;
+   for(const entry of input){assertIdentity(entry.collection,entry.record_id);assertPayload(entry.payload);const k=key(entry.collection,entry.record_id);const old=staged.get(k);
+    if(!old){staged.set(k,{collection:entry.collection,record_id:entry.record_id,payload:clone(entry.payload),is_deleted:false,version:1});inserted++}
+    else if(old.version===1&&!old.is_deleted&&canonical(old.payload)===canonical(entry.payload))unchanged++;
+    else throw Object.assign(Error('record_conflict'),{code:'CONFLICT'});
+   }
+   this.rows=staged;this.calls.push('importBatch');return {inserted,unchanged};
+  }
+  async updateCAS(c,id,expected,payload,deleted){this.check();assertIdentity(c,id);assertPayload(payload);const k=key(c,id),old=this.rows.get(k);
+   if(!old||old.version!==expected)throw Object.assign(Error('record_missing_or_version_conflict'),{code:'CONFLICT'});
+   const updated={collection:c,record_id:id,payload:clone(payload),is_deleted:Boolean(deleted),version:old.version+1};
+   this.rows.set(k,updated);this.calls.push('updateCAS');return updated.version;
+  }
+ }
+ class IndexedDBStore{
+  constructor(dbName='CPA_PASS_TRACKER_V114_LAB'){this.dbName=dbName}
+  async open(){return new Promise((resolve,reject)=>{if(typeof indexedDB==='undefined')return reject(Error('IndexedDB unsupported'));
+   const q=indexedDB.open(this.dbName,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('records'))q.result.createObjectStore('records',{keyPath:'key'})};
+   q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('IndexedDB open failed'));q.onblocked=()=>reject(Error('IndexedDB blocked'))})}
+  async get(c,id){assertIdentity(c,id);return this._read('get',key(c,id))}
+  async all(){return this._read('getAll')}
+  async _read(method,arg){const db=await this.open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly'),q=arg===undefined?tx.objectStore('records')[method]():tx.objectStore('records')[method](arg);let result;
+    q.onsuccess=()=>{result=q.result};q.onerror=()=>{};tx.oncomplete=()=>resolve(method==='getAll'?result.map(x=>clone(x.row)):result?clone(result.row):null);tx.onabort=()=>reject(tx.error||Error('IndexedDB read failed'));tx.onerror=()=>{}})}finally{db.close()}}
+  async put(row){assertIdentity(row.collection,row.record_id);const db=await this.open();try{await new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put({key:key(row.collection,row.record_id),row:clone(row)});tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||Error('IndexedDB commit failed'));tx.onerror=()=>{}})}finally{db.close()}}
+  async putManyAtomic(rows){
+   if(!Array.isArray(rows)||!rows.length)throw Error('empty_batch');
+   const existing=await this.all();if(existing.length)throw Error('v114 lab already contains records; refusing overwrite');
+   const keys=new Set();for(const row of rows){assertIdentity(row.collection,row.record_id);const k=key(row.collection,row.record_id);if(keys.has(k))throw Error('duplicate_id');keys.add(k)}
+   const db=await this.open();try{await new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');
+    const store=tx.objectStore('records');for(const row of rows)store.add({key:key(row.collection,row.record_id),row:clone(row)});
+    tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||Error('atomic copy failed'));tx.onerror=()=>{}})}finally{db.close()}
+  }
+ }
+ async function edit(store,c,id,payload,deleted=false){
+  assertIdentity(c,id);assertPayload(payload);const before=await store.get(c,id);
+  const next=before?{...before,payload:clone(payload),is_deleted:deleted,dirty:true,rev:(before.rev||0)+1,conflict:null}:localRow(c,id,payload,deleted);
+  await store.put(next);return next;
+ }
+ async function preserveAck(store,observed,serverRow){
+  const current=await store.get(observed.collection,observed.record_id);
+  if(!current)return;
+  if(current.rev!==observed.rev){
+   current.server_version=serverRow.version;current.dirty=true;current.conflict=null;await store.put(current);return;
+  }
+  const next=remoteToLocal(serverRow);next.rev=observed.rev;await store.put(next);
+ }
+ async function markConflict(store,observed,code,remote){
+  const current=await store.get(observed.collection,observed.record_id);
+  if(!current||current.rev!==observed.rev)return;
+  current.conflict={code,remote_version:remote?.version??null};await store.put(current);
+ }
+ function isOffline(e){return e?.code==='OFFLINE'||/network|fetch|offline|timeout|connection/i.test(String(e?.message||''))}
+ function isConflict(e){return e?.code==='CONFLICT'||/record_conflict|version_conflict|record_missing_or_version_conflict/i.test(String(e?.message||''))}
+ async function sync(store,remote){
+  if(!store?.all||!store?.put||!store?.get||!remote?.list||!remote?.importBatch||!remote?.updateCAS)throw Error('invalid_adapter');
+  const result={pushed:0,pulled:0,unchanged:0,conflicts:[],pending:0,offline:false,errors:[]};
+  let serverRows;
+  try{serverRows=await remote.list()}catch(e){if(isOffline(e)){result.offline=true;result.pending=(await store.all()).filter(x=>x.dirty).length;return result}throw e}
+  const remMap=new Map();for(const rr of serverRows){remoteToLocal(rr);const k=key(rr.collection,rr.record_id);if(remMap.has(k))throw Error('duplicate_remote_key');remMap.set(k,rr)}
+  const localBefore=await store.all();const snapshot=new Map();for(const row of localBefore){assertIdentity(row.collection,row.record_id);if(snapshot.has(key(row.collection,row.record_id)))throw Error('duplicate_local_key');snapshot.set(key(row.collection,row.record_id),row)}
+  // Pull server-only or changed clean records. Never overwrite a dirty local entry.
+  for(const rr of serverRows){const k=key(rr.collection,rr.record_id),local=snapshot.get(k);
+   if(!local){await store.put(remoteToLocal(rr));result.pulled++;continue}
+   if(local.dirty){
+    if(local.server_version!==rr.version){
+     if(equivalent(local,rr)){await preserveAck(store,local,rr);result.unchanged++}
+     else{await markConflict(store,local,'VERSION_CONFLICT',rr);result.conflicts.push({collection:rr.collection,record_id:rr.record_id,code:'VERSION_CONFLICT'})}
+    }
+    continue;
+   }
+   if(local.server_version!==rr.version||!equivalent(local,rr)){
+    const fresh=await store.get(local.collection,local.record_id);
+    if(fresh&&!fresh.dirty&&fresh.rev===local.rev){const next=remoteToLocal(rr);next.rev=local.rev;await store.put(next);result.pulled++}
+   }else result.unchanged++;
+  }
+  // New additions: initial import only; tombstones for never-synced rows stay local.
+  const newRows=localBefore.filter(x=>x.dirty&&x.server_version===null&&!remMap.has(key(x.collection,x.record_id))&&!x.is_deleted);
+  for(let i=0;i<newRows.length;i+=40){const batch=newRows.slice(i,i+40);
+   try{await remote.importBatch(batch.map(x=>({collection:x.collection,record_id:x.record_id,payload:x.payload})))}
+   catch(e){if(isOffline(e)){result.offline=true;result.errors.push('network_interrupted');break}
+    if(!isConflict(e))throw e;
+    for(const x of batch){await markConflict(store,x,'IMPORT_CONFLICT',null);result.conflicts.push({collection:x.collection,record_id:x.record_id,code:'IMPORT_CONFLICT'})}continue}
+   for(const row of batch){await preserveAck(store,row,{...row,version:1,is_deleted:false});result.pushed++}
+  }
+  if(!result.offline){
+   for(const row of localBefore.filter(x=>x.dirty&&x.server_version!==null)){
+    const rr=remMap.get(key(row.collection,row.record_id));
+    if(!rr||rr.version!==row.server_version){if(!result.conflicts.some(x=>x.collection===row.collection&&x.record_id===row.record_id)){
+      await markConflict(store,row,'VERSION_CONFLICT',rr);result.conflicts.push({collection:row.collection,record_id:row.record_id,code:'VERSION_CONFLICT'})
+     }continue}
+    try{const version=await remote.updateCAS(row.collection,row.record_id,row.server_version,row.payload,row.is_deleted);
+     await preserveAck(store,row,{...row,version});result.pushed++}
+    catch(e){if(isOffline(e)){result.offline=true;result.errors.push('network_interrupted');break}
+     if(!isConflict(e))throw e;
+     await markConflict(store,row,'CAS_CONFLICT',rr);result.conflicts.push({collection:row.collection,record_id:row.record_id,code:'CAS_CONFLICT'})}
+   }
+  }
+  // Tombstones of never-uploaded records remain dirty and local-only to prevent
+  // a concurrent remote create from silently resurrecting the deleted value.
+  result.pending=(await store.all()).filter(x=>x.dirty).length;
+  return result;
+ }
+ return {COLLECTIONS,MemoryStore,MemoryServer,IndexedDBStore,edit,sync,canonical,equivalent,localRow};
+});
+
+</script>
+<script id="cpa-v114-tests">
+/* v114 deterministic offline tests. Uses fake per-device stores and fake server. */
+(function(root,factory){
+ 'use strict';
+ const core=typeof module==='object'&&module.exports?require('./v114_sync_engine.js'):root.CPAV114;
+ const api=factory(core);
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.CPAV114Tests=api;
+})(typeof globalThis!=='undefined'?globalThis:null,function(C){
+ 'use strict';
+ const {MemoryStore,MemoryServer,edit,sync}=C;
+ const ensure=(v,m)=>{if(!v)throw Error(m)};
+ const tests=[];
+ const add=(name,fn)=>tests.push({name,fn});
+ const seed=async(s,c='mistakes',id='q1',txt='A')=>edit(s,c,id,{text:txt});
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ add('신규 기록 서버 업로드',async()=>{const s=new MemoryStore(),r=new MemoryServer();await seed(s);const x=await sync(s,r);ensure(x.pushed===1&&x.pending===0,'first push');ensure((await r.list()).length===1,'server count')});
+ add('재동기화 중복 생성 방지',async()=>{const s=new MemoryStore(),r=new MemoryServer();await seed(s);await sync(s,r);const x=await sync(s,r);ensure(x.pushed===0&&(await r.list()).length===1,'duplicate')});
+ add('다른 기기 신규 기록 받기',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);const x=await sync(b,r);ensure(x.pulled===1&&!((await b.get('mistakes','q1')).dirty),'pull')});
+ add('수정 기록 CAS 반영',async()=>{const a=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);await seed(a,'mistakes','q1','B');const x=await sync(a,r);ensure(x.pushed===1&&(await r.list())[0].version===2,'version update')});
+ add('깨끗한 기기 원격 수정 내려받기',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);await sync(b,r);await seed(a,'mistakes','q1','B');await sync(a,r);const x=await sync(b,r);ensure(x.pulled===1&&(await b.get('mistakes','q1')).payload.text==='B','update download')});
+ add('양쪽 동시 수정 충돌 보존',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);await sync(b,r);await seed(a,'mistakes','q1','from A');await seed(b,'mistakes','q1','from B');await sync(a,r);const x=await sync(b,r);ensure(x.conflicts.length===1&&x.pending===1,'collision missed');ensure((await b.get('mistakes','q1')).payload.text==='from B','local discarded')});
+ add('삭제 이력 tombstone 전파',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);await sync(b,r);await edit(a,'mistakes','q1',{text:'A'},true);await sync(a,r);await sync(b,r);ensure((await b.get('mistakes','q1')).is_deleted,'resurrection')});
+ add('오프라인 변경 대기 및 복구',async()=>{const a=new MemoryStore(),r=new MemoryServer();await seed(a);r.online=false;const x=await sync(a,r);ensure(x.offline&&x.pending===1,'offline');r.online=true;const y=await sync(a,r);ensure(y.pushed===1&&y.pending===0,'retry')});
+ add('도중 통신 실패 시 미전송 기록 보존',async()=>{const a=new MemoryStore(),r=new MemoryServer();for(let i=0;i<53;i++)await seed(a,'mistakes','q'+i,'data');r.failAfter=2;const x=await sync(a,r);ensure(x.offline&&x.pending===13,'failed batch pending');r.failAfter=null;const y=await sync(a,r);ensure(y.pending===0&&(await r.list()).length===53,'resume')});
+ add('서버에 다른 신규 기록이 있으면 충돌',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await seed(a,'mistakes','q1','remote');await sync(a,r);await seed(b,'mistakes','q1','local');const x=await sync(b,r);ensure(x.conflicts.length===1&&(await b.get('mistakes','q1')).payload.text==='local','insert collision')});
+ add('서버와 동일한 신규 기록 안전 수용',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);await seed(b);const x=await sync(b,r);ensure(x.pending===0&&x.conflicts.length===0,'same-value import')});
+ add('서버에서만 생성된 기록 수신',async()=>{const b=new MemoryStore(),r=new MemoryServer();await r.importBatch([{collection:'scores',record_id:'s1',payload:{value:90}}]);const x=await sync(b,r);ensure(x.pulled===1&&(await b.get('scores','s1')).payload.value===90,'pull other')});
+ add('대량 3,000건 40건 배치 전송',async()=>{const a=new MemoryStore(),r=new MemoryServer();for(let i=0;i<3000;i++)await seed(a,'mistakes','q'+i,'item '+i);const x=await sync(a,r);ensure(x.pushed===3000&&x.pending===0,'bulk');ensure(r.calls.filter(x=>x==='importBatch').length===75,'batch size')});
+ add('잘못된 ID·payload 거부',async()=>{const s=new MemoryStore();let n=0;try{await edit(s,'mistakes','',{x:1})}catch(e){n++}try{await edit(s,'mistakes','x',[])}catch(e){n++}ensure(n===2,'validation')});
+ add('오래된 버전 CAS 차단',async()=>{const r=new MemoryServer();await r.importBatch([{collection:'mistakes',record_id:'x',payload:{v:1}}]);await r.updateCAS('mistakes','x',1,{v:2},false);let ok=false;try{await r.updateCAS('mistakes','x',1,{v:3},false)}catch(e){ok=e.code==='CONFLICT'}ensure(ok,'stale write')});
+ add('설정·성적 컬렉션 동기화',async()=>{const a=new MemoryStore(),b=new MemoryStore(),r=new MemoryServer();await edit(a,'settings','main',{goal:200});await edit(a,'scores','2027-1',{score:440});await sync(a,r);await sync(b,r);ensure((await b.get('settings','main')).payload.goal===200&&(await b.get('scores','2027-1')).payload.score===440,'collections')});
+ add('오프라인 삭제 시 원격 기록 부활 방지',async()=>{const a=new MemoryStore(),r=new MemoryServer();await edit(a,'mistakes','ghost',{t:'delete'},true);await sync(a,r);ensure((await a.get('mistakes','ghost')).is_deleted,'local tombstone');await r.importBatch([{collection:'mistakes',record_id:'ghost',payload:{t:'remote'}}]);const x=await sync(a,r);ensure(x.conflicts.length===1&&(await a.get('mistakes','ghost')).is_deleted,'resurrection')});
+ add('서버 전송 중 추가 편집 원본 유지',async()=>{const a=new MemoryStore(),r=new MemoryServer();await seed(a);await sync(a,r);await seed(a,'mistakes','q1','first edit');const orig=r.updateCAS.bind(r);r.updateCAS=async(...args)=>{const v=await orig(...args);await seed(a,'mistakes','q1','second edit');return v};const x=await sync(a,r);const value=await a.get('mistakes','q1');ensure(value.dirty&&value.server_version===2&&value.payload.text==='second edit'&&x.pending===1,'inflight edit');r.updateCAS=orig;const y=await sync(a,r);ensure(y.pending===0&&(await r.list())[0].payload.text==='second edit','second commit')});
+ async function runAll(onResult){const outcomes=[];for(const t of tests){const start=Date.now();try{await t.fn();const row={name:t.name,passed:true,ms:Date.now()-start};outcomes.push(row);onResult?.(row)}catch(e){const row={name:t.name,passed:false,ms:Date.now()-start,error:e?.message||String(e)};outcomes.push(row);onResult?.(row)}}return{passed:outcomes.filter(x=>x.passed).length,total:outcomes.length,outcomes}}
+ return{runAll};
+});
+
+</script>
+<script id="cpa-v114-lab-ui">
+/* CPA PASS TRACKER v114 lab UI: no real server calls. */
+(()=>{'use strict';
+ const host=document.getElementById('v76BackupGroup')?.querySelector('.v76-group-body')||document.getElementById('books');
+ if(!host||!window.CPAV114||!window.CPAV114Tests||document.getElementById('cpaV114Lab'))return;
+ const panel=document.createElement('details');panel.id='cpaV114Lab';panel.className='cpa-v114-lab';
+ panel.innerHTML=`<summary>v114 · 양방향 동기화 엔진 실험실 (가상 서버 전용)</summary>
+ <p>기존 v112 운영 기록·localStorage·user_data를 변경하지 않습니다. 아래 동기화 검증은 <strong>두 개의 가상 기기와 메모리 서버</strong>에서만 실행되며 실제 Supabase로 전송되지 않습니다.</p>
+ <div class="cpa-v114-actions"><button type="button" class="secondary" id="cpaV114Run">① 가상 양방향 동기화 18개 테스트</button><button type="button" class="secondary" id="cpaV114Demo">② PC·아이폰 충돌 데모</button></div>
+ <details class="cpa-v114-stage"><summary>선택 사항 · v113 검증 스냅샷을 별도 v114 IndexedDB 실험실에 복사</summary>
+ <p>v113 실험실에서 먼저 안전 복사와 체크섬 검증을 완료한 경우만 사용하세요. 이 기능은 스냅샷을 <strong>읽어 새 실험실 DB에 복사</strong>하며 기존 DB를 수정하지 않습니다. 기존 기록이 없는 상태에는 사용할 필요가 없습니다.</p>
+ <button type="button" class="secondary" id="cpaV114Stage">검증된 스냅샷 로컬 복사 (실제 서버 전송 없음)</button>
+ </details>
+ <pre id="cpaV114Status" role="status" aria-live="polite">대기 중 · 실제 Supabase 동기화는 비활성화되어 있습니다.</pre>`;
+ host.append(panel);
+ // Until authenticated RLS tests pass, prevent accidental v113 trial server actions.
+ // This does not alter production state or the existing app's legacy sync code.
+ for(const id of ['cpaV113CheckCloud','cpaV113Import']){
+  const btn=document.getElementById(id);
+  if(btn){btn.disabled=true;btn.title='v114 모의 동기화 검증 기간 중 서버 시험 기능 비활성화';}
+ }
+ const $=id=>document.getElementById(id),status=$('cpaV114Status');let busy=false;
+ function output(s){status.textContent=s}
+ async function guarded(fn){if(busy)return;busy=true;panel.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{await fn()}catch(e){output('중단 · '+(e?.message||String(e))+'\n운영 기록과 운영 Supabase에는 접근하지 않았습니다.')}finally{busy=false;panel.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+ $('cpaV114Run').addEventListener('click',()=>guarded(async()=>{
+  const lines=['v114 · 모의 동기화 엔진 검증 시작','(실제 Supabase 네트워크 요청 없음)'];output(lines.join('\n'));
+  const result=await CPAV114Tests.runAll(row=>{lines.push((row.passed?'PASS ':'FAIL ')+row.name+(row.error?' · '+row.error:''));output(lines.join('\n'))});
+  lines.push('결과: '+result.passed+'/'+result.total+' '+(result.passed===result.total?'PASS':'FAIL'));
+  lines.push('주의: 실제 인증/RLS·PC/아이폰 서버 연동은 별도 검증 대상');output(lines.join('\n'));
+ }));
+ $('cpaV114Demo').addEventListener('click',()=>guarded(async()=>{
+  const C=CPAV114,r=new C.MemoryServer(),pc=new C.MemoryStore(),phone=new C.MemoryStore(),lines=[];
+  await C.edit(pc,'mistakes','test-01',{text:'가상 OX',answer:'O'});
+  lines.push('PC: 가상 오답 1건 생성');
+  let x=await C.sync(pc,r);lines.push('PC→가상 서버 업로드: '+x.pushed+'건');
+  x=await C.sync(phone,r);lines.push('가상 서버→아이폰 수신: '+x.pulled+'건');
+  await C.edit(pc,'mistakes','test-01',{text:'PC 수정',answer:'O'});
+  await C.edit(phone,'mistakes','test-01',{text:'아이폰 수정',answer:'X'});
+  await C.sync(pc,r);x=await C.sync(phone,r);
+  lines.push('동시 수정 충돌: '+x.conflicts.length+'건 (자동 덮어쓰기 없음)');
+  lines.push('아이폰 수정본 유지: '+(await phone.get('mistakes','test-01')).payload.text);
+  lines.push('실제 운영 계정/네트워크 미사용');output(lines.join('\n'));
+ }));
+ async function getV113Snapshot(){
+  const db=await new Promise((resolve,reject)=>{const q=indexedDB.open('CPA_PASS_TRACKER_V113_TRIAL',1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('v113 DB open failed'))});
+  try{if(!db.objectStoreNames.contains('records')||!db.objectStoreNames.contains('snapshots'))throw Error('v113 복사 기록이 없습니다');
+   const tx=db.transaction(['records','snapshots'],'readonly');
+   const request=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error||Error('IDB read error'))});
+   const [records,snapshots]=await Promise.all([request(tx.objectStore('records').getAll()),request(tx.objectStore('snapshots').getAll())]);
+   if(!snapshots.length)throw Error('v113 스냅샷 없음 · ① 안전 복사 및 ② 검증을 먼저 하세요');
+   snapshots.sort((a,b)=>b.at.localeCompare(a.at));const snap=snapshots[0];const active=records.filter(r=>r.batch_id===snap.id);
+   if(active.length!==snap.rowCount)throw Error('record count mismatch');
+   if(snap.unstable)throw Error('고유 ID 없는 기록이 '+snap.unstable+'건 있어 이전이 차단됩니다');
+   const setting=active.find(x=>x.collection==='settings'&&x.record_id==='main');if(!setting)throw Error('settings missing');
+   const collections=['mistakes','logs','scores','books','aiQuestionSets','yptDaily'];const rebuilt={};
+   for(const k of snap.keys){if(collections.includes(k)&&Object.prototype.hasOwnProperty.call(snap.counts,k)){
+     const rows=active.filter(x=>x.collection===k).sort((a,b)=>a.original_index-b.original_index);
+     if(rows.length!==snap.counts[k])throw Error('count mismatch: '+k);rebuilt[k]=rows.map(x=>x.payload);
+   }else if(Object.prototype.hasOwnProperty.call(setting.payload,k))rebuilt[k]=setting.payload[k]}
+   const data=new TextEncoder().encode(JSON.stringify(rebuilt));const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(x=>x.toString(16).padStart(2,'0')).join('');
+   if(digest!==snap.hash)throw Error('v113 스냅샷 SHA-256 불일치');
+   return {snap,records:active};
+  }finally{db.close()}
+ }
+ $('cpaV114Stage').addEventListener('click',()=>guarded(async()=>{
+  if(!window.crypto?.subtle||!window.indexedDB)throw Error('HTTPS/IndexedDB 브라우저 필요');
+  if(!confirm('검증된 v113 스냅샷을 별도 v114 실험실 IndexedDB에 복사할까요? 기존 기록을 변경하거나 서버로 보내지 않습니다.'))return;
+  const {snap,records}=await getV113Snapshot();const C=CPAV114;
+  const staged=records.map(r=>C.localRow(r.collection,r.record_id,r.payload,false));
+  const store=new C.IndexedDBStore();await store.putManyAtomic(staged);
+  output('v114 독립 IndexedDB 복사 성공: '+staged.length+'건\nv113 스냅샷: '+snap.id+'\n기존 원본 불변 · 운영 서버 요청 없음\n주의: 이 사본은 아직 동기화 원본으로 사용되지 않습니다.');
+ }));
+})();
+
+</script>
+</body>
 </html>

@@ -1,22 +1,18 @@
 {
-  "version": "v113.0.0-lab",
+  "version": "v114.0.0-lab",
   "releaseDate": "2026-12-01",
-  "summary": "기록 단위 IndexedDB 보조 저장 및 Supabase 신규 테이블 안전 적재 시험판",
+  "summary": "v113 기반 개별 기록 양방향 동기화 엔진 · 모의 PC/아이폰 서버 시험판",
   "changes": [
-    "기존 JSON을 개별 기록 단위로 IndexedDB에 복사",
-    "복사 이후 전체 SHA-256 체크섬 검증",
-    "고유 ID 불안정 기록 차단",
-    "Supabase 신규 cpa_v113_records 테이블 접근 확인",
-    "서버 레코드 충돌 방지형 초기 데이터 적재 RPC (명시적 동의 필요)"
+    "v113 IndexedDB 시험 복사 코드 및 기존 UI/기능 보존",
+    "18개 가상 기기/서버 동기화 검증 시나리오",
+    "신규 적재·CAS 수정·충돌 시 로컬 보호·삭제 이력·오프라인 대기 및 재시도",
+    "3,000개 기록 40개 단위 전송 검증",
+    "검증된 v113 스냅샷을 격리 v114 IndexedDB로 선택 복사 (실제 서버 미사용)"
   ],
-  "base": "v108.2.0",
   "storageCompatibility": "기존 localStorage / user_data.payload 원본 및 동기화 로직 변경 없음; 신규 테이블은 시험용",
-  "deployment": [
-    "PC와 아이폰에서 각각 전체 데이터 JSON 백업",
-    "GitHub 루트에 index.html·version.json 교체",
-    "기존 sw.js 및 Supabase 설정 보존",
-    "PC·모바일 탭 전환, 모바일 전체 메뉴, 설정의 동작 효과 기본·최소·끄기 확인",
-    "실제 아이폰 PWA·Supabase 동기화는 배포 후 별도로 확인"
-  ],
-  "trial": true
+  "trial": true,
+  "requiresLiveAuthTestBeforeProduction": true,
+  "liveServerSyncEnabled": false,
+  "productionBranch": "main is untouched; test-v113 only",
+  "deploymentNotes": "Upload index.html and version.json ONLY to test-v113 branch. Do not deploy to main or merge."
 }
