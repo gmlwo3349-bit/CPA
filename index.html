@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v115.0.0-lab (시험판)</title>
-<meta content="v115.0.0-lab" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v117.0.0-lab (시험판)</title>
+<meta content="v117.0.0-lab" name="cpa-tracker-version"/>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -3611,6 +3611,25 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 @media(max-width:550px){#cpaV115Bridge{padding:12px 10px}#cpaV115Bridge .cpa-v115-actions>*{flex:1 1 100%;width:100%}}
 
 </style>
+<style id="cpa-v117-style">
+.cpa-v117-card{border:1px solid #6d6150;background:linear-gradient(145deg,#161e2a,#1e2732);border-radius:12px;padding:13px 14px;margin:15px 0;color:#f4f0e7;font:inherit;max-width:100%;}
+.cpa-v117-card summary{cursor:pointer;font-weight:750;font-size:14px;color:#e8c991;line-height:1.65;list-style-position:inside}
+.cpa-v117-card .v117-inside{padding-top:12px}
+.cpa-v117-card .v117-hint{font-size:12px;color:#c6d0db;line-height:1.6;margin:9px 0 13px}
+.cpa-v117-card .v117-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cpa-v117-card .v117-field{border:1px solid #475260;background:#1c2634;padding:12px;border-radius:9px;font-size:12px;color:#f7f4ea;font-weight:700;min-width:0;line-height:1.45}
+.cpa-v117-card .v117-field small{display:block;color:#aebfce;font-size:11px;font-weight:400;margin:5px 0 10px;overflow-wrap:anywhere}
+.cpa-v117-card input[type=file]{width:100%;max-width:100%;font-size:11px;color:#e8dcc3;cursor:pointer}
+.cpa-v117-card input[type=file]::file-selector-button{font:inherit;border:1px solid #837451;background:#324256;color:#fff;padding:6px;border-radius:5px;margin-right:5px}
+.cpa-v117-card .v117-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cpa-v117-card .v117-actions button{appearance:none;border:1px solid #867551;border-radius:7px;background:#374459;color:#f5eee0;padding:9px 12px;font-size:12px;font-weight:650;cursor:pointer;white-space:normal;min-height:37px}
+.cpa-v117-card .v117-actions button:hover:not(:disabled){background:#4e5b6e}
+.cpa-v117-card .v117-actions button:disabled{opacity:.45;cursor:not-allowed}
+.cpa-v117-card #v117Output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow-y:auto;color:#e8ecf2;background:#101722;border:1px solid #394554;border-radius:7px;font-size:12px;line-height:1.7;padding:14px;margin:0}
+@media(max-width:820px){.cpa-v117-card .v117-files{grid-template-columns:1fr}.cpa-v117-card .v117-actions{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:470px){.cpa-v117-card .v117-actions{grid-template-columns:1fr}.cpa-v117-card{padding:10px 11px}}
+
+</style>
 </head>
 <body>
 <header>
@@ -3987,8 +4006,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v115.0.0-lab</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v115.0.0-lab</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v117.0.0-lab</span></summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v117.0.0-lab</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -12241,7 +12260,7 @@ activate('subject');
 </script>
 
 <script id="cpa-v115-bridge">
-/* CPA PASS TRACKER v115.0.0-lab — explicitly invoked, read-only legacy-state bridge.
+/* CPA PASS TRACKER v117.0.0-lab — explicitly invoked, read-only legacy-state bridge.
  * No localStorage access, no Supabase client, no network, and no app writes.
  * The caller passes a JSON state string; only a separate, opt-in shadow IndexedDB
  * test may persist a copy using CPAV114.IndexedDBStore.
@@ -12487,6 +12506,501 @@ activate('subject');
  });
 })();
 
+</script>
+<script id="v117_reconcile">
+/* CPA PASS TRACKER v117.0.0-lab: OFFLINE snapshot reconciliation only.
+ * No Supabase, localStorage, IndexedDB, fetch, app state writes or network calls.
+ * Old v116 book identities are transferred ONLY by unique (book,subject) matching.
+ * Removals and ambiguous matches block patched-snapshot export.
+ */
+(function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.CPAV117=api})(typeof globalThis!=='undefined'?globalThis:null,function(){'use strict';
+ const COLLECTIONS=Object.freeze(['mistakes','logs','scores','books','aiQuestionSets','yptDaily']);
+ const cp=x=>JSON.parse(JSON.stringify(x));
+ const valid=id=>typeof id==='string'&&!!id.trim()&&id.length<=250;
+ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ function checkObject(o,tag){if(!object(o))throw Error(tag+'_not_object')}
+ function sha256(s){if(typeof globalThis!=='undefined'&&globalThis.crypto?.subtle)return globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);
+  if(typeof require==='function'){const h=require('node:crypto').createHash('sha256').update(s,'utf8').digest('hex');return Promise.resolve(h)}
+  throw Error('SHA256_unavailable_use_HTTPS_or_localhost');}
+ const hex=buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
+ function normalized(raw,name){if(typeof raw!=='string'||!raw.trim())throw Error(name+'_empty');const obj=JSON.parse(raw);checkObject(obj,name);return {obj,raw:JSON.stringify(obj)}}
+ const ident=r=>object(r)&&typeof r.book==='string'&&r.book.trim()&&typeof r.subject==='string'&&r.subject.trim()?JSON.stringify([r.book.normalize('NFC').trim(),r.subject.normalize('NFC').trim()]):null;
+ function integrity(obj,source){for(const c of COLLECTIONS){if(c in obj&&!Array.isArray(obj[c]))throw Error(source+'_invalid_array_'+c);
+  const seen=new Set();for(const [i,r] of (obj[c]||[]).entries()){if(!object(r))throw Error(source+'_invalid_record_'+c+'_'+i);
+   if(!valid(r.id))throw Error(source+'_invalid_id_'+c+'_'+i);
+   if(seen.has(r.id))throw Error(source+'_duplicate_id_'+c+'_'+i);seen.add(r.id);}}
+ }
+ async function verifyAnchor(canonicalRaw,manifestRaw){const c=normalized(canonicalRaw,'canonical'),m=normalized(manifestRaw,'manifest').obj;
+  if(!Array.isArray(m.generatedIds)||m.tool!=='CPA PASS TRACKER v116 ID patch preview'||m.mode!=='OFFLINE_COPY_ONLY')throw Error('manifest_format_invalid');
+  const actual=await sha256(c.raw);if(actual!==m.migratedSHA256)throw Error('v116_canonical_hash_mismatch');
+  integrity(c.obj,'canonical');const original=cp(c.obj);const used=new Set();
+  for(const p of m.generatedIds){if(!COLLECTIONS.includes(p.collection)||!Number.isInteger(p.index)||p.index<0||!valid(p.newId)||p.existingValueOverwritten)throw Error('invalid_patch_manifest');
+   const unique=p.collection+'\u001f'+p.index;if(used.has(unique))throw Error('duplicate_manifest_index');used.add(unique);
+   const row=original[p.collection]?.[p.index];if(!row||row.id!==p.newId)throw Error('manifest_canonical_id_mismatch');
+   if(p.hadId)row.id=cp(p.oldId);else delete row.id;
+  }
+  const undone=await sha256(JSON.stringify(original));if(undone!==m.sourceSHA256)throw Error('v116_source_hash_mismatch');
+  const recordCount=COLLECTIONS.reduce((n,k)=>n+(c.obj[k]?.length||0),0);
+  if(recordCount!==m.records||recordCount+1!==m.shadowRows)throw Error('manifest_count_mismatch');
+  return {state:c.obj,manifest:m,hash:actual,sourceHash:undone,recordCount,patches:m.generatedIds.length};
+ }
+ function mapRows(s){const out={};for(const c of COLLECTIONS){const map=new Map();for(const r of s[c]||[]){if(valid(r.id)&&!map.has(r.id))map.set(r.id,r)}out[c]=map}return out}
+ const normEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ function stableEqual(a,b){ // comparison ignoring object insertion-key order (not data values)
+  if(a===b)return true;
+  if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((v,i)=>stableEqual(v,b[i]));
+  if(object(a)&&object(b)){const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&ak.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&stableEqual(a[k],b[k]))}
+  return false;
+ }
+ function warning(code,detail){return {code,detail}}
+ // Conservative loss detector: field removal, shortening arrays, or discarding
+ // nested objects is never auto-accepted. This is not a proof of absence of data loss.
+ function detectNestedLosses(oldValue,newValue,path,found,depth=0){
+  if(found.length>=100)return;
+  if(depth>16){found.push(path+' (depth-limit)');return}
+  if(Array.isArray(oldValue)){
+   if(!Array.isArray(newValue)){found.push(path+' (array-replaced)');return}
+   if(newValue.length<oldValue.length)found.push(path+' (array-shrunk)');
+   const isIdentified=oldValue.length>0&&oldValue.every(r=>object(r)&&valid(r.id))&&newValue.every(r=>object(r)&&valid(r.id));
+   if(isIdentified){const keys=new Set(newValue.map(r=>r.id));for(const r of oldValue){if(!keys.has(r.id)){found.push(path+' (nested-record-missing)');break}}}
+   return;
+  }
+  if(object(oldValue)){
+   if(!object(newValue)){found.push(path+' (object-replaced)');return}
+   for(const k of Object.keys(oldValue)){
+    if(!Object.prototype.hasOwnProperty.call(newValue,k))found.push(path+'.'+k+' (field-missing)');
+    else detectNestedLosses(oldValue[k],newValue[k],path+'.'+k,found,depth+1);
+    if(found.length>=100)return;
+   }
+   return;
+  }
+  if(oldValue!==null&&newValue===null)found.push(path+' (changed-to-null)');
+ }
+ function diff(before,after){const base=mapRows(before),next=mapRows(after),collections={},removedIds=[];
+  for(const col of COLLECTIONS){let added=0,changed=0,removed=0,unchanged=0;
+   for(const [id,row] of next[col]){if(!base[col].has(id))added++;else if(stableEqual(row,base[col].get(id)))unchanged++;else changed++}
+   for(const id of base[col].keys())if(!next[col].has(id)){removed++;removedIds.push({collection:col,id})}
+   collections[col]={baseline:base[col].size,latest:next[col].size,added,modified:changed,missingFromLatest:removed,unchanged};
+  }
+  const bSettings=Object.keys(before).filter(k=>!COLLECTIONS.includes(k));
+  const lSettings=Object.keys(after).filter(k=>!COLLECTIONS.includes(k));
+  const baselineSettings=new Set(bSettings),latestSettings=new Set(lSettings);
+  const settings={added:lSettings.filter(k=>!baselineSettings.has(k)),removed:bSettings.filter(k=>!latestSettings.has(k)),modified:lSettings.filter(k=>baselineSettings.has(k)&&!stableEqual(before[k],after[k]))};
+  return {collections,settings,removedIds,totals:Object.values(collections).reduce((o,r)=>({added:o.added+r.added,modified:o.modified+r.modified,removed:o.removed+r.missingFromLatest,unchanged:o.unchanged+r.unchanged}),{added:0,modified:0,removed:0,unchanged:0})};
+ }
+ async function compare(canonicalRaw,manifestRaw,latestRaw,B,C){
+  const anchor=await verifyAnchor(canonicalRaw,manifestRaw),latest=normalized(latestRaw,'latest'),next=cp(latest.obj),issues=[],applied=[];
+  // Reject invalid collection arrays and objects; avoid silently skipping broken rows.
+  for(const col of COLLECTIONS){if(col in next&&!Array.isArray(next[col]))throw Error('latest_invalid_array_'+col);
+   for(const [i,r] of (next[col]||[]).entries())if(!object(r))throw Error('latest_invalid_record_'+col+'_'+i)}
+  const baselineBooks=anchor.state.books||[],currentBooks=next.books||[];
+  const byLabel=new Map(),oldIdToRow=new Map(),usedBookIds=new Set();
+  for(const r of baselineBooks){const label=ident(r);if(label){if(!byLabel.has(label))byLabel.set(label,[]);byLabel.get(label).push(r)}oldIdToRow.set(r.id,r)}
+  const latestLabelCounts=new Map();for(const r of currentBooks){const label=ident(r);if(label)latestLabelCounts.set(label,(latestLabelCounts.get(label)||0)+1)}
+  for(const [i,r] of currentBooks.entries()){
+   const label=ident(r);if(valid(r.id)){
+    if(oldIdToRow.has(r.id)){if(usedBookIds.has(r.id))issues.push(warning('duplicate_book_id',{index:i}));usedBookIds.add(r.id)}
+    else if(label&&byLabel.has(label))issues.push(warning('existing_book_new_id',{index:i}));
+    continue;
+   }
+   if(!label){issues.push(warning('missing_book_identity',{index:i}));continue}
+   const possibles=byLabel.get(label)||[];
+   if(possibles.length!==1||latestLabelCounts.get(label)!==1){issues.push(warning('ambiguous_book_match',{index:i,candidates:possibles.length}));continue}
+   const id=possibles[0].id;
+   if(usedBookIds.has(id)){issues.push(warning('reused_book_id',{index:i}));continue}
+   if(currentBooks.some((b,j)=>i!==j&&b.id===id)){issues.push(warning('book_id_collision',{index:i}));continue}
+   if(Object.prototype.hasOwnProperty.call(r,'id')&&r.id!==null&&String(r.id).trim()!==''){issues.push(warning('nonempty_invalid_book_id',{index:i}));continue}
+   const hadId=Object.prototype.hasOwnProperty.call(r,'id'),oldId=hadId?cp(r.id):null;
+   r.id=id;usedBookIds.add(id);applied.push({collection:'books',index:i,id,hadId,oldId,match:'unique_book_subject'});
+  }
+  for(const col of COLLECTIONS){const seen=new Set();for(const [i,r] of (next[col]||[]).entries()){
+   if(!valid(r.id)){issues.push(warning('missing_id',{collection:col,index:i}));continue}
+   if(seen.has(r.id))issues.push(warning('duplicate_id',{collection:col,index:i}));seen.add(r.id);
+  }}
+  const difference=diff(anchor.state,next);
+  const nestedLosses=[];
+  for(const col of COLLECTIONS){const baselineById=new Map((anchor.state[col]||[]).map(r=>[r.id,r]));
+   for(const row of (next[col]||[]))if(valid(row.id)&&baselineById.has(row.id))
+    detectNestedLosses(baselineById.get(row.id),row,col+'/[id='+row.id+']',nestedLosses);
+  }
+  for(const key of Object.keys(anchor.state))if(!COLLECTIONS.includes(key)&&Object.prototype.hasOwnProperty.call(next,key))
+   detectNestedLosses(anchor.state[key],next[key],'settings/'+key,nestedLosses);
+  if(nestedLosses.length)issues.push(warning('possible_nested_data_loss',{count:nestedLosses.length,samplePaths:nestedLosses.slice(0,12)}));
+  if(difference.totals.removed)issues.push(warning('missing_records_from_latest',{count:difference.totals.removed}));
+  if(difference.settings.removed.length)issues.push(warning('missing_settings_from_latest',{count:difference.settings.removed.length}));
+  if(!('mistakes' in next)&&('mistakes' in anchor.state))issues.push(warning('missing_mistakes_collection',{}));
+  const shaLatest=await sha256(latest.raw),patched=JSON.stringify(next),shaPatched=await sha256(patched);
+  const canExport=issues.length===0;
+  let bridgeResult=null,simulation=null;
+  if(!issues.some(x=>x.code==='missing_id'||x.code==='duplicate_id'||x.code==='ambiguous_book_match'||x.code==='nonempty_invalid_book_id'||x.code==='book_id_collision'||x.code==='missing_book_identity'||x.code==='reused_book_id')){
+   if(B?.inspect){bridgeResult=await B.inspect(patched);if(!bridgeResult.canUseIds)throw Error('bridge_rejects_patched_latest');
+    if(B?.simulate&&C)simulation=await B.simulate(bridgeResult,C);
+    if(simulation&&simulation.sha256!==shaPatched)throw Error('mock_roundtrip_checksum_mismatch');}
+  }
+  // Provenance: base source is SHA-verifiable; patched latest never edits legacy storage.
+  return {anchor:{hash:anchor.hash,sourceHash:anchor.sourceHash,records:anchor.recordCount,patchedIds:anchor.patches},latest:{hash:shaLatest,records:COLLECTIONS.reduce((n,k)=>n+(latest.obj[k]?.length||0),0)},patched:{hash:shaPatched,records:COLLECTIONS.reduce((n,k)=>n+(next[k]?.length||0),0),appliedCount:applied.length},issues,applied,difference,canExport,simulated:simulation?{pc:simulation.pcPushed,phone:simulation.phonePulled,sha256:simulation.sha256}:null,patchedJSON:patched};
+ }
+ function report(p){return {version:'v117.0.0-lab',mode:'OFFLINE_PREVIEW_NO_NETWORK',anchor:p.anchor,latest:p.latest,patched:p.patched,issues:p.issues,applied:p.applied.map(({collection,index,id,match})=>({collection,index,id,match})),difference:{collections:p.difference.collections,settings:p.difference.settings,totals:p.difference.totals,missingFromLatest:p.difference.removedIds},canExport:p.canExport,simulated:p.simulated,notes:['Comparison is between two snapshots only; it cannot prove which one is the newest live server state.','Missing records/settings block export even if the user intentionally deleted them; review before cutover.','No Supabase, IndexedDB, or localStorage writes. Never import these files into the operating app without a validated cutover.']}}
+ return {COLLECTIONS,verifyAnchor,compare,report,stableEqual};
+});
+
+</script>
+<script id="v117_tests">
+(function(root,factory){'use strict';let V,B,C;if(typeof module==='object'&&module.exports){V=require('./v117_reconcile.js');B=require('./v115_state_bridge.js');C=require('./v114_sync_engine.js')}else{V=root.CPAV117;B=root.CPAV115;C=root.CPAV114}const api=factory(V,B,C);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.CPAV117Tests=api})(typeof globalThis!=='undefined'?globalThis:null,function(V,B,C){'use strict';
+ const tests=[];const add=(name,fn)=>tests.push({name,fn}),assert=(v,m='assertion_failed')=>{if(!v)throw Error(m)};
+ async function sha(x){if(typeof require==='function')return require('node:crypto').createHash('sha256').update(x).digest('hex');const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+ async function fixture(){const raw={mistakes:[{id:'m1',statement:'한 문제',reviewHistory:[{date:'2026-11-30',result:'정답'}]}],logs:[{id:'l1',minutes:90}],scores:[{id:'s1',score:65}],books:[{book:'책A',subject:'경영학',round:'1회독'},{book:'책B',subject:'경제학',round:'3회독'}],aiQuestionSets:[{id:'q1',title:'Q'}],yptDaily:[{id:'y1',minutes:720}],cpaV42Deletions:{m0:'2026-11-29'},plan:{경영학:8}};
+  const baseline=JSON.parse(JSON.stringify(raw));const patches=[];
+  for(let i=0;i<2;i++){const id='v116_fixture_'+i;baseline.books[i].id=id;patches.push({collection:'books',index:i,newId:id,hadId:false,oldId:null,existingValueOverwritten:false})}
+  const manifest={tool:'CPA PASS TRACKER v116 ID patch preview',mode:'OFFLINE_COPY_ONLY',sourceSHA256:await sha(JSON.stringify(raw)),migratedSHA256:await sha(JSON.stringify(baseline)),records:7,shadowRows:8,generatedIds:patches};
+  return {baseline,latest:raw,manifest,b:JSON.stringify(baseline),l:JSON.stringify(raw),m:JSON.stringify(manifest)};
+ }
+ add('기존 v116 해시 및 ID 복원 검증',async()=>{const x=await fixture(),a=await V.verifyAnchor(x.b,x.m);assert(a.patches===2&&a.recordCount===7)});
+ add('수정 없는 최신 백업을 기존 ID로 안전 연결',async()=>{const x=await fixture(),r=await V.compare(x.b,x.m,x.l,B,C);assert(r.canExport&&r.applied.length===2&&r.difference.totals.unchanged===7)});
+ add('오답·교재 업데이트 분류, 원본 보존',async()=>{const x=await fixture();x.latest.mistakes[0].reviewHistory.push({date:'2026-12-01',result:'오답'});x.latest.books[1].round='4회독';const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(r.canExport&&r.difference.collections.mistakes.modified===1&&r.difference.collections.books.modified===1&&x.latest.books[1].id===undefined)});
+ add('새 학습 기록 추가 감지·기존 데이터 보존',async()=>{const x=await fixture();x.latest.logs.push({id:'l2',minutes:45});const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(r.canExport&&r.difference.totals.added===1&&r.simulated.pc===9)});
+ add('교재 순서 변경 시 동일 ID 유지',async()=>{const x=await fixture();x.latest.books.reverse();const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(r.canExport&&r.applied[0].id==='v116_fixture_1'&&r.applied[1].id==='v116_fixture_0')});
+ add('기존 기록 누락은 자동 이전 거부',async()=>{const x=await fixture();x.latest.mistakes=[];const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.difference.totals.removed===1&&r.issues.some(w=>w.code==='missing_records_from_latest'))});
+ add('기존 설정 제거는 자동 이전 거부',async()=>{const x=await fixture();delete x.latest.plan;const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.difference.settings.removed.includes('plan'))});
+ add('교재 이름 변경 및 ID 누락은 임의 연결 거부',async()=>{const x=await fixture();x.latest.books[0].book='다른 교재';const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.some(w=>w.code==='ambiguous_book_match'))});
+ add('교재 식별자 충돌은 보정 차단',async()=>{const x=await fixture();x.latest.books[0].id='v116_fixture_1';const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.length>0)});
+ add('교재 이름 중복은 추측하지 않고 차단',async()=>{const x=await fixture();x.latest.books[1].book='책A';x.latest.books[1].subject='경영학';const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport)});
+ add('교재 이외 누락 ID 발견 시 중지',async()=>{const x=await fixture();x.latest.mistakes[0].id='';const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.some(w=>w.code==='missing_id'))});
+ add('최신 백업의 중복 ID 감지',async()=>{const x=await fixture();x.latest.scores.push({id:'s1',score:90});const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.some(w=>w.code==='duplicate_id'))});
+ add('manifest 위조는 원본 해시 검증으로 차단',async()=>{const x=await fixture();x.manifest.generatedIds[0].newId='bad';let error=false;try{await V.compare(x.b,JSON.stringify(x.manifest),x.l,B,C)}catch(e){error=true}assert(error)});
+ add('v116 원본 사본 변조 차단',async()=>{const x=await fixture();x.baseline.mistakes[0].statement='변조';let error=false;try{await V.compare(JSON.stringify(x.baseline),x.m,x.l,B,C)}catch(e){error=true}assert(error)});
+ add('기존 5회독 복습 이력과 삭제 메타데이터 보존',async()=>{const x=await fixture(),r=await V.compare(x.b,x.m,x.l,B,C),a=JSON.parse(r.patchedJSON);assert(r.canExport&&a.mistakes[0].reviewHistory[0].date==='2026-11-30'&&a.cpaV42Deletions.m0==='2026-11-29')});
+ add('가상 PC ↔ 아이폰 SHA-256 원복 검증',async()=>{const x=await fixture(),r=await V.compare(x.b,x.m,x.l,B,C);assert(r.simulated.pc===8&&r.simulated.phone===8&&r.simulated.sha256===r.patched.hash)});
+ add('비정상 배열 형식 차단',async()=>{const x=await fixture();x.latest.mistakes={};let error=false;try{await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C)}catch(e){error=true}assert(error)});
+ add('대량 3,000개 기록 + 보정 ID 2개 처리',async()=>{const x=await fixture();x.latest.mistakes=Array.from({length:3000},(_,i)=>({id:'m-'+i,statement:'문항-'+i}));const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.difference.collections.mistakes.added===3000&&r.simulated.pc===3007)});
+ add('기존 복습 이력 배열 축소 시 후보 사본 생성 차단',async()=>{const x=await fixture();x.latest.mistakes[0].reviewHistory=[];const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.some(i=>i.code==='possible_nested_data_loss'))});
+ add('설정 내 중첩 키 소실 시 자동 전환 차단',async()=>{const x=await fixture();x.latest.plan={};const r=await V.compare(x.b,x.m,JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.some(i=>i.code==='possible_nested_data_loss'))});
+ add('설정 내 배열 축소 시 자동 전환 차단',async()=>{const x=await fixture();x.baseline.schedule=[{id:'s1'},{id:'s2'}];x.latest.schedule=[{id:'s1'}];x.manifest.migratedSHA256=await sha(JSON.stringify(x.baseline));x.manifest.sourceSHA256=await sha(JSON.stringify({...x.latest,schedule:[{id:'s1'},{id:'s2'}]}));const base=JSON.parse(JSON.stringify(x.baseline));for(const p of x.manifest.generatedIds)delete base[p.collection][p.index].id;x.manifest.sourceSHA256=await sha(JSON.stringify(base));const r=await V.compare(JSON.stringify(x.baseline),JSON.stringify(x.manifest),JSON.stringify(x.latest),B,C);assert(!r.canExport&&r.issues.some(i=>i.code==='possible_nested_data_loss'))});
+ add('검증 보고서에 실제 문제 본문이 포함되지 않음',async()=>{const x=await fixture(),r=await V.compare(x.b,x.m,x.l,B,C),report=JSON.stringify(V.report(r));assert(!report.includes('한 문제')&&!report.includes('statement'))});
+ async function runAll(onResult){const out=[];for(const t of tests){try{await t.fn();out.push({name:t.name,passed:true})}catch(e){out.push({name:t.name,passed:false,error:String(e.message||e)})}onResult?.(out[out.length-1])}return {passed:out.filter(r=>r.passed).length,total:out.length,results:out}}
+ return {runAll,fixture};
+});
+
+</script>
+<script id="v117_ui">
+/* v117 UI: no automatic reads. Three files chosen by the user, always offline. */
+(()=>{'use strict';
+ const V=globalThis.CPAV117,T=globalThis.CPAV117Tests,B=globalThis.CPAV115,C=globalThis.CPAV114;
+ const host=document.querySelector('#v76BackupGroup .v76-group-body')||document.getElementById('cpaV117StandaloneRoot');
+ if(!host||!V||!B||!C||!T||document.getElementById('cpaV117Panel'))return;
+ const panel=document.createElement('details');panel.id='cpaV117Panel';panel.className='cpa-v117-card';panel.open=!!document.getElementById('cpaV117StandaloneRoot');
+ panel.innerHTML=`<summary>v117 · 최신 백업 전환 사전 점검 (서버 연결 없음)</summary>
+ <div class="v117-inside">
+ <p class="v117-hint"><strong>모든 검사는 이 기기에서만 진행돼.</strong> 기존 기록·Supabase·앱 저장소를 수정하지 않아. 이전 보정 사본과 ID 변경 목록, <em>새로 받은 운영 백업</em>을 각각 선택해 줘.</p>
+ <div class="v117-files">
+ <label class="v117-field">① v116 보정 사본 <small>CPA_v116_ID보정_사본.json</small><input id="v117Canonical" type="file" accept=".json,application/json"></label>
+ <label class="v117-field">② v116 ID 변경 목록 <small>CPA_v116_ID보정_변경목록.json</small><input id="v117Manifest" type="file" accept=".json,application/json"></label>
+ <label class="v117-field">③ 최신 운영 앱 백업 <small>main v112에서 지금 다시 다운로드한 JSON</small><input id="v117Latest" type="file" accept=".json,application/json"></label>
+ </div>
+ <div class="v117-actions">
+  <button type="button" id="v117Compare">① 최신 기록 비교·무결성 검사</button>
+  <button type="button" id="v117Tests">② 자동 검증 22개</button>
+  <button type="button" id="v117Download" disabled>③ 안전한 ID 연결 사본 내려받기</button>
+  <button type="button" id="v117Report" disabled>④ 차이점 보고서 내려받기</button>
+ </div>
+ <pre id="v117Output" role="status" aria-live="polite">대기 중 · 파일을 고르기 전에는 어떤 학습 자료에도 접근하지 않아.\n기존 main · Supabase user_data · IndexedDB는 변경하지 않음</pre>
+ <p class="v117-hint">기록 또는 설정이 사라진 것으로 나타나거나, 교재 매칭이 불확실하면 새 사본 내려받기를 차단해. 삭제 여부는 사용자가 별도로 확인해야 해. 이 도구의 결과만으로 백업이 서버의 최신 상태라고 인증할 수는 없어.</p>
+ </div>`;
+ host.appendChild(panel);
+ const $=id=>panel.querySelector('#'+id),out=$('v117Output');let current=null,busy=false;
+ const write=lines=>{out.textContent=Array.isArray(lines)?lines.join('\n'):String(lines)};
+ const setBusy=v=>{busy=v;for(const id of ['v117Compare','v117Tests'])$(id).disabled=v;
+  $('v117Download').disabled=v||!current?.canExport;$('v117Report').disabled=v||!current;};
+ const short=s=>s?.slice(0,16)+'…';
+ async function load(id){const file=$(id).files?.[0];if(!file)throw Error('필수 파일이 없습니다: '+id);
+  if(file.size>70*1024*1024)throw Error('파일이 70MB를 초과했습니다: '+id);
+  return file.text()}
+ function refresh(){current=null;$('v117Download').disabled=true;$('v117Report').disabled=true;write('파일 선택이 변경됐어. 다시 ① 비교 검사를 실행해 줘.');}
+ for(const id of ['v117Canonical','v117Manifest','v117Latest'])$(id).addEventListener('change',refresh);
+ async function wrap(fn){if(busy)return;setBusy(true);try{await fn()}catch(e){current=null;write('검증 중단 · '+(e?.message||e)+'\n파일 내용은 앱이나 서버에 저장되지 않았어.');}finally{setBusy(false)}}
+ function format(p){const d=p.difference,s=d.settings,c=d.collections;
+  const lines=['v117 · 최신 백업 변경분 검사 '+(p.canExport?'PASS':'검토 필요'),'',
+   'v116 기준 데이터: '+p.anchor.records+'건 · 교재 ID 보정 '+p.anchor.patchedIds+'건','v116 기준 SHA-256: '+short(p.anchor.hash),
+   '새 운영 백업 기록: '+p.latest.records+'건','새 운영 백업 SHA-256: '+short(p.latest.hash),'교재 고유 ID 재연결: '+p.patched.appliedCount+'건',
+   '', '기록 변동 합계: 신규 '+d.totals.added+' / 수정 '+d.totals.modified+' / 누락 가능 '+d.totals.removed+' / 동일 '+d.totals.unchanged,
+   ...Object.entries(c).map(([k,x])=>k+': '+x.latest+'건 (신규 '+x.added+', 수정 '+x.modified+', 누락 가능 '+x.missingFromLatest+')'),
+   '기타 설정 변화: 추가 '+s.added.length+', 수정 '+s.modified.length+', 누락 가능 '+s.removed.length];
+  if(s.modified.length)lines.push('변경된 설정 키: '+s.modified.join(', '));
+  if(p.simulated)lines.push('가상 PC → 메모리 서버 → 아이폰: '+p.simulated.pc+' → '+p.simulated.phone+'건 · SHA-256 PASS '+short(p.simulated.sha256));
+  else lines.push('가상 동기화: 식별자 이상으로 진행하지 않음');
+  if(p.issues.length){lines.push('', '안전 차단 사유 '+p.issues.length+'건:');for(const i of p.issues.slice(0,40))lines.push('· '+i.code+' '+JSON.stringify(i.detail));
+   if(p.issues.length>40)lines.push('· 그 외 '+(p.issues.length-40)+'건 (보고서 참고)');}
+  lines.push('',p.canExport?'ID 연결 사본 생성 허용 · 기존 운영 앱에 가져오기는 금지':'ID 연결 사본 생성 보류 · 누락/모호한 기록 수동 점검 필요',
+   '운영 main·Supabase·localStorage·IndexedDB 수정 없음 · 네트워크 요청 0건');return lines;
+ }
+ $('v117Compare').onclick=()=>wrap(async()=>{write('v116 기준 사본 해시 확인 → 최신 백업 비교 → 가상 왕복 검사 진행 중…');
+  const [canon,manifest,latest]=await Promise.all(['v117Canonical','v117Manifest','v117Latest'].map(load));
+  current=await V.compare(canon,manifest,latest,B,C);write(format(current));});
+ $('v117Tests').onclick=()=>wrap(async()=>{const lines=['v117 · 가상 데이터 자동 검증 (실제 서버 호출 없음)'];write(lines);
+  const r=await T.runAll(x=>{lines.push((x.passed?'PASS ':'FAIL ')+x.name+(x.error?' · '+x.error:''));write(lines)});
+  lines.push('결과: '+r.passed+'/'+r.total+(r.passed===r.total?' PASS':' FAIL'));write(lines)});
+ function download(name,contents){const blob=new Blob([contents],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);
+  try{const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}}
+ $('v117Download').onclick=()=>{if(!current?.canExport)return;download('CPA_v117_최신백업_ID연결_시험사본.json',JSON.stringify(JSON.parse(current.patchedJSON),null,2));};
+ $('v117Report').onclick=()=>{if(!current)return;download('CPA_v117_차이점_점검보고서.json',JSON.stringify(V.report(current),null,2));};
+})();
+
+</script>
+
+<style id="v118_style">
+#cpaV118Panel.cpa-v118-card{margin:16px 0;border:1px solid #9f9b8e;border-radius:3px;background:#f5f3ed;color:#292922;font-family:inherit;max-width:100%;box-sizing:border-box}
+#cpaV118Panel *{box-sizing:border-box}
+#cpaV118Panel summary{padding:13px 15px;cursor:pointer;font-weight:750;letter-spacing:.01em;color:#292922}
+#cpaV118Panel .v118-inner{padding:0 15px 15px}
+#cpaV118Panel .v118-hint{font-size:13px;line-height:1.65;margin:9px 0 12px;color:#5b594f}
+#cpaV118Panel .v118-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#cpaV118Panel .v118-file{display:flex;flex-direction:column;gap:7px;border:1px solid #c7c4b7;padding:12px;background:#fffefa;min-width:0;font-size:13px;font-weight:650}
+#cpaV118Panel input[type=file]{font-size:12px;max-width:100%;min-width:0}
+#cpaV118Panel .v118-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#cpaV118Panel button{appearance:none;border:1px solid #4d493d;border-radius:2px;background:#464236;color:#fff;padding:10px 12px;font-size:13px;cursor:pointer;line-height:1.35}
+#cpaV118Panel button.secondary{background:#fffefa;color:#323129}
+#cpaV118Panel button:disabled{opacity:.5;cursor:not-allowed}
+#cpaV118Panel pre{font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#fffefa;border:1px solid #d1cdbf;color:#38372e;max-height:440px;overflow:auto;min-height:66px}
+#cpaV118Panel .v118-foot{font-size:12px;color:#6b6254;line-height:1.65}
+@media(max-width:580px){#cpaV118Panel .v118-grid{grid-template-columns:minmax(0,1fr)}#cpaV118Panel .v118-actions{display:grid;grid-template-columns:1fr}#cpaV118Panel button{width:100%}#cpaV118Panel summary{font-size:14px}}
+
+</style>
+
+<script id="v118_cutover_engine">
+/* CPA PASS TRACKER v118 integrated RELEASE CANDIDATE.
+ * No I/O at module load. Live adapter is manual-invocation only, requiring
+ * authenticated Supabase client, explicit consent, and server preflight.
+ * No operations on public.user_data or production localStorage.
+ */
+(function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.CPAV118=api})(typeof globalThis!=='undefined'?globalThis:null,function(){'use strict';
+const ARRAYS=Object.freeze(['mistakes','logs','scores','books','aiQuestionSets','yptDaily']);
+const ALLOWED=new Set([...ARRAYS,'settings']);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const valid=id=>typeof id==='string'&&!!id.trim()&&id.length<=250;
+const key=(c,id)=>c+'\u001f'+id;
+const hex=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+async function sha256(text){if(globalThis?.crypto?.subtle)return hex(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)));
+ if(typeof require==='function')return require('node:crypto').createHash('sha256').update(text,'utf8').digest('hex');throw Error('SHA256_UNAVAILABLE_USE_HTTPS');}
+function checkState(raw){if(typeof raw!=='string'||!raw.trim())throw Error('EMPTY_BACKUP');let s;
+ try{s=JSON.parse(raw)}catch(e){throw Error('INVALID_JSON_BACKUP')}
+ if(!obj(s))throw Error('STATE_NOT_OBJECT');const roots=Object.keys(s),stats={},seen=new Set();let n=0;
+ for(const col of ARRAYS){if(col in s&&!Array.isArray(s[col]))throw Error('BAD_COLLECTION_'+col);
+  const ids=new Set();const arr=s[col]||[];for(const [i,r] of arr.entries()){
+   if(!obj(r)||!valid(r.id))throw Error('INVALID_ID_OR_RECORD_'+col+'_'+i);
+   if(ids.has(r.id))throw Error('DUPLICATE_ID_'+col+'_'+i);ids.add(r.id);
+   const k=key(col,r.id);if(seen.has(k))throw Error('DUPLICATE_KEY');seen.add(k);
+  }stats[col]=arr.length;n+=arr.length;}
+ return {state:s,rootOrder:roots,counts:stats,records:n,normalized:JSON.stringify(s)};}
+async function prepare(raw,reportRaw){const a=checkState(raw),digest=await sha256(a.normalized);
+ if(typeof reportRaw==='string'&&reportRaw.trim()){
+  let report;try{report=JSON.parse(reportRaw)}catch(e){throw Error('INVALID_REPORT')}
+  if(!obj(report)||!obj(report.patched)||report.patched.hash!==digest||report.canExport!==true||!Array.isArray(report.issues)||report.issues.length)throw Error('REPORT_CHECKSUM_OR_STATUS_MISMATCH');
+  if(report.patched.records!==a.records)throw Error('REPORT_RECORD_COUNT_MISMATCH');
+ }
+ const settings={};for(const k of a.rootOrder)if(!ARRAYS.includes(k))settings[k]=clone(a.state[k]);
+ const order={};const rows=[];
+ for(const col of ARRAYS){if(!(col in a.state))continue;
+  order[col]=[];for(const r of a.state[col]){order[col].push(r.id);rows.push({collection:col,record_id:r.id,payload:clone(r)})}}
+ rows.push({collection:'settings',record_id:'main',payload:{_cpa_v118_schema:'schema-v118-1',rootOrder:a.rootOrder,order,settings,sourceHash:digest,sourceRecords:a.records}});
+ const rowMap=new Map();for(const r of rows){if(!ALLOWED.has(r.collection)||!valid(r.record_id)||!obj(r.payload))throw Error('INVALID_ROW');const k=key(r.collection,r.record_id);if(rowMap.has(k))throw Error('DUPLICATE_ROW');rowMap.set(k,r)}
+ return {rows,sourceHash:digest,recordCount:a.records,shadowRows:rows.length,counts:a.counts,settingsCount:Object.keys(settings).length,sourceChars:a.normalized.length,sourceJSON:a.normalized};}
+function rebuildRows(rows,{strict=true}={}){
+ if(!Array.isArray(rows))throw Error('ROWS_NOT_ARRAY');const map=new Map();for(const r of rows){if(!obj(r)||!ALLOWED.has(r.collection)||!valid(r.record_id)||!obj(r.payload))throw Error('BAD_SERVER_ROW');const k=key(r.collection,r.record_id);if(map.has(k))throw Error('DUPLICATE_SERVER_ROW');map.set(k,r)}
+ const metadata=map.get(key('settings','main'))?.payload;if(!metadata||metadata._cpa_v118_schema!=='schema-v118-1'||!obj(metadata.settings)||!obj(metadata.order)||!Array.isArray(metadata.rootOrder))throw Error('MIGRATION_METADATA_MISSING');
+ if(new Set(metadata.rootOrder).size!==metadata.rootOrder.length)throw Error('DUPLICATE_ROOT_KEY');
+ if(metadata.rootOrder.includes('__proto__')||metadata.rootOrder.includes('constructor'))throw Error('UNSAFE_ROOT_KEY');
+ const out={};let consumed=1;
+ for(const field of metadata.rootOrder){
+  if(ARRAYS.includes(field)){
+   const order=metadata.order[field];if(!Array.isArray(order))throw Error('MISSING_ORDER_'+field);
+   if(new Set(order).size!==order.length)throw Error('DUPLICATE_ORDER_'+field);
+   const coll=[];for(const id of order){if(!valid(id))throw Error('INVALID_ORDER_ID');const row=map.get(key(field,id));if(!row||row.is_deleted)throw Error('MISSING_RECORD_'+field);coll.push(clone(row.payload));consumed++}
+   if(!strict){const extras=rows.filter(r=>r.collection===field&&!order.includes(r.record_id)&&!r.is_deleted);
+    for(const r of extras){coll.push(clone(r.payload));consumed++}}
+   out[field]=coll;
+  }else{if(!Object.prototype.hasOwnProperty.call(metadata.settings,field))throw Error('MISSING_SETTING_'+field);out[field]=clone(metadata.settings[field]);}
+ }
+ if(strict&&consumed!==rows.length)throw Error('EXTRA_OR_UNACCOUNTED_ROWS_'+(rows.length-consumed));
+ return {json:JSON.stringify(out),state:out,metadata,consumed};
+}
+async function verifyRows(prepared,rows){const built=rebuildRows(rows);const hash=await sha256(built.json);
+ if(hash!==prepared.sourceHash)throw Error('ROUNDTRIP_HASH_MISMATCH');if(rows.length!==prepared.shadowRows)throw Error('ROUNDTRIP_COUNT_MISMATCH');return {passed:true,sha256:hash,rows:rows.length,records:prepared.recordCount};}
+function normalizeRemote(row){if(!row||!ALLOWED.has(row.collection)||!valid(row.record_id)||!obj(row.payload))throw Error('INVALID_REMOTE_RECORD');return row}
+function compareServerSubset(serverRows,prepared){const target=new Map(prepared.rows.map(r=>[key(r.collection,r.record_id),r]));const canon=o=>stable(o);
+ let complete=0;const seen=new Set();for(const existing of serverRows){normalizeRemote(existing);const k=key(existing.collection,existing.record_id);
+  if(seen.has(k))throw Error('DUPLICATE_REMOTE_KEY');seen.add(k);
+  const exp=target.get(k);if(!exp)throw Error('FOREIGN_OR_UNEXPECTED_TRIAL_RECORD');
+  if(existing.is_deleted||existing.version!==1||canon(existing.payload)!==canon(exp.payload))throw Error('TRIAL_TABLE_EXISTING_CONFLICT');complete++;
+ }
+ return {existingIdentical:complete,pending:prepared.rows.length-complete,allMatch:complete===prepared.rows.length};}
+function stable(value){if(Array.isArray(value))return '['+value.map(stable).join(',')+']';if(obj(value))return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';return JSON.stringify(value)}
+async function rehearse(prepared,C,{interruptAt=7}={}){
+ if(!C?.MemoryServer||!C?.MemoryStore||!C?.sync||!C?.localRow)throw Error('MOCK_ENGINE_REQUIRED');
+ await verifyRows(prepared,prepared.rows);const initialJSON=prepared.sourceJSON;
+ const server=new C.MemoryServer(),pc=new C.MemoryStore(prepared.rows.map(r=>C.localRow(r.collection,r.record_id,r.payload))),phone=new C.MemoryStore();
+ server.failAfter=Math.min(interruptAt,Math.max(1,Math.ceil(prepared.rows.length/40)-1));const first=await C.sync(pc,server);
+ if(!first.offline||first.pending<=0)throw Error('EXPECTED_INTERRUPTED_TRANSFER');
+ server.failAfter=null;const second=await C.sync(pc,server);
+ if(second.offline||second.pending||second.conflicts.length)throw Error('RESUME_INCOMPLETE');
+ const received=await server.list();if(received.length!==prepared.rows.length)throw Error('SERVER_COUNT_MISMATCH');
+ compareServerSubset(received,prepared);await verifyRows(prepared,received);
+ const pr=await C.sync(phone,server);if(pr.offline||pr.conflicts.length||pr.pulled!==prepared.rows.length)throw Error('DEVICE_PULL_FAILED');
+ await verifyRows(prepared,await phone.all());
+ // Safe retry of unchanged records: no duplicates and no changes.
+ const again=await C.sync(pc,server);if(again.pending||again.pushed||again.conflicts.length)throw Error('RETRY_NOT_IDEMPOTENT');
+ // Truncate or corrupt a record: checksum must reject.
+ const damaged=clone(received);damaged[0].payload=clone(damaged[0].payload);damaged[0].payload.__v118_damage=true;
+ let caught=false;try{await verifyRows(prepared,damaged)}catch(e){caught=true}if(!caught)throw Error('CORRUPTION_NOT_DETECTED');
+ if(initialJSON!==prepared.sourceJSON)throw Error('SOURCE_MUTATED');
+ // Test same-record offline collision. Does NOT change the user snapshot.
+ const sample=prepared.rows.find(r=>r.collection!=='settings');if(!sample)throw Error('NO_SAMPLE_RECORD');
+ await C.edit(pc,sample.collection,sample.record_id,{...sample.payload,__v118_pc_test:true});
+ await C.edit(phone,sample.collection,sample.record_id,{...sample.payload,__v118_phone_test:true});
+ const pcEdit=await C.sync(pc,server);if(pcEdit.offline||pcEdit.pending||pcEdit.conflicts.length)throw Error('PC_EDIT_FAILED');
+ const conflict=await C.sync(phone,server);if(!conflict.conflicts.length||!conflict.pending)throw Error('DEVICE_CONFLICT_NOT_DETECTED');
+ // Deleted record must propagate as a tombstone rather than disappearing.
+ await C.edit(pc,sample.collection,sample.record_id,{...sample.payload,__v118_tombstone_test:true},true);
+ const deletion=await C.sync(pc,server);if(deletion.offline||deletion.pending||deletion.conflicts.length)throw Error('DELETE_SYNC_FAILED');
+ const remoteDeleted=(await server.list()).find(r=>r.collection===sample.collection&&r.record_id===sample.record_id);
+ if(!remoteDeleted?.is_deleted||remoteDeleted.version!==3)throw Error('TOMBSTONE_NOT_PRESERVED');
+ return {passed:true,sourceHash:prepared.sourceHash,records:prepared.recordCount,rows:prepared.shadowRows,interruptedPending:first.pending,interruptedAfter:first.pushed,resumed:second.pushed,phonePulled:pr.pulled,idempotent:true,conflictsDetected:conflict.conflicts.length,tombstonesVerified:1,corruptionDetected:true,liveServerRequests:0};
+}
+function makeSupabaseAdapter(client){
+ if(!client?.from||!client?.rpc||!client?.auth?.getUser)throw Error('SUPABASE_AUTH_CLIENT_REQUIRED');
+ async function account(){const {data,error}=await client.auth.getUser();if(error||!data?.user?.id)throw Error('AUTHENTICATED_USER_REQUIRED');return data.user.id}
+ return {
+  account,
+  async list(){await account();const all=[];for(let start=0;start<100000;start+=200){const {data,error}=await client.from('cpa_v113_records').select('collection,record_id,payload,version,is_deleted').order('collection',{ascending:true}).order('record_id',{ascending:true}).range(start,start+199);if(error)throw Error('TRIAL_SELECT_FAILED_'+error.message);all.push(...(data||[]));if((data||[]).length<200)break;if(start>50000)throw Error('TRIAL_RECORD_LIMIT');}return all},
+  async importBatch(items){await account();if(!Array.isArray(items)||items.length<1||items.length>40)throw Error('INVALID_IMPORT_BATCH');const {data,error}=await client.rpc('cpa_v113_import_batch',{p_rows:items});if(error)throw Error('TRIAL_IMPORT_FAILED_'+error.message);return data},
+  async updateCAS(c,id,expected,payload,deleted){await account();const {data,error}=await client.rpc('cpa_v113_update_cas',{p_collection:c,p_record_id:id,p_expected_version:expected,p_payload:payload,p_deleted:Boolean(deleted)});if(error)throw Error('TRIAL_CAS_FAILED_'+error.message);return data}
+ };
+}
+async function inspectTrial(adapter,prepared){const uid=await adapter.account();const remote=await adapter.list();const preflight=compareServerSubset(remote,prepared);return {userId:uid,serverRows:remote.length,preflight};}
+// Explicit live staging: caller MUST provide an authenticated client and exact consent.
+// Not called by the shipped UI. Never touches public.user_data.
+async function commitTrial(adapter,prepared,consent){
+ if(consent!=='신규 시험 테이블에만 업로드')throw Error('EXPLICIT_CONSENT_REQUIRED');
+ const before=await inspectTrial(adapter,prepared);
+ const missing=new Map(prepared.rows.map(r=>[key(r.collection,r.record_id),r]));for(const rr of await adapter.list())missing.delete(key(rr.collection,rr.record_id));
+ const pending=[...missing.values()];let completed=0;
+ for(let i=0;i<pending.length;i+=40){const batch=pending.slice(i,i+40);const result=await adapter.importBatch(batch);if(!result||result.inserted+result.unchanged!==batch.length)throw Error('IMPORT_REPLY_MISMATCH');completed+=batch.length}
+ const fetched=await adapter.list();compareServerSubset(fetched,prepared);await verifyRows(prepared,fetched);
+ return {status:'TRIAL_UPLOAD_CHECKSUM_MATCH',userId:before.userId,uploaded:completed,existing:before.serverRows,verified:prepared.shadowRows,sha256:prepared.sourceHash};
+}
+function summarize(prepared,sim){return {version:'v118.0.0-rc',mode:'OFFLINE_ONLY_NO_NETWORK',status:'PASS',snapshot:{sha256:prepared.sourceHash,records:prepared.recordCount,serverRows:prepared.shadowRows,settings:prepared.settingsCount,collections:prepared.counts,characters:prepared.sourceChars},rehearsal:sim,limitations:['The backup is a snapshot, not proof of current legacy user_data state.','Supabase auth/RLS and cross-device network remain untested.','Never switch main before validated cutover and rollback.'],releaseDecision:'HOLD_MAIN_V112'};}
+return {ARRAYS,sha256,checkState,prepare,rebuildRows,verifyRows,compareServerSubset,rehearse,makeSupabaseAdapter,inspectTrial,commitTrial,summarize};
+});
+
+</script>
+
+<script id="v118_tests">
+(function(root,factory){'use strict';let V,C;if(typeof module==='object'&&module.exports){V=require('./v118_cutover_engine.js');C=require('./v114_sync_engine.js')}else{V=root.CPAV118;C=root.CPAV114}const api=factory(V,C);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.CPAV118Tests=api;})(typeof globalThis!=='undefined'?globalThis:null,function(V,C){'use strict';
+const tests=[];const add=(name,fn)=>tests.push({name,fn});const assert=(v,msg='assertion_failed')=>{if(!v)throw Error(msg)};
+async function fail(fn,name='EXPECTED_ERROR'){try{await fn()}catch(e){return}throw Error(name)}
+const raw=(x)=>JSON.stringify(x);
+function fixture(extra=0){let d={logs:[{id:'l1',date:'2026-11-25',minutes:53}],scores:[{id:'s1',score:70}],books:[{id:'b1',book:'test'}],plan:{경영학:5},reviewDailyTarget:200,mistakes:[{id:'m2',statement:'나중'},{id:'m1',statement:'먼저',reviewHistory:[{date:'2026-11-30',result:'정답'}]}],examTargets:['2027'],yptDaily:[{id:'y1',minutes:50}],aiQuestionSets:[{id:'a1',text:'test'}],cpaV42Deletions:[{key:'original'}]};for(let i=0;i<extra;i++)d.mistakes.push({id:'extra'+i,statement:'테스트 '+i});return d}
+async function prep(d=fixture()){return V.prepare(raw(d))}
+add('일반 백업 분해·복원 SHA-256',async()=>{const p=await prep();const v=await V.verifyRows(p,p.rows);assert(v.passed&&v.rows===p.shadowRows)});
+add('기록 6종·설정 1종으로 정확히 분해',async()=>{const p=await prep();assert(p.shadowRows===p.recordCount+1&&p.settingsCount===4)});
+add('원래 루트 키·배열 순서 보존',async()=>{const d=fixture(),p=await prep(d),r=V.rebuildRows(p.rows);assert(raw(d)===r.json)});
+add('서버 반환 순서가 바뀌어도 복원',async()=>{const p=await prep();await V.verifyRows(p,[...p.rows].reverse())});
+add('재설정 복습 이력 및 계획 보존',async()=>{const d=fixture(),p=await prep();const r=V.rebuildRows(p.rows).state;assert(r.mistakes[1].reviewHistory[0].result==='정답'&&r.plan.경영학===5)});
+add('빈 기록도 설정 행은 항상 보존',async()=>{const p=await prep({plan:[],mistakes:[]});assert(p.shadowRows===1);await V.verifyRows(p,p.rows)});
+add('누락 ID 탐지 후 중단',async()=>{const d=fixture();delete d.mistakes[0].id;await fail(()=>prep(d))});
+add('동일 컬렉션 중복 ID 탐지',async()=>{const d=fixture();d.mistakes[1].id='m2';await fail(()=>prep(d))});
+add('잘못된 기록 배열 중단',async()=>{const d=fixture();d.books={};await fail(()=>prep(d))});
+add('연결사본과 보고서 해시 일치',async()=>{const d=fixture(),p=await prep(d);const rep={patched:{hash:p.sourceHash,records:p.recordCount},issues:[],canExport:true};const verified=await V.prepare(raw(d),raw(rep));assert(verified.sourceHash===p.sourceHash)});
+add('잘못된 보고서 해시 차단',async()=>{const d=fixture();await fail(()=>V.prepare(raw(d),raw({patched:{hash:'bad',records:1},issues:[],canExport:true})))});
+add('실제 서버 항목 수 제한 없이 3,000건',async()=>{const p=await prep(fixture(3000));assert(p.recordCount===3007);await V.verifyRows(p,p.rows)});
+add('모의 전송 중단·재시도·기기 수신',async()=>{const p=await prep();const r=await V.rehearse(p,C);assert(r.passed&&r.phonePulled===p.shadowRows&&r.interruptedPending>0)});
+add('모의 충돌 시 PC·폰 수정 내용 보존',async()=>{const p=await prep();const r=await V.rehearse(p,C);assert(r.conflictsDetected>0&&r.tombstonesVerified===1)});
+add('오답 변경 감염·해시 손상 감지',async()=>{const p=await prep();const bad=JSON.parse(raw(p.rows));bad.find(r=>r.collection==='mistakes').payload.statement='tampered';await fail(()=>V.verifyRows(p,bad))});
+add('서버에 예상 외 기록 발견 시 중단',async()=>{const p=await prep();const rows=[{collection:'mistakes',record_id:'foreign',payload:{id:'foreign'},version:1,is_deleted:false}];await fail(()=>V.compareServerSubset(rows,p))});
+add('서버에 기존 내용 불일치 시 중단',async()=>{const p=await prep();const r={...p.rows[0],version:1,is_deleted:false,payload:{id:'broken'}};await fail(()=>V.compareServerSubset([r],p))});
+add('서버 기록 버전 변경 시 중단',async()=>{const p=await prep();const r={...p.rows[0],version:2,is_deleted:false};await fail(()=>V.compareServerSubset([r],p))});
+add('서버 일부 초기 적재 상태는 안전한 재시도 가능',async()=>{const p=await prep();const rows=p.rows.slice(0,3).map(r=>({...r,version:1,is_deleted:false}));const s=V.compareServerSubset(rows,p);assert(s.existingIdentical===3&&s.pending===p.shadowRows-3)});
+add('서버 재조립 시 누락된 행 차단',async()=>{const p=await prep();await fail(()=>V.verifyRows(p,p.rows.slice(1)))});
+add('서버 재조립 시 예상 외 행 차단',async()=>{const p=await prep();const out=[...p.rows,{collection:'mistakes',record_id:'extra',payload:{id:'extra'}}];await fail(()=>V.verifyRows(p,out))});
+add('수동 승인 없이 서버 업로드 차단',async()=>{const p=await prep();let called=false;const a={account:async()=>{called=true},list:async()=>{called=true},importBatch:async()=>{called=true}};await fail(()=>V.commitTrial(a,p,''));assert(!called)});
+add('인증되지 않은 SDK는 수동 어댑터 생성 불가',async()=>{await fail(()=>Promise.resolve(V.makeSupabaseAdapter({}))) });
+add('파일을 변환해도 입력 객체 내용 불변',async()=>{const d=fixture(),before=raw(d);await prep(d);assert(raw(d)===before)});
+add('실제 서버 자동 요청 없이 보고서 생성',async()=>{const p=await prep();const sim=await V.rehearse(p,C);const rep=V.summarize(p,sim);assert(rep.mode==='OFFLINE_ONLY_NO_NETWORK'&&rep.releaseDecision==='HOLD_MAIN_V112'&&sim.liveServerRequests===0)});
+function fakeSupabase({userId='user-01',existing=[],failBatch=0}={}){
+ const db=new Map(existing.map(r=>[r.collection+'\u001f'+r.record_id,JSON.parse(JSON.stringify(r))]));const info={authCalls:0,selectCalls:0,importCalls:0,casCalls:0,batchSizes:[]};
+ const client={auth:{getUser:async()=>{info.authCalls++;return {data:{user:userId?{id:userId}:null},error:null}}},
+  from:(table)=>{if(table!=='cpa_v113_records')throw Error('WRONG_TABLE');const query={select:()=>query,order:()=>query,range:async(a,b)=>{info.selectCalls++;return {data:[...db.values()].sort((a,b)=>a.collection.localeCompare(b.collection)||a.record_id.localeCompare(b.record_id)).slice(a,b+1),error:null}}};return query},
+  rpc:async(name,args)=>{if(name==='cpa_v113_import_batch'){info.importCalls++;info.batchSizes.push(args.p_rows.length);if(failBatch&&info.importCalls===failBatch)return {data:null,error:{message:'offline_test'}};
+    let ins=0,unch=0;const staging=new Map(db);for(const r of args.p_rows){const k=r.collection+'\u001f'+r.record_id,old=staging.get(k);
+     if(old){if(old.version!==1||old.is_deleted||JSON.stringify(old.payload)!==JSON.stringify(r.payload))return {data:null,error:{message:'record_conflict'}};unch++}
+     else{ins++;staging.set(k,{...r,version:1,is_deleted:false})}}
+    db.clear();for(const [k,v] of staging)db.set(k,v);return {data:{inserted:ins,unchanged:unch},error:null}
+   }
+   if(name==='cpa_v113_update_cas'){info.casCalls++;const k=args.p_collection+'\u001f'+args.p_record_id,old=db.get(k);if(!old||old.version!==args.p_expected_version)return {data:null,error:{message:'version_conflict'}};
+    db.set(k,{...old,payload:args.p_payload,is_deleted:args.p_deleted,version:old.version+1});return {data:old.version+1,error:null}}
+   throw Error('WRONG_RPC')}
+ };return {client,info,db};}
+add('인증 클라이언트 시험 테이블 읽기 전용 점검',async()=>{const p=await prep(),f=fakeSupabase(),a=V.makeSupabaseAdapter(f.client);const r=await V.inspectTrial(a,p);assert(r.preflight.pending===p.shadowRows&&f.info.importCalls===0)});
+add('최초 서버 시험 적재와 SHA-256 재복원',async()=>{const p=await prep(),f=fakeSupabase(),a=V.makeSupabaseAdapter(f.client);const r=await V.commitTrial(a,p,'신규 시험 테이블에만 업로드');assert(r.status==='TRIAL_UPLOAD_CHECKSUM_MATCH'&&r.verified===p.shadowRows&&f.info.importCalls>0)});
+add('같은 서버 시험 적재 재실행 시 중복 없음',async()=>{const p=await prep(),f=fakeSupabase(),a=V.makeSupabaseAdapter(f.client);await V.commitTrial(a,p,'신규 시험 테이블에만 업로드');const times=f.info.importCalls;const r=await V.commitTrial(a,p,'신규 시험 테이블에만 업로드');assert(r.uploaded===0&&times===f.info.importCalls&&f.db.size===p.shadowRows)});
+add('서버에 다른 데이터가 있으면 시작 전 차단',async()=>{const p=await prep(),f=fakeSupabase({existing:[{collection:'mistakes',record_id:'other',payload:{id:'other'},version:1,is_deleted:false}]}),a=V.makeSupabaseAdapter(f.client);await fail(()=>V.commitTrial(a,p,'신규 시험 테이블에만 업로드'));assert(f.info.importCalls===0)});
+add('인증 실패 시 서버 기록에 접근하지 않음',async()=>{const p=await prep(),f=fakeSupabase({userId:null}),a=V.makeSupabaseAdapter(f.client);await fail(()=>V.inspectTrial(a,p));assert(f.info.selectCalls===0&&f.info.importCalls===0)});
+add('서버 업로드 40개 제한·200개씩 조회 페이지 처리',async()=>{const p=await prep(fixture(420)),f=fakeSupabase(),a=V.makeSupabaseAdapter(f.client);const r=await V.commitTrial(a,p,'신규 시험 테이블에만 업로드');assert(r.verified===p.shadowRows&&Math.max(...f.info.batchSizes)<=40&&f.info.selectCalls>3)});
+add('중간 배치 서버 오류 후 재실행 복구',async()=>{const p=await prep(fixture(90)),f=fakeSupabase({failBatch:2}),a=V.makeSupabaseAdapter(f.client);await fail(()=>V.commitTrial(a,p,'신규 시험 테이블에만 업로드'));assert(f.db.size===40);f.info.importCalls=0;f.info.batchSizes=[];f.client.rpc = async(name,args)=>{const rows=args.p_rows;const staging=new Map(f.db);for(const r of rows){const k=r.collection+'\u001f'+r.record_id;if(!staging.has(k))staging.set(k,{...r,version:1,is_deleted:false})}f.db.clear();for(const [k,r] of staging)f.db.set(k,r);return {data:{inserted:rows.length,unchanged:0},error:null}};
+ const r=await V.commitTrial(a,p,'신규 시험 테이블에만 업로드');assert(r.verified===p.shadowRows&&f.db.size===p.shadowRows)});
+async function runAll(onResult){const results=[];for(const t of tests){try{await t.fn();results.push({name:t.name,passed:true})}catch(e){results.push({name:t.name,passed:false,error:String(e.message||e)})}onResult?.(results.at(-1))}return {passed:results.filter(x=>x.passed).length,total:results.length,results}}
+return {runAll,fixture};
+});
+
+</script>
+
+<script id="v118_ui">
+/* v118 UI explicitly opt-in, zero server calls, no changes to user_data or app state. */
+(()=>{'use strict';const V=globalThis.CPAV118,T=globalThis.CPAV118Tests,C=globalThis.CPAV114;
+ const host=document.getElementById('cpaV118StandaloneRoot')||document.querySelector('#v76BackupGroup .v76-group-body');
+ if(!host||!V||!T||!C||document.getElementById('cpaV118Panel'))return;
+ const section=document.createElement('details');section.id='cpaV118Panel';section.className='cpa-v118-card';section.open=!!document.getElementById('cpaV118StandaloneRoot');
+ section.innerHTML=`<summary>v118 · 통합 전환 사전점검 (오프라인 · 운영 변경 없음)</summary>
+  <div class="v118-inner">
+   <p class="v118-hint"><strong>한 번에 검사:</strong> 최신 ID 연결 사본의 해시 확인 → 기록 773건과 설정 분해 → 40건씩 모의 서버 적재 → 연결 중단 복구 → 가상 아이폰 복원 → 동시 수정 충돌·삭제 이력 확인. <strong>실제 Supabase 접근은 하지 않습니다.</strong></p>
+   <div class="v118-grid"><label class="v118-file">① v117 최신 백업 ID 연결 사본<input id="v118Snapshot" type="file" accept=".json,application/json"></label><label class="v118-file">② v117 차이점 점검보고서<input id="v118Report" type="file" accept=".json,application/json"></label></div>
+   <div class="v118-actions"><button type="button" id="v118Inspect">통합 검사·모의 서버 이전</button><button type="button" id="v118Tests" class="secondary">32개 자동 테스트</button><button type="button" id="v118Download" class="secondary" disabled>검증 보고서 저장</button></div>
+   <pre role="status" aria-live="polite" id="v118Output">대기 중. 파일을 직접 선택하기 전에는 어떤 기록에도 접근하지 않습니다.\n실제 Supabase 요청 0건 · 기존 user_data/localStorage/IndexedDB 변경 0건</pre>
+   <div class="v118-foot">이전 시험판의 ID 연결 사본은 백업 당시의 기록일 뿐 현재 운영 서버 상태를 뜻하지 않습니다. 본 도구는 정식 배포를 승인하지 않습니다. main v112 유지 · 실제 로그인·RLS·PC↔아이폰 검증 필요.</div>
+  </div>`;
+ host.appendChild(section);const $=id=>section.querySelector('#'+id),out=$('v118Output');let report=null,busy=false;
+ function write(s){out.textContent=Array.isArray(s)?s.join('\n'):String(s)}
+ function busySet(on){busy=on;$('v118Inspect').disabled=on;$('v118Tests').disabled=on;$('v118Download').disabled=on||!report}
+ for(const id of ['v118Snapshot','v118Report'])$(id).addEventListener('change',()=>{report=null;$('v118Download').disabled=true;write('선택 파일이 변경됐습니다. 통합 검사를 다시 실행해 주세요.')});
+ async function load(id){const f=$(id).files?.[0];if(!f)throw Error('파일을 선택해 주세요: '+id);if(f.size>70*1024*1024)throw Error('용량 제한 70MB 초과: '+id);return f.text()}
+ async function run(task){if(busy)return;busySet(true);try{await task()}catch(e){report=null;write('안전 차단 · '+String(e.message||e)+'\n파일/운영 저장소/서버 변경 없음');}finally{busySet(false)}}
+ $('v118Inspect').onclick=()=>run(async()=>{write('백업 및 보고서 해시 검증 중…');const [backup,sourceReport]=await Promise.all([load('v118Snapshot'),load('v118Report')]);
+  const p=await V.prepare(backup,sourceReport);write('SHA-256 확인 · '+p.sourceHash.slice(0,16)+'…\n'+p.recordCount+'건 → '+p.shadowRows+'개 전송 단위\n가상 서버 적재/중단 복구 및 기기 동기화 진행 중…');
+  const s=await V.rehearse(p,C);if(!s.passed)throw Error('MOCK_REHEARSAL_FAILED');report=V.summarize(p,s);write([
+   'v118 · 통합 오프라인 이전 검증 PASS','',
+   '기록 수: '+p.recordCount+'건 + 설정 1건 = '+p.shadowRows+'개 전송 단위',
+   ...Object.entries(p.counts).map(([k,n])=>'· '+k+': '+n+'건'),
+   '기타 설정 필드: '+p.settingsCount+'개',
+   '원본 SHA-256: '+p.sourceHash,
+   '모의 서버 중단 후 대기: '+s.interruptedPending+'개',
+   '모의 서버 재시도: '+s.resumed+'개 · 재전송 중복 0건',
+   '가상 아이폰 수신: '+s.phonePulled+'개',
+   '복원 후 SHA-256: PASS',
+   '동시 편집 충돌 감지: '+s.conflictsDetected+'건',
+   '삭제 이력·오염 감지: PASS','',
+   '실제 Supabase 요청: 0건',
+   'main v112 운영 유지 · 실제 계정/기기 검증 전까지 교체 금지']);});
+ $('v118Tests').onclick=()=>run(async()=>{const lines=['v118 · 자동 테스트 실행'];write(lines);const res=await T.runAll(v=>{lines.push((v.passed?'PASS ':'FAIL ')+v.name+(v.error?' · '+v.error:''));write(lines)});lines.push('',res.passed+'/'+res.total+(res.passed===res.total?' PASS':' FAIL'));write(lines)});
+ $('v118Download').onclick=()=>{if(!report)return;const b=new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'}),u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='CPA_v118_통합오프라인_점검보고서.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+})();
+
+</script>
+<script id="v118_block_legacy_trial_import">
+(()=>{const b=document.getElementById('cpaV113Import');if(!b)return;
+ b.title='v118 이전 규격이 설치되어 시험 테이블 적재를 차단합니다';
+ b.textContent='④ v113 이전 규격 적재 차단 (v118 사용)';
+ b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();alert('이전 v113 적재 기능은 v118 정본과 형식이 달라 차단했습니다. 기존 운영 데이터는 유지됩니다.');},true);
+})();
 </script>
 </body>
 </html>

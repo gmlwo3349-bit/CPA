@@ -1,19 +1,17 @@
 {
-  "version": "v115.0.0-lab",
+  "version": "v118.0.0-rc",
   "releaseDate": "2026-12-01",
-  "summary": "기존 학습 기록 읽기 전용 브리지 연결 · 모의 PC·아이폰 왕복 체크섬 검증",
+  "summary": "올인원 오프라인 전환 사전검증 · 실제 Supabase는 명시적 인증 검증까지 비활성",
   "changes": [
-    "v114 모의 동기화 엔진과 기존 6종 학습 기록의 읽기 전용 연결",
-    "원본 JSON 순서·내용 복원 및 SHA-256 검증",
-    "고유 ID 누락/중복/자료형 이상 분리 진단",
-    "모의 PC→서버→아이폰 전체 기록 SHA-256 왕복 검증",
-    "별도 v115 IndexedDB에만 선택적 시험 사본 생성",
-    "가상 상태 브리지 자동 테스트 18개"
+    "v117 SHA 및 773건 최신 사본 검증",
+    "원본 설정 14개·배열 순서 보존하는 v118 저장 규격",
+    "40건 단위 배치 중단·재시도·검증",
+    "전송 중단·충돌·tombstone·손상감지 모의시험",
+    "독립 오프라인 검사 단일 실행",
+    "기존 v117/v115/v114 코드 및 화면 보존"
   ],
-  "storageCompatibility": "legacy localStorage 및 production Supabase user_data sync untouched",
-  "trial": true,
   "liveServerSyncEnabled": false,
-  "productionBranch": "main unchanged; test-v113 only",
-  "requiresLiveAuthTestBeforeProduction": true,
-  "deploymentNotes": "Upload ONLY index.html + version.json to test-v113 branch. Never deploy or merge main."
+  "productionBranch": "main v112 unchanged",
+  "trialBranch": "test-v113 only",
+  "requiresAuthRLSAndRealPCPhoneBeforeCutover": true
 }
