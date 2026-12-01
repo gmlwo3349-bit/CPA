@@ -5,8 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v112.0.0</title>
-<meta content="v112.0.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v120.0.0</title>
+<meta content="v120.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="main-legacy-sync"/>
+<!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -3576,6 +3578,60 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 #cpaV112Performance strong{font-size:13px}
 
 </style>
+<style id="cpa-v113-trial-style">
+/* v113 lab operates independently of the production localStorage/user_data source */
+#cpaV113Panel{border:1px solid #b5c9df;background:#f6faff;border-radius:15px;padding:13px 16px;margin:14px 0;color:#1b3557}
+#cpaV113Panel>summary{cursor:pointer;font-size:14px;font-weight:780}
+#cpaV113Panel p{font-size:12px;line-height:1.6;color:#506682}
+#cpaV113Panel .cpa113-actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+#cpaV113Panel button{min-height:39px;border-radius:10px!important}
+#cpaV113Status{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:#fff;border:1px solid #d8e3f1;padding:11px;font-size:12px;line-height:1.55}
+#cpaV113Panel .cpa113-danger{color:#a73b32;font-weight:650}
+</style>
+<style id="cpa-v114-lab-style">
+.cpa-v114-lab{border:1px solid #c8d6e9;background:var(--surface,#f8fafc);border-radius:14px;padding:14px;margin:14px 0;color:#243c5d}
+.cpa-v114-lab>summary{font-weight:750;cursor:pointer;font-size:14px}
+.cpa-v114-lab p{font-size:12px;line-height:1.65;color:#50637b}
+.cpa-v114-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cpa-v114-lab button{border-radius:10px!important;min-height:40px}
+.cpa-v114-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #d9e4f0;padding:12px;border-radius:10px;max-height:360px;overflow:auto}
+.cpa-v114-stage{border-top:1px solid #e5e9ef;margin:12px 0;padding-top:9px}
+.cpa-v114-stage>summary{cursor:pointer;font-size:12px;font-weight:650}
+@media(max-width:540px){.cpa-v114-actions button{width:100%}.cpa-v114-lab{padding:11px}}
+</style>
+<style id="cpa-v115-style">
+/* v115 trial panel only; production v112 styles unchanged. */
+#cpaV115Bridge{margin:14px 0;padding:14px 16px;border:1px solid #b8c9da;background:#f7f9fc;color:#1a344b;border-radius:12px}
+#cpaV115Bridge>summary{font-size:14px;font-weight:760;cursor:pointer}
+#cpaV115Bridge .cpa-v115-intro,#cpaV115Bridge .cpa-v115-hint,#cpaV115Bridge .cpa-v115-stage p{font-size:12px;line-height:1.68;color:#526579;margin:10px 0}
+#cpaV115Bridge .cpa-v115-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#cpaV115Bridge button,#cpaV115Bridge .cpa-v115-file-label{border-radius:9px!important;padding:10px 12px;font-size:12px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#cpaV115Bridge #cpaV115File{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#cpaV115Bridge #cpaV115Status{max-height:345px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.64;font-size:12px;padding:12px;border:1px solid #d2dce5;border-radius:8px;background:#fff;color:#24374b}
+#cpaV115Bridge details.cpa-v115-stage{border-top:1px solid #d6e0ea;padding:10px 0;margin:12px 0}
+#cpaV115Bridge details.cpa-v115-stage summary{cursor:pointer;font-size:12px;font-weight:650}
+@media(max-width:550px){#cpaV115Bridge{padding:12px 10px}#cpaV115Bridge .cpa-v115-actions>*{flex:1 1 100%;width:100%}}
+
+</style>
+<style id="cpa-v117-style">
+.cpa-v117-card{border:1px solid #6d6150;background:linear-gradient(145deg,#161e2a,#1e2732);border-radius:12px;padding:13px 14px;margin:15px 0;color:#f4f0e7;font:inherit;max-width:100%;}
+.cpa-v117-card summary{cursor:pointer;font-weight:750;font-size:14px;color:#e8c991;line-height:1.65;list-style-position:inside}
+.cpa-v117-card .v117-inside{padding-top:12px}
+.cpa-v117-card .v117-hint{font-size:12px;color:#c6d0db;line-height:1.6;margin:9px 0 13px}
+.cpa-v117-card .v117-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cpa-v117-card .v117-field{border:1px solid #475260;background:#1c2634;padding:12px;border-radius:9px;font-size:12px;color:#f7f4ea;font-weight:700;min-width:0;line-height:1.45}
+.cpa-v117-card .v117-field small{display:block;color:#aebfce;font-size:11px;font-weight:400;margin:5px 0 10px;overflow-wrap:anywhere}
+.cpa-v117-card input[type=file]{width:100%;max-width:100%;font-size:11px;color:#e8dcc3;cursor:pointer}
+.cpa-v117-card input[type=file]::file-selector-button{font:inherit;border:1px solid #837451;background:#324256;color:#fff;padding:6px;border-radius:5px;margin-right:5px}
+.cpa-v117-card .v117-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cpa-v117-card .v117-actions button{appearance:none;border:1px solid #867551;border-radius:7px;background:#374459;color:#f5eee0;padding:9px 12px;font-size:12px;font-weight:650;cursor:pointer;white-space:normal;min-height:37px}
+.cpa-v117-card .v117-actions button:hover:not(:disabled){background:#4e5b6e}
+.cpa-v117-card .v117-actions button:disabled{opacity:.45;cursor:not-allowed}
+.cpa-v117-card #v117Output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow-y:auto;color:#e8ecf2;background:#101722;border:1px solid #394554;border-radius:7px;font-size:12px;line-height:1.7;padding:14px;margin:0}
+@media(max-width:820px){.cpa-v117-card .v117-files{grid-template-columns:1fr}.cpa-v117-card .v117-actions{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:470px){.cpa-v117-card .v117-actions{grid-template-columns:1fr}.cpa-v117-card{padding:10px 11px}}
+
+</style>
 </head>
 <body>
 <header>
@@ -3952,8 +4008,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v112.0.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v112.0.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v120.0.0</span></summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v120.0.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -5039,6 +5095,7 @@ function load(){
    const logs=v77MapLabels(Array.isArray(saved.logs)?saved.logs:[]);
    const scores=(Array.isArray(saved.scores)?saved.scores:[]).map(normalizeExamScoreRecord);
   return {
+   ...saved, // v120: keep future or legacy top-level settings during existing auto-save; normalized known fields follow.
    logs,scores,books,plan,
    reviewDailyTarget:Number.isInteger(Number(saved.reviewDailyTarget))&&Number(saved.reviewDailyTarget)>=50&&Number(saved.reviewDailyTarget)<=500?Number(saved.reviewDailyTarget):200,
    dailyStudyBudgetHours:Number.isFinite(Number(saved.dailyStudyBudgetHours))&&Number(saved.dailyStudyBudgetHours)>=6&&Number(saved.dailyStudyBudgetHours)<=16?Number(saved.dailyStudyBudgetHours):13,
@@ -11869,5 +11926,41 @@ activate('subject');
 })();
 
 </script>
+<!-- v120: archived lab module cpa-v113-trial-script; not shipped on production main --><!-- v120: archived lab module cpa-v114-engine; not shipped on production main -->
+<!-- v120: archived lab module cpa-v114-tests; not shipped on production main -->
+<!-- v120: archived lab module cpa-v114-lab-ui; not shipped on production main -->
+
+<!-- v120: archived lab module cpa-v115-bridge; not shipped on production main -->
+<!-- v120: archived lab module cpa-v115-tests; not shipped on production main -->
+<!-- v120: archived lab module cpa-v115-ui; not shipped on production main -->
+<!-- v120: archived lab module v117_reconcile; not shipped on production main -->
+<!-- v120: archived lab module v117_tests; not shipped on production main -->
+<!-- v120: archived lab module v117_ui; not shipped on production main -->
+
+<style id="v118_style">
+#cpaV118Panel.cpa-v118-card{margin:16px 0;border:1px solid #9f9b8e;border-radius:3px;background:#f5f3ed;color:#292922;font-family:inherit;max-width:100%;box-sizing:border-box}
+#cpaV118Panel *{box-sizing:border-box}
+#cpaV118Panel summary{padding:13px 15px;cursor:pointer;font-weight:750;letter-spacing:.01em;color:#292922}
+#cpaV118Panel .v118-inner{padding:0 15px 15px}
+#cpaV118Panel .v118-hint{font-size:13px;line-height:1.65;margin:9px 0 12px;color:#5b594f}
+#cpaV118Panel .v118-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#cpaV118Panel .v118-file{display:flex;flex-direction:column;gap:7px;border:1px solid #c7c4b7;padding:12px;background:#fffefa;min-width:0;font-size:13px;font-weight:650}
+#cpaV118Panel input[type=file]{font-size:12px;max-width:100%;min-width:0}
+#cpaV118Panel .v118-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#cpaV118Panel button{appearance:none;border:1px solid #4d493d;border-radius:2px;background:#464236;color:#fff;padding:10px 12px;font-size:13px;cursor:pointer;line-height:1.35}
+#cpaV118Panel button.secondary{background:#fffefa;color:#323129}
+#cpaV118Panel button:disabled{opacity:.5;cursor:not-allowed}
+#cpaV118Panel pre{font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#fffefa;border:1px solid #d1cdbf;color:#38372e;max-height:440px;overflow:auto;min-height:66px}
+#cpaV118Panel .v118-foot{font-size:12px;color:#6b6254;line-height:1.65}
+@media(max-width:580px){#cpaV118Panel .v118-grid{grid-template-columns:minmax(0,1fr)}#cpaV118Panel .v118-actions{display:grid;grid-template-columns:1fr}#cpaV118Panel button{width:100%}#cpaV118Panel summary{font-size:14px}}
+
+</style>
+
+<!-- v120: archived lab module v118_cutover_engine; not shipped on production main -->
+
+<!-- v120: archived lab module v118_tests; not shipped on production main -->
+
+<!-- v120: archived lab module v118_ui; not shipped on production main -->
+<!-- v120: archived lab module v118_block_legacy_trial_import; not shipped on production main -->
 </body>
 </html>

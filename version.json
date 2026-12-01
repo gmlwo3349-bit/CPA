@@ -1,20 +1,19 @@
 {
-  "version": "v112.0.0",
+  "version": "v120.0.0",
   "releaseDate": "2026-12-01",
-  "summary": "CPA PASS TRACKER UI/UX 및 운영 개선",
+  "summary": "메인 배포용 기존 동기화 유지판 · v113~v118 실험용 전환 제거",
   "changes": [
-    "UI 디자인 토큰 통일",
-    "이미지 지연 로딩",
-    "접근성 포커스 및 모션 감소 지원",
-    "화면 성능 진단"
+    "기존 v112 기반 학습·오답·성적·학습시간·캘린더·문제은행 UI 기능 유지",
+    "기존 localStorage 키 cpaPassTrackerLocalV1 및 Supabase public.user_data 동기화 로직 유지",
+    "v113~v118 기록별 동기화 실험 스크립트 14개 제외",
+    "실행 index.html 및 version.json 버전 v120.0.0 정렬",
+    "기존 sw.js, 아이콘, 푸시 등록 경로 변경 없음"
   ],
-  "base": "v108.2.0",
-  "storageCompatibility": "기존 user_data.payload / localStorage 유지. 베타 데이터 전환은 별도 승인 필요.",
-  "deployment": [
-    "PC와 아이폰에서 각각 전체 데이터 JSON 백업",
-    "GitHub 루트에 index.html·version.json 교체",
-    "기존 sw.js 및 Supabase 설정 보존",
-    "PC·모바일 탭 전환, 모바일 전체 메뉴, 설정의 동작 효과 기본·최소·끄기 확인",
-    "실제 아이폰 PWA·Supabase 동기화는 배포 후 별도로 확인"
-  ]
+  "liveServerSyncEnabled": true,
+  "liveServerSyncMode": "existing_legacy_user_data_only",
+  "recordWiseMigrationEnabled": false,
+  "productionBranch": "main (after backup and checks)",
+  "testBranch": "test-v113 (can retain original lab)",
+  "requiresBeforeMain": "운영 최신 JSON 백업 확보, Supabase 로그인/양방향 확인, PC 및 iPhone 최소 점검",
+  "rollbackVersion": "v112 main (restore earlier commit)"
 }
