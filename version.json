@@ -1,26 +1,25 @@
 {
-  "version": "v122.1.0",
+  "version": "v124.0.0",
   "releaseDate": "2026-12-02",
-  "summary": "FINAL NOTE 일괄 선택 및 수식 간편 입력 추가 · v122 시험판 보완",
+  "summary": "v122.2~v124 연속 통합 · 복습·탐색·시험 직전 점검의 메인 운영 배포",
   "changes": [
-    "FINAL NOTE 전체 선택/전체 해제/현재 검색 결과 전체 선택(페이지 제한 무관)",
-    "기호 버튼 클릭으로 β·∑·부등호·첨자 즉시 입력",
-    "짧은 수식 [[beta_i]], [[sum_i w_i beta_i=0]], [[frac(a,b)]] 지원",
-    "기존 LaTeX 수식·오답 이력·Supabase user_data·5회독 일정 유지",
-    "복습 우선순위 점수: 최근 실패·헷갈림·30일 기록·지연·중요도 반영",
-    "취약우선/예정일우선 선택; 기존 5회독 날짜 및 횟수 변경 없음",
-    "자체 포함 MathML 수식 렌더링: \\(...\\), \\[...\\], $$...$$",
-    "오답 수식 실시간 미리보기, 기존 Unicode 기호 호환",
-    "FINAL NOTE 항목 선택·인쇄/PDF·선택 JSON 내보내기",
-    "기존 localStorage 키·Supabase user_data·동기화 로직 유지"
+    "오늘 복습 우선순위 균형 배치 및 현행 5회독 유지",
+    "복습 화면에서 FINAL NOTE 즉시 추가/해제",
+    "복습 세션 재진입 시 같은 탭 sessionStorage 기반 이어보기",
+    "모바일 메뉴 홈·기록·복습·문제·더보기로 단순화",
+    "통계 바로가기 및 모바일 여백 최적화",
+    "시험 직전 10분 점검(데이터 변경 없는 로컬 보기)"
   ],
+  "productionBranch": "main v124.0.0",
+  "testBranch": "test-v124 (archive candidate)",
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v120.0.0 (unchanged)",
-  "testBranch": "test-v122",
-  "requiresBeforeMain": "운영 최신 JSON 백업 확보, Supabase 로그인/양방향 확인, PC 및 iPhone 최소 점검",
-  "rollbackVersion": "main v120.0.0",
-  "trialBranch": "test-v122",
-  "deployment": "test only; do not replace production main"
+  "rollbackVersion": "main v122.1.0 · archive/pre-v124-main-20261202",
+  "requiresAfterMain": [
+    "앱 버전 v124 표시 확인",
+    "기존 오답 및 공부 기록 보존 확인",
+    "PC에서 새 기록 저장 후 iPhone 표시 확인",
+    "FINAL NOTE 선택 및 복습 일정 유지 확인"
+  ]
 }

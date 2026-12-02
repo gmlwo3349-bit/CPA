@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v122.1.0</title>
-<meta content="v122.1.0" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="v122-test-legacy-sync"/>
+<title>CPA PASS TRACKER · v124.0.0</title>
+<meta content="v124.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v124-main-legacy-sync"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -4061,7 +4061,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="panel"><h2>과목별 학습 분석</h2><p class="muted">최근 모의고사·기출 점수와 목표를 비교합니다. 점수 기록은 성적 기록 탭에서 입력하세요.</p><div id="analysisTable"></div></div>
 <div class="panel cpa-a6-legacy-guide"><h2>오답 분석 가이드</h2><div class="grid2"><div><b>오답 원인 분류</b><p class="muted">개념 부족 · 암기 부족 · 선지 해석 · 계산 실수 · 시간 부족 · 단순 실수</p></div><div><b>매주 확인할 지표</b><p class="muted">시간제한 정답률 · 재오답률 · 과목별 풀이 시간 · 취약 단원 변화</p></div></div></div>
 </section>
-</section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><div aria-label="분석 항목 바로가기" class="v76-navigation"><button data-v76-open="v76StudyGroup" type="button"><span>01</span> 학습시간</button><button data-v76-open="v76ScoresGroup" type="button"><span>02</span> 성적·목표</button><button data-v76-open="v76ReviewGroup" type="button"><span>03</span> 오답·취약</button><button data-v76-open="v76PracticeGroup" type="button"><span>04</span> 문제풀이</button></div><details class="v76-group" id="v76StudyGroup" open=""><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>학습시간 · 과목별 배분</strong><small>기간별 공부시간, 과목별 비중과 주간 학습 기록</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><section aria-label="CPA 통합 학습 분석 센터" class="panel cpa-a6" id="cpaAnalyticsCenter">
+</section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><div aria-label="분석 항목 바로가기" class="v76-navigation"><button data-v76-open="v76StudyGroup" type="button"><span>01</span> 학습시간</button><button data-v76-open="v76ScoresGroup" type="button"><span>02</span> 성적·목표</button><button data-v76-open="v76ReviewGroup" type="button"><span>03</span> 오답·취약</button><button data-v76-open="v76PracticeGroup" type="button"><span>04</span> 문제풀이</button></div><details class="v76-group" id="v76StudyGroup" open=""><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>학습시간 · 과목별 배분</strong><small>기간별 공부시간, 과목별 비중과 주간 학습 기록</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><section aria-label="CPA 통합 학습 분석 센터" class="panel cpa-a6" id="cpaAnalyticsCenter">
 <div class="cpa-a6-top"><div><span class="dash-section-kicker">STUDY ANALYTICS</span><h2>통합 학습 분석 센터</h2><p class="muted">공부시간 · 실전 성적 · 목표 차이 · 복습 부담을 하나의 기준으로 비교합니다.</p></div><div class="cpa-a6-controls"><label for="cpaA6Period">분석 기간</label><select aria-label="분석 기간" id="cpaA6Period"><option value="7">최근 7일</option><option selected="" value="28">최근 28일</option><option value="90">최근 90일</option><option value="all">전체 일일 기록</option></select><button class="secondary" id="cpaA6Refresh" type="button">새로고침</button></div></div>
 <div aria-live="polite" class="cpa-a6-kpis" id="cpaA6Kpis"></div>
 <div aria-label="학습 기록 시각화" class="cpa-v7-visuals">
@@ -4362,10 +4362,25 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div></details>
 </section>
 <section class="tab hidden review-workspace" id="mistakes">
-<div aria-label="가장 자주 사용하는 오답 작업" class="cpa-v72-actions">
-<button class="primary" id="v72StartReview" type="button">문제 복습 시작</button>
-<button class="secondary" id="v72QuickAdd" type="button">+ 오답 등록</button>
+<div class="cpa-v123-entry" aria-label="오답 학습 빠른 실행">
+ <div class="cpa-v123-entry-head"><strong>오답 학습</strong><span id="cpaV123QuickSummary" aria-live="polite">오늘 복습과 등록을 한곳에서</span></div>
+ <div aria-label="가장 자주 사용하는 오답 작업" class="cpa-v72-actions">
+  <button class="primary" id="v72StartReview" type="button">▶ 오늘 복습</button>
+  <button class="secondary" id="v72QuickAdd" type="button">＋ 새 오답 등록</button>
+  <button class="secondary" type="button" id="cpaV123OpenArchive">⌕ 오답 찾기 · FINAL NOTE</button>
+ </div>
 </div>
+<details id="cpaV124ExamPanel" class="cpa-v124-exam-panel" aria-label="시험 직전 10분 점검">
+ <summary><strong>시험 직전 10분 점검</strong><small>FINAL NOTE · 최근 헷갈림 · 핵심 오답 · 기존 복습 일정 그대로</small></summary>
+ <div class="cpa-v124-exam-body">
+  <div class="cpa-v124-exam-controls"><label>과목 <select id="cpaV124ExamSubject"><option value="">전체 과목</option></select></label><label>대상 <select id="cpaV124ExamScope"><option value="final">FINAL NOTE 우선</option><option value="weak">최근 오답·헷갈림</option><option value="all">전체 오답</option></select></label><button type="button" class="secondary" id="cpaV124ExamStart">점검 시작</button></div>
+  <div class="cpa-v124-exam-info" id="cpaV124ExamInfo" aria-live="polite">선택한 기록에서 최대 12문항을 표시합니다. 공식 검증된 해설이 아닌 등록 원문입니다.</div>
+  <div class="cpa-v124-exam-question" id="cpaV124ExamQuestion" hidden></div>
+  <div class="cpa-v124-exam-answer" id="cpaV124ExamAnswer" hidden></div>
+  <div class="cpa-v124-exam-buttons"><button type="button" class="secondary" id="cpaV124Reveal" disabled>정답·근거 보기</button><button type="button" class="secondary" id="cpaV124Next" disabled>다음 문항 →</button></div>
+  <small>이 점검은 읽기 전용이며, 정답 확인·다음 문항 버튼으로 복습 횟수나 다음 복습일을 변경하지 않습니다. 내용의 정확성은 별도 검증이 필요합니다.</small>
+ </div>
+</details>
 <details id="cpaV101FocusPanel" aria-label="시험 직전 집중 복습 설정">
  <summary><strong>시험 직전 집중 복습</strong><small>취약·반복 오답 선별 · 5회독 일정은 그대로</small></summary>
  <div class="cpa-v101-body">
@@ -4411,6 +4426,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div aria-hidden="true" class="v74-ox-effect" id="v74OXEffect"><span id="v74OXEffectSymbol">✓</span><strong id="v74OXEffectText">정답!</strong></div>
 <div class="review-question-card" id="reviewCard" style="margin-top:14px">오늘 복습할 문제가 없습니다.</div>
 <div class="hidden" id="reviewActions" style="margin-top:12px">
+<div class="cpa-v1222-review-utility"><button type="button" id="cpaV1222ToggleNote" class="secondary" aria-pressed="false">☆ FINAL NOTE에 추가</button><span class="muted">복습 일정에는 영향 없음</span></div>
 <div aria-label="OX 판단 후 정답 보기" class="hidden" id="v73OXReview">
 <strong>먼저 O / X를 판단해 보세요.</strong><p class="muted" style="margin:5px 0;font-size:12px">답을 누른 후 정답과 해설이 표시되고, 복습 결과를 기록할 수 있습니다.</p>
 <div class="v73-ox-answers"><button data-v73-review-ox="O" type="button">O · 옳음</button><button data-v73-review-ox="X" type="button">X · 틀림</button></div>
@@ -7365,7 +7381,10 @@ let answerRevealed=false;
 // v80: in-memory session navigation only; learning records remain in persisted state.
 const cpaV80Seen=new Set();
 let cpaV80SessionDay=isoToday();
-function cpaV80ResetReviewSession(){cpaV80Seen.clear();activeReviewId=null;cpaV80SessionDay=isoToday()}
+const cpaV1222SessionKey='CPA_V1222_REVIEW_SESSION_LOCAL';
+function cpaV1222SaveSession(){try{sessionStorage.setItem(cpaV1222SessionKey,JSON.stringify({day:isoToday(),seen:[...cpaV80Seen].slice(-2500)}))}catch(_){}}
+try{const remembered=JSON.parse(sessionStorage.getItem(cpaV1222SessionKey)||'null');if(remembered?.day===isoToday()&&Array.isArray(remembered.seen))for(const id of remembered.seen.slice(-2500))if(typeof id==='string')cpaV80Seen.add(id)}catch(_){}
+function cpaV80ResetReviewSession(){cpaV80Seen.clear();activeReviewId=null;cpaV80SessionDay=isoToday();cpaV1222SaveSession()}
 function cpaV80SetReviewNav(hasCurrent,canRestart){
  const next=document.getElementById('v80NextReview'),restart=document.getElementById('v80RestartReview');
  if(next)next.classList.toggle('hidden',!hasCurrent);
@@ -7427,12 +7446,37 @@ function v82Priority(a,b){
  return cpaV122Score(b)-cpaV122Score(a)||da.localeCompare(db)||String(a.id).localeCompare(String(b.id));
 }
 
+function cpaV1222FairQueue(ready){
+ // Display-only interleaving: repeat-failures, overdue, first review, standard.
+ // Every candidate is emitted at most once; none are removed from the due list.
+ const buckets=[[],[],[],[]],today=isoToday();
+ for(const m of ready){
+  const h=cpaV122FailStats(m);
+  const group=(h.wrong30>0||m.lastResult==='오답')?0:
+   (m.nextReview&&m.nextReview<today)?1:
+   (!Number(m.reviewCount||0))?2:3;
+  buckets[group].push(m);
+ }
+ const slots=[0,1,2,0,3],out=[];
+ while(out.length<ready.length){let taken=0;
+  for(const k of slots){if(buckets[k].length){out.push(buckets[k].shift());taken++}}
+  if(!taken)break;
+ }
+ return out;
+}
 function v82DueQueue(){
  v82Rollover();
  const today=isoToday(),all=(state.mistakes||[]).filter(m=>v72Due(m,today));
  const ready=all.filter(m=>!v82NeedsOX(m)).sort(v82Priority);
  const remaining=Math.max(0,v82Target()+v82ExtraAllowance-v82CountCompleted(today));
- return {all,ready,queue:ready.slice(0,remaining),remaining,blocked:all.length-ready.length};
+ // Keep the currently displayed question visible when the user switches sorting mode.
+ const ranked=(document.getElementById('v122PriorityMode')?.value==='date')?ready:cpaV1222FairQueue(ready);
+ let queue=ranked.slice(0,remaining);
+ if(remaining>0&&activeReviewId!==null&&!queue.some(m=>String(m.id)===String(activeReviewId))){
+  const pinned=ready.find(m=>String(m.id)===String(activeReviewId));
+  if(pinned){queue=queue.slice(0,remaining-1).concat([pinned]);}
+ }
+ return {all,ready,queue,remaining,blocked:all.length-ready.length};
 }
 function v82Range(m,desired,today=isoToday()){
  // A wrong answer requires next-day retry; don't trade memory needs for quotas.
@@ -7581,6 +7625,8 @@ function renderReviewCard(){
  <p><strong>정확한 규정·정답 근거:</strong><br>${esc(current.explanation||"-")}</p>
  ${v78OriginalDetails(current)}`;
  actions.classList.remove("hidden");
+ const noteBtn=document.getElementById('cpaV1222ToggleNote');
+ if(noteBtn){noteBtn.textContent=current.finalNote===true?'★ FINAL NOTE에 포함됨':'☆ FINAL NOTE에 추가';noteBtn.setAttribute('aria-pressed',String(current.finalNote===true));}
  if(pendingOX){
   document.getElementById('resultCorrect').classList.add('hidden');
   document.getElementById('resultUnsure').classList.add('hidden');
@@ -7643,6 +7689,7 @@ function recordReview(result){
   cpaV80Seen.delete(String(previousActive));activeReviewId=previousActive;v73ReviewChoice=previousChoice;
   return;
  }
+ cpaV1222SaveSession();
  window.cpaV101OnRecorded?.(String(m.id),result);
  answerRevealed=false;
  showReviewFeedback(result,days,practice);
@@ -7723,6 +7770,7 @@ document.getElementById('v80ExtraReview').addEventListener('click',()=>{
 });
 document.getElementById('v80NextReview').addEventListener('click',()=>{
  if(activeReviewId!==null)cpaV80Seen.add(String(activeReviewId));
+ cpaV1222SaveSession();
  activeReviewId=null;answerRevealed=false;v73ReviewChoice=null;
  document.getElementById('reviewFeedback').hidden=true;
  renderReviewCard();
@@ -9229,10 +9277,10 @@ if ("serviceWorker" in navigator) {
 </script>
 <div aria-label="핵심 모바일 메뉴" class="mobile-quick-nav cpa-v107-mobile-dock" role="navigation">
 <button type="button" data-mobile-tab="dashboard" aria-label="홈"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M9 21v-7h6v7"/></svg></span><span class="mq-label">홈</span></button>
-<button type="button" data-mobile-tab="timer" aria-label="타이머"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="9"/><path d="M12 13V8m0 5 4 3M9 2h6"/></svg></span><span class="mq-label">타이머</span></button>
+<button type="button" data-mobile-tab="daily" aria-label="공부 기록"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="9"/><path d="M12 13V8m0 5 4 3M9 2h6"/></svg></span><span class="mq-label">기록</span></button>
 <button type="button" data-mobile-tab="mistakes" aria-label="복습"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></span><span class="mq-label">복습</span></button>
-<button type="button" data-mobile-tab="analytics" aria-label="분석"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="mq-label">분석</span></button>
-<button type="button" id="cpaV107More" aria-controls="tabs" aria-expanded="false" aria-label="전체 기능 보기"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="19" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg></span><span class="mq-label">전체</span></button>
+<button type="button" data-mobile-tab="aiQuestions" aria-label="문제은행"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="mq-label">문제</span></button>
+<button type="button" id="cpaV107More" aria-controls="tabs" aria-expanded="false" aria-label="전체 기능 보기"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="19" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg></span><span class="mq-label">더보기</span></button>
 </div>
 <script>
 /* CPA PASS TRACKER v34: integrated safety, review ranking, weekly insights and mobile navigation */
@@ -12186,12 +12234,111 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  const mode=$('v122PriorityMode');
  try{if(mode)mode.value=localStorage.getItem('CPA_V122_PRIORITY_MODE')==='date'?'date':'smart'}catch(_){}
  mode?.addEventListener('change',()=>{try{localStorage.setItem('CPA_V122_PRIORITY_MODE',mode.value)}catch(_){}
-  if(typeof cpaV80ResetReviewSession==='function')cpaV80ResetReviewSession();
-  if(typeof renderReviewCard==='function')renderReviewCard();if(typeof v82RefreshControls==='function')v82RefreshControls();
-  const el=$('v122PriorityExplain');if(el)el.textContent=mode.value==='date'?'기한이 지난 문제와 예정일이 빠른 문제부터 표시합니다. 취약도는 같은 날짜에서만 사용합니다.':'최근 오답·헷갈림, 반복 실패, 복습 지연, 중요도를 고려합니다. 예정일과 복습 주기는 변경하지 않습니다.';
+  // Preserve the current question and its revealed answer; apply new order on next question.
+  if(activeReviewId===null&&typeof renderReviewCard==='function')renderReviewCard();
+  if(typeof v82RefreshControls==='function')v82RefreshControls();
+  const el=$('v122PriorityExplain');if(el)el.textContent=mode.value==='date'?'예정일 기준 · 현재 문제는 유지하며 다음 문제부터 적용합니다.':'최근 재오답·지연·첫 복습을 균형 배치합니다. 다음 문제부터 적용하며 날짜는 바꾸지 않습니다.';
  });
  const review=$('mistakes');if(review){const observer=new MutationObserver(()=>refresh());observer.observe(review,{childList:true,subtree:true});}
  window.cpaV122MathRefresh=refresh;refresh();previewUpdate();
+})();
+</script>
+<style id="cpa-v1222-layout">
+.cpa-v123-entry{border:1px solid #dae1ea;background:#fff;border-radius:12px;padding:14px 16px;margin:8px 0 14px;box-shadow:0 2px 10px rgba(24,41,61,.035)}
+.cpa-v123-entry-head{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:11px}
+.cpa-v123-entry-head>strong{font-size:18px;letter-spacing:-.025em}.cpa-v123-entry-head>span{color:var(--muted);font-size:12px}
+#mistakes .cpa-v123-entry .cpa-v72-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0!important}
+#mistakes .cpa-v123-entry .cpa-v72-actions>button{margin:0!important;min-width:0;min-height:47px;white-space:normal;line-height:1.3}
+.cpa-v1222-review-utility{display:flex;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.cpa-v1222-review-utility .muted{font-size:11px}
+#cpaV1222ToggleNote[aria-pressed="true"]{border-color:#7a8b91;background:#e9efeb;color:#203f33;font-weight:700}
+@media(max-width:640px){#mistakes .cpa-v123-entry .cpa-v72-actions{grid-template-columns:1fr 1fr}#cpaV123OpenArchive{grid-column:span 2}#mistakes .cpa-v123-entry{padding:12px}.cpa-v1222-review-utility .muted{display:none}}
+</style>
+<script id="cpa-v1222-extra">
+(()=>{'use strict';const $=id=>document.getElementById(id);
+$('cpaV123OpenArchive')?.addEventListener('click',()=>{const d=$('mistakeArchiveDisclosure');if(d)d.open=true;$('mistakeArchive')?.scrollIntoView({behavior:'smooth',block:'start'})});
+$('cpaV1222ToggleNote')?.addEventListener('click',()=>{if(typeof activeReviewId==='undefined'||activeReviewId===null)return;
+ const m=(state.mistakes||[]).find(x=>String(x.id)===String(activeReviewId));if(!m)return;
+ const old=m.finalNote;m.finalNote=!(old===true);
+ if(!save()){if(old===undefined)delete m.finalNote;else m.finalNote=old;return;}
+ const b=$('cpaV1222ToggleNote');if(b){b.textContent=m.finalNote?'★ FINAL NOTE에 포함됨':'☆ FINAL NOTE에 추가';b.setAttribute('aria-pressed',String(m.finalNote===true));}
+ if(typeof renderMistakeList==='function')renderMistakeList();
+ });
+function updateSummary(){const el=$('cpaV123QuickSummary');if(!el||typeof state==='undefined')return;
+ const due=typeof v82DueQueue==='function'?v82DueQueue():{queue:[]};
+ el.textContent='오늘 대기 '+due.queue.length+'문제 · 전체 '+(state.mistakes||[]).length+'문제 · 선택 단권화 '+(state.mistakes||[]).filter(m=>m.finalNote===true).length+'건';}
+$('cpaV123OpenArchive')?.addEventListener('click',updateSummary);
+$('v72StartReview')?.addEventListener('click',updateSummary);
+$('v122NoteAll')?.addEventListener('click',()=>requestAnimationFrame(updateSummary));
+$('v122NoteClear')?.addEventListener('click',()=>requestAnimationFrame(updateSummary));
+window.cpaV123UpdateSummary=updateSummary;requestAnimationFrame(updateSummary);
+})();
+</script>
+<style id="cpa-v123-layout">
+/* Retains the existing palette and navigation handlers. Only presentation and shortcuts change. */
+/* When the review tab is active, reuse the consolidated actions instead of repeating the same three jump buttons. Keep Trash and global search visible. */
+body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:none!important}
+.cpa-v123-analytics-shortcuts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 13px;background:#fff;border:1px solid #e1e6eb;border-radius:12px;margin-bottom:14px}
+.cpa-v123-analytics-shortcuts span{font-weight:700;font-size:12px;color:#435267;margin-right:7px}
+.cpa-v123-analytics-shortcuts button{padding:8px 10px;font-size:12px;border:1px solid #d5dde4;background:#f6f8fa;color:#283d55;border-radius:9px}
+#mistakes .v82-review-controls{gap:8px}#mistakes .cpa-v122-priority{margin-top:9px}
+#mistakes #mistakeEditor[open]{scroll-margin-top:90px}
+#mistakes #mistakeArchive[open],#mistakes #reviewPractice{scroll-margin-top:85px}
+@media(max-width:780px){.cpa-v107-mobile-dock .mq-label{font-size:10px}.cpa-v123-analytics-shortcuts button{flex:1 1 38%}#mistakes .cpa-v88-shortcuts small{display:none}#mistakes .cpa-v123-entry-head>strong{font-size:17px}#mistakes #reviewPractice{padding:13px!important}}
+@media(max-width:400px){#mistakes .cpa-v123-entry .cpa-v72-actions button{font-size:12px;padding:10px 6px}.cpa-v123-analytics-shortcuts{padding:9px;gap:5px}}
+</style>
+<script id="cpa-v123-navigation">
+(()=>{'use strict';const $=id=>document.getElementById(id);
+ document.querySelectorAll('[data-cpa-v123-analytics-next]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.cpaV123AnalyticsNext;
+  document.querySelector('#tabs button[data-tab="'+id+'"]')?.click();
+ }));
+ document.querySelector('[data-cpa-v123-jump]')?.addEventListener('click',e=>{
+  const d=$(e.currentTarget.dataset.cpaV123Jump);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+})();
+</script>
+<style id="cpa-v124-exam-style">
+.cpa-v124-exam-panel{border:1px solid #dce3e9;background:#fbfcfd;border-radius:12px;margin:10px 0 14px;overflow:hidden}
+.cpa-v124-exam-panel>summary{padding:13px 15px;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.cpa-v124-exam-panel>summary strong{font-size:14px}.cpa-v124-exam-panel>summary small{font-size:11px;color:#657588}
+.cpa-v124-exam-body{border-top:1px solid #e6ebef;padding:13px 15px;display:grid;gap:12px}
+.cpa-v124-exam-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.cpa-v124-exam-controls label{display:grid;gap:5px;flex:1 1 160px;font-size:12px;color:#43516a}
+.cpa-v124-exam-controls select{min-height:39px;max-width:100%}
+.cpa-v124-exam-info{color:#657486;font-size:12px}
+.cpa-v124-exam-question,.cpa-v124-exam-answer{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #e1e7ec;border-radius:9px;background:white;padding:13px 14px;line-height:1.65;font-size:13px}
+.cpa-v124-exam-answer{background:#f6f8fa}.cpa-v124-exam-question strong,.cpa-v124-exam-answer strong{display:block;margin-bottom:6px}
+.cpa-v124-exam-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.cpa-v124-exam-buttons button{min-height:40px}.cpa-v124-exam-body>small{color:#627185;line-height:1.55}
+@media(max-width:600px){.cpa-v124-exam-controls label{flex:1 1 100%}.cpa-v124-exam-controls button{width:100%}.cpa-v124-exam-panel>summary small{flex:1 1 100%}}
+</style>
+<script id="cpa-v124-exam">
+(()=>{'use strict';const $=id=>document.getElementById(id),panel=$('cpaV124ExamPanel');if(!panel)return;
+ const subject=$('cpaV124ExamSubject'),scope=$('cpaV124ExamScope');let questions=[],idx=0;
+ function choices(){const subjects=[...new Set((state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true).map(m=>String(m.subject||'')))].filter(Boolean).sort();
+  const previous=subject.value;subject.replaceChildren(new Option('전체 과목',''));
+  for(const name of subjects)subject.add(new Option(name,name));subject.value=subjects.includes(previous)?previous:'';
+ }
+ function recentWeak(m){const h=typeof cpaV122FailStats==='function'?cpaV122FailStats(m):{wrong30:0,unsure30:0};return h.wrong30+h.unsure30>0||m.lastResult==='오답'||m.lastResult==='헷갈림';}
+ function candidates(){const all=(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true&&(!subject.value||String(m.subject)===subject.value)&&!!String(m.statement||'').trim());
+  let a=all;if(scope.value==='final'){a=all.filter(m=>m.finalNote===true);if(!a.length){a=all.filter(recentWeak);}}
+  if(scope.value==='weak')a=all.filter(recentWeak);
+  return a.sort((a,b)=>(typeof cpaV122Score==='function'?cpaV122Score(b)-cpaV122Score(a):0)||String(a.id).localeCompare(String(b.id))).slice(0,12);
+ }
+ function show(){const m=questions[idx],n=$('cpaV124ExamQuestion'),ans=$('cpaV124ExamAnswer');ans.hidden=true;
+  $('cpaV124ExamInfo').textContent=m?'문항 '+(idx+1)+' / '+questions.length+' · '+m.subject+' · '+(m.subsubject||'단원 미지정'):'조건에 맞는 오답이 없습니다. 다른 과목이나 대상을 선택해 주세요.';
+  n.hidden=!m;$('cpaV124Reveal').disabled=!m;$('cpaV124Next').disabled=!m;
+  if(m){n.replaceChildren();const h=document.createElement('strong');h.textContent='스스로 O / X 또는 정답을 먼저 판단';const body=document.createElement('div');body.textContent=String(m.statement||'');n.append(h,body);window.cpaV122MathRefresh?.();}
+ }
+ $('cpaV124ExamStart').addEventListener('click',()=>{choices();questions=candidates();idx=0;show()});
+ $('cpaV124Reveal').addEventListener('click',()=>{const m=questions[idx];if(!m)return;
+  const ans=$('cpaV124ExamAnswer');ans.hidden=false;ans.replaceChildren();
+  const h=document.createElement('strong');h.textContent='등록된 정답: '+(typeof v73AnswerOf==='function'?v73AnswerOf(m)||'미설정':m.correctAnswer||'미설정');
+  const text=document.createElement('div');text.textContent=String(m.explanation||m.why||'등록된 해설 없음');ans.append(h,text);window.cpaV122MathRefresh?.();
+ });
+ $('cpaV124Next').addEventListener('click',()=>{if(!questions.length)return;idx++;if(idx>=questions.length){idx=0;show();$('cpaV124ExamInfo').textContent+=' · 한 회차 완료, 처음부터 다시 점검합니다.';return;}show()});
+ panel.addEventListener('toggle',()=>{if(panel.open)choices()});
 })();
 </script>
 </body>
