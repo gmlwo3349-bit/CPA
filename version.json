@@ -1,8 +1,12 @@
 {
-  "version": "v122.0.0",
+  "version": "v122.1.0",
   "releaseDate": "2026-12-02",
-  "summary": "수식 미리보기·복습 우선순위 정교화·FINAL NOTE 선별 및 인쇄 시험판",
+  "summary": "FINAL NOTE 일괄 선택 및 수식 간편 입력 추가 · v122 시험판 보완",
   "changes": [
+    "FINAL NOTE 전체 선택/전체 해제/현재 검색 결과 전체 선택(페이지 제한 무관)",
+    "기호 버튼 클릭으로 β·∑·부등호·첨자 즉시 입력",
+    "짧은 수식 [[beta_i]], [[sum_i w_i beta_i=0]], [[frac(a,b)]] 지원",
+    "기존 LaTeX 수식·오답 이력·Supabase user_data·5회독 일정 유지",
     "복습 우선순위 점수: 최근 실패·헷갈림·30일 기록·지연·중요도 반영",
     "취약우선/예정일우선 선택; 기존 5회독 날짜 및 횟수 변경 없음",
     "자체 포함 MathML 수식 렌더링: \\(...\\), \\[...\\], $$...$$",
@@ -13,10 +17,10 @@
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v120.0.0 유지",
-  "testBranch": "test-v113 (can retain original lab)",
+  "productionBranch": "main v120.0.0 (unchanged)",
+  "testBranch": "test-v122",
   "requiresBeforeMain": "운영 최신 JSON 백업 확보, Supabase 로그인/양방향 확인, PC 및 iPhone 최소 점검",
-  "rollbackVersion": "v112 main (restore earlier commit)",
-  "trialBranch": "v122 별도 시험 브랜치",
+  "rollbackVersion": "main v120.0.0",
+  "trialBranch": "test-v122",
   "deployment": "test only; do not replace production main"
 }

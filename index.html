@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v122.0.0</title>
-<meta content="v122.0.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v122.1.0</title>
+<meta content="v122.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v122-test-legacy-sync"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4008,8 +4008,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.0.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v122.0.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v122.1.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -4447,7 +4447,27 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 <div class="v78-ai-editor hidden" id="v78AiEditor"><label for="v78AiChoice">원본 AI 문제에서 OX 선지 선택</label>
 <select id="v78AiChoice"></select><p id="v78AiEditorNote">선지를 선택한 다음 O 또는 X 정답을 판단해 주세요. 원본 문제와 객관식 정답은 보존됩니다.</p></div>
-<div class="cpa-v122-math-help"><strong>수식 입력</strong> · <code>\(\beta_i\)</code>, <code>\(\frac{a}{b}\)</code>, <code>\[\sum_i w_i=0\]</code> 형태로 입력하면 아래 미리보기에 표시됩니다. 오답 원문은 그대로 저장합니다.</div>
+<div class="cpa-v122-math-help"><strong>수식 간편 입력</strong> · 아래 버튼을 누르거나 <code>[[beta_i]]</code>, <code>[[sum_i w_i beta_i=0]]</code>, <code>[[frac(a,b)]]</code>처럼 짧게 입력하세요. 기존 <code>\(\beta_i\)</code>도 계속 지원합니다.</div>
+<div class="cpa-v122-symbol-tools" id="v122QuickMath" aria-label="수식 간편 입력 도구">
+ <span class="cpa-v122-symbol-label">기호 바로 넣기</span>
+ <button type="button" data-v122-insert="β" title="베타 β">β</button>
+ <button type="button" data-v122-insert="α" title="알파 α">α</button>
+ <button type="button" data-v122-insert="σ" title="시그마 σ">σ</button>
+ <button type="button" data-v122-insert="Δ" title="델타 Δ">Δ</button>
+ <button type="button" data-v122-insert="∑" title="합계 ∑">∑</button>
+ <button type="button" data-v122-insert="≤" title="작거나 같다">≤</button>
+ <button type="button" data-v122-insert="≥" title="크거나 같다">≥</button>
+ <button type="button" data-v122-insert="≠" title="같지 않다">≠</button>
+ <button type="button" data-v122-insert="∞" title="무한대">∞</button>
+ <button type="button" data-v122-insert="ᵢ" title="아래첨자 i">ᵢ</button>
+ <button type="button" data-v122-insert="₀" title="아래첨자 0">₀</button>
+ <button type="button" data-v122-insert="₁" title="아래첨자 1">₁</button>
+ <button type="button" data-v122-insert="ₜ" title="아래첨자 t">ₜ</button>
+ <button type="button" data-v122-insert="²" title="제곱">²</button>
+ <button type="button" data-v122-template="fraction" title="가로 분수 표기">분수</button>
+ <button type="button" data-v122-template="math" title="새 수식 구역">수식</button>
+</div>
+<p class="cpa-v122-math-tip">일반 기호는 즉시 입력됩니다. 분수는 <code>[[frac(a,b)]]</code>를 자동 삽입하고, a를 선택해 바로 수정할 수 있어요. 원본 오답·복습 정보는 변경하지 않습니다.</p>
 <label class="v73-essential-label" for="mistakeStatement">문제·선지 원문 <span class="v73-required">*</span></label>
 <textarea id="mistakeStatement" placeholder="복습할 때 O/X로 판단할 문장을 그대로 입력하세요" required="" rows="5"></textarea>
 <div id="v122MathPreview" class="cpa-v122-math-preview" aria-label="수식 미리보기"></div>
@@ -4465,6 +4485,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 <label class="v73-essential-label" for="mistakeExplanation">정답 해설 <span class="v73-required">* · 반드시 입력</span></label>
 <textarea id="mistakeExplanation" placeholder="왜 O/X인지 설명하세요. X는 틀린 표현과 올바른 표현을 함께 기록하면 좋아요." required="" rows="4"></textarea>
+<div id="v122MathExplanationPreview" class="cpa-v122-math-preview" aria-label="해설 수식 미리보기"></div>
 <p class="v73-info">해설은 답을 고른 후 공개됩니다.</p>
 <details class="v73-details" id="v73Details">
 <label class="v73-essential-label">오답 원인 <span class="muted">· 선택</span></label><div aria-label="오답 원인 빠른 선택" class="v73-cause-grid" role="group">
@@ -4500,8 +4521,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div><label>과목</label><select id="mistakeListSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
 <div><label>검색</label><input id="mistakeSearch" placeholder="교재, 단원, 문제번호, 내용 검색"/></div>
 </div>
-<div class="cpa-v122-note-toolbar"><div><strong>FINAL NOTE 선별</strong><small>필요한 오답만 체크 · PDF로 인쇄 가능</small></div>
- <div class="actions"><button type="button" class="secondary" id="v122NotePrint">선택 항목 인쇄 / PDF</button><button type="button" class="secondary" id="v122NoteJSON">선택 JSON 백업</button></div>
+<div class="cpa-v122-note-toolbar"><div><strong>FINAL NOTE 선별</strong><small>전체/검색결과 선택 가능 · PDF로 인쇄 가능</small></div>
+ <div class="actions"><button type="button" class="secondary" id="v122NoteAll">전체 선택</button><button type="button" class="secondary" id="v122NoteFiltered">현재 검색 결과 선택</button><button type="button" class="secondary" id="v122NoteClear">전체 해제</button><button type="button" class="secondary" id="v122NotePrint">선택 항목 인쇄 / PDF</button><button type="button" class="secondary" id="v122NoteJSON">선택 JSON 백업</button></div>
  <span id="v122NoteCount" class="muted" role="status" aria-live="polite"></span></div>
 <div id="mistakeList" style="margin-top:12px"></div><div class="actions"><button class="secondary hidden" id="cpaV49MoreMistakes" type="button">오답 30개 더 보기</button></div>
 <div class="cpa-v72-listbar"><span class="muted" style="font-size:12px">등록된 모든 오답에 30일 5회독과 장기 유지 복습이 자동 적용됩니다. 이전 복습 이력은 보존합니다.</span></div>
@@ -12016,6 +12037,13 @@ activate('subject');
 .cpa-v122-note-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .cpa-v122-note-toolbar .actions{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .cpa-v122-note-toolbar button{font-size:12px;padding:7px 9px}
+.cpa-v122-symbol-tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 7px}
+.cpa-v122-symbol-label{font-size:11px;color:var(--muted,#64748b);margin-right:8px;flex:0 0 auto}
+.cpa-v122-symbol-tools button{background:#fff;color:var(--ink,#243041);border:1px solid var(--line,#ccd6e0);padding:6px 10px;border-radius:6px;min-width:35px;min-height:35px;font-size:13px;font-weight:600;cursor:pointer}
+.cpa-v122-symbol-tools button:hover,.cpa-v122-symbol-tools button:focus-visible{background:#edf1f5;border-color:#64748b;outline-offset:2px}
+.cpa-v122-math-tip{font-size:11px;color:var(--muted,#64748b);line-height:1.6;margin:5px 0 10px}
+.cpa-v122-math-tip code{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){.cpa-v122-symbol-tools button{flex:0 0 auto;min-width:37px;min-height:39px}.cpa-v122-symbol-label{width:100%}.cpa-v122-note-toolbar .actions button{flex:1 1 auto}}
 .cpa-v122-note-check{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;margin:6px 0 8px}
 .cpa-v122-note-check input{accent-color:#35465d;width:17px;height:17px}
 .review-statement math,.mistake-item math,.review-answer-panel math,.cpa-v122-math-preview math{font-family:serif;font-size:1.04em}
@@ -12064,25 +12092,85 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   return m;
  }
  // Only explicit TeX delimiters are converted. Ordinary records remain text, never interpreted as HTML.
- const re=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g;
+ const re=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\[\[([\s\S]*?)\]\]/g;
+ function expandShortMath(tex){
+  // Opt-in [[...]] shorthand, no implicit rewriting of ordinary text.
+  let t=tex.replace(/\bfrac\(\s*([^(),]+?)\s*,\s*([^(),]+?)\s*\)/g,(_,a,b)=>'\\frac{'+a.trim()+'}{'+b.trim()+'}');
+  t=t.replace(/\bsqrt\(\s*([^()]+?)\s*\)/g,(_,a)=>'\\sqrt{'+a.trim()+'}');
+  t=t.replace(/(^|[^a-zA-Z\\])(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|omega|sum|prod|int|infty|le|ge|neq|approx|times|cdot|pm|Delta|Sigma)(?=[^a-zA-Z]|$)/g,(_,p,k)=>p+'\\'+k);
+  return t;
+ }
  function renderTextNode(node){const raw=node.nodeValue||'';re.lastIndex=0;if(!re.test(raw))return;re.lastIndex=0;
   const frag=document.createDocumentFragment();let last=0,match;while((match=re.exec(raw))){frag.append(document.createTextNode(raw.slice(last,match.index)));
-   try{frag.append(parse(match[1]??match[2]??match[3],match[1]===undefined))}catch(err){frag.append(document.createTextNode(match[0]));console.warn('CPA v122 math:',err)}last=match.index+match[0].length;}
+   try{frag.append(parse(match[4]!==undefined?expandShortMath(match[4]):(match[1]??match[2]??match[3]),match[2]!==undefined||match[3]!==undefined))}catch(err){frag.append(document.createTextNode(match[0]));console.warn('CPA v122 math:',err)}last=match.index+match[0].length;}
   frag.append(document.createTextNode(raw.slice(last)));node.replaceWith(frag);
  }
  function renderMath(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode()){
-  const n=tw.currentNode;if(n.parentElement?.closest('math,textarea,style,script,code'))continue; if(/\\\(|\\\[|\$\$/.test(n.nodeValue||''))nodes.push(n);
+  const n=tw.currentNode;if(n.parentElement?.closest('math,textarea,style,script,code'))continue; if(/\\\(|\\\[|\$\$|\[\[/.test(n.nodeValue||''))nodes.push(n);
  }for(const n of nodes)renderTextNode(n)}
- let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const sel of ['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview'])document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
- function refreshCount(){const v=$('v122NoteCount');if(v&&typeof state!=='undefined'){const arr=(state.mistakes||[]).filter(m=>m.finalNote===true&&m.sample!=='예'&&m.sample!==true);{const next='선택 '+arr.length+'건';if(v.textContent!==next)v.textContent=next}}}
+ let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const sel of ['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview','#v122MathExplanationPreview'])document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
+ function refreshCount(){const v=$('v122NoteCount');if(v&&typeof state!=='undefined'){const arr=(state.mistakes||[]).filter(m=>m.finalNote===true&&m.sample!=='예'&&m.sample!==true);{const next='선택 '+arr.length+' / 전체 '+(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true).length+'건';if(v.textContent!==next)v.textContent=next}}}
  const preview=$('v122MathPreview'),input=$('mistakeStatement');
- function previewUpdate(){if(!preview||!input)return;const t=input.value;preview.replaceChildren();if(!/\\\(|\\\[|\$\$/.test(t)){preview.textContent='';return}preview.textContent=t;renderMath(preview)}
+ const explPreview=$('v122MathExplanationPreview'),explInput=$('mistakeExplanation');
+ let focusedEditor=input;
+ const editorFields=new Set(['mistakeStatement','mistakeExplanation','mistakeWhy','mistakeTrap','mistakeMemo']);
+ document.getElementById('mistakeEditor')?.addEventListener('focusin',e=>{if(editorFields.has(e.target.id))focusedEditor=e.target});
+ function previewOne(field,target){if(!field||!target)return;const t=field.value;target.replaceChildren();if(!/\\\(|\\\[|\$\$|\[\[/.test(t))return;target.textContent=t;renderMath(target)}
+ function previewUpdate(){previewOne(input,preview);previewOne(explInput,explPreview)}
  input?.addEventListener('input',previewUpdate);
+ explInput?.addEventListener('input',previewUpdate);
+ // One click inserts actual Unicode characters or a short editable math template.
+ $('v122QuickMath')?.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+ $('v122QuickMath')?.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const target=focusedEditor&&document.contains(focusedEditor)?focusedEditor:input;
+  if(!target||typeof target.setRangeText!=='function')return;
+  const a=target.selectionStart,b=target.selectionEnd,selected=target.value.slice(a,b);
+  let insertion=btn.dataset.v122Insert||'',selectionStart=null,selectionEnd=null;
+  if(btn.dataset.v122Template==='fraction'){
+    insertion='[[frac('+(selected||'a')+',b)]]';
+    const offset=insertion.indexOf(selected||'a');
+    selectionStart=a+offset;selectionEnd=selectionStart+(selected||'a').length;
+  }else if(btn.dataset.v122Template==='math'){
+    insertion='[['+(selected||'beta_i')+']]';
+    const offset=insertion.indexOf(selected||'beta_i');
+    selectionStart=a+offset;selectionEnd=selectionStart+(selected||'beta_i').length;
+  }
+  target.setRangeText(insertion,a,b,'end');
+  target.focus();if(selectionStart!==null)target.setSelectionRange(selectionStart,selectionEnd);
+  target.dispatchEvent(new Event('input',{bubbles:true}));
+ });
  $('mistakeList')?.addEventListener('change',e=>{const ck=e.target.closest('input[data-v122-note]');if(!ck)return;
   const m=(state.mistakes||[]).find(x=>String(x.id)===ck.dataset.v122Note);if(!m)return;const old=m.finalNote;m.finalNote=ck.checked;
   if(!save()){m.finalNote=old;ck.checked=old===true;return}refreshCount();
  });
  function selected(){return (state.mistakes||[]).filter(m=>m&&m.finalNote===true&&m.sample!=='예'&&m.sample!==true)}
+ function allCandidates(){return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true)}
+ function candidatesInFilter(){
+  const subject=$('mistakeListSubject')?.value||'',q=($('mistakeSearch')?.value||'').trim().toLowerCase();
+  return allCandidates().filter(m=>(!subject||v74MistakeSubject(m.subject)===subject)&&(!q||[m.problemId,m.book,m.page,m.number,m.statement,m.subsubject].join(' ').toLowerCase().includes(q)));
+ }
+ function bulkNote(mode){
+  const rows=mode==='filtered'?candidatesInFilter():allCandidates();
+  if(!rows.length){alert('선택 가능한 오답이 없습니다.');return}
+  const value=mode!=='clear';
+  const changing=rows.filter(m=>(m.finalNote===true)!==value);
+  if(!changing.length){refreshCount();return}
+  if(mode==='clear'&&!confirm('FINAL NOTE 선택 '+changing.length+'건을 모두 해제할까요? 오답·복습 기록은 삭제되지 않습니다.'))return;
+  const snapshot=changing.map(m=>[m,m.finalNote]);
+  changing.forEach(m=>{m.finalNote=value});
+  if(!save()){
+   snapshot.forEach(([m,v])=>{if(v===undefined)delete m.finalNote;else m.finalNote=v});
+   $('mistakeList')?.querySelectorAll('input[data-v122-note]').forEach(ck=>{const m=(state.mistakes||[]).find(x=>String(x.id)===ck.dataset.v122Note);if(m)ck.checked=m.finalNote===true});
+   return;
+  }
+  if(typeof renderMistakeList==='function')renderMistakeList();
+  refreshCount();
+ }
+ $('v122NoteAll')?.addEventListener('click',()=>bulkNote('all'));
+ $('v122NoteFiltered')?.addEventListener('click',()=>bulkNote('filtered'));
+ $('v122NoteClear')?.addEventListener('click',()=>bulkNote('clear'));
+
  function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  $('v122NoteJSON')?.addEventListener('click',()=>{const rows=selected();if(!rows.length){alert('FINAL NOTE로 선택한 오답이 없습니다.');return}
   download('CPA_FINAL_NOTE_선택오답_'+dateISO()+'.json',JSON.stringify({format:'cpa-final-note-v122',exportedAt:new Date().toISOString(),count:rows.length,items:rows.map(m=>({id:m.id,subject:m.subject,subsubject:m.subsubject,statement:m.statement,actualJudgment:v73AnswerOf(m),explanation:m.explanation,trap:m.trap,importance:m.importance}))},null,2),'application/json;charset=utf-8')});
