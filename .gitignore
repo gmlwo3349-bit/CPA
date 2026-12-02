@@ -1,0 +1,9 @@
+# Never commit personal study records or credentials
+CPA_PASS_TRACKER_backup_*.json
+*backup*.json
+.env
+.env.*
+*.log
+__pycache__/
+playwright-report/
+test-results/
