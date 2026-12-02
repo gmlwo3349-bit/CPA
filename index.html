@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v120.0.0</title>
-<meta content="v120.0.0" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="main-legacy-sync"/>
+<title>CPA PASS TRACKER · v122.0.0</title>
+<meta content="v122.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v122-test-legacy-sync"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -4008,8 +4008,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v120.0.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v120.0.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.0.0</span></summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v122.0.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -4398,6 +4398,11 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div><label>과목 필터</label><select id="reviewSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
 <div><label>복습 상태</label><select id="reviewFilter"><option value="due">복습 예정</option><option value="all">전체 문제</option><option value="done">오늘 완료</option></select></div>
 </div>
+<section class="cpa-v122-priority" aria-label="복습 우선순위 설정">
+ <div class="cpa-v122-priority-top"><div><strong>오늘 복습 우선순위</strong><small>5회독 일정·복습 횟수·다음 복습일 변경 없음</small></div>
+ <label for="v122PriorityMode">표시 순서 <select id="v122PriorityMode"><option value="smart">취약 개념 우선</option><option value="date">복습 예정일 우선</option></select></label></div>
+ <p id="v122PriorityExplain" class="cpa-v122-explain">최근 오답·헷갈림, 반복 실패, 복습 지연, 중요도로 순서를 정합니다. 일정 자체는 바꾸지 않습니다.</p>
+</section>
 <div class="cpa-v88-shortcuts" id="cpaV88Shortcuts"><span>빠른 복습</span><small>PC 단축키: O / X 판단 · 1 정답 · 2 헷갈림 · 3 오답 · N 다음</small><button class="secondary" type="button" id="cpaV88JumpRegister">오답 등록으로 이동</button></div><div class="v80-review-tools">
  <button class="secondary" id="v80ExtraReview" type="button">↻ 오늘 추가 복습</button>
  <span class="v80-review-note" id="v80ReviewHint">5회독 진도는 하루 한 번만 인정 · 추가 복습은 횟수 제한 없음</span>
@@ -4442,8 +4447,10 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 <div class="v78-ai-editor hidden" id="v78AiEditor"><label for="v78AiChoice">원본 AI 문제에서 OX 선지 선택</label>
 <select id="v78AiChoice"></select><p id="v78AiEditorNote">선지를 선택한 다음 O 또는 X 정답을 판단해 주세요. 원본 문제와 객관식 정답은 보존됩니다.</p></div>
+<div class="cpa-v122-math-help"><strong>수식 입력</strong> · <code>\(\beta_i\)</code>, <code>\(\frac{a}{b}\)</code>, <code>\[\sum_i w_i=0\]</code> 형태로 입력하면 아래 미리보기에 표시됩니다. 오답 원문은 그대로 저장합니다.</div>
 <label class="v73-essential-label" for="mistakeStatement">문제·선지 원문 <span class="v73-required">*</span></label>
 <textarea id="mistakeStatement" placeholder="복습할 때 O/X로 판단할 문장을 그대로 입력하세요" required="" rows="5"></textarea>
+<div id="v122MathPreview" class="cpa-v122-math-preview" aria-label="수식 미리보기"></div>
 <div id="v73OXAnswerBox">
 <label class="v73-essential-label">정답 O / X <span class="v73-required">*</span></label>
 <div aria-label="OX 정답 선택" class="v73-ox-answers" role="group">
@@ -4493,6 +4500,9 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div><label>과목</label><select id="mistakeListSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
 <div><label>검색</label><input id="mistakeSearch" placeholder="교재, 단원, 문제번호, 내용 검색"/></div>
 </div>
+<div class="cpa-v122-note-toolbar"><div><strong>FINAL NOTE 선별</strong><small>필요한 오답만 체크 · PDF로 인쇄 가능</small></div>
+ <div class="actions"><button type="button" class="secondary" id="v122NotePrint">선택 항목 인쇄 / PDF</button><button type="button" class="secondary" id="v122NoteJSON">선택 JSON 백업</button></div>
+ <span id="v122NoteCount" class="muted" role="status" aria-live="polite"></span></div>
 <div id="mistakeList" style="margin-top:12px"></div><div class="actions"><button class="secondary hidden" id="cpaV49MoreMistakes" type="button">오답 30개 더 보기</button></div>
 <div class="cpa-v72-listbar"><span class="muted" style="font-size:12px">등록된 모든 오답에 30일 5회독과 장기 유지 복습이 자동 적용됩니다. 이전 복습 이력은 보존합니다.</span></div>
 </div>
@@ -7362,14 +7372,40 @@ function v82CountCompleted(day=isoToday()){
  return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true&&Array.isArray(m.reviewHistory)&&m.reviewHistory.some(h=>h.date===day&&h.schedule!=='practice-v80')).length;
 }
 function v82NeedsOX(m){return !!(typeof v73IsOX==='function'&&v73IsOX(m)&&!v73AnswerOf(m))}
-function v82Priority(a,b){
- const today=isoToday(),da=a.nextReview||'9999-12-31',db=b.nextReview||'9999-12-31';
- // Recent failures and long overdue cards get priority without discarding other subjects.
- const p=m=>(m.lastResult==='오답'?0:m.lastResult==='헷갈림'?1:2);
- const ia=m=>(m.importance==='상'?0:m.importance==='중'?1:2);
- const overdueA=da<today?0:1,overdueB=db<today?0:1;
- return overdueA-overdueB||p(a)-p(b)||da.localeCompare(db)||ia(a)-ia(b)||String(a.id).localeCompare(String(b.id));
+function cpaV122FailStats(m){
+ const today=isoToday(),rows=Array.isArray(m?.reviewHistory)?m.reviewHistory:[];
+ let wrong30=0,unsure30=0,recentWrong=false,recentUnsure=false;
+ for(const r of rows){if(!r||typeof r.date!=='string')continue;const age=v72DayDiff(r.date,today);if(!Number.isFinite(age)||age<0||age>30)continue;
+  const attempts=r.schedule==='practice-v80';
+  const w=attempts?Math.min(6,Math.max(0,Number(r.wrongAttempts)||0)):(r.result==='오답'?1:0);
+  const u=attempts?Math.min(6,Math.max(0,Number(r.unsureAttempts)||0)):(r.result==='헷갈림'?1:0);
+  wrong30+=w;unsure30+=u;if(age<=7&&w)recentWrong=true;if(age<=7&&u)recentUnsure=true;
+ }
+ return {wrong30,unsure30,recentWrong,recentUnsure};
 }
+function cpaV122Score(m){
+ const t=isoToday(),age=m.nextReview&&/^\d{4}-\d{2}-\d{2}$/.test(m.nextReview)?Math.max(0,v72DayDiff(m.nextReview,t)):0;
+ const h=cpaV122FailStats(m);
+ return Math.min(30,age*3)+Math.min(30,h.wrong30*9)+Math.min(16,h.unsure30*4)
+   +(h.recentWrong?18:0)+(h.recentUnsure?8:0)
+   +(m.lastResult==='오답'?16:m.lastResult==='헷갈림'?8:0)
+   +(m.importance==='상'?10:m.importance==='중'?5:0)
+   +(m.memoryPlan?.recovery?8:0);
+}
+function cpaV122Reason(m){
+ const age=m.nextReview?Math.max(0,v72DayDiff(m.nextReview,isoToday())):0,h=cpaV122FailStats(m),parts=[];
+ if(age)parts.push('지연 '+age+'일');if(h.wrong30)parts.push('30일 오답 '+h.wrong30+'회');
+ if(h.unsure30)parts.push('헷갈림 '+h.unsure30+'회');if(m.importance==='상')parts.push('중요도 상');
+ if(m.memoryPlan?.recovery)parts.push('재학습 단계');
+ return '복습 우선도 '+cpaV122Score(m)+'점'+(parts.length?' · '+parts.slice(0,3).join(' · '):' · 예정일·중요도 기준');
+}
+function v82Priority(a,b){
+ const da=a.nextReview||'9999-12-31',db=b.nextReview||'9999-12-31';
+ if(document.getElementById('v122PriorityMode')?.value==='date')
+  return da.localeCompare(db)||cpaV122Score(b)-cpaV122Score(a)||String(a.id).localeCompare(String(b.id));
+ return cpaV122Score(b)-cpaV122Score(a)||da.localeCompare(db)||String(a.id).localeCompare(String(b.id));
+}
+
 function v82DueQueue(){
  v82Rollover();
  const today=isoToday(),all=(state.mistakes||[]).filter(m=>v72Due(m,today));
@@ -7482,7 +7518,7 @@ function renderReviewCard(){
  if(filter==="done") candidates=candidates.filter(m=>(m.reviewHistory||[]).some(h=>h.date===isoToday()));
  const focus=window.cpaV101Focus;
  if(focus?.active){candidates=candidates.filter(m=>focus.ids.has(String(m.id)));candidates.sort((a,b)=>(focus.rank.get(String(a.id))??Infinity)-(focus.rank.get(String(b.id))??Infinity));}
- else candidates.sort(filter==='due'?v82Priority:(a,b)=>(a.nextReview||"9999").localeCompare(b.nextReview||"9999"));
+ else candidates.sort(filter!=='done'?v82Priority:(a,b)=>(a.nextReview||"9999").localeCompare(b.nextReview||"9999"));
  let current=candidates.find(m=>String(m.id)===String(activeReviewId)&&!cpaV80Seen.has(String(m.id)))
   ||candidates.find(m=>!cpaV80Seen.has(String(m.id)));
  const card=document.getElementById("reviewCard"),actions=document.getElementById("reviewActions"),answer=document.getElementById("answerPanel");
@@ -7512,6 +7548,7 @@ function renderReviewCard(){
  ${current.choice&&!current.aiOrigin?`<div class="v77-legacy-choice">기존 선지 ${esc(current.choice)}</div>`:''}
  <div class="review-statement">${esc(current.statement||"등록된 문제 원문이 없습니다.")}</div>
  <div class="mistake-meta">기록된 총 복습 ${Number(current.reviewCount||0)}회 · 다음 복습 ${esc(current.nextReview||'-')}</div>
+ <div class="cpa-v122-item-priority">${esc(cpaV122Reason(current))}</div>
  <div class="cpa-v72-progress">${esc(v72ProgressLabel(current))}${useOX?'<span class="v73-old-label">OX 복습</span>':''}${pendingOX?'<span class="v77-review-warning">OX 정답 확인 필요</span>':''}</div>`;
  const convertButton=document.getElementById('v72EnableCurrentReview');if(convertButton)convertButton.classList.add('hidden');
  document.getElementById("reviewAnswerContent").innerHTML=`<p><strong>OX 정답:</strong> ${esc(v73AnswerOf(current)||'미설정')}</p>
@@ -7624,6 +7661,7 @@ function renderMistakeList(){
  ${[['','미선택 · 자동 추정'],['개념 부족','개념 부족'],['선지 오독','선지 오독'],['계산 실수','계산 실수'],['시간 부족','시간 부족'],['풀이 과정 오류','풀이 과정 오류'],['암기 누락','암기 누락'],['기타','기타'],['미분류','미분류']].map(([v,t])=>`<option value="${v}" ${String(m.mistakeCause||'')===v?'selected':''}>${t}</option>`).join('')}
  </select></label>
  <div class="cpa-v72-archive-action"><small>5회독 · 장기 유지 자동 적용</small></div>
+ <label class="cpa-v122-note-check"><input type="checkbox" data-v122-note="${esc(m.id)}" ${m.finalNote===true?'checked':''}/> FINAL NOTE 포함</label>
  <div class="actions cpa-v42-item-actions"><button class="secondary" type="button" data-edit-mistake="${esc(m.id)}">수정</button><button class="secondary cpa-v42-delete" type="button" data-cpa-v42-del-mistake="${esc(m.id)}">삭제</button></div>
  </div>`).join(""):'<p class="muted">등록된 오답이 없습니다.</p>';
 }
@@ -11962,5 +12000,111 @@ activate('subject');
 
 <!-- v120: archived lab module v118_ui; not shipped on production main -->
 <!-- v120: archived lab module v118_block_legacy_trial_import; not shipped on production main -->
+<style id="cpa-v122-style">
+.cpa-v122-priority,.cpa-v122-note-toolbar{border:1px solid var(--line,#e3e8ef);padding:13px 14px;background:#fcfcfd;margin:12px 0;color:var(--ink,#1e293b);border-radius:9px}
+.cpa-v122-priority-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cpa-v122-priority strong,.cpa-v122-note-toolbar strong{font-size:13px}
+.cpa-v122-priority small,.cpa-v122-note-toolbar small{display:block;color:var(--muted,#64748b);font-size:11px;margin-top:4px}
+.cpa-v122-priority label{font-size:12px;display:flex;align-items:center;gap:8px}
+.cpa-v122-priority select{font-size:12px;min-width:150px;max-width:100%;padding:8px}
+.cpa-v122-explain,.cpa-v122-math-help{font-size:12px;line-height:1.7;color:var(--muted,#64748b);margin:8px 0 0}
+.cpa-v122-item-priority{font-size:12px;color:#465778;padding:8px 10px;background:#eef2f7;border-radius:6px;margin:8px 0}
+.cpa-v122-math-help{background:#f7f8fa;padding:9px 11px;border-left:3px solid #64748b;margin:10px 0}
+.cpa-v122-math-help code{font-size:11px;background:#eff2f4;padding:2px 3px;white-space:normal;overflow-wrap:anywhere}
+.cpa-v122-math-preview{white-space:pre-wrap;line-height:1.75;margin:8px 0 12px;border:1px solid var(--line,#dde3e8);background:white;border-radius:7px;padding:10px;font-size:13px;overflow-wrap:anywhere}
+.cpa-v122-math-preview:empty{display:none}
+.cpa-v122-note-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.cpa-v122-note-toolbar .actions{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.cpa-v122-note-toolbar button{font-size:12px;padding:7px 9px}
+.cpa-v122-note-check{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;margin:6px 0 8px}
+.cpa-v122-note-check input{accent-color:#35465d;width:17px;height:17px}
+.review-statement math,.mistake-item math,.review-answer-panel math,.cpa-v122-math-preview math{font-family:serif;font-size:1.04em}
+math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media(max-width:640px){.cpa-v122-priority-top,.cpa-v122-note-toolbar{align-items:stretch}.cpa-v122-note-toolbar .actions{width:100%}.cpa-v122-note-toolbar button{flex:1}}
+</style>
+<script id="cpa-v122-features">
+(function(){'use strict';
+ // All functionality is local and self-contained. Cloud schema, 5-review scheduler and JSON format unchanged.
+ const $=id=>document.getElementById(id);
+ const MNS='http://www.w3.org/1998/Math/MathML';
+ const sym={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ϵ',theta:'θ',lambda:'λ',mu:'μ',pi:'π',rho:'ρ',sigma:'σ',omega:'ω',Delta:'Δ',Sigma:'Σ',Phi:'Φ',Gamma:'Γ',sum:'∑',prod:'∏',int:'∫',infty:'∞',times:'×',cdot:'·',le:'≤',leq:'≤',ge:'≥',geq:'≥',neq:'≠',ne:'≠',approx:'≈',to:'→',rightarrow:'→',leftarrow:'←',pm:'±',mp:'∓',partial:'∂',forall:'∀',in:'∈',notin:'∉',cap:'∩',cup:'∪',subset:'⊂',subseteq:'⊆',emptyset:'∅',ldots:'…',dots:'…',equiv:'≡',propto:'∝',perp:'⊥',vert:'|',mid:'|',therefore:'∴'};
+ const op=new Set(['+','-','=','/','*','<','>','≤','≥','≠','≈','∑','∏','∫','·','×','(',')','[',']','{','}',',',':',';','|','→','±','∈','∞']);
+ function el(tag,text){const n=document.createElementNS(MNS,tag);if(text!==undefined)n.textContent=text;return n;}
+ function parse(tex,display){
+  let i=0,errors=[];const len=tex.length;
+  function ws(){while(i<len&&/\s/.test(tex[i]))i++}
+  function asText(){ws();if(tex[i]==='{'){i++;let n=1,o='';while(i<len&&n>0){let c=tex[i++];if(c==='{')n++;if(c==='}')n--;if(n)o+=c}return o;}return tex[i++]||''}
+  function arg(){ws();if(tex[i]==='{'){i++;return seq('}')}return atom()}
+  function script(){let base=atom(),sub=null,sup=null;ws();while(i<len&&(tex[i]==='_'||tex[i]==='^')){const t=tex[i++],a=arg();if(t==='_')sub=a;else sup=a;ws()}
+   if(sub&&sup){const n=el('msubsup');n.append(base,sub,sup);return n}
+   if(sub){const n=el('msub');n.append(base,sub);return n}
+   if(sup){const n=el('msup');n.append(base,sup);return n}return base;
+  }
+  function atom(){ws();if(i>=len)return el('mtext','');const c=tex[i++];
+   if(c==='{')return seq('}');
+   if(c==='\\'){
+    if(i>=len)return el('mtext','\\');
+    let name='';if(/[A-Za-z]/.test(tex[i])){while(i<len&&/[A-Za-z]/.test(tex[i]))name+=tex[i++];}else name=tex[i++];
+    if(name==='frac'||name==='dfrac'||name==='tfrac'){const n=el('mfrac');n.append(arg(),arg());return n}
+    if(name==='sqrt'){const n=el('msqrt');n.append(arg());return n}
+    if(['text','mathrm','operatorname','mathbf','mathit','mathbb'].includes(name)){const t=asText();const n=el(name==='text'||name==='operatorname'?'mtext':'mi',t);return n}
+    if(['hat','bar','overline','vec','tilde'].includes(name)){const n=el('mover');n.append(arg(),el('mo',name==='hat'?'^':name==='vec'?'→':name==='tilde'?'~':'¯'));return n}
+    if(name==='left'||name==='right'){ws();if(tex[i]==='\\'){i++;let k='';while(i<len&&/[a-z]/i.test(tex[i]))k+=tex[i++];return el('mo',k==='langle'?'⟨':k==='rangle'?'⟩':k);}return el('mo',tex[i++]||'')}
+    if(name==='quad'||name==='qquad'||name===','||name===';'||name==='!')return el('mspace','');
+    if(sym[name])return el(op.has(sym[name])?'mo':'mi',sym[name]);
+    errors.push(name);return el('mtext','\\'+name);
+   }
+   if(/[0-9]/.test(c)){let t=c;while(i<len&&/[0-9.]/.test(tex[i]))t+=tex[i++];return el('mn',t)}
+   if(/[A-Za-z]/.test(c)){let t=c;while(i<len&&/[A-Za-z]/.test(tex[i]))t+=tex[i++];return el('mi',t)}
+   return el(op.has(c)?'mo':'mi',c);
+  }
+  function seq(end){const n=el('mrow');let count=0;while(i<len&&count++<1000){ws();if(i>=len)break;if(end&&tex[i]===end){i++;break}if(tex[i]==='}'&&!end){errors.push('}');i++;continue}n.append(script())}return n}
+  const m=el('math');m.setAttribute('display',display?'block':'inline');m.append(seq());
+  if(errors.length){m.dataset.unsupported=errors.join(',');m.setAttribute('title','지원되지 않는 수식 명령: '+errors.join(', '))}
+  return m;
+ }
+ // Only explicit TeX delimiters are converted. Ordinary records remain text, never interpreted as HTML.
+ const re=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g;
+ function renderTextNode(node){const raw=node.nodeValue||'';re.lastIndex=0;if(!re.test(raw))return;re.lastIndex=0;
+  const frag=document.createDocumentFragment();let last=0,match;while((match=re.exec(raw))){frag.append(document.createTextNode(raw.slice(last,match.index)));
+   try{frag.append(parse(match[1]??match[2]??match[3],match[1]===undefined))}catch(err){frag.append(document.createTextNode(match[0]));console.warn('CPA v122 math:',err)}last=match.index+match[0].length;}
+  frag.append(document.createTextNode(raw.slice(last)));node.replaceWith(frag);
+ }
+ function renderMath(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode()){
+  const n=tw.currentNode;if(n.parentElement?.closest('math,textarea,style,script,code'))continue; if(/\\\(|\\\[|\$\$/.test(n.nodeValue||''))nodes.push(n);
+ }for(const n of nodes)renderTextNode(n)}
+ let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const sel of ['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview'])document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
+ function refreshCount(){const v=$('v122NoteCount');if(v&&typeof state!=='undefined'){const arr=(state.mistakes||[]).filter(m=>m.finalNote===true&&m.sample!=='예'&&m.sample!==true);{const next='선택 '+arr.length+'건';if(v.textContent!==next)v.textContent=next}}}
+ const preview=$('v122MathPreview'),input=$('mistakeStatement');
+ function previewUpdate(){if(!preview||!input)return;const t=input.value;preview.replaceChildren();if(!/\\\(|\\\[|\$\$/.test(t)){preview.textContent='';return}preview.textContent=t;renderMath(preview)}
+ input?.addEventListener('input',previewUpdate);
+ $('mistakeList')?.addEventListener('change',e=>{const ck=e.target.closest('input[data-v122-note]');if(!ck)return;
+  const m=(state.mistakes||[]).find(x=>String(x.id)===ck.dataset.v122Note);if(!m)return;const old=m.finalNote;m.finalNote=ck.checked;
+  if(!save()){m.finalNote=old;ck.checked=old===true;return}refreshCount();
+ });
+ function selected(){return (state.mistakes||[]).filter(m=>m&&m.finalNote===true&&m.sample!=='예'&&m.sample!==true)}
+ function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ $('v122NoteJSON')?.addEventListener('click',()=>{const rows=selected();if(!rows.length){alert('FINAL NOTE로 선택한 오답이 없습니다.');return}
+  download('CPA_FINAL_NOTE_선택오답_'+dateISO()+'.json',JSON.stringify({format:'cpa-final-note-v122',exportedAt:new Date().toISOString(),count:rows.length,items:rows.map(m=>({id:m.id,subject:m.subject,subsubject:m.subsubject,statement:m.statement,actualJudgment:v73AnswerOf(m),explanation:m.explanation,trap:m.trap,importance:m.importance}))},null,2),'application/json;charset=utf-8')});
+ function htmlText(t){const d=document.createElement('div');d.textContent=String(t||'');renderMath(d);return d.innerHTML.replace(/\n/g,'<br>')}
+ $('v122NotePrint')?.addEventListener('click',()=>{const rows=selected();if(!rows.length){alert('먼저 전체 오답 목록에서 FINAL NOTE 포함을 선택하세요.');return}
+  const w=window.open('','_blank');if(!w){alert('새 창을 열 수 없습니다. 팝업 허용 후 다시 시도하거나 JSON을 내려받으세요.');return}
+  const subjects=[...new Set(rows.map(m=>m.subject))];let html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>CPA FINAL NOTE</title><style>@page{size:A4;margin:15mm}body{font:12px/1.65 system-ui,sans-serif;color:#20252b;max-width:860px;margin:24px auto;padding:0 16px}h1{font-size:22px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:5px}.item{break-inside:avoid;margin:13px 0;border-bottom:1px solid #ddd;padding-bottom:10px}.item strong{font-size:13px}.label{color:#666;font-size:11px}.statement{white-space:normal}math{font-family:serif}math[display=block]{display:block;max-width:100%;overflow-x:auto}button{padding:8px 12px;margin-bottom:12px}@media print{button{display:none}body{margin:0;padding:0}}</style></head><body><button onclick="window.print()">인쇄 / PDF 저장</button><h1>CPA FINAL NOTE</h1><p>선택 오답 '+rows.length+'건 · '+dateISO()+' · 원본 앱 데이터는 변경되지 않습니다.</p>';
+  for(const subject of subjects){html+='<h2>'+esc(subject)+'</h2>';for(const m of rows.filter(r=>r.subject===subject)){
+   html+='<div class="item"><div class="label">'+esc(m.subsubject||'')+' · '+esc(m.importance||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
+  }}html+='</body></html>';
+  w.document.open();w.document.write(html);w.document.close();
+ });
+ const mode=$('v122PriorityMode');
+ try{if(mode)mode.value=localStorage.getItem('CPA_V122_PRIORITY_MODE')==='date'?'date':'smart'}catch(_){}
+ mode?.addEventListener('change',()=>{try{localStorage.setItem('CPA_V122_PRIORITY_MODE',mode.value)}catch(_){}
+  if(typeof cpaV80ResetReviewSession==='function')cpaV80ResetReviewSession();
+  if(typeof renderReviewCard==='function')renderReviewCard();if(typeof v82RefreshControls==='function')v82RefreshControls();
+  const el=$('v122PriorityExplain');if(el)el.textContent=mode.value==='date'?'기한이 지난 문제와 예정일이 빠른 문제부터 표시합니다. 취약도는 같은 날짜에서만 사용합니다.':'최근 오답·헷갈림, 반복 실패, 복습 지연, 중요도를 고려합니다. 예정일과 복습 주기는 변경하지 않습니다.';
+ });
+ const review=$('mistakes');if(review){const observer=new MutationObserver(()=>refresh());observer.observe(review,{childList:true,subtree:true});}
+ window.cpaV122MathRefresh=refresh;refresh();previewUpdate();
+})();
+</script>
 </body>
 </html>
