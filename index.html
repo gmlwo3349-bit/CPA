@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v125.0.1</title>
-<meta content="v125.0.1" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="v1251-desktop-import-icons-main"/>
+<title>CPA PASS TRACKER · v126.0.0</title>
+<meta content="v126.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v126-analytics-core"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -3858,6 +3858,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 }
 @media(prefers-reduced-motion:reduce){#daily .ypt-import-panel *{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="./assets/v126-core.css"/>
 </head>
 <body>
 <header>
@@ -4284,7 +4285,10 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="panel"><h2>과목별 학습 분석</h2><p class="muted">최근 모의고사·기출 점수와 목표를 비교합니다. 점수 기록은 성적 기록 탭에서 입력하세요.</p><div id="analysisTable"></div></div>
 <div class="panel cpa-a6-legacy-guide"><h2>오답 분석 가이드</h2><div class="grid2"><div><b>오답 원인 분류</b><p class="muted">개념 부족 · 암기 부족 · 선지 해석 · 계산 실수 · 시간 부족 · 단순 실수</p></div><div><b>매주 확인할 지표</b><p class="muted">시간제한 정답률 · 재오답률 · 과목별 풀이 시간 · 취약 단원 변화</p></div></div></div>
 </section>
-</section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><details id="cpaV1241Science" open aria-label="학습과학 분석 및 검증형 예측">
+</section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><details id="cpaV126Core" open aria-label="v126 동일 집계 기준">
+<summary><span><strong>통합 학습 지표 · 동일 집계 기준</strong><small>열품타 일별 기록 우선 · 중복 제거 · 정규 복습만 평가</small></span><span aria-hidden="true">⌄</span></summary>
+<div class="cpa-v126-body"><div class="cpa-v126-kpis" id="cpaV126Kpis" aria-live="polite"></div>
+<p class="cpa-v126-note">날짜별 열품타 기록을 우선 적용하며 같은 날짜의 공부 기록과 중복 합산하지 않습니다. 날짜 미입력은 0시간 학습으로 단정하지 않고 월간 잔여 시간을 임의로 배분하지 않습니다.</p></div></details><details id="cpaV1241Science" open aria-label="학습과학 분석 및 검증형 예측">
 <summary><span><strong>학습과학 · 성적·복습·시간 통합 분석</strong><small>인출 연습 · 분산 학습 · 기록의 시계열 추세 · 실제 예측오차 검증</small></span><span aria-hidden="true">⌄</span></summary>
 <div class="cpa-science-content">
  <div class="cpa-science-actions"><button type="button" class="secondary" id="cpaV1241ScienceRefresh">↻ 데이터 다시 분석</button><span id="cpaV1241ScienceAsOf" class="cpa-science-meta"></span></div>
@@ -10591,6 +10595,8 @@ try{update()}catch(e){console.warn('analytics init:',e)}
   return {sub,data,ok:!stale,stale,n,m,bias,tests,lower,center,upper,reason:stale?'최근 점수가 45일 이상 경과하여 전망 보류':''};
  }
  function timeStats(){
+ if(window.CPA_V126_METRICS){const w=window.CPA_V126_METRICS.studyWindow(state,28);return {minutes:w.seconds/60,records:w.recorded,days:w.recorded,avg:w.seconds/60/28,expected14:w.seconds/60/2,since:w.since};}
+
   const today=iso(),start=new Date(today+'T12:00:00');start.setDate(start.getDate()-27);
   const since=`${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,'0')}-${String(start.getDate()).padStart(2,'0')}`;
   let minutes=0,records=0;const daySet=new Set();
@@ -12579,7 +12585,8 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   const subjects=[...new Set(rows.map(m=>m.subject))];let html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>CPA FINAL NOTE</title><style>@page{size:A4;margin:15mm}body{font:12px/1.65 system-ui,sans-serif;color:#20252b;max-width:860px;margin:24px auto;padding:0 16px}h1{font-size:22px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:5px}.item{break-inside:avoid;margin:13px 0;border-bottom:1px solid #ddd;padding-bottom:10px}.item strong{font-size:13px}.label{color:#666;font-size:11px}.statement{white-space:normal}math{font-family:serif}math[display=block]{display:block;max-width:100%;overflow-x:auto}button{padding:8px 12px;margin-bottom:12px}@media print{button{display:none}body{margin:0;padding:0}}</style></head><body><button onclick="window.print()">인쇄 / PDF 저장</button><h1>CPA FINAL NOTE</h1><p>선택 오답 '+rows.length+'건 · '+dateISO()+' · 원본 앱 데이터는 변경되지 않습니다.</p>';
   for(const subject of subjects){html+='<h2>'+esc(subject)+'</h2>';for(const m of rows.filter(r=>r.subject===subject)){
    html+='<div class="item"><div class="label">'+esc(m.subsubject||'')+' · '+esc(m.importance||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
-  }}html+='</body></html>';
+  }}html+='<script src="./assets/v126-core.js" defer></script>
+</body></html>';
   w.document.open();w.document.write(html);w.document.close();
  });
  const mode=$('v122PriorityMode');
