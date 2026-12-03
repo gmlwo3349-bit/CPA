@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v124.0.0</title>
-<meta content="v124.0.0" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="v124-main-legacy-sync"/>
+<title>CPA PASS TRACKER · v124.1.0-rc</title>
+<meta content="v124.1.0-rc" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v124-science-layout-test"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -3632,6 +3632,54 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 @media(max-width:470px){.cpa-v117-card .v117-actions{grid-template-columns:1fr}.cpa-v117-card{padding:10px 11px}}
 
 </style>
+
+<style id="cpa-v1241-layout-science">
+/* v124.1: correct the conflict between 100%-width direct textareas and editor's fixed margins.
+   Do not hide overflow: this protects the right border without cropping the input. */
+#mistakeEditor > textarea,
+#mistakeEditor > input:not([type="hidden"]),
+#mistakeEditor > select {box-sizing:border-box!important;width:calc(100% - 40px)!important;max-width:calc(100% - 40px)!important;min-width:0!important;}
+@media(max-width:720px){
+  #mistakeEditor > textarea,
+  #mistakeEditor > input:not([type="hidden"]),
+  #mistakeEditor > select {width:calc(100% - 30px)!important;max-width:calc(100% - 30px)!important;}
+}
+/* Guard form-row shrinkage without clipping text or changing the application's global layout. */
+#mistakes .grid2 > *, #mistakes .grid3 > *,
+#scores .grid2 > *, #scores .grid3 > *,
+#daily .grid2 > *, #daily .grid3 > *,
+#analytics .v76-group-body > * {min-width:0;}
+#mistakes :is(textarea,input,select), #scores :is(textarea,input,select),
+#daily :is(textarea,input,select){max-width:100%;}
+#mistakes .cpa-v122-math-help,#mistakes .cpa-v122-math-tip,
+#mistakes .cpa-v122-math-preview{overflow-wrap:anywhere;min-width:0;max-width:100%;}
+/* Read-only learning-science analysis; scoped visual hierarchy, no new navigation. */
+#cpaV1241Science{border:1px solid #d5dfe9;background:#fff;border-radius:13px;padding:0;margin:14px 0 20px;max-width:100%;min-width:0;}
+#cpaV1241Science>summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#cpaV1241Science>summary::-webkit-details-marker{display:none;}
+#cpaV1241Science>summary strong{font-size:16px;color:#1c3655;display:block;}
+#cpaV1241Science>summary small{display:block;font-size:12px;line-height:1.5;color:#64748b;margin-top:4px;}
+#cpaV1241Science .cpa-science-content{padding:0 18px 17px;min-width:0;}
+#cpaV1241Science .cpa-science-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+#cpaV1241Science .cpa-science-actions button{font-size:12px;padding:8px 12px;min-height:36px;}
+#cpaV1241Science .cpa-science-meta{color:#67788b;font-size:12px;line-height:1.55;}
+#cpaV1241Science .cpa-science-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0;}
+#cpaV1241Science .cpa-science-kpi{background:#f5f7fb;border:1px solid #e2e7ef;border-radius:10px;padding:12px;min-width:0;}
+#cpaV1241Science .cpa-science-kpi small{display:block;color:#5b6d82;font-size:11px;line-height:1.4;}
+#cpaV1241Science .cpa-science-kpi strong{font-size:21px;color:#203b5e;display:block;margin-top:3px;overflow-wrap:anywhere;}
+#cpaV1241Science .cpa-science-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;}
+#cpaV1241Science .cpa-science-block{border:1px solid #e2e8f0;border-radius:10px;padding:13px;min-width:0;}
+#cpaV1241Science h3{font-size:14px;margin:0 0 7px;color:#1d3555;}
+#cpaV1241Science .cpa-science-block p{font-size:12px;line-height:1.65;margin:6px 0;color:#48596f;overflow-wrap:anywhere;}
+#cpaV1241Science .cpa-science-row{padding:9px 0;border-top:1px solid #eef1f5;font-size:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;overflow-wrap:anywhere;}
+#cpaV1241Science .cpa-science-row span{min-width:0;flex:1;color:#415570;}
+#cpaV1241Science .cpa-science-row b{color:#193656;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#cpaV1241Science .cpa-science-empty{padding:12px;border-radius:7px;background:#f7f9fd;color:#56667c;font-size:12px;line-height:1.6;}
+#cpaV1241Science .cpa-science-note{font-size:11px;line-height:1.65;color:#62738c;margin:12px 0 0;}
+#cpaV1241Science a{color:#264b81;text-decoration:underline;text-underline-offset:2px;}
+@media(max-width:900px){#cpaV1241Science .cpa-science-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){#cpaV1241Science .cpa-science-grid{grid-template-columns:minmax(0,1fr);}#cpaV1241Science .cpa-science-content{padding:0 12px 13px;}#cpaV1241Science>summary{padding:13px 12px;}#cpaV1241Science .cpa-science-kpi{padding:10px;}#cpaV1241Science .cpa-science-kpi strong{font-size:18px;}}
+</style>
 </head>
 <body>
 <header>
@@ -4061,7 +4109,14 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="panel"><h2>과목별 학습 분석</h2><p class="muted">최근 모의고사·기출 점수와 목표를 비교합니다. 점수 기록은 성적 기록 탭에서 입력하세요.</p><div id="analysisTable"></div></div>
 <div class="panel cpa-a6-legacy-guide"><h2>오답 분석 가이드</h2><div class="grid2"><div><b>오답 원인 분류</b><p class="muted">개념 부족 · 암기 부족 · 선지 해석 · 계산 실수 · 시간 부족 · 단순 실수</p></div><div><b>매주 확인할 지표</b><p class="muted">시간제한 정답률 · 재오답률 · 과목별 풀이 시간 · 취약 단원 변화</p></div></div></div>
 </section>
-</section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><div aria-label="분석 항목 바로가기" class="v76-navigation"><button data-v76-open="v76StudyGroup" type="button"><span>01</span> 학습시간</button><button data-v76-open="v76ScoresGroup" type="button"><span>02</span> 성적·목표</button><button data-v76-open="v76ReviewGroup" type="button"><span>03</span> 오답·취약</button><button data-v76-open="v76PracticeGroup" type="button"><span>04</span> 문제풀이</button></div><details class="v76-group" id="v76StudyGroup" open=""><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>학습시간 · 과목별 배분</strong><small>기간별 공부시간, 과목별 비중과 주간 학습 기록</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><section aria-label="CPA 통합 학습 분석 센터" class="panel cpa-a6" id="cpaAnalyticsCenter">
+</section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><details id="cpaV1241Science" open aria-label="학습과학 분석 및 검증형 예측">
+<summary><span><strong>학습과학 · 성적·복습·시간 통합 분석</strong><small>인출 연습 · 분산 학습 · 기록의 시계열 추세 · 실제 예측오차 검증</small></span><span aria-hidden="true">⌄</span></summary>
+<div class="cpa-science-content">
+ <div class="cpa-science-actions"><button type="button" class="secondary" id="cpaV1241ScienceRefresh">↻ 데이터 다시 분석</button><span id="cpaV1241ScienceAsOf" class="cpa-science-meta"></span></div>
+ <div id="cpaV1241ScienceResults" role="status" aria-live="polite"><div class="cpa-science-empty">기록에서 학습 지표를 계산합니다. 데이터는 읽기 전용입니다.</div></div>
+ <p class="cpa-science-note">분석과 예측은 참고 지표이며 CPA 합격 가능성이나 개인의 기억력을 임상적으로 진단하지 않습니다. 복습 정답률은 선택된 문제의 난도에 영향을 받고, 공부시간은 성적의 직접적인 원인 지표가 아닙니다. 추가로 저장하는 정보는 없습니다.</p>
+ <p class="cpa-science-note">연구 근거: <a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/" target="_blank" rel="noopener noreferrer">Dunlosky et al. (2013)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener noreferrer">Cepeda et al. (2006)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20951630/" target="_blank" rel="noopener noreferrer">Roediger &amp; Butler (2011)</a></p>
+</div></details><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><div aria-label="분석 항목 바로가기" class="v76-navigation"><button data-v76-open="v76StudyGroup" type="button"><span>01</span> 학습시간</button><button data-v76-open="v76ScoresGroup" type="button"><span>02</span> 성적·목표</button><button data-v76-open="v76ReviewGroup" type="button"><span>03</span> 오답·취약</button><button data-v76-open="v76PracticeGroup" type="button"><span>04</span> 문제풀이</button></div><details class="v76-group" id="v76StudyGroup" open=""><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>학습시간 · 과목별 배분</strong><small>기간별 공부시간, 과목별 비중과 주간 학습 기록</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><section aria-label="CPA 통합 학습 분석 센터" class="panel cpa-a6" id="cpaAnalyticsCenter">
 <div class="cpa-a6-top"><div><span class="dash-section-kicker">STUDY ANALYTICS</span><h2>통합 학습 분석 센터</h2><p class="muted">공부시간 · 실전 성적 · 목표 차이 · 복습 부담을 하나의 기준으로 비교합니다.</p></div><div class="cpa-a6-controls"><label for="cpaA6Period">분석 기간</label><select aria-label="분석 기간" id="cpaA6Period"><option value="7">최근 7일</option><option selected="" value="28">최근 28일</option><option value="90">최근 90일</option><option value="all">전체 일일 기록</option></select><button class="secondary" id="cpaA6Refresh" type="button">새로고침</button></div></div>
 <div aria-live="polite" class="cpa-a6-kpis" id="cpaA6Kpis"></div>
 <div aria-label="학습 기록 시각화" class="cpa-v7-visuals">
@@ -12339,6 +12394,155 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  });
  $('cpaV124Next').addEventListener('click',()=>{if(!questions.length)return;idx++;if(idx>=questions.length){idx=0;show();$('cpaV124ExamInfo').textContent+=' · 한 회차 완료, 처음부터 다시 점검합니다.';return;}show()});
  panel.addEventListener('toggle',()=>{if(panel.open)choices()});
+})();
+</script>
+<script id="cpa-v1241-learning-science">
+/* Learning science panel v124.1: descriptive and backtested guidance ONLY. No study state or scheduler writes. */
+(()=>{'use strict';
+ const $=id=>document.getElementById(id);
+ const validDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
+ const localDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const shift=(d,offset)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+offset);return localDay(x)};
+ const difference=(a,b)=>Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/86400000);
+ const finite=n=>typeof n==='number'&&Number.isFinite(n);
+ const pct=n=>finite(n)?`${Math.round(n)}%`:'—';
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const median=a=>{if(!a.length)return NaN;const z=[...a].sort((a,b)=>a-b);return (z[(z.length-1)>>1]+z[z.length>>1])/2};
+ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+ const quantile=(a,p)=>{if(!a.length)return NaN;const z=[...a].sort((x,y)=>x-y);return z[Math.min(z.length-1,Math.max(0,Math.ceil(z.length*p)-1))]};
+ function getScience(data,today){
+   const scores=(Array.isArray(data?.scores)?data.scores:[]).filter(x=>x&&validDay(x.date)&&x.date<=today&&finite(Number(x.score))&&finite(Number(x.max))&&Number(x.max)>0&&Number(x.score)>=0&&Number(x.score)<=Number(x.max)).map(x=>({date:x.date,subject:String(x.subject||'').trim()||'미분류',kind:String(x.kind||'').trim()||'구분 없음',pct:Number(x.score)/Number(x.max)*100,round:String(x.examRound||'').trim()})).sort((a,b)=>a.date.localeCompare(b.date));
+   const groups=new Map();
+   for(const x of scores){const key=x.subject+'\u241f'+x.kind;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)}
+   const performance=[...groups].map(([k,arr])=>{
+     // A repeated paper with the same declared examRound is not an independent forecast observation.
+     const used=new Set(),unique=arr.filter(x=>{if(!x.round)return true;const key=x.round;if(used.has(key))return false;used.add(key);return true});
+     const values=unique.map(x=>x.pct),n=values.length;
+     const latest=mean(values.slice(-Math.min(3,n)));
+     const prior=n>=6?mean(values.slice(-6,-3)):NaN;
+     const validation=[];
+     for(let i=4;i<n;i++){const pred=median(values.slice(i-4,i)),error=Math.abs(values[i]-pred);validation.push(error)}
+     const backtestN=validation.length,mae=mean(validation);
+     const recent=n>0&&difference(unique[n-1].date,today)<=90;
+     const eligible=n>=9&&backtestN>=5&&recent;
+     const forecast=eligible?median(values.slice(-4)):NaN;
+     // An empirical error band, not a calibrated confidence or prediction interval.
+     const tolerance=eligible?Math.max(8,quantile(validation,0.8)):NaN;
+     return {subject:unique[0]?.subject,kind:unique[0]?.kind,n,latest,prior,forecast,tolerance,mae,backtestN,eligible,latestDate:unique.at(-1)?.date,duplicatesRemoved:arr.length-unique.length};
+   }).sort((a,b)=>b.latestDate?.localeCompare(a.latestDate||'')||0);
+   const studyRecords=(Array.isArray(data?.logs)?data.logs:[]).filter(x=>x&&validDay(x.date)&&x.date<=today);
+   const allDates=new Set([...(data?.yptDaily||[]).filter(x=>validDay(x?.date)&&x.date<=today).map(x=>x.date),...studyRecords.map(x=>x.date)]);
+   const dailySeconds=day=>{
+     const manual=(data?.yptDaily||[]).filter(x=>x?.date===day);
+     // Same precedence as yptCombinedDaySeconds, never sum manual + subject logs for a day.
+     if(manual.length)return Math.max(0,manual.reduce((n,x)=>n+Math.max(0,Number(x.seconds)||0),0));
+     const autoFrom=(typeof YPT_DAILY_AUTO_FROM==='string'&&validDay(YPT_DAILY_AUTO_FROM))?YPT_DAILY_AUTO_FROM:'2026-11-07';
+     if(day<autoFrom)return 0;
+     return Math.max(0,studyRecords.filter(x=>x.date===day).reduce((n,x)=>n+Math.max(0,Number(x.minutes)||0)*60,0));
+   };
+   const lastDays=Array.from({length:7},(_,i)=>shift(today,-i));
+   const prevDays=Array.from({length:7},(_,i)=>shift(today,-i-7));
+   const studyWindow=days=>({hours:days.reduce((n,d)=>n+dailySeconds(d)/3600,0),recorded:days.filter(d=>allDates.has(d)&&dailySeconds(d)>0).length});
+   const last7=studyWindow(lastDays),prev7=studyWindow(prevDays);
+   const recentLogs=studyRecords.filter(x=>x.date>=shift(today,-6));
+   const answers=recentLogs.filter(x=>Number(x.questions)>0&&x.correct!==null&&x.correct!==undefined&&Number.isFinite(Number(x.correct))&&Number(x.correct)>=0&&Number(x.correct)<=Number(x.questions));
+   const answeredQ=answers.reduce((s,x)=>s+Number(x.questions),0),correctQ=answers.reduce((s,x)=>s+Number(x.correct),0);
+   const allAttempts=[],recentAttempts=[],lagGroups=[{label:'1~2일',attempts:[]},{label:'3~7일',attempts:[]},{label:'8일 이상',attempts:[]}];
+   const byTopic=new Map(),byId=new Map();
+   const mistakes=Array.isArray(data?.mistakes)?data.mistakes:[];
+   for(const m of mistakes){
+     if(!m||m.sample===true||m.sample==='예')continue;
+     const h=(Array.isArray(m.reviewHistory)?m.reviewHistory:[]).filter(x=>x&&validDay(x.date)&&x.date<=today&&x.schedule!=='practice-v80'&&['정답','오답','헷갈림'].includes(x.result)).slice().sort((a,b)=>a.date.localeCompare(b.date));
+     let previous=null;
+     for(const x of h){
+       const a={id:String(m.id||''),subject:String(m.subject||'미분류'),topic:String(m.subsubject||'미분류'),day:x.date,result:x.result,correct:x.result==='정답'};
+       allAttempts.push(a);
+       if(x.date>=shift(today,-29)){
+         recentAttempts.push(a);
+         const k=a.subject+'\u241f'+a.topic;
+         if(!byTopic.has(k))byTopic.set(k,{subject:a.subject,topic:a.topic,attempts:[],ids:new Set()});
+         const item=byTopic.get(k);item.attempts.push(a);item.ids.add(a.id);
+       }
+       if(previous){const gap=difference(previous.date,x.date);if(gap>0){const bucket=gap<=2?0:gap<=7?1:2;lagGroups[bucket].attempts.push(a)}}
+       previous=x;
+     }
+     byId.set(String(m.id||''),h);
+   }
+   const recentCorrect=recentAttempts.filter(x=>x.correct).length;
+   const topicRank=[...byTopic.values()].filter(x=>x.attempts.length>=5&&x.ids.size>=3).map(x=>({subject:x.subject,topic:x.topic,n:x.attempts.length,items:x.ids.size,correct:x.attempts.filter(a=>a.correct).length})).sort((a,b)=>a.correct/a.n-b.correct/b.n||b.n-a.n).slice(0,6);
+   const interval=lagGroups.map(x=>({label:x.label,n:x.attempts.length,correct:x.attempts.filter(a=>a.correct).length,rate:x.attempts.length?100*x.attempts.filter(a=>a.correct).length/x.attempts.length:NaN}));
+   // An observational join of three independently recorded signals; NOT used as an unvalidated predictive feature.
+   const subjectKey=s=>({'세법개론':'세법','경제원론':'경제학','상법':'기업법','일반경영':'경영학'}[s]||s);
+   const seenSessions=new Set();
+   const contexts=scores.slice().reverse().filter(x=>{const key=subjectKey(x.subject)+'\u241f'+x.kind+'\u241f'+(x.round||x.date);if(seenSessions.has(key))return false;seenSessions.add(key);return true}).slice(0,5).map(x=>{
+     const from=shift(x.date,-7),to=shift(x.date,-1),subject=subjectKey(x.subject);
+     const logs7=studyRecords.filter(r=>r.date>=from&&r.date<=to&&subjectKey(String(r.subject||''))===subject);
+     const minutes=logs7.reduce((n,r)=>n+Math.max(0,Number(r.minutes)||0),0);
+     const recalls=allAttempts.filter(a=>subjectKey(a.subject)===subject&&a.day>=from&&a.day<=to);
+     return {date:x.date,subject:x.subject,kind:x.kind,score:x.pct,subjectHours:minutes/60,logs:logs7.length,recallN:recalls.length,recallPct:recalls.length?100*recalls.filter(a=>a.correct).length/recalls.length:NaN};
+   });
+   const scored=performance.filter(x=>x.n>=2);
+   const forecasted=performance.filter(x=>x.eligible);
+   return {today,last7,prev7,answeredQ,correctQ,logAccuracy:answeredQ>=20?100*correctQ/answeredQ:NaN,scoreTotal:scores.length,performance,scored,forecasted,contexts,recentAttemptN:recentAttempts.length,recentCorrect,recentRate:recentAttempts.length?100*recentCorrect/recentAttempts.length:NaN,lag:interval,topicRank,registeredMistakes:mistakes.length,hasEnoughReview:recentAttempts.length>=10,eligiblePredictionCount:forecasted.length};
+ }
+ function metric(title,value,desc){return `<div class="cpa-science-kpi"><small>${safe(title)}</small><strong>${safe(value)}</strong><small>${safe(desc)}</small></div>`}
+ function item(label,value){return `<div class="cpa-science-row"><span>${safe(label)}</span><b>${safe(value)}</b></div>`}
+ function empty(text){return `<div class="cpa-science-empty">${safe(text)}</div>`}
+ function render(){const root=$('cpaV1241ScienceResults');if(!root)return;
+   const data=getScience(state,typeof dateISO==='function'?dateISO():localDay(new Date()));
+   const fmtHours=v=>Number.isFinite(v)?v.toFixed(1)+'시간':'—';
+   const readiness=data.forecasted.length?'과거검증 자료 있음':'예측 보류';
+   let html='<div class="cpa-science-kpis">'
+    +metric('최근 7일 기록된 공부시간',fmtHours(data.last7.hours),`${data.last7.recorded}/7일 기록 · 7일 이전 ${fmtHours(data.prev7.hours)}`)
+    +metric('최근 30일 정규 복습 정답률',data.hasEnoughReview?pct(data.recentRate):'자료 부족',`${data.recentAttemptN}회 응답 · 추가 연습 제외`)
+    +metric('최근 7일 문제풀이 정답률',pct(data.logAccuracy),`${data.answeredQ}문항 · 20문항 이상일 때 표시`)
+    +metric('동형 시험 경험적 예측',readiness,`${data.eligiblePredictionCount}개 과목·유형 검증 가능`)
+    +'</div><div class="cpa-science-grid">';
+   html+='<div class="cpa-science-block"><h3>시험 성적 · 유형별 추세</h3>';
+   if(!data.performance.length)html+=empty('아직 성적 기록이 없습니다. 성적 탭에서 시험 날짜·과목·시험 유형을 입력하면 분석합니다.');
+   else{
+    for(const s of data.performance.slice(0,8)){
+      const diff=Number.isFinite(s.prior)?` · 이전 3회 대비 ${s.latest-s.prior>=0?'+':''}${(s.latest-s.prior).toFixed(1)}%p`:'';
+      html+=item(`${s.subject} · ${s.kind} (중복 회차 제외 ${s.n}회)`,`${pct(s.latest)}${diff}`);
+    }
+    html+='<p>점수는 각 시험의 만점 대비 비율로 환산합니다. 최근 3회와 그 직전 3회를 비교하며, 서로 다른 시험 유형은 합산하지 않습니다.</p>';
+   }
+   html+='</div><div class="cpa-science-block"><h3>다음 동형 시험의 경험적 예측</h3>';
+   if(!data.forecasted.length)html+=empty('과목·시험 유형별 독립 기록 9회 이상, 과거 검증 사례 5개 이상, 최근 90일 이내 시험 기록이 필요합니다. 충분한 자료가 없어 예측을 보류합니다.');
+   else for(const s of data.forecasted.slice(0,5)){
+    const lo=Math.max(0,s.forecast-s.tolerance),hi=Math.min(100,s.forecast+s.tolerance);
+    html+=item(`${s.subject} · ${s.kind}`,`${Math.round(lo)}~${Math.round(hi)}%`);
+    html+=`<p>직전 4회 중앙값 ${pct(s.forecast)} · 과거 ${s.backtestN}건 순차 검증 MAE ${s.mae.toFixed(1)}%p · 경험적 오차폭 ±${s.tolerance.toFixed(1)}%p</p>`;
+   }
+   html+='<p>동형 시험에서 과거 4회 중앙값을 예측 기준으로 사용한 단순 경험적 모델입니다. 표기 범위는 통계적으로 보장된 신뢰구간이나 합격확률이 아닙니다.</p></div>';
+   html+='<div class="cpa-science-block"><h3>분산 복습 · 간격별 인출 성공률</h3>';
+   for(const s of data.lag)html+=item(`${s.label} 간격`,s.n>=10?`${pct(s.rate)} · ${s.n}회`:`${s.n}회 · 표본 부족`);
+   html+='<p>날짜가 서로 다른 연속 정규 복습만 집계하고 같은 날 추가 연습은 제외합니다. 간격과 문제 난도는 서로 영향을 주므로 정답률 차이를 인과효과로 해석하지 않습니다.</p></div>';
+   html+='<div class="cpa-science-block"><h3>최근 30일 반복 오류 단원</h3>';
+   if(!data.topicRank.length)html+=empty('단원별 정규 복습 5회 이상·서로 다른 문제 3개 이상이 쌓이면 상대적 취약 단원을 보여줍니다.');
+   else for(const x of data.topicRank)html+=item(`${x.subject} · ${x.topic} (${x.items}문제·${x.n}회)`,`${pct(100*x.correct/x.n)} 정답`);
+   html+='<p>정답률이 낮은 단원의 법령 요건·예외를 먼저 점검하되, 기본 5회독 예정일을 앞당기거나 늘리지 않습니다.</p></div>';
+   html+='<div class="cpa-science-block"><h3>시험 성적과 직전 7일 학습 맥락</h3>';
+   if(!data.contexts.length)html+=empty('과목별 성적 기록과 일일 학습·복습 기록이 쌓이면 시험 전 학습 맥락을 나란히 비교합니다.');
+   else for(const x of data.contexts.slice(0,4)){
+     const study=x.logs?`${x.subjectHours.toFixed(1)}시간`:'과목별 기록 없음';
+     const review=x.recallN>=5?`${pct(x.recallPct)} (${x.recallN}회)`:`${x.recallN}회 · 정답률 보류`;
+     html+=item(`${x.date} · ${x.subject} ${x.kind} ${pct(x.score)}`,`공부 ${study}`);
+     html+=`<p>시험 전 7일 동일 과목 정규 인출: ${safe(review)} · 과목별 시간 기록 ${x.logs}건</p>`;
+   }
+   html+='<p>공부시간·인출 기록과 성적을 같은 날짜 축에서 관찰합니다. 이 관계는 난이도, 다른 과목 공부, 재응시, 선행 실력 등의 영향을 받으므로 인과관계나 합격 예측 가중치로 사용하지 않습니다.</p></div></div>';
+   html+='<p class="cpa-science-note">기록 품질: 공부시간은 열품타 일별·공부 기록의 기존 중복 제외 규칙을 우선 적용합니다. 날짜별 기록이 없는 날은 학습하지 않은 날이라고 단정할 수 없습니다. 같은 시험을 반복 푼 기록이나 서로 다른 문제 난도는 예측에 편향을 줄 수 있습니다.</p>';
+   root.innerHTML=html;
+   $('cpaV1241ScienceAsOf').textContent=`${data.today} 기준 · 저장 없이 계산`;
+   return data;
+ }
+ window.cpaV1241Analyze=getScience;
+ window.cpaV1241Render=render;
+ $('cpaV1241ScienceRefresh')?.addEventListener('click',render);
+ $('tabs')?.addEventListener('click',e=>{if(e.target?.closest('button[data-tab="analytics"]'))requestAnimationFrame(render)});
+ $('v76RefreshAnalytics')?.addEventListener('click',()=>requestAnimationFrame(render));
+ $('cpaV1241Science')?.addEventListener('toggle',e=>{if(e.target.open)render()});
+ if(document.querySelector('#tabs button[data-tab="analytics"].active'))render();
 })();
 </script>
 </body>

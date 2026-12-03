@@ -1,25 +1,21 @@
 {
-  "version": "v124.0.0",
-  "releaseDate": "2026-12-02",
-  "summary": "v122.2~v124 연속 통합 · 복습·탐색·시험 직전 점검의 메인 운영 배포",
+  "version": "v124.1.0-rc",
+  "releaseDate": "2026-12-03",
+  "summary": "오답 원문·해설 입력창 레이아웃 수정, 학습과학 기반 읽기전용 통합 분석 및 검증형 예측",
   "changes": [
-    "오늘 복습 우선순위 균형 배치 및 현행 5회독 유지",
-    "복습 화면에서 FINAL NOTE 즉시 추가/해제",
-    "복습 세션 재진입 시 같은 탭 sessionStorage 기반 이어보기",
-    "모바일 메뉴 홈·기록·복습·문제·더보기로 단순화",
-    "통계 바로가기 및 모바일 여백 최적화",
-    "시험 직전 10분 점검(데이터 변경 없는 로컬 보기)"
+    "오답 등록 직접 입력창의 100% 너비와 외부 여백 충돌 해결",
+    "기록별 최근 7일 공부시간·정답률·정규 복습 정답률 통합",
+    "동형 시험 과목·유형별 최근 성적 추세와 순차 검증 기반 경험적 예측(충분한 표본에서만)",
+    "복습 간격별 인출 성공률 및 최근 30일 취약 단원 표시",
+    "데이터 읽기 전용. 기존 5회독·Supabase user_data·저장 구조 변경 없음"
   ],
-  "productionBranch": "main v124.0.0",
-  "testBranch": "test-v124 (archive candidate)",
+  "productionBranch": "main v124.0.0 (unchanged)",
+  "testBranch": "feature/v124-science-layout",
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "rollbackVersion": "main v122.1.0 · archive/pre-v124-main-20261202",
-  "requiresAfterMain": [
-    "앱 버전 v124 표시 확인",
-    "기존 오답 및 공부 기록 보존 확인",
-    "PC에서 새 기록 저장 후 iPhone 표시 확인",
-    "FINAL NOTE 선택 및 복습 일정 유지 확인"
-  ]
+  "requiresBeforeMain": "실기기 iPhone/Supabase 동기화·백업 및 실제 데이터 표시 검증; 레이아웃 PC/모바일 확인",
+  "rollbackVersion": "main v124.0.0",
+  "trialBranch": "feature/v124-science-layout",
+  "deployment": "test only; not production"
 }
