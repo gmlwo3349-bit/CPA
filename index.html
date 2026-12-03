@@ -4953,9 +4953,8 @@ function normalizeMistakeDates(items){
    v77MigrateMistakeToOX(m);
    for(const field of ["nextReview","lastReview","createdAt"]) if(m[field]!==undefined) m[field]=normalizeReviewDate(m[field]);
   if(Array.isArray(m.reviewHistory)) m.reviewHistory=m.reviewHistory.map(h=>({...h,date:normalizeReviewDate(h.date)||h.date}));
-  // Every saved, non-sample mistake becomes eligible. Existing reviewHistory and
-  // reviewCount are NEVER cleared or counted as new v72 reviews.
-  if(m.sample!=='예'&&m.sample!==true&&!v72Active(m)) v72EnablePlan(m,isoToday());
+  // Only initialize an unscheduled item. Existing schedules have an explicit conversion action.
+  if(m.sample!=='예'&&m.sample!==true&&!m.memoryPlan&&!m.nextReview) v72EnablePlan(m,isoToday());
   return m;
  });
 }
@@ -4973,7 +4972,7 @@ let state=migrateSubjectLabels(load());
    const original=JSON.parse(raw);
    const legacyMistakes=Array.isArray(original.mistakes)?original.mistakes:[];
    const changes=legacyMistakes.some(m=>m&&(
-    !v72Active(m)||v77Subject(m.subject)!==m.subject||m.oxMode!==true||
+    (!m.memoryPlan&&!m.nextReview&&m.sample!=='예'&&m.sample!==true)||v77Subject(m.subject)!==m.subject||m.oxMode!==true||
     (!!state.mistakes.find(x=>String(x.id)===String(m.id))?.aiOrigin&&!m.aiOrigin)||
     (!!m.oxNeedsAnswer)!==(!(String(m.actualJudgment||m.correctAnswer||'').trim().toUpperCase()==='O'||String(m.actualJudgment||m.correctAnswer||'').trim().toUpperCase()==='X'))
    ))||String(raw).includes(V77_LEGACY_GENERAL);
@@ -5203,6 +5202,15 @@ function mergeCloudState(cloudPayload){
 function cpaV79SaveIndicator(message,kind='pending'){
  const el=document.getElementById('cpaV79SaveStatus');if(!el)return;
  el.textContent=message;el.classList.toggle('error',kind==='error');el.classList.toggle('ok',kind==='ok');
+}
+function cpaRestoreFinalNotes(previous){
+ // save() replaces mistake objects during normalization, even when the write fails.
+ for(const m of state.mistakes||[]){
+  const id=String(m.id);
+  if(!previous.has(id))continue;
+  const value=previous.get(id);
+  if(value===undefined)delete m.finalNote;else m.finalNote=value;
+ }
 }
 function save(){
  // A failed localStorage write MUST NOT clear the editing form or claim success.
@@ -7482,8 +7490,9 @@ function v82Range(m,desired,today=isoToday()){
  // A wrong answer requires next-day retry; don't trade memory needs for quotas.
  const n=v72Count(m);
  const recovery=m.lastResult==='오답'||m.memoryPlan?.recovery;
- let maxDelay=recovery?0:m.lastResult==='헷갈림'?1:n===0?5:n<5?4:7;
  const next=desired<today?today:desired;
+ if(recovery||m.lastResult==='헷갈림')return {earliest:next,latest:next,next};
+ const maxDelay=n===0?5:n<5?4:7;
  const last=m.lastReview&&/^\d{4}-\d{2}-\d{2}$/.test(m.lastReview)?m.lastReview:'';
  const minGap=last?Math.max(1,Math.floor(Math.max(1,v72DayDiff(last,next))/2)):1;
  let earliest=desired<today?today:addDaysISO(next,-2);
@@ -8029,7 +8038,6 @@ document.getElementById('addMistake').addEventListener('click',()=>{
  });
  if(existing){
   const original=JSON.parse(JSON.stringify(existing));
-  if(!v72Active(existing))v72EnablePlan(existing,isoToday());
   values.subject=v74MistakeSubject(values.subject);
   Object.assign(existing,values);
   if(v73InputMode==='ox'){
@@ -12156,7 +12164,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  function renderMath(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode()){
   const n=tw.currentNode;if(n.parentElement?.closest('math,textarea,style,script,code'))continue; if(/\\\(|\\\[|\$\$|\[\[/.test(n.nodeValue||''))nodes.push(n);
  }for(const n of nodes)renderTextNode(n)}
- let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const sel of ['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview','#v122MathExplanationPreview'])document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
+ let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const sel of ['#reviewCard','#reviewAnswerContent','#cpaV124ExamQuestion','#cpaV124ExamAnswer','#mistakeList','#v122MathPreview','#v122MathExplanationPreview'])document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
  function refreshCount(){const v=$('v122NoteCount');if(v&&typeof state!=='undefined'){const arr=(state.mistakes||[]).filter(m=>m.finalNote===true&&m.sample!=='예'&&m.sample!==true);{const next='선택 '+arr.length+' / 전체 '+(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true).length+'건';if(v.textContent!==next)v.textContent=next}}}
  const preview=$('v122MathPreview'),input=$('mistakeStatement');
  const explPreview=$('v122MathExplanationPreview'),explInput=$('mistakeExplanation');
@@ -12190,7 +12198,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  });
  $('mistakeList')?.addEventListener('change',e=>{const ck=e.target.closest('input[data-v122-note]');if(!ck)return;
   const m=(state.mistakes||[]).find(x=>String(x.id)===ck.dataset.v122Note);if(!m)return;const old=m.finalNote;m.finalNote=ck.checked;
-  if(!save()){m.finalNote=old;ck.checked=old===true;return}refreshCount();
+  if(!save()){cpaRestoreFinalNotes(new Map([[String(m.id),old]]));ck.checked=old===true;return}refreshCount();
  });
  function selected(){return (state.mistakes||[]).filter(m=>m&&m.finalNote===true&&m.sample!=='예'&&m.sample!==true)}
  function allCandidates(){return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true)}
@@ -12205,10 +12213,10 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   const changing=rows.filter(m=>(m.finalNote===true)!==value);
   if(!changing.length){refreshCount();return}
   if(mode==='clear'&&!confirm('FINAL NOTE 선택 '+changing.length+'건을 모두 해제할까요? 오답·복습 기록은 삭제되지 않습니다.'))return;
-  const snapshot=changing.map(m=>[m,m.finalNote]);
+  const snapshot=new Map(changing.map(m=>[String(m.id),m.finalNote]));
   changing.forEach(m=>{m.finalNote=value});
   if(!save()){
-   snapshot.forEach(([m,v])=>{if(v===undefined)delete m.finalNote;else m.finalNote=v});
+   cpaRestoreFinalNotes(snapshot);
    $('mistakeList')?.querySelectorAll('input[data-v122-note]').forEach(ck=>{const m=(state.mistakes||[]).find(x=>String(x.id)===ck.dataset.v122Note);if(m)ck.checked=m.finalNote===true});
    return;
   }
@@ -12260,7 +12268,7 @@ $('cpaV123OpenArchive')?.addEventListener('click',()=>{const d=$('mistakeArchive
 $('cpaV1222ToggleNote')?.addEventListener('click',()=>{if(typeof activeReviewId==='undefined'||activeReviewId===null)return;
  const m=(state.mistakes||[]).find(x=>String(x.id)===String(activeReviewId));if(!m)return;
  const old=m.finalNote;m.finalNote=!(old===true);
- if(!save()){if(old===undefined)delete m.finalNote;else m.finalNote=old;return;}
+ if(!save()){cpaRestoreFinalNotes(new Map([[String(m.id),old]]));return;}
  const b=$('cpaV1222ToggleNote');if(b){b.textContent=m.finalNote?'★ FINAL NOTE에 포함됨':'☆ FINAL NOTE에 추가';b.setAttribute('aria-pressed',String(m.finalNote===true));}
  if(typeof renderMistakeList==='function')renderMistakeList();
  });
