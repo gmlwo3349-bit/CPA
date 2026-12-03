@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v124.1.0</title>
-<meta content="v124.1.0" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="v124-science-layout-main"/>
+<title>CPA PASS TRACKER · v125.0.0</title>
+<meta content="v125.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v125-main-review-ocr-app-ui"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -3680,6 +3680,155 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 @media(max-width:900px){#cpaV1241Science .cpa-science-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:620px){#cpaV1241Science .cpa-science-grid{grid-template-columns:minmax(0,1fr);}#cpaV1241Science .cpa-science-content{padding:0 12px 13px;}#cpaV1241Science>summary{padding:13px 12px;}#cpaV1241Science .cpa-science-kpi{padding:10px;}#cpaV1241Science .cpa-science-kpi strong{font-size:18px;}}
 </style>
+<style id="cpaV125AppFeel">
+/* v125: app-like affordances, restrained transitions, existing color tokens */
+#mistakes .review-practice-panel,#mistakes .mistake-editor,#daily .ypt-import-panel{border-radius:22px;overflow:visible;box-shadow:0 6px 24px rgba(24,45,76,.055)}
+#mistakes .review-summary-panel{border-radius:17px;background:linear-gradient(135deg,#f8fafe,#f0f5fb);padding:15px;border:1px solid #e6edf6}
+#mistakes .v82-review-controls{background:#f8fafc;border:1px solid #e5ebf3;border-radius:17px;padding:14px;margin:12px 0 16px;gap:12px}
+#mistakes .v82-review-goal label{font-size:13px;font-weight:750;color:#293f59}
+#mistakes .v82-review-goal input{background:white;font-weight:750;font-variant-numeric:tabular-nums}
+#mistakes .v82-review-buttons button,#mistakes #v80ExtraReview,#mistakes #v82MoreReview,#daily #yptParseText,#daily #yptImportSave{min-height:43px;border-radius:12px;touch-action:manipulation}
+#mistakes #v82MoreReview,#mistakes #v80ExtraReview{font-weight:750}
+#mistakes .review-question-card{border-radius:18px;transition:box-shadow .16s ease,border-color .16s ease;box-shadow:0 4px 15px rgba(23,38,65,.05)}
+#mistakes .review-feedback{border-radius:14px}
+#mistakes .v82-review-meta{padding:7px 9px;line-height:1.7;background:#fff;border-radius:10px;color:#354f69}
+#mistakes .v125-commitment{font-weight:750;color:#294b76}
+#daily #yptOcrSuggestions{border:1px solid #e0e8f2;border-radius:13px;background:#f8fafc;padding:12px;margin:10px 0;font-size:12px;line-height:1.75}
+#daily #yptOcrSuggestions[hidden]{display:none!important}
+#daily #yptOcrSuggestions label{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:700;cursor:pointer}
+#daily #yptOcrSuggestions input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
+#daily .ypt-import-panel input,#daily .ypt-import-panel textarea{border-radius:12px}
+#daily .ypt-import-panel button{touch-action:manipulation}
+#mistakes button:active,#daily .ypt-import-panel button:active,.mobile-quick-nav button:active{transform:scale(.985)}
+@media(max-width:740px){
+ #mistakes .v82-review-controls{padding:13px 11px;border-radius:16px}
+ #mistakes .v82-review-buttons{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mistakes .v82-review-buttons button{min-width:0;font-size:12px}
+ #mistakes .v82-review-goal{justify-content:space-between;width:100%}
+ #mistakes .review-practice-panel,#mistakes .mistake-editor{border-radius:19px}
+ .mobile-quick-nav{border-radius:23px;box-shadow:0 10px 32px rgba(25,42,72,.18);background:rgba(255,255,255,.96)}
+ .mobile-quick-nav button{min-height:58px;border-radius:16px}
+ .mobile-quick-nav button.active{background:#edf2f9;box-shadow:inset 0 0 0 1px #d9e5f1}
+}
+@media(prefers-reduced-motion:reduce){#mistakes .review-question-card,#mistakes button,#daily .ypt-import-panel button,.mobile-quick-nav button{transition:none!important;animation:none!important;transform:none!important}}
+</style>
+
+<style id="cpaV125YptNativeDesign">
+/* App-like importer is scoped: it never alters timers, dashboards or saved records. */
+#daily .ypt-import-panel{border:1px solid #dce4ed;border-radius:22px;overflow:hidden;padding:0;background:#fff;box-shadow:0 7px 25px rgba(23,32,52,.055)}
+#daily .ypt-import-summary{display:flex;align-items:center;gap:13px;padding:19px 21px;list-style:none;cursor:pointer;min-width:0}
+#daily .ypt-import-summary::-webkit-details-marker{display:none}
+#daily .ypt-summary-illustration{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#eef2f6;color:#31455e;font-size:26px;flex:0 0 auto}
+#daily .ypt-summary-copy{flex:1;min-width:0;display:grid;gap:4px}
+#daily .ypt-summary-copy strong{font-size:15px;color:#263346;line-height:1.3;letter-spacing:-.02em}
+#daily .ypt-summary-copy small{font-size:12px;font-weight:400;color:#687586;line-height:1.4}
+#daily .ypt-summary-link{color:#334760;font-weight:750;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+#daily .ypt-disclosure{display:inline-block;font-size:18px;line-height:1;transition:transform .18s ease}
+#daily #yptScreenshotImport[open] .ypt-disclosure{transform:rotate(180deg)}
+#daily .ypt-import-body{padding:0 21px 21px;border-top:1px solid #eff2f6;min-width:0}
+#daily .ypt-import-steps{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 3px 21px;color:#87919f;font-size:12px;white-space:nowrap}
+#daily .ypt-import-steps>span{display:flex;align-items:center;gap:7px;font-weight:650}
+#daily .ypt-import-steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#eff2f6;color:#708094;font-size:12px;font-variant-numeric:tabular-nums}
+#daily .ypt-import-steps>span.is-current,#daily .ypt-import-steps>span.is-done{color:#2f445e}
+#daily .ypt-import-steps>span.is-current b,#daily .ypt-import-steps>span.is-done b{color:white;background:#465b75}
+#daily .ypt-import-steps>i{height:1px;flex:1;max-width:75px;background:#e3e8ef}
+#daily .ypt-import-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
+#daily .ypt-import-stage{min-width:0;border:1px solid #e5eaf0;border-radius:18px;padding:16px;background:#fff}
+#daily .ypt-stage-head{display:flex;gap:11px;align-items:flex-start;margin-bottom:15px}
+#daily .ypt-stage-head>span{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;background:#eff2f6;color:#43556b;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:.01em}
+#daily .ypt-stage-head>div{min-width:0}
+#daily .ypt-stage-head h3,#daily .ypt-result-heading h3{margin:1px 0 4px;font-size:15px;letter-spacing:-.02em;line-height:1.35;color:#233347}
+#daily .ypt-stage-head p,#daily .ypt-result-heading p{margin:0;color:#758091;font-size:12px;line-height:1.6}
+#daily .ypt-upload-zone{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px;min-height:202px;width:100%;padding:20px 14px;border:1.5px dashed #bcc8d6;border-radius:15px;background:#f8fafc;cursor:pointer;text-align:center;transition:border-color .15s ease,background .15s ease;min-width:0}
+#daily .ypt-upload-zone:hover,#daily .ypt-upload-zone.is-dragover{border-color:#58728f;background:#f0f4f8}
+#daily .ypt-upload-zone:focus-within{outline:3px solid rgba(82,110,143,.24);outline-offset:2px}
+#daily .ypt-upload-zone .ypt-upload-art{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#e9eef4;color:#536b83;font-size:28px}
+#daily .ypt-upload-zone strong{font-size:14px;font-weight:780;color:#30425b;overflow-wrap:anywhere}
+#daily .ypt-upload-zone small{max-width:260px;color:#788496;font-weight:400;font-size:11px;line-height:1.5}
+#daily .ypt-file-types{padding:5px 11px;background:#ecf0f4;border-radius:20px;font-size:10px;color:#5f7085;letter-spacing:.01em}
+#daily .ypt-file-input{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;opacity:0;overflow:hidden;z-index:-1}
+#daily .ypt-image-preview{width:100%;max-height:230px;object-fit:contain;border:1px solid #e1e7ef;border-radius:14px;margin:12px 0 0;background:#f6f7f9}
+#daily .ypt-import-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+#daily .ypt-source-actions>*{flex:1 1 150px;min-width:0}
+#daily .ypt-import-panel button{min-height:44px;border-radius:12px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+#daily .ypt-import-panel button:focus-visible{outline:3px solid rgba(70,91,117,.32);outline-offset:2px}
+#daily .ypt-privacy-note{font-size:11px;line-height:1.65;color:#7b8795;margin:12px 0 0}
+#daily .ypt-import-fields{display:flex;flex-direction:column;gap:7px}
+#daily .ypt-import-fields label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:760;color:#41546b;margin-top:2px}
+#daily .ypt-import-fields label small{font-weight:400;font-size:10.5px;color:#84909d}
+#daily .ypt-import-fields input,#daily .ypt-import-fields textarea{margin:0;width:100%;max-width:100%;box-sizing:border-box;border:1px solid #dbe3eb;border-radius:11px;background:#fbfcfe;font-size:14px;color:#27394d;padding:11px 12px}
+#daily .ypt-import-fields textarea{min-height:132px;resize:vertical;line-height:1.55}
+#daily .ypt-import-fields input:focus,#daily .ypt-import-fields textarea:focus{outline:2px solid rgba(76,104,136,.17);border-color:#718aa7;background:white}
+#daily .ypt-correction-panel{margin-top:13px;padding:14px 15px;border:1px solid #e8d9bb;border-radius:15px;background:#fdfbf7}
+#daily .ypt-correction-panel[hidden]{display:none!important}
+#daily .ypt-correction-heading{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+#daily .ypt-correction-heading>span{display:grid;place-items:center;flex-shrink:0;width:23px;height:23px;border-radius:50%;background:#f1e5cd;color:#805c2c;font-weight:800}
+#daily .ypt-correction-heading>div{display:grid;gap:2px;min-width:0}
+#daily .ypt-correction-heading strong{font-size:13px;color:#654b2d}
+#daily .ypt-correction-heading small{font-size:11px;color:#806c51}
+#daily .ypt-correction-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(120px,1fr);align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(169,133,83,.18);font-size:12px}
+#daily .ypt-correction-row strong{overflow-wrap:anywhere}
+#daily .ypt-correction-row select{margin:0;width:100%;min-width:0;border:1px solid #d7c9b7;border-radius:10px;padding:7px;background:white}
+#daily .ypt-correction-confirm{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700;color:#634f37;margin-top:12px;padding-top:10px;border-top:1px solid rgba(169,133,83,.18);line-height:1.5}
+#daily .ypt-correction-confirm input{margin:0;flex:0 0 auto;width:19px;height:19px}
+#daily .ypt-import-feedback{margin:15px 0;padding:10px 13px;min-height:42px;border-radius:11px;background:#f3f6f9;color:#42566e;font-size:12px;line-height:1.6}
+#daily .ypt-import-results{border:1px solid #e5eaf0;border-radius:18px;padding:15px;margin-top:16px;min-width:0}
+#daily .ypt-result-heading{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px}
+#daily .ypt-result-step{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;background:#eff2f6;color:#43556b;font-size:12px;font-weight:800}
+#daily .ypt-result-heading>div{min-width:0;flex:1}
+#daily .ypt-review-flag{flex:0 0 auto;padding:5px 9px;border-radius:24px;background:#edf1f5;color:#6d7a89;font-size:10px;font-weight:760}
+#daily .ypt-import-table-wrap{max-width:100%;overflow-x:auto}
+#daily .ypt-import-table{width:100%;table-layout:fixed;margin:0;border-collapse:separate;border-spacing:0;font-size:13px}
+#daily .ypt-import-table thead th{padding:11px 12px;text-align:left;background:#f3f5f8;color:#57697b;font-size:11px;font-weight:760;border-top:1px solid #e7eaf0;border-bottom:1px solid #e7eaf0}
+#daily .ypt-import-table thead th:first-child{border-radius:10px 0 0 0;border-left:1px solid #e7eaf0}
+#daily .ypt-import-table thead th:last-child{border-radius:0 10px 0 0;border-right:1px solid #e7eaf0}
+#daily .ypt-import-table thead th:nth-child(1){width:27%}#daily .ypt-import-table thead th:nth-child(2){width:23%}
+#daily .ypt-import-table tbody td{vertical-align:middle;padding:9px 12px;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere}
+#daily .ypt-import-table tbody td:first-child{font-weight:730;color:#31435a}
+#daily .ypt-import-table tbody tr td:first-child{color:#2c4058}
+#daily .ypt-import-table input[type=number]{width:100%;max-width:135px;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid #dbe3ec;border-radius:10px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#daily .ypt-import-table .ypt-input-cell{display:flex;align-items:center;gap:6px}
+#daily .ypt-import-table .ypt-input-unit{font-size:11px;color:#86919d}
+#daily .ypt-import-table .ypt-flag{color:#8b6331;font-size:11px;line-height:1.45}
+#daily .ypt-import-foot{font-size:12px;line-height:1.7;border:1px solid #e3e9f0;border-radius:11px;padding:11px 13px;background:#f8fafc;margin:13px 0 0;color:#47586b}
+#daily .ypt-import-footer{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:15px}
+#daily .ypt-footer-copy{flex:1 1 260px;min-width:0}
+#daily .ypt-footer-copy strong{font-size:12px;color:#354960}
+#daily .ypt-footer-copy p{font-size:11px;color:#788597;line-height:1.65;margin:3px 0 0}
+#daily .ypt-final-actions{margin:0;flex:0 1 auto}
+#daily .ypt-final-actions button:first-child{font-weight:780}
+@media(max-width:820px){#daily .ypt-import-grid{grid-template-columns:1fr}#daily .ypt-upload-zone{min-height:164px}#daily .ypt-final-actions{flex:1 1 100%}}
+@media(max-width:580px){
+ #daily .ypt-import-panel{border-radius:19px}
+ #daily .ypt-import-summary{padding:15px 13px;gap:9px}
+ #daily .ypt-summary-illustration{width:39px;height:39px;border-radius:12px;font-size:24px}
+ #daily .ypt-summary-copy strong{font-size:14px}
+ #daily .ypt-summary-copy small{font-size:11px}
+ #daily .ypt-summary-link{font-size:0;gap:0}#daily .ypt-disclosure{font-size:20px}
+ #daily .ypt-import-body{padding:0 12px 14px}
+ #daily .ypt-import-steps{gap:5px;padding:13px 0 15px;font-size:10px}
+ #daily .ypt-import-steps>span{gap:4px}#daily .ypt-import-steps b{width:21px;height:21px;font-size:10px}
+ #daily .ypt-import-stage{padding:13px;border-radius:15px}
+ #daily .ypt-import-results{padding:12px;border-radius:15px}
+ #daily .ypt-review-flag{display:none}
+ #daily .ypt-import-table-wrap{overflow:visible}
+ #daily .ypt-import-table,#daily .ypt-import-table tbody{display:block;width:100%}
+ #daily .ypt-import-table thead{display:none}
+ #daily .ypt-import-table tbody{display:grid;gap:9px}
+ #daily .ypt-import-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,122px);align-items:center;column-gap:8px;row-gap:4px;border:1px solid #e7ebf1;border-radius:12px;padding:10px 11px;min-width:0;background:white}
+ #daily .ypt-import-table tbody td{display:block;border:0;padding:0;min-width:0;font-size:12px}
+ #daily .ypt-import-table tbody td:first-child{font-size:13px}
+ #daily .ypt-import-table tbody td:nth-child(2){grid-column:2;grid-row:1;text-align:right}
+ #daily .ypt-import-table tbody td:nth-child(3){grid-column:1/-1;font-size:10px;min-height:14px;color:#8d7148}
+ #daily .ypt-import-table tbody tr {background:#fcfdff}
+ #daily .ypt-import-table .ypt-input-cell{justify-content:flex-end}
+ #daily .ypt-import-table input[type=number]{max-width:88px;font-size:14px;padding:9px 7px}
+ #daily .ypt-correction-row{grid-template-columns:minmax(0,1fr) 20px minmax(115px,1fr);gap:5px}
+ #daily .ypt-final-actions{display:grid;grid-template-columns:minmax(0,1fr) 80px;width:100%}
+ #daily .ypt-final-actions>*{min-width:0;font-size:12px;padding:11px 7px}
+}
+@media(prefers-reduced-motion:reduce){#daily .ypt-import-panel *{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -3890,32 +4039,29 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 </div>
 <details class="panel ypt-import-panel" id="yptScreenshotImport">
-<summary style="cursor:pointer;font-weight:750;color:#18365e;padding:2px 0 7px">열품타 공부시간 캡처 가져오기 · 일괄 입력</summary>
-<p class="muted">열품타의 <b>하루 과목별 통계</b> 화면을 올려 인식한 뒤 시간을 확인·수정하여 저장합니다. 이미지 인식은 브라우저에서 처리하며, 화면이 다르면 인식에 실패할 수 있습니다.</p>
+<summary class="ypt-import-summary"><span class="ypt-summary-illustration" aria-hidden="true">▧</span><span class="ypt-summary-copy"><strong>열품타 공부시간 가져오기</strong><small>캡처를 불러오고 과목별 시간을 한번에 기록해요</small></span><span class="ypt-summary-link">캡처 가져오기 <span class="ypt-disclosure" aria-hidden="true">⌄</span></span></summary>
+<div class="ypt-import-body">
+<div class="ypt-import-steps" aria-label="가져오기 진행 단계"><span id="yptStep1" class="is-current"><b>1</b> 캡처 선택</span><i></i><span id="yptStep2"><b>2</b> 인식 확인</span><i></i><span id="yptStep3"><b>3</b> 시간 저장</span></div>
 <div class="ypt-import-grid">
-<div>
-<label for="yptCaptureFile">열품타 캡처 이미지 (PNG/JPG/WEBP)</label>
-<input accept="image/png,image/jpeg,image/webp,image/*" id="yptCaptureFile" type="file"/>
+<section class="ypt-import-stage" aria-labelledby="yptUploadTitle"><div class="ypt-stage-head"><span>01</span><div><h3 id="yptUploadTitle">캡처 불러오기</h3><p>열품타의 하루 과목별 통계 화면을 선택해 주세요.</p></div></div>
+<label class="ypt-upload-zone" id="yptUploadZone" for="yptCaptureFile"><input accept="image/png,image/jpeg,image/webp,image/*" id="yptCaptureFile" type="file" class="ypt-file-input"/><span class="ypt-upload-art" aria-hidden="true">▧</span><strong id="yptFileLabel">캡처 이미지를 선택하세요</strong><small>탭해서 선택하거나 PC에서 파일을 끌어다 놓으세요</small><span class="ypt-file-types">PNG · JPG · WEBP</span></label>
 <img alt="선택한 열품타 이미지 미리보기" class="ypt-image-preview hidden" id="yptCapturePreview"/>
-<div class="ypt-import-actions"><button class="primary" id="yptReadImage" type="button">이미지에서 시간 인식</button><button class="secondary" id="yptParseText" type="button">텍스트 분석</button></div>
-<p class="muted">OCR 실행 시 인식 라이브러리·한국어 모델 파일을 인터넷으로 내려받습니다. 이미지 파일은 이 기능의 코드에서 서버로 전송하지 않습니다. 오프라인이거나 인식이 잘못되면 오른쪽에 시간을 입력할 수 있습니다.</p>
+<div class="ypt-import-actions ypt-source-actions"><button class="primary" id="yptReadImage" type="button">캡처에서 시간 인식하기</button><button class="secondary" id="yptParseText" type="button">입력한 텍스트 분석</button></div>
+<p class="ypt-privacy-note">이미지는 이 브라우저에서 분석해요. 첫 인식 시 OCR 코드와 한국어 모델 다운로드에 인터넷이 필요합니다.</p>
+</section>
+<section class="ypt-import-stage" aria-labelledby="yptCheckTitle"><div class="ypt-stage-head"><span>02</span><div><h3 id="yptCheckTitle">인식 내용 확인</h3><p>과목명과 시간을 비교하고 잘못 인식된 글자를 고쳐 주세요.</p></div></div>
+<div class="ypt-import-fields"><label for="yptImportDate">기록할 날짜 <small>캡처와 동일한 날짜인지 확인</small></label><input id="yptImportDate" type="date"/>
+<label for="yptOcrText">인식된 텍스트 <small>수정한 뒤 ‘텍스트 분석’을 누를 수 있어요</small></label><textarea id="yptOcrText" placeholder="재무회계 02:30:00&#10;세법 3시간 15분&#10;재무관리 01:20" style="min-height:132px"></textarea>
+<label for="yptExpectedTotal">화면에 표시된 총시간 <small>선택 입력 · 분 단위</small></label><input id="yptExpectedTotal" min="0" max="1440" placeholder="예: 780" type="number" inputmode="numeric"/></div>
+</section>
 </div>
-<div>
-<label for="yptImportDate">기록할 날짜 (캡처에 표시된 날짜와 반드시 비교)</label>
-<input id="yptImportDate" type="date"/>
-<label for="yptOcrText">인식 결과 또는 직접 붙여넣기</label>
-<textarea id="yptOcrText" placeholder="재무회계 02:30:00
-세법 3시간 15분
-재무관리 01:20" style="min-height:145px"></textarea>
-<label for="yptExpectedTotal">열품타 화면에 표시된 총시간 (분, 선택사항)</label>
-<input id="yptExpectedTotal" min="0" placeholder="예: 780" type="number"/>
-</div>
-</div>
-<p aria-live="polite" class="muted ypt-import-feedback" id="yptImportStatus" role="status">사진 인식 또는 텍스트 분석 후 과목별 시간을 확인해 주세요.</p>
-<div style="overflow-x:auto"><table class="ypt-import-table"><thead><tr><th>과목</th><th>시간(분)</th><th>기존 기록 비교</th></tr></thead><tbody id="yptImportRows"></tbody></table></div>
+<div id="yptOcrSuggestions" hidden aria-live="polite" class="ypt-correction-panel"><div class="ypt-correction-heading"><span aria-hidden="true">!</span><div><strong>과목명이 다르게 인식됐을 수 있어요</strong><small>자동 보정 결과는 직접 확인해야 저장할 수 있어요.</small></div></div><div id="yptOcrSuggestionList"></div><label class="ypt-correction-confirm"><input type="checkbox" id="yptOcrConfirm"/>위 과목명과 시간표를 화면과 대조해 확인했어요</label></div>
+<p aria-live="polite" class="muted ypt-import-feedback" id="yptImportStatus" role="status">이미지를 선택하거나 텍스트를 붙여넣어 시작하세요.</p>
+<section class="ypt-import-results" aria-labelledby="yptResultTitle"><div class="ypt-result-heading"><span class="ypt-result-step">03</span><div><h3 id="yptResultTitle">과목별 시간 최종 확인</h3><p>인식 오류는 아래 숫자를 직접 수정할 수 있어요. 잘못된 과목은 0분으로 바꿔 주세요.</p></div><span class="ypt-review-flag">저장 전 확인</span></div>
+<div class="ypt-import-table-wrap"><table class="ypt-import-table"><thead><tr><th>과목</th><th>공부시간 (분)</th><th>기존 기록 비교</th></tr></thead><tbody id="yptImportRows"></tbody></table></div>
 <div class="ypt-import-foot" id="yptImportCheck">인식 후 기존 기록과 비교해 중복 여부를 표시합니다.</div>
-<div class="ypt-import-actions"><button class="primary" id="yptImportSave" type="button">검토한 과목 일괄 저장</button><button class="secondary" id="yptImportClear" type="button">입력 초기화</button></div>
-<p class="muted">안전 규칙: 같은 날짜·과목에 기존 수기/타이머 기록이 있으면 해당 과목은 <b>저장하지 않습니다</b>. 이전 캡처 가져오기 기록만 있는 경우에는 교체할 수 있습니다. 기존 열품타 월별 누적 기록은 변경하지 않습니다.</p>
+<div class="ypt-import-footer"><div class="ypt-footer-copy"><strong>기록 보호</strong><p>같은 날짜·과목의 수기·타이머 기록은 덮어쓰지 않아요. 이전 캡처 기록만 확인 후 교체할 수 있어요.</p></div><div class="ypt-import-actions ypt-final-actions"><button class="primary" id="yptImportSave" type="button">확인한 시간 일괄 저장</button><button class="secondary" id="yptImportClear" type="button">초기화</button></div></div>
+</section></div>
 </details>
 <div class="panel"><h2>일일 공부 기록 입력</h2>
 <div class="grid2">
@@ -4460,7 +4606,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="muted" id="mistakeProgressText">오늘 복습 진행률 0%</div>
 </div>
 <div class="v82-review-controls" aria-label="일일 복습량 관리">
- <div class="v82-review-goal"><label for="v82DailyTarget">하루 기본 복습량</label><input id="v82DailyTarget" type="number" inputmode="numeric" min="50" max="500" step="25" value="200" aria-label="하루 목표 복습 문제 수"/><span>문제</span><button class="secondary" id="v82SaveTarget" type="button">적용</button></div>
+ <div class="v82-review-goal"><label for="v82DailyTarget" id="v125DailyLabel">하루 기본 복습량</label><input id="v82DailyTarget" type="number" inputmode="numeric" min="50" max="500" step="25" value="200" aria-label="하루 목표 복습 문제 수"/><span>문제</span><button class="secondary" id="v82SaveTarget" type="button">적용</button></div>
  <div class="v82-review-buttons"><button class="secondary" id="v82MoreReview" type="button">+50문제 더 풀기</button><button class="secondary" id="v82BalanceSchedule" type="button">예정일 분산</button></div>
  <details class="cpa-v87-panel" id="cpaV87Forecast"><summary><strong>향후 30일 복습량 미리보기</strong><span>과부하 날짜·분산 필요량</span></summary><div class="cpa-v87-meta" id="cpaV87Summary" aria-live="polite">복습 일정을 분석합니다.</div><div id="cpaV87Bars" class="cpa-v87-bars"></div><details class="cpa-v87-details"><summary>30일 날짜별 예상 분량 펼치기</summary><div id="cpaV87Table" class="cpa-v87-table"></div></details><p class="muted">수치는 현재 예정일 기준으로 계산합니다. 미완료 이월 문제는 오늘에 포함하며, 과부하는 숨기지 않습니다. ‘예정일 분산’을 누를 때만 기존 일정이 변경됩니다.</p></details><p class="muted v82-review-meta" id="v82QueueInfo" aria-live="polite">기본 목표 200문제 · 복습 기한과 난이도를 고려해 분산합니다.</p>
 </div>
@@ -7461,8 +7607,40 @@ function addDaysISO(date,days){
  * Existing legacy schedules change only after user explicitly selects 분산.
  */
 let v82ExtraAllowance=0,v82AllowanceDay=isoToday();
-function v82Target(){const n=Number(state.reviewDailyTarget);return Number.isInteger(n)&&n>=50&&n<=500?n:200}
-function v82Rollover(){if(v82AllowanceDay!==isoToday()){v82ExtraAllowance=0;v82AllowanceDay=isoToday()}}
+/* v125: from 2026-12-04, 200 is a daily required number of UNIQUE recalls,
+   not a limit; beyond 200 is opt-in and never writes early reviews into v72. */
+const CPA_V125_START='2026-12-04';
+let v125ExtraMode=false,v125AllowRepeat=false;
+function v125Enabled(){return isoToday()>=CPA_V125_START}
+function v82Target(){if(v125Enabled())return 200;const n=Number(state.reviewDailyTarget);return Number.isInteger(n)&&n>=50&&n<=500?n:200}
+function v125Seen(m,day=isoToday()){return (m.reviewHistory||[]).some(h=>h&&h.date===day)}
+function v125Done(day=isoToday()){
+ return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true&&v125Seen(m,day)).length;
+}
+function v125LastSeen(m){
+ let last=String(m.lastReview||'');for(const h of m.reviewHistory||[])if(h&&typeof h.date==='string'&&h.date>last)last=h.date;
+ return /^\d{4}-\d{2}-\d{2}$/.test(last)?last:'';
+}
+function v125StableKey(m){
+ // Day-dependent stable hash rotates ties without randomizing during a session.
+ const value=isoToday()+':'+String(m.id||'');let hash=2166136261;
+ for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);
+ return hash>>>0;
+}
+function v125SupplementQueue(dueIds){
+ const now=isoToday(),all=(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true
+  &&!dueIds.has(String(m.id))&&!v82NeedsOX(m));
+ const fresh=all.filter(m=>!v125Seen(m,now)
+  &&(!v125LastSeen(m)||v72DayDiff(v125LastSeen(m),now)>=2));
+ const sorter=(a,b)=>{const ad=v125LastSeen(a),bd=v125LastSeen(b);
+  return ad.localeCompare(bd)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999')
+   ||v125StableKey(a)-v125StableKey(b)||String(a.id).localeCompare(String(b.id));};
+ if(fresh.length||!v125ExtraMode||!v125AllowRepeat)return fresh.sort(sorter);
+ // Explicit extra practice after all unique eligible problems have been seen.
+ // The second attempt is never counted as an additional mandatory item.
+ return all.filter(m=>v125Seen(m,now)).sort(sorter);
+}
+function v82Rollover(){if(v82AllowanceDay!==isoToday()){v82ExtraAllowance=0;v125ExtraMode=false;v125AllowRepeat=false;v82AllowanceDay=isoToday()}}
 function v82CountCompleted(day=isoToday()){
  return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true&&Array.isArray(m.reviewHistory)&&m.reviewHistory.some(h=>h.date===day&&h.schedule!=='practice-v80')).length;
 }
@@ -7521,17 +7699,20 @@ function cpaV1222FairQueue(ready){
 }
 function v82DueQueue(){
  v82Rollover();
- const today=isoToday(),all=(state.mistakes||[]).filter(m=>v72Due(m,today));
- const ready=all.filter(m=>!v82NeedsOX(m)).sort(v82Priority);
- const remaining=Math.max(0,v82Target()+v82ExtraAllowance-v82CountCompleted(today));
- // Keep the currently displayed question visible when the user switches sorting mode.
- const ranked=(document.getElementById('v122PriorityMode')?.value==='date')?ready:cpaV1222FairQueue(ready);
- let queue=ranked.slice(0,remaining);
- if(remaining>0&&activeReviewId!==null&&!queue.some(m=>String(m.id)===String(activeReviewId))){
-  const pinned=ready.find(m=>String(m.id)===String(activeReviewId));
-  if(pinned){queue=queue.slice(0,remaining-1).concat([pinned]);}
- }
- return {all,ready,queue,remaining,blocked:all.length-ready.length};
+  const today=isoToday(),all=(state.mistakes||[]).filter(m=>v72Due(m,today));
+  const ready=all.filter(m=>!v82NeedsOX(m)&&(!v125Enabled()||!v125Seen(m,today))).sort(v82Priority);
+  const done=v125Enabled()?v125Done(today):v82CountCompleted(today);
+  const remaining=v125Enabled()&&v125ExtraMode?Number.MAX_SAFE_INTEGER:Math.max(0,v82Target()+v82ExtraAllowance-done);
+  // Do not turn an optional early retrieval into a scheduled spaced-repetition review.
+  const ranked=(document.getElementById('v122PriorityMode')?.value==='date')?ready:cpaV1222FairQueue(ready);
+  const supplement=v125Enabled()?v125SupplementQueue(new Set(ready.map(m=>String(m.id)))):[];
+  const available=v125Enabled()?ranked.concat(supplement):ranked;
+  let queue=available.slice(0,remaining);
+  if(remaining>0&&activeReviewId!==null&&!queue.some(m=>String(m.id)===String(activeReviewId))){
+   const pinned=available.find(m=>String(m.id)===String(activeReviewId));
+   if(pinned){queue=queue.slice(0,remaining-1).concat([pinned]);}
+  }
+  return {all,ready,queue,remaining,blocked:all.length-ready.length,supplementCount:queue.filter(m=>!ready.includes(m)).length,eligible:available.length};
 }
 function v82Range(m,desired,today=isoToday()){
  // A wrong answer requires next-day retry; don't trade memory needs for quotas.
@@ -7601,10 +7782,19 @@ function v82SpreadExisting(){
 function v82RefreshControls(){
  const el=document.getElementById('v82DailyTarget');if(!el)return;
  if(document.activeElement!==el)el.value=String(v82Target());
- const q=v82DueQueue(),done=v82CountCompleted();
+ const q=v82DueQueue(),done=v125Enabled()?v125Done():v82CountCompleted();
  const info=document.getElementById('v82QueueInfo');
- if(info)info.textContent=`오늘 ${done}/${v82Target()}문제${v82ExtraAllowance?' · 추가 '+v82ExtraAllowance+'개 허용':''} · 기본 대기 ${q.queue.length}개 · 전체 기한 도래 ${q.ready.length}개${q.blocked?' · OX 정답 확인 '+q.blocked+'개':''}${q.ready.length>q.queue.length?' · 초과 '+(q.ready.length-q.queue.length)+'개는 이월 대기':''}`;
- const more=document.getElementById('v82MoreReview');if(more)more.disabled=!q.ready.length&&done===0;
+ if(info)info.textContent=v125Enabled()
+  ?`의무 복습 ${done}/200개${done>=200?' · 오늘 목표 달성!':''} · 남은 기본 목표 ${Math.max(0,200-done)}개 · 현재 대기 ${q.queue.length}개 (정규 ${Math.min(q.ready.length,q.queue.length)}, 보충 ${q.supplementCount})${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}${q.queue.length===0&&done<200?' · 오늘 복습 가능한 문제가 부족합니다':''}`
+  :`오늘 ${done}/${v82Target()}문제${v82ExtraAllowance?' · 추가 '+v82ExtraAllowance+'개 허용':''} · 기본 대기 ${q.queue.length}개 · 전체 기한 도래 ${q.ready.length}개${q.blocked?' · OX 정답 확인 '+q.blocked+'개':''}${q.ready.length>q.queue.length?' · 초과 '+(q.ready.length-q.queue.length)+'개는 이월 대기':''}`;
+ const more=document.getElementById('v82MoreReview');if(more)more.disabled=v125Enabled()?!v125SupplementQueue(new Set()).length&&!q.ready.length:!q.ready.length&&done===0;
+ if(v125Enabled()){
+  const label=document.getElementById('v125DailyLabel');if(label)label.textContent='하루 의무 복습';
+  const btn=document.getElementById('v82SaveTarget');if(btn){btn.disabled=true;btn.title='2026-12-04부터 의무 복습은 하루 200문제로 고정됩니다.'}
+  el.disabled=true;el.value='200';
+  if(more)more.textContent='+50문제 선택 추가';
+  const extra=document.getElementById('v80ExtraReview');if(extra)extra.textContent='↻ 자유 추가 복습';
+ }
 }
 function getDueMistakes(){
  state.mistakes=normalizeMistakeDates(state.mistakes||[]);
@@ -7613,12 +7803,12 @@ function getDueMistakes(){
 function renderMistakes(){
  renderDashboardMistakeSummary();
  const list=state.mistakes||[];
- const due=v82DueQueue(),done=v82CountCompleted(),target=v82Target();
+ const due=v82DueQueue(),done=v125Enabled()?v125Done():v82CountCompleted(),target=v82Target();
  document.getElementById("mistakeDueCount").textContent=due.queue.length;
  document.getElementById("mistakeTotalCount").textContent=list.length;
  const pct=Math.min(100,Math.round(done/Math.max(1,target)*100));
  document.getElementById("mistakeProgressBar").style.width=pct+"%";
- document.getElementById("mistakeProgressText").textContent=`오늘 복습 ${done}/${target}개 · 기본 목표 ${pct}% 달성`;
+ document.getElementById("mistakeProgressText").textContent=v125Enabled()?`의무 복습 ${Math.min(done,200)}/200개${done>=200?' · 달성 ✓ · 추가 '+(done-200)+'개':''}`:`오늘 복습 ${done}/${target}개 · 기본 목표 ${pct}% 달성`;
  v82RefreshControls();
  renderReviewCard();
  renderMistakeList();
@@ -7638,7 +7828,10 @@ function renderReviewCard(){
  if(filter==="done") candidates=candidates.filter(m=>(m.reviewHistory||[]).some(h=>h.date===isoToday()));
  const focus=window.cpaV101Focus;
  if(focus?.active){candidates=candidates.filter(m=>focus.ids.has(String(m.id)));candidates.sort((a,b)=>(focus.rank.get(String(a.id))??Infinity)-(focus.rank.get(String(b.id))??Infinity));}
- else candidates.sort(filter!=='done'?v82Priority:(a,b)=>(a.nextReview||"9999").localeCompare(b.nextReview||"9999"));
+ else if(v125Enabled()&&filter==='due'){
+  const rank=new Map(v82DueQueue().queue.map((m,i)=>[String(m.id),i]));
+  candidates.sort((a,b)=>(rank.get(String(a.id))??Infinity)-(rank.get(String(b.id))??Infinity));
+ }else candidates.sort(filter!=='done'?v82Priority:(a,b)=>(a.nextReview||"9999").localeCompare(b.nextReview||"9999"));
  let current=candidates.find(m=>String(m.id)===String(activeReviewId)&&!cpaV80Seen.has(String(m.id)))
   ||candidates.find(m=>!cpaV80Seen.has(String(m.id)));
  const card=document.getElementById("reviewCard"),actions=document.getElementById("reviewActions"),answer=document.getElementById("answerPanel");
@@ -7692,7 +7885,7 @@ function recordReview(result){
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);if(!m||!v73AnswerOf(m))return;
  const original=JSON.parse(JSON.stringify(m)),previousChoice=v73ReviewChoice;
  const previousActive=activeReviewId,today=isoToday(),modern=v72Active(m);
- const practice=cpaV80PracticeToday(m,today)||!!window.cpaV101Focus?.active;
+ const practice=cpaV80PracticeToday(m,today)||!!window.cpaV101Focus?.active||(v125Enabled()&&!v72Due(m,today));
  m.reviewHistory=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
  const entry={date:today,result,schedule:practice?'practice-v80':modern?'v72':'legacy',at:new Date().toISOString()};
  if(v73IsOX(m)&&v73ReviewChoice)entry.oxChoice=v73ReviewChoice;
@@ -7789,6 +7982,7 @@ function renderMistakeList(){
  </div>`).join(""):'<p class="muted">등록된 오답이 없습니다.</p>';
 }
 document.getElementById('v82SaveTarget')?.addEventListener('click',()=>{
+ if(v125Enabled())return;
  const input=document.getElementById('v82DailyTarget'),n=Number(input.value);
  if(!Number.isInteger(n)||n<50||n>500){input.focus();document.getElementById('v82QueueInfo').textContent='하루 기본 복습량은 50~500문제에서 선택해 주세요.';return;}
  const prior=state.reviewDailyTarget;state.reviewDailyTarget=n;
@@ -7818,6 +8012,16 @@ document.getElementById('v82BalanceSchedule')?.addEventListener('click',()=>{
 document.getElementById("reviewSubject").addEventListener("change",()=>{cpaV80ResetReviewSession();document.getElementById("reviewFeedback").hidden=true;renderReviewCard()});
 document.getElementById("reviewFilter").addEventListener("change",()=>{cpaV80ResetReviewSession();document.getElementById("reviewFeedback").hidden=true;renderReviewCard()});
 document.getElementById('v80ExtraReview').addEventListener('click',()=>{
+ if(v125Enabled()){
+  const unseen=v125SupplementQueue(new Set());
+  if(!unseen.length&&!v82DueQueue().ready.length){
+   if(!confirm('오늘의 복습 가능한 문제를 모두 확인했어요. 이미 복습한 문제도 다시 연습할까요?\n다시 푸는 기록은 의무 200문제와 정규 5회독 횟수에 추가되지 않습니다.'))return;
+   v125AllowRepeat=true;
+  }else v125AllowRepeat=false;
+  v125ExtraMode=true;document.getElementById('reviewFilter').value='due';
+  cpaV80ResetReviewSession();document.getElementById('reviewFeedback').hidden=true;
+  renderMistakes();document.getElementById('reviewCard').scrollIntoView({behavior:'smooth',block:'nearest'});return;
+ }
  document.getElementById('reviewFilter').value='all';
  cpaV80ResetReviewSession();document.getElementById('reviewFeedback').hidden=true;
  renderReviewCard();
@@ -9947,10 +10151,56 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   ['상법',['기업법','상법','회사법']],
   ['세법',['세법','세무회계','국세기본법','소득세법','법인세법','부가가치세법']]
  ];
- let parsed={}, objectURL=null, worker=null;
+ let parsed={}, objectURL=null, worker=null,ocrCorrections=[],lastParsedText="",textDirty=false;
  const source='열품타 캡처';
  const clean=s=>String(s||'').replace(/\s+/g,'').replace(/[·•|]/g,'').toLowerCase();
  function identify(line){const normalized=clean(line);for(const [name,aliases] of alias){if(aliases.some(a=>normalized.includes(clean(a))))return name}return null}
+  // Only suggest clearly distinguishable OCR variants. Never silently interpret a close tie.
+  function syllableDistance(a,b){
+   if(a.length!==b.length)return Infinity;
+   let diff=0;
+   for(let i=0;i<a.length;i++){
+    const x=a.charCodeAt(i)-0xAC00,y=b.charCodeAt(i)-0xAC00;
+    if(x>=0&&x<11172&&y>=0&&y<11172){
+     diff+=(Math.floor(x/588)!==Math.floor(y/588)?1:0);
+     diff+=(Math.floor(x/28)%21!==Math.floor(y/28)%21?1:0);
+     diff+=(x%28!==y%28?1:0);
+    }else diff+=(a[i]!==b[i]?3:0);
+   }
+   return diff;
+  }
+  function identifyWithOCR(line){
+   const exact=identify(line);if(exact)return {name:exact,corrected:false};
+   const raw=String(line||'').split(/[0-9０-９]/)[0].replace(/[^가-힣]/g,'').trim();
+   if(raw.length<3||raw.length>8||/(합계|총계|시간|전체)/.test(raw))return null;
+   const candidates=['원가관리회계','원가관리','재무회계','정부회계','재무관리','경영학','경제학','상법','세법'];
+   const canon={'원가관리':'원가관리회계'};
+   const ranks=candidates.map(x=>({raw:x,name:canon[x]||x,d:syllableDistance(raw,x)})).sort((a,b)=>a.d-b.d);
+   if(ranks[0]?.d>2||ranks[0]?.d===0||ranks[1]?.d-ranks[0]?.d<2)return null;
+   return {name:ranks[0].name,corrected:true,raw};
+  }
+  function showCorrections(){
+   const box=$('yptOcrSuggestions');box.hidden=!ocrCorrections.length;
+   const area=$('yptOcrSuggestionList');area.replaceChildren();
+   ocrCorrections.forEach((x,i)=>{
+    const row=document.createElement('div');row.className='ypt-correction-row';
+    const raw=document.createElement('strong');raw.textContent='“'+x.raw+'”';
+    const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+    const select=document.createElement('select');select.setAttribute('aria-label','인식된 '+x.raw+'의 실제 과목');
+    for(const name of subjectNames){const option=new Option(name,name);select.add(option)}
+    select.value=x.name;
+    select.addEventListener('change',()=>{
+     const next=select.value,old=x.name,minutes=Number(parsed[old]??x.minutes??0);
+     if(next===old)return;
+     if(Number(parsed[next])>0){status('이미 '+next+'에 시간이 있어요. 중복 방지를 위해 기존 기록을 직접 확인해 주세요.');select.value=old;return}
+     if(Number(parsed[old])===minutes)delete parsed[old];
+     parsed[next]=minutes;x.name=next;$('yptOcrConfirm').checked=false;render();
+     status('과목명을 '+next+'(으)로 수정했어요. 전체 시간과 날짜를 확인한 뒤 체크해 주세요.');
+    });
+    row.append(raw,arrow,select);area.append(row);
+   });
+   $('yptOcrConfirm').checked=false;
+  }
  function getTime(s){
   let m=String(s).match(/(\d{1,2})\s*[:：]\s*([0-5]?\d)(?:\s*[:：]\s*([0-5]?\d))?/);
   if(m)return (+m[1])*60+(+m[2])+(m[3]&&+m[3]>=30?1:0);
@@ -9960,16 +10210,27 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   if(m)return +m[1];
   return null;
  }
- const status=t=>{$('yptImportStatus').textContent=t};
+  const status=t=>{$('yptImportStatus').textContent=t};
+  function step(n){for(let i=1;i<=3;i++){const el=$('yptStep'+i);el?.classList.toggle('is-current',i===n);el?.classList.toggle('is-done',i<n)}}
+  function markFile(file){$('yptFileLabel').textContent=file?file.name:'캡처 이미지를 선택하세요';step(file?2:1)}
+  const dropZone=$('yptUploadZone');if(dropZone){
+   dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('is-dragover')});
+   dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('is-dragover'));
+   dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('is-dragover');
+    const file=[...(e.dataTransfer?.files||[])].find(f=>f.type.startsWith('image/'));if(!file){status('PNG, JPG 또는 WEBP 이미지를 선택해 주세요.');return}
+    try{const transfer=new DataTransfer();transfer.items.add(file);$('yptCaptureFile').files=transfer.files;$('yptCaptureFile').dispatchEvent(new Event('change',{bubbles:true}))}
+    catch(_){status('드래그로 선택할 수 없는 환경이에요. 캡처 영역을 눌러 선택해 주세요.')}
+   });
+  }
  function date(){return $('yptImportDate').value||$('logDate').value||new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})}
  function existing(n){return (state.logs||[]).filter(x=>x.date===date()&&x.subject===n)}
  function classify(n){const arr=existing(n);return {arr,other:arr.filter(x=>x.source!==source),imported:arr.filter(x=>x.source===source)}}
  function render(){
   const table=$('yptImportRows');table.innerHTML='';
   subjectNames.forEach(name=>{
-   const tr=document.createElement('tr');const td1=document.createElement('td');td1.textContent=name;
-   const td2=document.createElement('td');const input=document.createElement('input');input.type='number';input.min='0';input.max='1440';input.step='1';input.dataset.name=name;input.value=parsed[name]??0;input.setAttribute('aria-label',name+' 공부시간 (분)');input.addEventListener('change',()=>{parsed[name]=Number(input.value)||0;summary()});td2.append(input);
-   const td3=document.createElement('td');td3.className='ypt-flag';td3.dataset.conflict=name;tr.append(td1,td2,td3);table.append(tr);
+    const tr=document.createElement('tr');tr.className='ypt-subject-row';const td1=document.createElement('td');td1.textContent=name;
+    const td2=document.createElement('td');const input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min='0';input.max='1440';input.step='1';input.dataset.name=name;input.value=parsed[name]??0;input.setAttribute('aria-label',name+' 공부시간 (분)');input.addEventListener('input',()=>{parsed[name]=input.value.trim()===''?0:Number(input.value);summary()});const inputCell=document.createElement('div');inputCell.className='ypt-input-cell';const unit=document.createElement('span');unit.className='ypt-input-unit';unit.textContent='분';inputCell.append(input,unit);td2.append(inputCell);
+    const td3=document.createElement('td');td3.className='ypt-flag';td3.dataset.conflict=name;tr.append(td1,td2,td3);table.append(tr);
   });summary();
  }
  function summary(){
@@ -9980,26 +10241,29 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   $('yptImportCheck').textContent=`선택 날짜 ${date()} · ${nonzero}과목, 총 ${Math.floor(total/60)}시간 ${total%60}분 · 기존 기록 중복 ${blocked}과목 건너뜀 · 기존 캡처 ${replace}과목 교체 대상${diff}`;
  }
  function parse(){
-  const lines=$('yptOcrText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), found={}, warnings=[];
-  for(let i=0;i<lines.length;i++){
-   const name=identify(lines[i]);if(!name)continue;
-   let mins=getTime(lines[i]);
+   const lines=$('yptOcrText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), found={}, warnings=[];
+   ocrCorrections=[];
+   for(let i=0;i<lines.length;i++){
+    const info=identifyWithOCR(lines[i]);if(!info)continue;
+    const name=info.name;
+    let mins=getTime(lines[i]);
    // Some OCR layouts put the value directly under the subject name.
    if(mins===null&&i+1<lines.length&&!identify(lines[i+1])){const next=lines[i+1];if(/^[\s\d:：시간분hms.]+$/i.test(next))mins=getTime(next)}
-   if(mins!==null&&mins>0&&mins<=1440){if(found[name]!=null)warnings.push(name+' 중복 인식');else found[name]=mins;}
+   if(mins!==null&&mins>0&&mins<=1440){if(found[name]!=null)warnings.push(name+' 중복 인식');else {found[name]=mins;if(info.corrected)ocrCorrections.push({...info,minutes:mins})}}
    else warnings.push(name+' 시간 확인 필요');
   }
-  if(!Object.keys(found).length){status('과목별 시간을 자동 추출하지 못했어. 인식 텍스트를 수정하거나 아래 과목별 시간을 직접 입력해 줘.');return}
-  parsed={...found};render();status(`${Object.keys(found).length}과목을 인식했어. 모든 시간을 검토하고 날짜·총합을 확인해 줘.${warnings.length?' 주의: '+warnings.join(', '):''}`);
+  if(!Object.keys(found).length){ocrCorrections=[];showCorrections();parsed={};lastParsedText=$('yptOcrText').value;textDirty=false;render();status('과목별 시간을 자동 추출하지 못했어요. 인식 텍스트를 수정하거나 아래 과목별 시간을 직접 입력해 주세요.');return}
+   parsed={...found};lastParsedText=$('yptOcrText').value;textDirty=false;showCorrections();render();step(3);status(`${Object.keys(found).length}과목을 인식했어. 모든 시간을 검토하고 날짜·총합을 확인해 줘.${warnings.length?' 주의: '+warnings.join(', '):''}`);
  }
  $('yptParseText').onclick=parse;
+ $('yptOcrText').addEventListener('input',()=>{if($('yptOcrText').value!==lastParsedText){textDirty=true;status('인식 텍스트가 수정됐어요. 저장 전에 ‘입력한 텍스트 분석’을 다시 눌러 주세요.')}});
  $('yptImportDate').value=$('logDate').value||new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
  $('yptImportDate').addEventListener('change',summary);
  $('yptExpectedTotal').addEventListener('input',summary);
  $('yptCaptureFile').addEventListener('change',()=>{
   if(objectURL)URL.revokeObjectURL(objectURL);const file=$('yptCaptureFile').files?.[0];
-  if(file){objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');status('사진을 선택했어. 이미지에서 시간 인식을 누르면 분석이 시작돼.');}
-  else{$('yptCapturePreview').classList.add('hidden')}
+   if(file){parsed={};ocrCorrections=[];showCorrections();textDirty=false;lastParsedText='';$('yptOcrText').value='';render();objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');markFile(file);status('캡처를 선택했어요. 시간 인식하기를 누른 뒤 과목별 결과를 확인해 주세요.');}
+   else{$('yptCapturePreview').classList.add('hidden');markFile(null)}
  });
  function loadOCR(){return new Promise((resolve,reject)=>{
   if(window.Tesseract){resolve();return}
@@ -10014,9 +10278,11 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    $('yptOcrText').value=result?.data?.text||'';if(!$('yptOcrText').value.trim())throw new Error('문자를 인식하지 못했어');parse();
   }catch(e){status('이미지 인식 실패: '+(e.message||e)+'. 텍스트 직접 입력 또는 과목별 시간 수정을 이용해 줘.');}finally{btn.disabled=false}
  };
- $('yptImportClear').onclick=()=>{parsed={};$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
+ $('yptImportClear').onclick=()=>{parsed={};ocrCorrections=[];lastParsedText='';textDirty=false;showCorrections();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
  $('yptImportSave').onclick=()=>{
-  if(typeof cloudSafetyPending!=='undefined'&&cloudSafetyPending){status('클라우드 기록 충돌 해결 후 저장해 줘.');return}
+  if(textDirty){status('OCR 텍스트 수정 후 다시 분석하지 않았어요. 먼저 ‘입력한 텍스트 분석’을 눌러 주세요.');return}
+  if(ocrCorrections.length&&!$('yptOcrConfirm').checked){status('OCR가 자동 추정한 과목명과 시간을 확인하고 보정 확인에 체크해 줘.');return}
+   if(typeof cloudSafetyPending!=='undefined'&&cloudSafetyPending){status('클라우드 기록 충돌 해결 후 저장해 줘.');return}
   if(typeof sbUser==='undefined'||!sbUser){status('아이폰·PC 동기화를 위해 Supabase에 로그인한 뒤 저장해 줘.');return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date())){status('날짜가 올바르지 않아.');return}
   const values=[...$('yptImportRows').querySelectorAll('input[data-name]')].map(e=>({name:e.dataset.name,minutes:Number(e.value)}));
@@ -10029,10 +10295,11 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   if(!novel.length&&!replacements.length){status('저장할 새 과목이 없어. 기존 수기/타이머 기록과 중복되는 과목은 보호를 위해 건너뛰어.');return}
   const detail=`${date()} 열품타 가져오기\n신규 ${novel.length}과목, 이전 캡처 수정 ${replacements.length}과목, 기존 기록과 겹쳐 건너뜀 ${conflicts.length}과목.\n확인한 시간만 저장할까요?`;
   if(!confirm(detail))return;
-  const d=date();for(const x of replacements){state.logs=state.logs.filter(z=>!(z.date===d&&z.subject===x.name&&z.source===source))}
+  const priorLogs=(state.logs||[]).slice();const d=date();for(const x of replacements){state.logs=state.logs.filter(z=>!(z.date===d&&z.subject===x.name&&z.source===source))}
   for(const x of [...novel,...replacements])state.logs.push({id:crypto.randomUUID(),date:d,subject:x.name,minutes:x.minutes,questions:0,correct:null,type:'이론',memo:'열품타 일일 통계 확인 후 캡처/텍스트로 가져옴',source});
-  save();render();status(`저장 완료: ${novel.length+replacements.length}과목 · 중복 ${conflicts.length}과목 제외. 상단 Supabase 동기화 완료 상태를 확인해 줘.`);
+   const saved=save();if(!saved){state.logs=priorLogs;status('기기 저장에 실패했어요. 새로고침하지 말고 입력값을 유지한 채 백업·저장공간을 확인해 주세요.');return}render();step(3);status(`저장 완료: ${novel.length+replacements.length}과목 · 중복 ${conflicts.length}과목 제외. 상단 Supabase 동기화 완료 상태를 확인해 주세요.`);
  };
+ window.cpaV125OCRIdentify=identifyWithOCR;
  render();
 })();
 </script>
@@ -11528,7 +11795,7 @@ nav.addEventListener('click',()=>requestAnimationFrame(update));document.addEven
   mode.value='all';start();
  });
  // Restoring the normal queue is always explicit; never silently keep a filtered queue.
- $('v80ExtraReview')?.addEventListener('click',()=>{if(session.active)stop(true)});
+ $('v80ExtraReview')?.addEventListener('click',()=>{if(session.active)stop(!v125Enabled())});
  $('v72StartReview')?.addEventListener('click',()=>{if(session.active)stop()});
  $('reviewSubject')?.addEventListener('change',()=>{if(session.active)stop()});
  $('reviewFilter')?.addEventListener('change',()=>{if(session.active)stop()});
