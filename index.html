@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v126.0.0</title>
-<meta content="v126.0.0" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="v126-analytics-core"/>
+<title>CPA PASS TRACKER · v127.0.0</title>
+<meta content="v127.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v127-shadow-review"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -3859,6 +3859,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 @media(prefers-reduced-motion:reduce){#daily .ypt-import-panel *{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="./assets/v126-core.css"/>
+<link rel="stylesheet" href="./assets/v127-shadow.css"/>
 </head>
 <body>
 <header>
@@ -4629,6 +4630,13 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
   <small class="cpa-v101-note">집중 복습은 별도의 추가 연습으로 저장되어 5회독 진행 횟수·다음 복습일을 바꾸지 않습니다. OX 정답 미설정 문제는 제외되며 원본 오답은 그대로 유지됩니다.</small>
  </div>
 </details>
+<details id="cpaV127Shadow" aria-label="v127 스마트 복습 비교 실험">
+<summary><span><strong>스마트 복습 우선순위 비교 · 실험 모드</strong><small>기존 배정과 새 위험 점수 비교 · 복습 일정과 기록은 변경하지 않음</small></span><span aria-hidden="true">⌄</span></summary>
+<div class="cpa-v127-body"><p class="cpa-v127-summary" id="cpaV127Summary" aria-live="polite">펼치면 추천 차이를 계산합니다.</p>
+<div class="cpa-v127-scroll"><table><thead><tr><th>추천</th><th>과목·단원</th><th>새 점수</th><th>기존 순위</th><th>판단 근거</th></tr></thead><tbody id="cpaV127Rows"></tbody></table></div>
+<p class="cpa-v127-note" id="cpaV127Backtest">과거 정규 복습 이력만으로 점수 신호를 검토합니다.</p>
+<div class="cpa-v127-footer"><button id="cpaV127Refresh" class="secondary" type="button">비교 다시 계산</button><small>주의: 위험 점수는 기억 확률이 아니며 실제 200개 목록에 반영되지 않습니다.</small></div>
+</div></details>
 <div class="panel review-practice-panel" id="reviewPractice">
 <div class="review-panel-heading"><div><span class="review-section-label">STEP 01 · REVIEW</span><h2>문제 복습</h2></div><span class="review-step-tag">문제 → 해설 → 결과</span></div><div class="review-summary-panel v75-quick-stats">
 <div class="grid2 review-summary-grid">
@@ -12586,6 +12594,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   for(const subject of subjects){html+='<h2>'+esc(subject)+'</h2>';for(const m of rows.filter(r=>r.subject===subject)){
    html+='<div class="item"><div class="label">'+esc(m.subsubject||'')+' · '+esc(m.importance||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
   }}html+='<script src="./assets/v126-core.js" defer></script>
+<script src="./assets/v127-shadow.js" defer></script>
 </body></html>';
   w.document.open();w.document.write(html);w.document.close();
  });
