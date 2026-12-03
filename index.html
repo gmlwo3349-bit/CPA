@@ -12596,10 +12596,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   const subjects=[...new Set(rows.map(m=>m.subject))];let html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>CPA FINAL NOTE</title><style>@page{size:A4;margin:15mm}body{font:12px/1.65 system-ui,sans-serif;color:#20252b;max-width:860px;margin:24px auto;padding:0 16px}h1{font-size:22px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:5px}.item{break-inside:avoid;margin:13px 0;border-bottom:1px solid #ddd;padding-bottom:10px}.item strong{font-size:13px}.label{color:#666;font-size:11px}.statement{white-space:normal}math{font-family:serif}math[display=block]{display:block;max-width:100%;overflow-x:auto}button{padding:8px 12px;margin-bottom:12px}@media print{button{display:none}body{margin:0;padding:0}}</style></head><body><button onclick="window.print()">인쇄 / PDF 저장</button><h1>CPA FINAL NOTE</h1><p>선택 오답 '+rows.length+'건 · '+dateISO()+' · 원본 앱 데이터는 변경되지 않습니다.</p>';
   for(const subject of subjects){html+='<h2>'+esc(subject)+'</h2>';for(const m of rows.filter(r=>r.subject===subject)){
    html+='<div class="item"><div class="label">'+esc(m.subsubject||'')+' · '+esc(m.importance||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
-  }}html+='<script src="./assets/v126-core.js" defer></script>
-<script src="./assets/v127-shadow.js" defer></script>
-<script src="./assets/v128-app.js" defer></script>
-</body></html>';
+  }}html+='</body></html>';
   w.document.open();w.document.write(html);w.document.close();
  });
  const mode=$('v122PriorityMode');
@@ -12861,5 +12858,8 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  if(document.querySelector('#tabs button[data-tab="analytics"].active'))render();
 })();
 </script>
+<script src="./assets/v126-core.js" defer></script>
+<script src="./assets/v127-shadow.js" defer></script>
+<script src="./assets/v128-app.js" defer></script>
 </body>
 </html>
