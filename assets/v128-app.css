@@ -1,0 +1,48 @@
+
+/* v128 responsive app polish; scoped overrides preserve the existing palette and layout contracts. */
+body.cpa-v128-app{--cpa-v128-shadow:0 7px 24px rgba(25,46,69,.055);--cpa-v128-ring:#6d9bc8}
+body.cpa-v128-app :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--cpa-v128-ring);outline-offset:3px}
+body.cpa-v128-app button{touch-action:manipulation}
+body.cpa-v128-app :is(.panel,.metric){box-shadow:var(--cpa-v128-shadow);border-radius:16px}
+body.cpa-v128-app #tabs{gap:8px;scroll-padding:12px}
+body.cpa-v128-app #tabs button{min-height:40px;border-radius:11px;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+body.cpa-v128-app #tabs button.active{box-shadow:0 4px 12px rgba(33,67,126,.14)}
+body.cpa-v128-app #dashboard .dash-hero,body.cpa-v128-app #analytics .v76-page-hero{border-radius:18px;overflow:hidden}
+body.cpa-v128-app #dashboard .panel{border-color:#e0e7ee}
+body.cpa-v128-app #dashboard .metric{min-height:92px}
+body.cpa-v128-app #analytics :is(.cpa-v126-kpi,.cpa-science-block,.cpa-a6-block){min-width:0}
+body.cpa-v128-app #mistakes .review-practice-panel{min-width:0;border-color:#dbe5ed}
+body.cpa-v128-app #reviewPractice .review-panel-heading{gap:10px}
+body.cpa-v128-app #reviewPractice button{min-height:42px}
+body.cpa-v128-app #reviewPractice :is(.review-statement,.mistake-meta){overflow-wrap:anywhere}
+#cpaV128Toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 12px;border:1px solid #e1e8f0;background:linear-gradient(120deg,#f8fafc,#f2f7f6);border-radius:12px;margin-bottom:15px}
+#cpaV128Toolbar .cpa-v128-toolbar-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#36546b;font-size:12px;font-weight:730}
+#cpaV128Toolbar #cpaV128Progress{font-weight:560;color:#536a77}
+#cpaV128Toolbar .cpa-v128-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#cpaV128Toolbar .cpa-v128-actions button{border-radius:10px;min-height:40px;font-size:12px}
+#cpaV128Toolbar #cpaV128Focus[aria-pressed="true"]{background:#264e57;color:white;border-color:#264e57}
+#cpaV128FocusNote{color:#75818d;font-size:11px;flex-basis:100%;margin:0}
+body.cpa-v128-focus #mistakes>:not(#reviewPractice){display:none!important}
+body.cpa-v128-focus #mistakes #reviewPractice{max-width:930px;margin:0 auto 18px}
+body.cpa-v128-focus #reviewPractice .review-practice-panel{max-width:100%}
+body.cpa-v128-focus #reviewPractice .review-statement{font-size:18px;line-height:1.85}
+body.cpa-v128-focus #mistakes{padding-bottom:24px}
+@media(min-width:1024px){
+ body.cpa-v128-app main{max-width:1200px}
+ body.cpa-v128-app #mistakes .review-practice-panel{padding:21px}
+ body.cpa-v128-app #analytics .cpa-v126-kpi{padding:15px}
+}
+@media(max-width:720px){
+ body.cpa-v128-app :is(.panel,.metric){border-radius:13px}
+ body.cpa-v128-app #tabs button{min-height:43px;padding:10px 13px}
+ #cpaV128Toolbar{align-items:stretch;padding:11px}
+ #cpaV128Toolbar .cpa-v128-toolbar-title{width:100%}
+ #cpaV128Toolbar .cpa-v128-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cpaV128Toolbar .cpa-v128-actions button{width:100%;min-width:0;padding:9px 5px;font-size:11px;white-space:normal}
+ body.cpa-v128-focus #reviewPractice .review-statement{font-size:16px;line-height:1.75}
+}
+@media(max-width:360px){#cpaV128Toolbar .cpa-v128-actions{grid-template-columns:1fr}#cpaV128Toolbar .cpa-v128-actions button{font-size:12px}}
+@media(hover:hover){body.cpa-v128-app button:not(:disabled):hover{filter:brightness(.985)}}
+@media(prefers-reduced-motion:reduce){
+ body.cpa-v128-app *,body.cpa-v128-app *::before,body.cpa-v128-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
