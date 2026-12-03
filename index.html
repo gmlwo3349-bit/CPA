@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v127.0.0</title>
-<meta content="v127.0.0" name="cpa-tracker-version"/>
-<meta name="cpa-release-channel" content="v127-shadow-review"/>
+<title>CPA PASS TRACKER · v128.0.0</title>
+<meta content="v128.0.0" name="cpa-tracker-version"/>
+<meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8f0;--blue:#3157c8;--blue2:#eaf0ff;--green:#16845b;--amber:#a86608;--red:#b43b45}
@@ -3860,6 +3860,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </style>
 <link rel="stylesheet" href="./assets/v126-core.css"/>
 <link rel="stylesheet" href="./assets/v127-shadow.css"/>
+<link rel="stylesheet" href="./assets/v128-app.css"/>
 </head>
 <body>
 <header>
@@ -4638,6 +4639,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpa-v127-footer"><button id="cpaV127Refresh" class="secondary" type="button">비교 다시 계산</button><small>주의: 위험 점수는 기억 확률이 아니며 실제 200개 목록에 반영되지 않습니다.</small></div>
 </div></details>
 <div class="panel review-practice-panel" id="reviewPractice">
+<div id="cpaV128Toolbar" role="region" aria-label="복습 집중 조작"><div class="cpa-v128-toolbar-title"><span>빠른 복습 작업</span><span id="cpaV128Progress" aria-live="polite">오늘의 복습 진행률</span></div>
+<div class="cpa-v128-actions"><button type="button" class="secondary" id="cpaV128Focus" aria-pressed="false">집중 모드</button><button type="button" class="secondary" id="cpaV128QuickAdd">오답 등록</button><button type="button" class="secondary" id="cpaV128OpenAnalytics">분석 보기</button></div><p id="cpaV128FocusNote">현재 복습 현황을 기준으로 바로 진행할 수 있습니다.</p></div>
 <div class="review-panel-heading"><div><span class="review-section-label">STEP 01 · REVIEW</span><h2>문제 복습</h2></div><span class="review-step-tag">문제 → 해설 → 결과</span></div><div class="review-summary-panel v75-quick-stats">
 <div class="grid2 review-summary-grid">
 <div class="review-stat"><span>오늘 복습할 문제</span><div class="kpi" id="mistakeDueCount">0</div><small>복습 대상</small></div>
@@ -12595,6 +12598,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
    html+='<div class="item"><div class="label">'+esc(m.subsubject||'')+' · '+esc(m.importance||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
   }}html+='<script src="./assets/v126-core.js" defer></script>
 <script src="./assets/v127-shadow.js" defer></script>
+<script src="./assets/v128-app.js" defer></script>
 </body></html>';
   w.document.open();w.document.write(html);w.document.close();
  });
