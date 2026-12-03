@@ -1,5 +1,5 @@
 {
-  "version": "v124.1.0-rc",
+  "version": "v124.1.0",
   "releaseDate": "2026-12-03",
   "summary": "오답 원문·해설 입력창 레이아웃 수정, 학습과학 기반 읽기전용 통합 분석 및 검증형 예측",
   "changes": [
@@ -9,13 +9,19 @@
     "복습 간격별 인출 성공률 및 최근 30일 취약 단원 표시",
     "데이터 읽기 전용. 기존 5회독·Supabase user_data·저장 구조 변경 없음"
   ],
-  "productionBranch": "main v124.0.0 (unchanged)",
-  "testBranch": "feature/v124-science-layout",
+  "productionBranch": "main v124.1.0",
+  "testBranch": "feature/v124-science-layout (release source)",
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "requiresBeforeMain": "실기기 iPhone/Supabase 동기화·백업 및 실제 데이터 표시 검증; 레이아웃 PC/모바일 확인",
-  "rollbackVersion": "main v124.0.0",
+  "rollbackVersion": "main v124.0.0 · archive/pre-v1241-main-20261203",
   "trialBranch": "feature/v124-science-layout",
-  "deployment": "test only; not production"
+  "deployment": "production main; live device and Supabase sync require verification",
+  "requiresAfterMain": [
+    "GitHub Pages에서 v124.1.0 표기 확인",
+    "기존 오답·학습 데이터 유지 확인",
+    "PC 오답 등록 및 해설 입력창 UI 확인",
+    "분석 화면 수치 및 예측 보류 동작 확인",
+    "iPhone에서 기존 기록·동기화 확인"
+  ]
 }
