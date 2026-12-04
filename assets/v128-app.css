@@ -554,3 +554,20 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #dashboard .cpa-v108-launcher-grid{gap:5px!important}
  body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button>span:nth-child(2)>strong{font-size:11px!important}
 }
+
+
+/* Review management: collapsed sections should occupy one compact row, not tall cards. */
+@media(max-width:780px){
+ body.cpa-v128-app #mistakes #mistakeEditor:not([open]),
+ body.cpa-v128-app #mistakes #mistakeArchive,
+ body.cpa-v128-app #mistakes #v76ReviewGuide,
+ body.cpa-v128-app #mistakes .v75-secondary-details{margin:8px 0!important}
+ body.cpa-v128-app #mistakes #mistakeEditor:not([open])>.mistake-editor-summary,
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure:not([open])>.review-panel-heading{min-height:52px!important;padding:12px 14px!important;align-items:center!important;gap:10px!important}
+ body.cpa-v128-app #mistakes #mistakeEditor:not([open]) .review-section-label,
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure:not([open]) .review-section-label,
+ body.cpa-v128-app #mistakes #mistakeEditor:not([open]) .mistake-editor-summary small{display:none!important}
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure:not([open]) .review-panel-heading h2{font-size:16px!important;margin:0!important}
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure:not([open]) .cpa-disclosure-indicator{position:static!important;flex:0 0 auto}
+ body.cpa-v128-app #mistakes #mistakeArchive:not(:has(#mistakeArchiveDisclosure[open])){padding:0 10px!important}
+}
