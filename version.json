@@ -1,29 +1,29 @@
 {
-  "version": "v128.5.0",
+  "version": "v128.6.0",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "일일 복습량 · 추가 복습 · 우선순위(#cpaReviewSettingsGroup) 데스크톱 3그룹 및 모바일 단일 컬럼 반응형 UI/UX 개선과 CSS 부채 정리",
+  "summary": "S1 디자인 시스템 토큰 정립 및 복습 화면(#mistakes) 평탄화·가독성·모바일 첫 화면 O/X 즉시 노출 재설계",
   "changes": [
-    "데스크톱(1024/1440px): 목표 설정(#v82DailyTarget · 단위 · 적용), 보조 액션(+50문제 · 예정일 분산 · 오늘 추가 복습 · 30일 미리보기), 진행 상태(#v82QueueInfo · #v80ReviewHint) 3그룹 분리 정렬",
-    "우선순위 카드(.cpa-v122-priority)를 독립 컴팩트 섹션으로 분리하고 표시 순서 라벨 줄바꿈 방지 및 선택 박스 정렬 개선",
-    "모바일(320/390/430px): 단일 컬럼 수직 배치, 44px 이상 터치 영역 확보, 중첩 테두리/여백 축소, 하단 도크·safe-area 여유 확보",
-    "CSS 부채 통합: index.html 내 중복 v82 30블록 및 충돌 인라인 규칙(.cpa-v87-*, .v80-review-tools, .cpa-v122-priority*, #cpaV125AppFeel/#cpa-v123-layout) 제거 후 assets/v128-app.css로 단일화",
-    "정합성 유지: index.html · version.json(v128.5.0) · sw.js(cpa-pass-tracker-network-v128-5) 동기화 및 기존 데이터·일정·동기화 로직 무변경"
+    "디자인 토큰 단일화: 최소 12px 타이포그래피 스케일, 4px 간격 체계, 데스크톱(40px)/모바일(44px)/핵심 판정(48px+) 터치 기준을 assets/v128-app.css에 통합",
+    "복습 카드 중첩 제거: #reviewPractice 외곽 패널 테두리/배경을 제거하고 툴바·진행률·문제 카드·O/X·해설 카드를 1단계 카드로 평탄화",
+    "모바일 첫 화면 가독성·동선: 상단 #uxSectionBar 1행 통합 및 #reviewCard 메타 1줄화로 390px 초기 화면(스크롤 없이) 내 O/X 버튼 완전 노출 및 44px+/50px 터치 영역 확보",
+    "데스크톱 정합성·CSS 부채 정리: 휴지통/통합 검색 우측 정렬, 12px 미만 배지 상향, index.html 내 충돌 인라인 리뷰 스타일 제거",
+    "버전·PWA 정합성: index.html · version.json(v128.6.0) · sw.js(cpa-pass-tracker-network-v128-6) 동기화 및 기존 데이터·5회독·일일 200문제·Supabase 로직 무변경"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.5.0",
-  "rollbackVersion": "main v128.4.0 · d0617a6",
-  "sourceBranch": "feat/review-settings-ui",
+  "productionBranch": "main v128.6.0",
+  "rollbackVersion": "main v128.5.0 · 2fbc0f9",
+  "sourceBranch": "feat/design-s1-review",
   "limitations": [
     "자동화 검증은 합성 픽스처 기반 오프라인 환경에서 수행함",
     "iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수·실제 터치 감도) 검증은 배포 후 별도 확인 필요",
     "실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화는 배포 후 별도 확인 필요"
   ],
   "requiresAfterMain": [
-    "iPhone Safari/PWA에서 복습 설정 서랍(320~430px 단일 컬럼·30일 미리보기·우선순위·하단 도크 여백) 확인",
-    "데스크톱·태블릿에서 복습 설정 3그룹 배치·버튼 높이·30일 미리보기 펼침/접힘 동작 확인",
-    "웹앱 설정에서 v128.5.0 일치 및 자체 점검 21/21 통과 확인"
+    "iPhone Safari/PWA(320~430px)에서 복습 첫 화면 O/X 즉시 노출·44px+/50px 터치 영역·긴 지문/해설 확인",
+    "데스크톱(1024/1440px)에서 상단 휴지통·통합 검색 정렬, 복습 카드 가독성 및 키보드 단축키(O/X/1/2/3/N) 확인",
+    "웹앱 설정에서 v128.6.0 일치 및 자체 점검 21/21 통과 확인"
   ]
 }

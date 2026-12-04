@@ -2,7 +2,12 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
-## [v128.5.0] — 2026-12-04 (`feat/review-settings-ui`)
+## [v128.6.0] — 2026-12-04 (`feat/design-s1-review` · S1 Design Foundations & Review Redesign)
+- **디자인 토큰 체계 단일화**: `assets/v128-app.css`에 최소 12px 타이포그래피(`--cpa-text-*`), 4px 간격(`--cpa-space-*`), 데스크톱 40px·모바일 44px·핵심 판정 48px+ 컨트롤 높이 토큰을 통합했습니다.
+- **복습 화면 평탄화 & 첫 화면 O/X 즉시 노출**: `#reviewPractice` 외곽 패널을 평탄화(중첩 카드 깊이 2+→1)하고, `#uxSectionBar` 1행 통합·툴바 4열 44px 균등 배치(≤360px 2×2)·`#reviewCard` 하단 메타 1줄화로 `390px` 모바일 첫 화면(스크롤 없이)에서 O/X 버튼(50px)을 바로 노출합니다.
+- **데스크톱 정렬·CSS 부채 통합·버전 정합성**: `#uxJumpLinks`(`휴지통`)와 `#cpaV102OpenSearch`를 우측에 함께 정렬하고, `index.html`의 충돌 인라인 리뷰 규칙(`v75-quick-stats`, `review-practice-panel`, `cpa-v72-progress`, `cpaV125AppFeel` 리뷰 카드, `#cpaV123OpenArchive` span-2 등)을 제거하며 `index.html`·`version.json` `v128.6.0`·`sw.js` `v128-6`을 동기화했습니다.
+
+## [v128.5.0] — 2026-12-04 (`feat/review-settings-ui` · PR #13 MERGED)
 - **일일 복습량 · 추가 복습 · 우선순위 3그룹 정렬**: 데스크톱(`1024/1440px`)에서 목표 설정(`#v82DailyTarget`·단위·적용), 보조 액션(`+50문제`·`예정일 분산`·`↻ 오늘 추가 복습`·`30일 미리보기`), 진행 상태(`#v82QueueInfo`·`#v80ReviewHint`)를 3개 시각 그룹으로 분리하고 컨트롤 높이를 44px 이상으로 통일했습니다.
 - **우선순위 섹션 & 모바일 단일 컬럼**: `.cpa-v122-priority`를 별도 컴팩트 카드로 분리해 `표시 순서` 줄바꿈을 방지하고, 모바일(`320~430px`)에서 단일 컬럼·46px 이상 터치 영역·8~20px 간격·하단 도크 safe-area 여백을 확보했습니다.
 - **CSS 부채·버전 정합성**: `index.html` 중복 `v82` 30블록과 충돌 인라인 스타일(`.cpa-v87-*`, `.v80-review-tools`, `.cpa-v122-priority*`, `#cpaV125AppFeel`/`#cpa-v123-layout`)을 제거해 `assets/v128-app.css`로 통합하고, `index.html`·`version.json` `v128.5.0`·`sw.js` `v128-5`를 동기화했습니다.
