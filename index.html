@@ -5188,20 +5188,20 @@ function load(){
   };
  }catch(e){cpaV85StorageCorrupt=true;console.error('기존 학습 데이터 읽기 실패 · 덮어쓰기 금지',e);return {logs:[],scores:[],books:initialBooks,plan:{...initialPlan},dailyStudyBudgetHours:13,examTargets:{...defaultExamTargets},subTargets:{...initialSubTargets},mistakes:[],aiQuestionSets:[],cpaV42Deletions:cpaV42NormalizeDeletions(null),cpaV44Trash:[]}}
 }
-function mergeCloudState(cloudPayload){
+function mergeCloudState(cloudPayload,fallback=state){
  const payload=cloudPayload||{};
- const merged={...state,...payload,examTargets:payload.examTargets||{...defaultExamTargets}};
+ const merged={...fallback,...payload,examTargets:payload.examTargets||{...defaultExamTargets}};
  if(!Array.isArray(merged.yptWeeklyArchive)||!merged.yptWeeklyArchive.length)merged.yptWeeklyArchive=CPA_YPT_WEEKLY_SCREENSHOTS;
  if(Array.isArray(merged.mistakes)) merged.mistakes=normalizeMistakeDates(merged.mistakes);
  // Older user_data payloads do not contain "mistakes". Preserve the local imported records,
  // then the first successful save writes them into the existing user_data.payload JSON.
  if(!Array.isArray(payload.mistakes)){
-  merged.mistakes=Array.isArray(state.mistakes)?state.mistakes:DEFAULT_IMPORTED_MISTAKES;
+  merged.mistakes=Array.isArray(fallback.mistakes)?fallback.mistakes:DEFAULT_IMPORTED_MISTAKES;
  }
  // Never silently inherit local delete markers when interpreting a remote snapshot.
  // The 3-way synchronizer must observe which device actually knows a deletion.
  merged.cpaV42Deletions=cpaV42NormalizeDeletions(payload.cpaV42Deletions);
- merged.cpaV44Trash=cpaV44NormalizeTrash(payload.cpaV44Trash??state.cpaV44Trash);
+ merged.cpaV44Trash=cpaV44NormalizeTrash(payload.cpaV44Trash??fallback.cpaV44Trash);
  merged.mistakes=normalizeMistakeDates(cpaV42FilterDeleted(merged.mistakes,"mistakes",merged.cpaV42Deletions));
  merged.aiQuestionSets=cpaV42FilterDeleted(merged.aiQuestionSets,"aiQuestionSets",merged.cpaV42Deletions);
  return migrateSubjectLabels(merged);
@@ -6509,6 +6509,14 @@ function cpaV28Canonical(value){
  return output;
 }
 function cpaV28Same(a,b){return cpaV28Eq(cpaV28Canonical(a),cpaV28Canonical(b))}
+function cpaV28RemoteMatches(local,payload){
+ if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;
+ if(cpaV28Same(local,payload))return true;
+ for(const [field,value] of Object.entries(local)){
+  if(!Object.hasOwn(payload,field)||(Array.isArray(value)&&!Array.isArray(payload[field])))return false;
+ }
+ return cpaV28Same(local,mergeCloudState(payload,{}));
+}
 /* v84: large recovery copies and sync baselines belong in IndexedDB, not
    in the small synchronous localStorage quota. Never remove a legacy copy
    until its exact contents have been committed and read back. */
@@ -6828,7 +6836,7 @@ function cloudSafetyOnLocalSave(){
  cloudSafetyStatus(cloudSafetyPending?"충돌 보호 중":"변경 사항 대기",cloudSafetyPending?"로컬 변경은 저장됐지만 클라우드 업로드를 중지했습니다.":"이 기기에서 변경한 기록을 서버에 확인 후 업로드합니다.",!!cloudSafetyPending);
 }
 function cloudSafetyAcknowledge(remote,updatedAt){
- if(!sbUser)return;
+ if(!sbUser||!cpaV28RemoteMatches(state,remote))return false;
  const meta={userId:sbUser.id,revision:updatedAt||null,fingerprint:cloudSafetyFingerprint(state),at:new Date().toISOString()};
  try{localStorage.setItem(cloudSafetyKey(),JSON.stringify(meta))}catch(e){console.warn("동기화 상태 기록 실패",e)}
  cpaV28SaveBase(remote||state,updatedAt);
@@ -6844,6 +6852,16 @@ function cloudSafetyAcknowledge(remote,updatedAt){
  cpaV79SaveIndicator('기기·클라우드 저장 확인 · '+new Date().toLocaleTimeString('ko-KR'),'ok');
  // v64: an acknowledged server snapshot is eligible for the independent daily backup.
  if(typeof window.cpaV64OnConfirmedSync==='function')window.cpaV64OnConfirmedSync(remote||state,updatedAt);
+ return true;
+}
+function cloudSafetyCompleteLegacy(remote,updatedAt){
+ try{localStorage.setItem(cloudSafetyKey(),JSON.stringify({userId:sbUser.id,revision:updatedAt,fingerprint:null}))}catch(_){ }
+ cpaV28SaveBase(remote,updatedAt);
+ cloudSafetyPending=null;cloudSafetyBackupStarted=false;
+ document.getElementById("cloudSafetyDecision").classList.add("hidden");
+ document.getElementById("cloudSafetyConfirm").checked=false;
+ cloudSafetyStatus("변경 사항 대기","이 기기에만 남은 기록을 서버에 저장한 뒤 동기화를 확인합니다.");
+ queueCloudSave();
 }
 function cloudSafetyConflict(remote,updatedAt,reason){
  if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
@@ -6931,7 +6949,8 @@ async function cloudSafetyApplyRemote(remote,revision,manual=false){
  applyingCloud=true;
  try{state=next;renderAll()}catch(err){console.warn("클라우드 데이터 화면 갱신 실패",err)}
  finally{applyingCloud=false}
- cloudSafetyAcknowledge(remote.payload,revision||remote.updated_at);
+ const updatedAt=revision||remote.updated_at;
+ if(!cloudSafetyAcknowledge(remote.payload,updatedAt))cloudSafetyCompleteLegacy(remote.payload,updatedAt);
  return true;
 }
 function queueCloudSave(){
@@ -6966,12 +6985,11 @@ async function pushCloudState(force=false){
   const meta=cloudSafetyMeta();
   const remote=current?.payload?mergeCloudState(current.payload):null;
   let local=JSON.parse(JSON.stringify(state));
-  if(current?.payload&&cpaV28Same(local,remote)){
-   cloudSafetyAcknowledge(current.payload,current.updated_at);return true;
-  }
+   const sameAfterLegacyFill=!!current?.payload&&cpaV28Same(local,remote);
+   if(current?.payload&&cloudSafetyAcknowledge(current.payload,current.updated_at))return true;
   if(!force){
    if(!current){cloudSafetyConflict(null,null,"클라우드 최초 업로드 승인 필요");return false}
-   if(meta.revision!==current.updated_at||meta.userId!==uid){
+    if(!sameAfterLegacyFill&&(meta.revision!==current.updated_at||meta.userId!==uid)){
     // A fresh server revision with no unsaved local changes can be downloaded safely.
     if(meta.userId===uid&&(meta.fingerprint===cloudSafetyFingerprint(local)||cpaV28Same(cpaV28LoadBase(),local))){
      return await cloudSafetyApplyRemote(current,current.updated_at);
@@ -6997,26 +7015,30 @@ async function pushCloudState(force=false){
   let data,error;
   if(current){
    const result=await sbClient.from("user_data").update({payload:local,updated_at:new Date().toISOString()})
-    .eq("user_id",uid).eq("updated_at",current.updated_at).select("user_id,updated_at").maybeSingle();
+    .eq("user_id",uid).eq("updated_at",current.updated_at).select("user_id,updated_at,payload").maybeSingle();
    data=result.data;error=result.error;
    if(!error&&!data){requestCheck=true;syncMsg("다른 기기에서 먼저 저장해 최신 기록을 다시 확인합니다.");return false}
   }else{
    // First upload remains an explicit user-confirmed operation (force=true).
    if(!force){cloudSafetyConflict(null,null,"최초 업로드 승인 필요");return false}
-   const result=await sbClient.from("user_data").insert({user_id:uid,payload:local,updated_at:new Date().toISOString()}).select("user_id,updated_at").single();
+   const result=await sbClient.from("user_data").insert({user_id:uid,payload:local,updated_at:new Date().toISOString()}).select("user_id,updated_at,payload").single();
    data=result.data;error=result.error;
   }
   if(error)throw error;
   if(uid!==sbUser?.id)throw Error("저장 중 로그인 계정이 변경됨");
+  if(!cpaV28RemoteMatches(local,data?.payload)){
+   cloudSafetyConflict(data?.payload??null,data?.updated_at??null,"서버 저장 응답에 학습 기록이 누락됨 · 기기와 서버 기록을 다시 확인하세요.");
+   return false;
+  }
   const hash=cloudSafetyFingerprint(local);
   if(cloudSafetyFingerprint(state)!==hash){
    try{localStorage.setItem(cloudSafetyKey(),JSON.stringify({userId:uid,revision:data.updated_at,fingerprint:hash,at:new Date().toISOString()}))}catch(_){ }
-   cpaV28SaveBase(local,data.updated_at);
+   cpaV28SaveBase(data.payload,data.updated_at);
    cloudSafetyLastSaved=data.updated_at;
    cloudSafetyStatus("변경 사항 대기","저장 중 새 기록이 추가되어 이어서 저장합니다.");
    setTimeout(()=>queueCloudSave(),500);return true;
   }
-  cloudSafetyAcknowledge(local,data.updated_at);
+  cloudSafetyAcknowledge(data.payload,data.updated_at);
   syncMsg("자동 동기화 완료 · "+new Date(data.updated_at).toLocaleString("ko-KR"));
   return true;
  }catch(e){
@@ -7046,10 +7068,10 @@ async function pullCloudState(){
   if(current?.payload){
    const incoming=mergeCloudState(current.payload);
    const localHash=cloudSafetyFingerprint(state);
-   const incomingHash=cloudSafetyFingerprint(incoming);
-   if(localHash===incomingHash||cpaV28Same(state,incoming)){
-    cloudSafetyAcknowledge(current.payload,current.updated_at);
+   if(cloudSafetyAcknowledge(current.payload,current.updated_at)){
     syncMsg("자동 확인 완료 · 두 기기의 기록이 일치합니다.");
+   }else if(cpaV28Same(state,incoming)){
+    if(!cloudSafetyPending)cloudSafetyCompleteLegacy(current.payload,current.updated_at);
    }else if(meta.userId===sbUser.id&&(meta.fingerprint===localHash||cpaV28Same(cpaV28LoadBase(),state))){
     if(await cloudSafetyApplyRemote(current,current.updated_at))syncMsg("다른 기기의 최신 기록을 자동으로 불러왔습니다.");
    }else{
@@ -7068,10 +7090,8 @@ async function pullCloudState(){
   sbChannel=sbClient.channel("cpa-user-"+sbUser.id)
    .on("postgres_changes",{event:"*",schema:"public",table:"user_data",filter:"user_id=eq."+sbUser.id},payload=>{
     if(!payload.new||!payload.new.payload||payload.new.user_id!==sbUser.id||passwordRecoveryMode)return;
-    const meta=cloudSafetyMeta(),incoming=mergeCloudState(payload.new.payload);
-    if(cpaV28Same(state,incoming)){
-     cloudSafetyAcknowledge(payload.new.payload,payload.new.updated_at);return;
-    }
+     const meta=cloudSafetyMeta();
+     if(cloudSafetyAcknowledge(payload.new.payload,payload.new.updated_at))return;
     // Do not race an in-flight upload. Its conditional server write will detect the revision.
     if(cloudSafetyBusy){setTimeout(()=>cpaV28AutoCheck(true),650);return}
     if(!cloudSafetyPending&&meta.userId===sbUser.id&&meta.fingerprint===cloudSafetyFingerprint(state)){
@@ -10684,8 +10704,7 @@ try{update()}catch(e){console.warn('analytics init:',e)}
    if(typeof passwordRecoveryMode!=='undefined'&&passwordRecoveryMode)throw Error('비밀번호 변경 중에는 비교하지 않습니다.');
    const {data,error}=await sbClient.from('user_data').select('payload,updated_at').eq('user_id',sbUser.id).maybeSingle();if(error)throw error;
    if(!data?.payload){$('cpaV18Cloud').textContent='서버 기록 없음';status.textContent+=' · 서버에 user_data 기록이 없습니다. 기존 클라우드 기록 보호에서 확인하세요.';return}
-   const local=cloudSafetyFingerprint(state),remote=cloudSafetyFingerprint(mergeCloudState(data.payload));
-   const meta=cloudSafetyMeta(),same=local===remote,knownRevision=meta.revision===data.updated_at;
+   const meta=cloudSafetyMeta(),same=cpaV28RemoteMatches(state,data.payload),knownRevision=meta.revision===data.updated_at;
    $('cpaV18Cloud').textContent=same?'일치':'불일치';
    status.textContent+=same?` · 클라우드 학습 데이터 일치 (${new Date(data.updated_at).toLocaleString('ko-KR')})`:` · 클라우드 학습 데이터가 다릅니다. ${knownRevision?'같은 서버 버전의 기기 변경 여부':'서버 버전 변경'}를 기존 클라우드 기록 보호에서 확인하세요. 자동으로 덮어쓰지 않았습니다.`;
   }catch(e){$('cpaV18Cloud').textContent='조회 불가';status.textContent+=' · 서버 비교 실패: '+(e.message||String(e))}
@@ -11231,7 +11250,7 @@ render();
   if(error)throw error;if(!data?.payload)throw Error('서버 학습 데이터가 없습니다. 먼저 동기화를 완료해 주세요.');
   if(account()!==uid)throw Error('조회 도중 로그인 계정이 변경되었습니다.');
   const meta=cloudSafetyMeta();
-  if(meta.userId!==uid||meta.revision!==data.updated_at||!cpaV28Same(state,mergeCloudState(data.payload))){
+  if(meta.userId!==uid||meta.revision!==data.updated_at||!cpaV28RemoteMatches(state,data.payload)){
    throw Error('기기·서버 변경사항이 일치하지 않습니다. 동기화가 완료된 뒤 다시 시도해 주세요.');
   }
   return {uid,revision:data.updated_at,payload:data.payload};

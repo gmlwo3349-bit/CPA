@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **운영 `main` HEAD**: `v128.7.1` (PR #17 병합 완료, 현행 릴리스)
+- **운영 `main` HEAD**: `v128.7.2` (`04de53f`, PR #18 병합)
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 

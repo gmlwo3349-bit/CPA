@@ -5,7 +5,8 @@
 ## 1. 현재 인수인계 스냅샷
 - **갱신일**: 2026-12-04
 - **최종 작업 주체**: Antigravity (Orchestrator + Hydrogen)
-- **운영 `main` 기준**: `v128.7.1` (PR #17 병합 완료)
+- **운영 `main` 기준**: `v128.7.2` (`04de53f`, PR #18 병합)
+- **동기화 핫픽스**: 서버 payload에 실제로 저장된 필드로 완료와 서버 백업 가능 여부를 판정합니다. 합성 회귀 테스트는 `node --test tests/supabase-acknowledgment.test.cjs`로 실행합니다.
 - **활성 작업 브랜치**: `fix/analytics-restore-home-line-v128-7-2` (`v128.7.2`, 분석 디자인 복원·홈 선 그래프 PR 대기)
 - **직전 완료 작업**:
   - PR #14 (`v128.6.0`, S1 디자인 토큰 및 복습 화면 재설계) 병합 확인
