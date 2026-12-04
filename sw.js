@@ -1,10 +1,24 @@
 /* CPA PASS TRACKER — network-first app shell, offline fallback, official notice push. */
 'use strict';
-const CACHE_NAME = 'cpa-pass-tracker-network-v79-1';
+const CACHE_NAME = 'cpa-pass-tracker-network-v128-1';
 const scope = new URL(self.registration.scope);
 const indexURL = new URL('index.html', scope).href;
 const versionURL = new URL('version.json', scope).href;
-const assets = new Set(['manifest.webmanifest','manifest-icon-v41.webmanifest','icon.svg','apple-touch-icon-v41.png','favicon-v41-32.png','icon-v41-192.png','icon-v41-512.png'].map(x => new URL(x, scope).href));
+const assets = new Set([
+  'manifest.webmanifest',
+  'manifest-icon-v41.webmanifest',
+  'icon.svg',
+  'apple-touch-icon-v41.png',
+  'favicon-v41-32.png',
+  'icon-v41-192.png',
+  'icon-v41-512.png',
+  'assets/v126-core.css',
+  'assets/v126-core.js',
+  'assets/v127-shadow.css',
+  'assets/v127-shadow.js',
+  'assets/v128-app.css',
+  'assets/v128-app.js',
+].map(x => new URL(x, scope).href));
 const isHTML = r => r.ok && (r.headers.get('content-type') || '').toLowerCase().includes('text/html');
 async function fresh(request) { return fetch(request, {cache:'no-store'}); }
 self.addEventListener('install', event => {

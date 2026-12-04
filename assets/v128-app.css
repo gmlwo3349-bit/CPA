@@ -1,6 +1,5 @@
-
-/* v128 responsive app polish; scoped overrides preserve the existing palette and layout contracts. */
-body.cpa-v128-app{--cpa-v128-shadow:0 7px 24px rgba(25,46,69,.055);--cpa-v128-ring:#6d9bc8}
+/* v128 responsive app polish + Phase 1 review card-first UX & mobile thumb-zone flow; preserves primary navy palette and layout contracts. */
+body.cpa-v128-app{--cpa-v128-shadow:0 7px 24px rgba(25,46,69,.055);--cpa-v128-ring:#6d9bc8;--cpa-p1-navy:#18385e;--cpa-p1-navy-soft:#eef4fc;--cpa-p1-border:#dbe5ef;--cpa-p1-danger:#b42318;--cpa-p1-danger-bg:#fef3f2;--cpa-p1-danger-border:#fecdca}
 body.cpa-v128-app :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--cpa-v128-ring);outline-offset:3px}
 body.cpa-v128-app button{touch-action:manipulation}
 body.cpa-v128-app :is(.panel,.metric){box-shadow:var(--cpa-v128-shadow);border-radius:16px}
@@ -11,37 +10,134 @@ body.cpa-v128-app #dashboard .dash-hero,body.cpa-v128-app #analytics .v76-page-h
 body.cpa-v128-app #dashboard .panel{border-color:#e0e7ee}
 body.cpa-v128-app #dashboard .metric{min-height:92px}
 body.cpa-v128-app #analytics :is(.cpa-v126-kpi,.cpa-science-block,.cpa-a6-block){min-width:0}
-body.cpa-v128-app #mistakes .review-practice-panel{min-width:0;border-color:#dbe5ed}
-body.cpa-v128-app #reviewPractice .review-panel-heading{gap:10px}
+
+/* Phase 1: Card-first review workspace inside #mistakes */
+body.cpa-v128-app #mistakes .review-practice-panel{min-width:0;border-color:var(--cpa-p1-border);padding:16px 18px}
+body.cpa-v128-app #mistakes .cpa-p1-dedup-hidden{display:none!important}
 body.cpa-v128-app #reviewPractice button{min-height:42px}
 body.cpa-v128-app #reviewPractice :is(.review-statement,.mistake-meta){overflow-wrap:anywhere}
-#cpaV128Toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 12px;border:1px solid #e1e8f0;background:linear-gradient(120deg,#f8fafc,#f2f7f6);border-radius:12px;margin-bottom:15px}
-#cpaV128Toolbar .cpa-v128-toolbar-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#36546b;font-size:12px;font-weight:730}
-#cpaV128Toolbar #cpaV128Progress{font-weight:560;color:#536a77}
-#cpaV128Toolbar .cpa-v128-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-#cpaV128Toolbar .cpa-v128-actions button{border-radius:10px;min-height:40px;font-size:12px}
-#cpaV128Toolbar #cpaV128Focus[aria-pressed="true"]{background:#264e57;color:white;border-color:#264e57}
-#cpaV128FocusNote{color:#75818d;font-size:11px;flex-basis:100%;margin:0}
+
+/* Compact top command bar */
+body.cpa-v128-app #cpaV128Toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;padding:9px 12px;border:1px solid #dce6f2;background:linear-gradient(120deg,#f7faff,#f1f6fd);border-radius:12px;margin:0 0 10px}
+body.cpa-v128-app #cpaV128Toolbar .cpa-v128-toolbar-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--cpa-p1-navy);font-size:12px;font-weight:750;min-width:0}
+body.cpa-v128-app #cpaV128Toolbar #cpaV128Progress{font-weight:620;color:#3d5876;font-variant-numeric:tabular-nums}
+body.cpa-v128-app .cpa-p1-mode-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:-.01em;background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe;white-space:nowrap}
+body.cpa-v128-app .cpa-p1-mode-badge[data-mode="extra"]{background:#ecfdf3;color:#067647;border-color:#abefc6}
+body.cpa-v128-app .cpa-p1-mode-badge[data-mode="focus"]{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions button{border-radius:10px;min-height:36px;padding:6px 10px;font-size:12px;font-weight:680;margin:0}
+body.cpa-v128-app #cpaV128Toolbar #cpaV128Focus[aria-pressed="true"]{background:var(--cpa-p1-navy);color:#fff;border-color:var(--cpa-p1-navy)}
+body.cpa-v128-app #cpaV128Toolbar #cpaP1ToolsToggle[aria-expanded="true"]{background:var(--cpa-p1-navy-soft);color:var(--cpa-p1-navy);border-color:#a8c5e8}
+body.cpa-v128-app #cpaV128FocusNote{display:none;color:#5d6f84;font-size:11px;flex-basis:100%;margin:0}
+body.cpa-v128-focus #cpaV128FocusNote{display:block}
+
+/* Compact progress + inline filter strip directly above #reviewCard */
+body.cpa-v128-app #mistakes .cpa-p1-review-bar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 14px;align-items:center;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:linear-gradient(135deg,#f8fafe,#f1f6fc);border:1px solid #e1eaf5}
+body.cpa-v128-app #mistakes .cpa-p1-review-bar .review-summary-panel{padding:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+body.cpa-v128-app #mistakes .cpa-p1-stats-inline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:6px}
+body.cpa-v128-app #mistakes .cpa-p1-stat-chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#4a607a}
+body.cpa-v128-app #mistakes .cpa-p1-stat-chips .kpi{display:inline;font-size:15px;font-weight:800;color:var(--cpa-p1-navy);margin:0 2px 0 4px;font-variant-numeric:tabular-nums}
+body.cpa-v128-app #mistakes .cpa-p1-review-bar .bar{margin:0 0 5px!important;height:7px}
+body.cpa-v128-app #mistakes .cpa-p1-progress-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body.cpa-v128-app #mistakes #mistakeProgressText{font-size:12px;font-weight:680;color:#274469;font-variant-numeric:tabular-nums}
+body.cpa-v128-app #mistakes .cpa-p1-extra-pill{min-height:28px!important;padding:3px 9px!important;font-size:11px!important;font-weight:700;border-radius:999px;border:1px solid #c5d7ee;background:#fff;color:#1f487e;white-space:nowrap}
+body.cpa-v128-app #mistakes .cpa-p1-filter-inline{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-filter-inline>div{min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-filter-inline label{display:block;font-size:11px;font-weight:700;color:#536781;margin:0 0 3px}
+body.cpa-v128-app #mistakes .cpa-p1-filter-inline select{min-height:36px;padding:6px 8px;font-size:13px;margin:0;width:100%}
+
+/* Hero review card & ergonomic action deck */
+body.cpa-v128-app #mistakes #reviewCard{margin-top:0!important;padding:16px 18px}
+body.cpa-v128-app #mistakes #reviewActions{margin-top:10px!important}
+body.cpa-v128-app #mistakes .cpa-v1222-review-utility{margin-bottom:8px;justify-content:space-between}
+body.cpa-v128-app #mistakes #v73OXReview{margin:0;padding:12px;border-radius:13px;background:#f7fafe;border:1px solid #dce7f5}
+body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button{min-height:48px;font-size:16px;font-weight:800}
+body.cpa-v128-app #mistakes .review-reveal-button{width:100%;min-height:48px;font-size:15px;font-weight:750}
+body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock button{min-height:46px;font-weight:760}
+body.cpa-v128-app #mistakes .v80-review-nav{margin-top:10px;justify-content:space-between;align-items:center}
+
+/* Safe Delete Isolation */
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone{margin-top:12px;padding-top:10px;border-top:1px dashed #dde5f0}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:#6c7b8f;padding:4px 8px;border-radius:8px;user-select:none}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary::-webkit-details-marker{display:none}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary:hover{background:#f5f7fb;color:#3d4e63}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone:not([open])>.cpa-p1-danger-body{display:none!important}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone[open]>.cpa-p1-danger-body{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--cpa-p1-danger-bg);border:1px solid var(--cpa-p1-danger-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+body.cpa-v128-app #mistakes .cpa-p1-danger-body small{color:#7a271a;font-size:12px;line-height:1.45}
+body.cpa-v128-app #mistakes #cpaV42DeleteActiveReview{border-color:var(--cpa-p1-danger-border);background:#fff;color:var(--cpa-p1-danger);min-height:38px;font-size:12px;font-weight:750;margin:0}
+
+/* Consolidated Secondary Tools Drawer */
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer{padding:0;overflow:hidden;border:1px solid var(--cpa-p1-border);margin:0 0 14px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:linear-gradient(120deg,#f9fbfe,#f2f6fc)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary::-webkit-details-marker{display:none}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary strong{display:block;font-size:14px;color:var(--cpa-p1-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary small{display:block;font-size:12px;color:#5d7087;margin-top:2px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>summary{border-bottom:1px solid #e2eaf4}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer:not([open])>.cpa-p1-tools-body{display:none!important}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>.cpa-p1-tools-body{padding:14px 16px;display:grid;gap:14px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group{display:grid;gap:10px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #e7edf5}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{font-size:13px;color:var(--cpa-p1-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{font-size:11px;color:#62748b}
+body.cpa-v128-app #mistakes .cpa-p1-tools-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:#f6f9fd;border:1px solid #e4ecf6;font-size:12px;color:#4a607a}
+body.cpa-v128-app #mistakes .cpa-p1-tools-meta button{min-height:34px;font-size:12px;padding:5px 10px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-controls{margin:0!important;padding:6px 0 10px!important}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer :is(#cpaV124ExamPanel,#cpaV101FocusPanel,#cpaV127Shadow){margin:0}
+
+/* Focus Mode */
 body.cpa-v128-focus #mistakes>:not(#reviewPractice){display:none!important}
 body.cpa-v128-focus #mistakes #reviewPractice{max-width:930px;margin:0 auto 18px}
 body.cpa-v128-focus #reviewPractice .review-practice-panel{max-width:100%}
 body.cpa-v128-focus #reviewPractice .review-statement{font-size:18px;line-height:1.85}
 body.cpa-v128-focus #mistakes{padding-bottom:24px}
+
 @media(min-width:1024px){
  body.cpa-v128-app main{max-width:1200px}
- body.cpa-v128-app #mistakes .review-practice-panel{padding:21px}
+ body.cpa-v128-app #mistakes .review-practice-panel{padding:16px 18px}
  body.cpa-v128-app #analytics .cpa-v126-kpi{padding:15px}
 }
-@media(max-width:720px){
+
+/* Mobile Thumb-Zone Optimization & Responsive Flow */
+@media(max-width:740px){
  body.cpa-v128-app :is(.panel,.metric){border-radius:13px}
  body.cpa-v128-app #tabs button{min-height:43px;padding:10px 13px}
- #cpaV128Toolbar{align-items:stretch;padding:11px}
- #cpaV128Toolbar .cpa-v128-toolbar-title{width:100%}
- #cpaV128Toolbar .cpa-v128-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- #cpaV128Toolbar .cpa-v128-actions button{width:100%;min-width:0;padding:9px 5px;font-size:11px;white-space:normal}
+ body.cpa-v128-app #mistakes #reviewPractice{padding:10px!important}
+ body.cpa-v128-app #cpaV128Toolbar{align-items:stretch;padding:7px 9px;gap:6px;margin-bottom:7px}
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-toolbar-title{width:100%;justify-content:space-between;flex-wrap:nowrap}
+ body.cpa-v128-app #cpaV128Toolbar #cpaV128Progress{display:none}
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions button{width:100%;min-width:0;min-height:34px;padding:5px 3px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+ body.cpa-v128-app #mistakes .cpa-p1-review-bar{grid-template-columns:1fr;gap:6px;padding:7px 9px;margin-bottom:8px}
+ body.cpa-v128-app #mistakes .cpa-p1-stats-inline{margin-bottom:4px;gap:4px 8px}
+ body.cpa-v128-app #mistakes .cpa-p1-review-bar .bar{margin:0 0 3px!important;height:6px}
+ body.cpa-v128-app #mistakes .cpa-p1-filter-inline label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ body.cpa-v128-app #mistakes .cpa-p1-filter-inline select{min-height:34px;padding:4px 8px;font-size:13px}
+ body.cpa-v128-app #mistakes #reviewCard{padding:12px}
+
+ /* Sticky thumb-zone action dock above .mobile-quick-nav */
+ body.cpa-v128-app #mistakes .cpa-p1-action-dock{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:35;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px;margin:8px -4px 0;border:1px solid #d9e4f2;border-radius:14px;box-shadow:0 8px 20px rgba(16,37,65,.11)}
+ body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview{padding:4px 2px 2px;border:0;background:transparent}
+ body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview>strong,
+ body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview>p{display:none}
+ body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview .v73-ox-answers{margin-top:0;gap:8px}
+ body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview .v73-ox-answers button{min-height:50px;font-size:17px}
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:36;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px;margin:10px -8px -8px;border-top:1px solid #d9e4f2;border-radius:0 0 12px 12px;box-shadow:0 -4px 14px rgba(16,37,65,.08)}
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .review-result-label{margin:0 0 6px!important;font-size:11px;display:block}
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock button{min-height:48px;font-size:14px;padding:8px 4px}
+ body.cpa-v128-focus #mistakes .cpa-p1-action-dock,
+ body.cpa-v128-focus #mistakes #answerPanel .cpa-p1-judge-dock{bottom:max(10px,env(safe-area-inset-bottom))}
  body.cpa-v128-focus #reviewPractice .review-statement{font-size:16px;line-height:1.75}
 }
-@media(max-width:360px){#cpaV128Toolbar .cpa-v128-actions{grid-template-columns:1fr}#cpaV128Toolbar .cpa-v128-actions button{font-size:12px}}
+
+@media(max-width:360px){
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions button{font-size:10.5px;min-height:33px;padding:4px 2px}
+ body.cpa-v128-app #mistakes .cpa-p1-filter-inline{gap:5px}
+ body.cpa-v128-app #mistakes .cpa-p1-stat-chips{gap:6px;font-size:11px}
+}
+
 @media(hover:hover){body.cpa-v128-app button:not(:disabled):hover{filter:brightness(.985)}}
 @media(prefers-reduced-motion:reduce){
  body.cpa-v128-app *,body.cpa-v128-app *::before,body.cpa-v128-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
