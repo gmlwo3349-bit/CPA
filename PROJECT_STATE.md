@@ -8,6 +8,7 @@
 - **운영 `main` HEAD**: `v128.7.2` (`04de53f`, PR #18 병합)
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
+- 다중 탭 핫픽스는 같은 출처의 저장을 Web Locks로 직렬화합니다. Web Locks 미지원 환경의 동시 쓰기와 iOS PWA 권한 전환은 실기기 검증이 필요합니다.
 
 ## 2. 브랜치 · 아카이브 · PR 현황
 - **롤백용 코드 스냅샷 브랜치** *(학습 데이터 JSON 백업을 대체하지 않음)*:
