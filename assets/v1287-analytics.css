@@ -1,0 +1,67 @@
+/* CPA PASS TRACKER v128.7: analytics visual overview, scoped and read-only. */
+#analytics .cpa-viz-overview{margin:14px 0 22px;color:var(--cpa-ink,#1e3350)}
+#analytics .cpa-viz-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+#analytics .cpa-viz-heading small{font-size:11px;color:#486994;font-weight:800;letter-spacing:.11em}
+#analytics .cpa-viz-heading h2{font-size:20px;margin:3px 0;letter-spacing:-.025em;color:var(--cpa-navy,#18385e)}
+#analytics .cpa-viz-heading p{font-size:13px;line-height:1.5;color:#617188;margin:4px 0 0}
+#analytics .cpa-viz-readonly{white-space:nowrap;border:1px solid #d7e3f1;border-radius:999px;padding:5px 10px;color:#536c87;font-size:11px;font-weight:650}
+#analytics .cpa-viz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#analytics .cpa-viz-panel{border:1px solid #dfe7f1;background:#fff;border-radius:16px;min-width:0;padding:18px;box-shadow:0 4px 16px rgba(17,37,62,.035)}
+#analytics .cpa-viz-panel h3{font-size:15px;line-height:1.4;font-weight:760;color:#203e63;margin:0}
+#analytics .cpa-viz-panel p{font-size:11.5px;color:#697b91;line-height:1.55;margin:12px 0 0}
+#analytics .cpa-viz-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#analytics .cpa-viz-panel-head strong{font-size:19px;font-variant-numeric:tabular-nums;color:#244a79}
+#analytics .cpa-viz-panel-head span{font-size:11px;color:#6c7f95}
+#analytics .cpa-viz-progress-main{display:flex;gap:22px;align-items:center;padding:20px 0 5px}
+#analytics .cpa-viz-ring{height:132px;width:132px;flex:0 0 132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2f629f var(--viz-progress),#e7edf6 0);position:relative}
+#analytics .cpa-viz-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+#analytics .cpa-viz-ring>span{position:relative;display:flex;align-items:center;flex-direction:column;gap:2px}
+#analytics .cpa-viz-ring strong{font-size:34px;color:#1d426b;line-height:1;font-variant-numeric:tabular-nums}
+#analytics .cpa-viz-ring small{font-size:12px;color:#75869b}
+#analytics .cpa-viz-progress-copy{display:grid;gap:7px;min-width:0}
+#analytics .cpa-viz-progress-copy strong{font-size:18px;color:#244e7e}
+#analytics .cpa-viz-progress-copy span{font-size:12px;color:#59718c;line-height:1.5}
+#analytics .cpa-viz-daily-chart{height:158px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;margin:14px 0 0;min-width:0}
+#analytics .cpa-viz-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0;min-width:0;width:100%;height:100%;border:0;background:none;cursor:pointer;color:#78879b}
+#analytics .cpa-viz-day-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:130px;border-radius:5px;position:relative}
+#analytics .cpa-viz-day-fill{display:block;width:80%;height:var(--viz-height);min-height:2px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#397bbb,#214e83);transform-origin:bottom;transform:scaleY(0);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+#analytics .cpa-viz-day:hover .cpa-viz-day-fill,#analytics .cpa-viz-day[aria-pressed=true] .cpa-viz-day-fill{background:#17867c}
+#analytics .cpa-viz-day-missing{width:80%;border-bottom:2px dashed #d7e0eb}
+#analytics .cpa-viz-day-label{font-size:10px;line-height:1.2}
+#analytics .cpa-viz-day:focus-visible{outline:2px solid #2e5b9d;outline-offset:2px;border-radius:4px}
+#analytics .cpa-viz-overview.cpa-viz-ready .cpa-viz-day-fill{transform:scaleY(1)}
+#analytics .cpa-viz-detail{min-height:20px}
+#analytics .cpa-viz-subject-list{display:grid;gap:13px;margin-top:19px}
+#analytics .cpa-viz-subject{display:grid;grid-template-columns:minmax(65px,1fr) minmax(70px,2.2fr) 52px;gap:9px;align-items:center}
+#analytics .cpa-viz-subject-name{font-size:12px;overflow-wrap:anywhere;color:#435a75}
+#analytics .cpa-viz-subject strong{font-size:12px;font-variant-numeric:tabular-nums;color:#3b5674;text-align:right}
+#analytics .cpa-viz-subject-track{height:10px;background:#ecf2f8;border-radius:7px;overflow:hidden}
+#analytics .cpa-viz-subject-fill{display:block;height:100%;width:var(--viz-width);background:#2c649b;border-radius:7px;transform-origin:left;transform:scaleX(0);transition:transform .55s ease}
+#analytics .cpa-viz-overview.cpa-viz-ready .cpa-viz-subject-fill{transform:scaleX(1)}
+#analytics .cpa-viz-accuracy-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;height:165px;margin-top:14px;align-items:end}
+#analytics .cpa-viz-accuracy-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:center;font-size:10px;color:#73849c}
+#analytics .cpa-viz-accuracy-track{height:135px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #e2e9f3}
+#analytics .cpa-viz-accuracy-fill{height:var(--viz-height);width:50%;background:linear-gradient(180deg,#44a9a1,#207f85);border-radius:5px 5px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .55s ease}
+#analytics .cpa-viz-accuracy-missing{width:50%;border-bottom:2px dashed #d4e0e8}
+#analytics .cpa-viz-overview.cpa-viz-ready .cpa-viz-accuracy-fill{transform:scaleY(1)}
+#analytics .cpa-viz-footnote{font-size:12px;line-height:1.6;color:#72849a;margin:12px 2px}
+#analytics .cpa-viz-empty{margin:16px 0;font-size:12px}
+@media(max-width:760px){
+ #analytics .cpa-viz-heading{align-items:flex-start}
+ #analytics .cpa-viz-heading h2{font-size:18px}
+ #analytics .cpa-viz-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #analytics .cpa-viz-panel{padding:15px 14px}
+ #analytics .cpa-viz-progress-main{gap:16px}
+ #analytics .cpa-viz-ring{width:112px;height:112px;flex-basis:112px}
+ #analytics .cpa-viz-ring strong{font-size:29px}
+ #analytics .cpa-viz-progress-copy strong{font-size:16px}
+}
+@media(max-width:360px){
+ #analytics .cpa-viz-panel{padding:13px 11px}
+ #analytics .cpa-viz-daily-chart{gap:2px}
+ #analytics .cpa-viz-accuracy-chart{gap:6px}
+ #analytics .cpa-viz-subject{grid-template-columns:minmax(55px,1fr) minmax(55px,2fr) 44px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #analytics .cpa-viz-day-fill,#analytics .cpa-viz-subject-fill,#analytics .cpa-viz-accuracy-fill{transition:none!important;transform:none!important}
+}
