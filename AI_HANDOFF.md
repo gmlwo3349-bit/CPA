@@ -5,11 +5,11 @@
 ## 1. 현재 인수인계 스냅샷
 - **갱신일**: 2026-12-04
 - **최종 작업 주체**: Antigravity (Orchestrator + Hydrogen)
-- **운영 `main` 기준**: `4e70c27` (`v128.2.2`, PR #10 병합)
-- **활성 작업 브랜치**: `feat/phase-cd-mobile-review-refactor` (`v128.3.0`, Phase C/D 모바일 복습 UI 리팩터링)
+- **운영 `main` 기준**: `de8ce44` (`v128.3.0`, PR #11 병합)
+- **활성 작업 브랜치**: `feat/phase3-navigation` (`v128.4.0`, Phase 3 목적 중심 5그룹 내비게이션)
 - **직전 완료 작업**:
-  - PR #9 (`v128.2.1`), PR #10 (`v128.2.2`) 병합 확인
-  - 복습 UI 선형 흐름(문제→O/X→해설→결과→다음) 재구성, 빈 해설 요약 및 중첩/중복/충돌 CSS 통합 정리
+  - PR #11 (`v128.3.0`, Phase C/D 모바일 복습 선형 UI 리팩터링) 병합 확인
+  - 10개 메뉴 → 5그룹(`홈 · 복습·문제 · 공부·타이머 · 성적·분석 · 일정·설정`) 통합, 모바일 도크 1:1 동기화·문맥 하위 탭(`#cpaP3GroupTabs`)·2열 서랍·구 CSS 정리
 
 ## 2. 세션 시작 프로토콜 (Next Agent Start)
 1. **3-파일 최소 로드**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md` 순으로 읽습니다.
@@ -37,5 +37,5 @@
 - [ ] 보고를 **변경점 · 테스트 · PR · 미검증 사항**으로 간결히 정리했는가?
 
 ## 5. 다음 권장 작업
-1. **Phase C/D PR 검토 (`feat/phase-cd-mobile-review-refactor`, `v128.3.0`)**: Chromium/WebKit 검증 및 PR 승인·병합 대기 후 iPhone Safari/PWA 실기기에서 복습 흐름·해설·하단 내비게이션 비가림 최종 확인.
-2. **Phase 3 — NAVIGATION**: 위 PR 병합 후 최신 `main` 기준 별도 브랜치·PR로 진행 (DOM ID·`data-tab` 유지).
+1. **Phase 3 PR 검토 (`feat/phase3-navigation`, `v128.4.0`)**: Chromium/WebKit 검증 및 PR 승인·병합 대기 후 iPhone Safari/PWA 실기기에서 하단 도크·문맥 하위 탭·2열 전체 메뉴 서랍 최종 확인.
+2. **실환경 검증 및 PR #1·#2 검토**: 실기기·실서버 Supabase 동기화 검증 후 구버전 PR #1·#2 v124 결함 잔존 여부 점검 및 정리.

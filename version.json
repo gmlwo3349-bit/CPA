@@ -1,29 +1,29 @@
 {
-  "version": "v128.3.0",
+  "version": "v128.4.0",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "Phase C/D 모바일 복습 UI 구조 리팩터링(문제→O/X→해설→결과→다음) 및 중복·충돌 CSS 통합 정리",
+  "summary": "Phase 3 목적 중심 5그룹 내비게이션 통합(PC·모바일 일관성, 문맥 하위 탭) 및 내비게이션 CSS 부채 정리",
   "changes": [
-    "모바일·데스크톱 복습 흐름을 문제 → O/X → 해설 → 결과 → 다음 문항 → 부가 관리 순으로 선형 정렬",
-    "빈 해설 문항의 불필요한 6줄 '-' 나열을 '등록된 해설이 없습니다.' 1줄 요약으로 압축",
-    "중첩 카드 테두리(지문 내부 박스·정답 내부 흰 바·빈 액션 도크 테두리) 및 중복 CSS 브레이크포인트(740px/360px 2중 블록, index.html !important 4곳) 정리",
-    "모든 화면 크기(1440~320px)에서 복습 결과 버튼(1/2/3개) flex 균등 분배 및 하단 내비게이션 가림 방지 스크롤 여유 적용",
-    "index.html·version.json(v128.3.0), sw.js(v128-3) 정합성 유지 및 기존 데이터·5회독·일일 200문제·Supabase 동기화 100% 보존"
+    "10개 메뉴(기존 DOM ID·data-tab·기능 보존)를 5개 목적 그룹(홈 · 복습·문제 · 공부·타이머 · 성적·분석 · 일정·설정)으로 재구성",
+    "모바일 하단 5개 도크와 5개 그룹 1:1 정렬(아이콘 불일치 및 active 0개/2개 중복 하이라이트 결함 수정)",
+    "복수 메뉴 그룹 전환용 문맥 하위 탭(#cpaP3GroupTabs) 추가 및 #tabs 단일 소스 동기화(홈·집중 모드 자동 숨김)",
+    "모바일 전체 기능 서랍 2열 컴팩트 그리드 적용으로 불필요한 스크롤 제거 및 설정(#books) 설명 보완",
+    "구버전 nav#tabs·.mobile-quick-nav 중복 CSS 제거, index.html·version.json(v128.4.0), sw.js(v128-4) 정합성 유지"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.3.0",
-  "rollbackVersion": "main v128.2.2 · 4e70c27",
-  "sourceBranch": "feat/phase-cd-mobile-review-refactor",
+  "productionBranch": "main v128.4.0",
+  "rollbackVersion": "main v128.3.0 · de8ce44",
+  "sourceBranch": "feat/phase3-navigation",
   "limitations": [
     "자동화 검증은 합성 픽스처 기반 오프라인 환경에서 수행함",
     "iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수·실제 터치 감도) 검증은 배포 후 별도 확인 필요",
     "실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화는 배포 후 별도 확인 필요"
   ],
   "requiresAfterMain": [
-    "iPhone Safari/PWA에서 문제→O/X→해설→결과→다음 문항 흐름, 빈/긴 해설 줄바꿈, 하단 메뉴 비가림 확인",
-    "웹앱 설정에서 v128.3.0 일치 및 자체 점검 21/21 통과 확인",
-    "PC와 iPhone의 JSON 백업 확보 후 Supabase 동기화 상태 확인"
+    "iPhone Safari/PWA에서 5개 그룹 하단 도크·문맥 하위 탭·2열 전체 메뉴 서랍 동작 확인",
+    "데스크톱·태블릿에서 5개 그룹 사이드바 및 기존 모든 탭 기능 접근성 확인",
+    "웹앱 설정에서 v128.4.0 일치 및 자체 점검 21/21 통과 확인"
   ]
 }
