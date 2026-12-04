@@ -1,9 +1,12 @@
 {
-  "version": "v128.2.1",
+  "version": "v128.2.2",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "모바일 O/X 및 복습 결과 버튼이 해설을 가리는 현상 수정(버튼을 본문 흐름에 배치)",
+  "summary": "iPhone 복습 옵션·결과 카드 배치 정리 및 하단 메뉴에 의한 자동 스크롤 가림 개선",
   "changes": [
+    "모바일 복습 결과 버튼이 1~3개만 보일 때 남는 빈 열 없이 가용 너비 자동 분배",
+    "하단 내비게이션 아래로 스크롤된 콘텐츠가 숨지 않도록 scroll-padding/scroll-margin 적용",
+    "복습 옵션 서랍의 카드 중첩·과도한 여백·목표량 입력·추가복습·30일 미리보기 배치 최적화",
     "모바일 복습 O/X 및 정답·헷갈림·오답 결과 버튼의 sticky/z-index 고정을 제거해 해설 가림 방지",
     "기존 네이비 주조색을 유지하면서 v126/v127/v128 외부 모듈과 카드·버튼·타이포·tabular-nums 디자인 토큰 통일(다크 모드 보류 유지)",
     "복습 지문·판단 근거·해설(66~68ch, 행간 1.8+) 및 MathML 수식 정렬·오버플로 가독성 개선",
@@ -11,22 +14,21 @@
     "통계·분석 상단 위계를 핵심 지표(v126) → 취약 단원(v89) 우선 배치로 재정돈하고 학습과학 상세는 1클릭 확장으로 정리",
     "헤더 동기화 상태를 라이브 상태 도트 + 1클릭 동기화 패널 열기로 개선",
     "열품타 OCR 등록 화면의 SVG 아이콘·단계 강조·드롭존·보정 안내 시각 정제",
-    "sw.js(v128-2)·version.json(v128.2.0) 정합성 유지 및 기존 데이터·5회독·일일 200문제·Supabase 동기화 100% 보존"
+    "index.html · version.json v128.2.2, sw.js 캐시 키 v128-2-2 일치"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.2.1",
-  "rollbackVersion": "main v128.2.0 · 672e2484",
-  "sourceBranch": "fix/v128-2-1-mobile-review-dock",
+  "productionBranch": "main v128.2.2 (PR 병합 후)",
+  "rollbackVersion": "main v128.2.1 · e6225f7",
+  "sourceBranch": "fix/v128-2-2-mobile-review-layout",
   "limitations": [
     "자동화 검증은 합성 픽스처 기반 오프라인 환경에서 수행함",
     "iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수) 검증은 배포 후 별도 확인 필요",
     "실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화는 배포 후 별도 확인 필요"
   ],
   "requiresAfterMain": [
-    "iPhone Safari/PWA에서 해설 전체와 복습 결과 버튼이 겹치지 않고 스크롤되는지 확인",
-    "웹앱 설정에서 v128.2.0 일치 및 자체 점검 21/21 통과 확인",
+    "iPhone Safari/PWA에서 복습 카드 해설·정답/헷갈림/오답, 열린 보조 도구의 200문제 설정·30일 미리보기, 하단 메뉴 겹침을 실기기 검증",
     "홈 대시보드·오답 복습·통계·열품타 OCR 화면 가독성 및 헤더 동기화 상태 표시 확인",
     "PC와 iPhone의 JSON 백업 확보 후 Supabase 동기화 상태 확인"
   ]
