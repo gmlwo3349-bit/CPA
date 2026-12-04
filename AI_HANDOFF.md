@@ -3,13 +3,13 @@
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.
 
 ## 1. 현재 인수인계 스냅샷
-- **갱신일**: 2026-12-03
+- **갱신일**: 2026-12-04
 - **최종 작업 주체**: Antigravity
-- **운영 `main` 기준**: `46d397a` (`v128.0.0`, GitHub Pages 배포 중)
-- **활성 작업 브랜치**: `docs/ai-handoff-system` (기능 변경 없는 문서·보안 설정 전용 PR)
+- **운영 `main` 기준**: `1a64504` (`v128.0.0` + Phase 0 PR #6 병합)
+- **활성 작업 브랜치**: `feat/phase1-review-ux-pwa` (`v128.1.0`, Phase 1 — REVIEW UX & PWA)
 - **직전 완료 작업**:
-  - 저장소 연결 및 비파괴 권한 검증 완료(읽기·쓰기·PR 생성 정상)
-  - 현행 `main`(`v128.0.0`) 기반 문서 인수인계 체계 구축(`AGENTS.md`, `AI_HANDOFF.md`, `.gitignore`, `MASTER_PLAN.md`, `PROJECT_STATE.md`, `ARCHITECTURE.md`, `SECURITY.md`, `CHANGELOG.md`)
+  - Phase 0 (`PR #6`) 병합 완료
+  - Phase 1 구현 및 합성 fixture 기반 Chromium/WebKit `1440·1024·430·390·320px`·오프라인 SW 캐시 검증 완료
 
 ## 2. 세션 시작 프로토콜 (Next Agent Start)
 1. **3-파일 최소 로드**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md` 순으로 읽습니다.
@@ -34,13 +34,9 @@
 - [ ] `AI_HANDOFF.md`의 "현재 인수인계 스냅샷"과 "다음 권장 작업"을 갱신했는가?
 - [ ] 릴리스/기능 변경이 포함되면 `CHANGELOG.md`를 갱신했는가?
 - [ ] 미검증 영역(실제 Supabase, PC↔iPhone 동기화, iOS PWA, 실 OCR 모델)을 명시했는가?
-- [ ] 보고를 **변경점 · 검증 결과 · PR · 미해결 사항**으로 간결히 정리했는가?
+- [ ] 보고를 **변경점 · 테스트 · PR · 미검증 사항**으로 간결히 정리했는가?
 
 ## 5. 다음 권장 작업 (Phase별 승인·병합 후 순차 착수)
-1. **Phase 0 마감 (현재)**: `docs/ai-handoff-system` (**PR #6**) 사용자 승인 및 `main` 병합 대기
-2. **Phase 1 — REVIEW UX & PWA** (독립 브랜치 · 단일 PR):
-   - 복습 카드 첫 화면 핵심 배치, 필수 200문제/추가 복습 구분 유지, 보조 도구 통합·중복 버튼 정리·삭제 버튼 안전 격리, 모바일 O/X·해설·판정 동선 최적화
-   - `version.json`·`sw.js`·`assets/v126~v128.*` 캐시 정합성 검증 및 개선 (기존 복습 알고리즘·일정 무변경)
-   - 검증: 합성 fixture, Chromium/WebKit `1440·1024·430·390·320px`, 오프라인 캐시·저장 호환성, 개선 전후 화면·클릭 수·스크롤 거리·로딩 성능 비교
-3. **Phase 2 — PREMIUM DESIGN** (Phase 1 병합 후 독립 브랜치 · 단일 PR): 기존 주조색 유지, 디자인 토큰·타이포·가독성, 홈/통계/OCR 시각 정제 (**다크 모드는 별도 승인 전 보류**)
-4. **Phase 3 — NAVIGATION** (Phase 2 병합 후 독립 브랜치 · 단일 PR): 10개 메뉴 → 5개 목적 그룹화 검토, 기존 DOM ID·`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 점진 정리
+1. **Phase 1 마감 (현재)**: `feat/phase1-review-ux-pwa` (`v128.1.0`) PR 사용자 승인 및 `main` 병합 대기
+2. **Phase 2 — PREMIUM DESIGN** (Phase 1 병합 후 독립 브랜치 · 단일 PR): 기존 주조색 유지, 디자인 토큰·타이포·여백·카드·버튼 통일, 수식·지문·해설 가독성, 홈 대시보드 행동 중심 배치, 통계·분석 위계 및 동기화 상태 표시, 열품타 OCR 시각 정제 (**다크 모드는 별도 승인 전 보류**)
+3. **Phase 3 — NAVIGATION** (Phase 2 병합 후 독립 브랜치 · 단일 PR): 10개 메뉴 → 5개 목적 그룹화 검토, 기존 DOM ID·`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 점진 정리

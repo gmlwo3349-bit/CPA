@@ -2,9 +2,15 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
-## [Unreleased] — `docs/ai-handoff-system`
-- **Docs / Security**: 최신 `main`(`46d397a`, `v128.0.0`) 기준 AI 인수인계·거버넌스 체계 구축 (`AGENTS.md`, `AI_HANDOFF.md`, `.gitignore`, `MASTER_PLAN.md`, `PROJECT_STATE.md`, `ARCHITECTURE.md`, `SECURITY.md`, `CHANGELOG.md`)
-- **Non-functional**: 앱 기능·데이터·`version.json`·`sw.js` 무변경 (관측된 불일치는 `PROJECT_STATE.md` 미해결 사항에 기록)
+## [v128.1.0] — 2026-12-04 (`feat/phase1-review-ux-pwa` · Phase 1)
+- **Review UX**: `#mistakes` 첫 화면 핵심 영역에 복습 문제 카드(`#reviewCard`) 최우선 배치, 상단 진행률·필터 압축 및 필수 200/추가 복습 상태 배지(`#cpaP1ModeBadge`) 추가
+- **도구 통합·안전 격리**: 보조 도구를 단일 접이식 서랍(`#cpaP1ToolsDrawer`)으로 통합, 중복 오답 등록 버튼 정리, `이 복습문제 삭제` 버튼을 기본 접힘 문항 관리(`#cpaP1DangerMenu`)로 안전 격리 및 문항 전환 시 자동 닫힘
+- **모바일 동선**: `<=740px` 뷰포트에서 O/X·해설 확인·정답/헷갈림/오답 판정 버튼 하단 고정 엄지 동선 적용
+- **PWA / 버전 정합성**: `index.html`·`version.json`을 `v128.1.0`으로 일치시키고 `sw.js`(`v128-1`) 오프라인 캐시에 `assets/v126~v128.{css,js}` 추가
+- **불변 보존**: 기존 5회독 일정, 일일 200문제 알고리즘, `cpaPassTrackerLocalV1`, Supabase `public.user_data` 레거시 동기화 무변경
+
+## [Phase 0 Docs] — 2026-12-04 (`1a64504`, PR #6)
+- 최신 `main`(`46d397a`, `v128.0.0`) 기준 AI 인수인계·거버넌스 체계 및 Phase 0~3 로드맵 구축 (`AGENTS.md`, `AI_HANDOFF.md`, `.gitignore`, `MASTER_PLAN.md`, `PROJECT_STATE.md`, `ARCHITECTURE.md`, `SECURITY.md`, `CHANGELOG.md`)
 
 ## [v128.0.0] — 2026-12-03 (`46d397a`, `3b3d996`, `cea2aed`, `bc9da94`)
 - 복습 집중 모드 및 빠른 복습 툴바 추가 (`assets/v128-app.js`, `assets/v128-app.css`)
