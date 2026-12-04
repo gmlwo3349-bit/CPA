@@ -571,3 +571,21 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #mistakes #mistakeArchiveDisclosure:not([open]) .cpa-disclosure-indicator{position:static!important;flex:0 0 auto}
  body.cpa-v128-app #mistakes #mistakeArchive:not(:has(#mistakeArchiveDisclosure[open])){padding:0 10px!important}
 }
+
+/* v128.7.4 — accessible icon-first controls. Keep primary action labels. */
+body.cpa-v128-app .cpa-v128-icon-label{display:inline}
+body.cpa-v128-app :is(#cpaV102OpenSearch,#cpaP1ToolsToggle,#cpaV107Utility>summary){align-items:center;justify-content:center;gap:7px}
+body.cpa-v128-app :is(#cpaV102OpenSearch,#cpaP1ToolsToggle,#cpaV107Utility>summary)>svg{display:block;width:19px;height:19px;flex:none}
+body.cpa-v128-app #dashboard .cpa-v108-icon>svg{display:block;width:21px;height:21px}
+@media(max-width:780px){
+ body.cpa-v128-app :is(#cpaV102OpenSearch,#cpaP1ToolsToggle,#cpaV107Utility>summary)>.cpa-v128-icon-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+ body.cpa-v128-app #cpaV107Utility>summary{width:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important}
+ body.cpa-v128-app main>#uxSectionBar #cpaV102OpenSearch,
+ body.cpa-v128-app #mistakes #cpaP1ToolsToggle{width:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important}
+ body.cpa-v128-app #dashboard .cpa-v108-icon{font-size:0!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button{transition:transform .15s ease,background-color .15s ease!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button:active:not(:disabled){transform:scale(.975)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button:active{transform:none!important}
+}
