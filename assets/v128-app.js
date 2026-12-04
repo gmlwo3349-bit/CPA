@@ -199,7 +199,8 @@
    if(!target||target.querySelector('svg'))continue;
    target.setAttribute('aria-label',label);
    target.setAttribute('title',label);
-   target.innerHTML=icon(name)+'<span class="cpa-v128-icon-label">'+label+'</span>';
+   const visible=selector.includes('cpaV107Utility')?'관리':selector.includes('cpaP1ToolsToggle')?'옵션·도구':label;
+   target.innerHTML=icon(name)+'<span class="cpa-v128-icon-label">'+visible+'</span>';
   }
   const detail=document.querySelector('#cpaVizHome .cpa-viz-detail-link');
   if(detail&&!detail.querySelector('svg')){
