@@ -1,32 +1,31 @@
 {
-  "version": "v128.1.0",
+  "version": "v128.2.0",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "Phase 1 복습 카드 최우선 UX, 모바일 O/X·판정 하단 동선 최적화, 삭제 안전 격리 및 PWA/버전 캐시 정합성 개선",
+  "summary": "Phase 2 기존 주조색 기반 디자인 토큰 통일, 수식·지문·해설 가독성, 행동 중심 홈 대시보드, 통계 위계·동기화 상태·OCR 시각 완성도 개선",
   "changes": [
-    "오답·복습 탭 첫 화면 핵심 영역에 복습 문제 카드를 최우선 배치하여 스크롤 거리 대폭 단축",
-    "오늘 필수 200문제 고유 복습 진행률과 추가 복습(+50/자유/집중) 구분 상태 배지 및 1클릭 이동 유지",
-    "보조 도구(추가 복습·우선순위·30일 미리보기·시험 직전 점검/집중·v127 비교 실험)를 단일 접이식 서랍으로 통합하고 중복 오답 등록 버튼 정리",
-    "모바일(<=740px) O/X 판단·정답 확인·정답/헷갈림/오답 판정 버튼의 하단 고정 엄지 동선 최적화",
-    "이 복습문제 삭제 버튼을 기본 접힘 문항 관리 영역으로 안전 격리하고 문항 전환 시 자동 닫힘 적용",
-    "version.json 메타데이터를 v128.1.0으로 동기화하고 sw.js 오프라인 캐시(v128-1)에 assets/v126~v128.{css,js} 반영",
-    "기존 5회독 일정, 일일 200문제 알고리즘, cpaPassTrackerLocalV1 저장 포맷 및 Supabase public.user_data 레거시 동기화 100% 보존"
+    "기존 네이비 주조색을 유지하면서 v126/v127/v128 외부 모듈과 카드·버튼·타이포·tabular-nums 디자인 토큰 통일(다크 모드 보류 유지)",
+    "복습 지문·판단 근거·해설(66~68ch, 행간 1.8+) 및 MathML 수식 정렬·오버플로 가독성 개선",
+    "홈 대시보드 바로 시작하기(#cpaV108Launcher)의 '오답 복습' 주 행동 강조 및 모바일 오늘의 오답 복습 카드 최우선 배치",
+    "통계·분석 상단 위계를 핵심 지표(v126) → 취약 단원(v89) 우선 배치로 재정돈하고 학습과학 상세는 1클릭 확장으로 정리",
+    "헤더 동기화 상태를 라이브 상태 도트 + 1클릭 동기화 패널 열기로 개선",
+    "열품타 OCR 등록 화면의 SVG 아이콘·단계 강조·드롭존·보정 안내 시각 정제",
+    "sw.js(v128-2)·version.json(v128.2.0) 정합성 유지 및 기존 데이터·5회독·일일 200문제·Supabase 동기화 100% 보존"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.1.0",
-  "rollbackVersion": "main v128.0.0 · 1a64504 · archive/pre-v126-v128-main-20261203",
-  "sourceBranch": "feat/phase1-review-ux-pwa",
+  "productionBranch": "main v128.2.0",
+  "rollbackVersion": "main v128.1.0 · 6c58fe4 · archive/pre-v126-v128-main-20261203",
+  "sourceBranch": "feat/phase2-premium-design",
   "limitations": [
     "자동화 검증은 합성 픽스처 기반 오프라인 환경에서 수행함",
     "iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수) 검증은 배포 후 별도 확인 필요",
     "실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화는 배포 후 별도 확인 필요"
   ],
   "requiresAfterMain": [
-    "웹앱 설정에서 v128.1.0 일치 및 자동 점검 통과 확인",
-    "오답·복습 탭 첫 화면 복습 카드 표시 및 200문제·추가 복습 구분 확인",
-    "오프라인 전환 시 v126~v128 스타일·툴바 정상 유지 확인",
+    "웹앱 설정에서 v128.2.0 일치 및 자체 점검 21/21 통과 확인",
+    "홈 대시보드·오답 복습·통계·열품타 OCR 화면 가독성 및 헤더 동기화 상태 표시 확인",
     "PC와 iPhone의 JSON 백업 확보 후 Supabase 동기화 상태 확인"
   ]
 }

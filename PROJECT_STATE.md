@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **운영 `main` HEAD**: `1a64504` (`v128.0.0` + Phase 0 문서 체계 PR #6 병합)
+- **운영 `main` HEAD**: `6c58fe4` (`v128.1.0`, Phase 1 PR #7 병합 완료)
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 
@@ -22,10 +22,10 @@
   - **PR #2** (`codex/v124-stability-fixes` → `codex/v124-stability-audit`, OPEN): v124 기준 결함 4건 수정 및 Node 회귀 테스트(`docs/V124_STABILITY_AUDIT.md`)
 - **완료된 Phase**:
   - `Phase 0 — AI HANDOFF` (**PR #6**, `1a64504`, MERGED)
-- **진행 중 브랜치 (Phase 1)**:
-  - `feat/phase1-review-ux-pwa` (`v128.1.0`): 복습 카드 최우선화, 필수 200/추가 복습 구분 유지, 보조 도구 통합·중복 버튼 정리·삭제 안전 격리, 모바일 하단 동선 최적화, `version.json`·`sw.js`·외부 모듈 캐시 정합성 개선 (승인 대기)
+  - `Phase 1 — REVIEW UX & PWA` (**PR #7**, `6c58fe4`, `v128.1.0`, MERGED)
+- **진행 중 브랜치 (Phase 2)**:
+  - `feat/phase2-premium-design` (`v128.2.0`): 기존 네이비 주조색 기반 디자인 토큰 통일(`v126/v127/v128`), 수식·지문·해설 가독성, 행동 중심 홈 대시보드, 통계 위계·헤더 1클릭 동기화 상태·열품타 OCR 시각 정제 (**다크 모드 보류 유지**, 승인 대기)
 - **승인된 후속 단계 (선행 PR 병합 후 순차 진행)**:
-  - `Phase 2 — PREMIUM DESIGN`: 기존 주조색 유지, 디자인 토큰·타이포·가독성·홈/통계/OCR 시각 정제 (**다크 모드는 별도 승인 전 보류**)
   - `Phase 3 — NAVIGATION`: 10개 메뉴 → 5개 목적 그룹화 검토, DOM ID/`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 부채 점진 정리
 
 ## 3. 미해결 사항 (Known Unresolved Issues)

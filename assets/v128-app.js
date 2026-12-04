@@ -1,12 +1,45 @@
-/* CPA PASS TRACKER v128 + Phase 1: interaction and layout only; no persistence or schedule mutations. */
+/* CPA PASS TRACKER v128 + Phase 1 & Phase 2: interaction and layout only; no persistence or schedule mutations. */
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  document.body.classList.add('cpa-v128-app');
- const focus=$('cpaV128Focus'),notes=$('cpaV128FocusNote'),review=$('reviewPractice');
- if(!focus||!review)return;
 
  const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const scrollBehavior=()=>reducedMotion()?'auto':'smooth';
+
+ /* Phase 2: 1-click Header Sync Status button & live visual tone (read-only) */
+ const syncStack=document.querySelector('header .cpa-v107-status-stack');
+ const syncPill=$('syncStatus'),saveStatus=$('cpaV79SaveStatus');
+ if(syncStack){
+  syncStack.setAttribute('role','button');
+  syncStack.setAttribute('tabindex','0');
+  syncStack.setAttribute('aria-label','클라우드 동기화 상태 확인 및 설정 열기');
+  syncStack.title='클릭해 클라우드 동기화 및 백업 상태를 확인합니다.';
+  const openSync=()=>{
+   const util=$('cpaV107Utility');if(util)util.open=false;
+   $('syncSettingsBtn')?.click();
+  };
+  syncStack.addEventListener('click',openSync);
+  syncStack.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();openSync();}
+  });
+  const updateSyncTone=()=>{
+   const pillTxt=(syncPill?.textContent||'').trim();
+   const saveTxt=(saveStatus?.textContent||'').trim();
+   const combined=pillTxt+' '+saveTxt;
+   let tone='local';
+   if(saveStatus?.classList.contains('error')||/오류|실패|충돌|불가|경고/.test(combined))tone='error';
+   else if(saveStatus?.classList.contains('ok')||/완료|동기화됨|일치|저장됨/.test(combined))tone='ok';
+   else if(/확인 중|진행|대기/.test(combined))tone='checking';
+   syncStack.dataset.syncTone=tone;
+  };
+  updateSyncTone();
+  [syncPill,saveStatus].filter(Boolean).forEach(el=>{
+   new MutationObserver(updateSyncTone).observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+  });
+ }
+
+ const focus=$('cpaV128Focus'),notes=$('cpaV128FocusNote'),review=$('reviewPractice');
+ if(!focus||!review)return;
 
  function setFocus(enabled){
   document.body.classList.toggle('cpa-v128-focus',!!enabled);
