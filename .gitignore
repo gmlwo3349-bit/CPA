@@ -1,0 +1,20 @@
+# Never commit personal study records, exports, or credentials
+CPA_PASS_TRACKER_backup_*.json
+*backup*.json
+*.backup.json
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*service_role*
+
+# Logs, caches, and test artifacts
+*.log
+__pycache__/
+.pytest_cache/
+node_modules/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
