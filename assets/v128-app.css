@@ -589,3 +589,17 @@ body.cpa-v128-app #dashboard .cpa-v108-icon>svg{display:block;width:21px;height:
 @media(prefers-reduced-motion:reduce){
  body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button:active{transform:none!important}
 }
+
+
+/* v128.7.6 — compact review help, safe icon rendering. */
+body.cpa-v128-app #dashboard .cpa-v108-icon:has(svg){font-size:initial!important}
+body.cpa-v128-app #dashboard .cpa-v108-icon svg{display:block!important;visibility:visible!important;opacity:1!important;width:22px!important;height:22px!important}
+@media(max-width:780px){
+ body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.cpa-v128-app #mistakes #cpaP1ToolsDrawer:not([open])>summary small,
+ body.cpa-v128-app #mistakes #mistakeEditor:not([open]) .v73-flow,
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure:not([open]) .review-section-label{display:none!important}
+ body.cpa-v128-app #mistakes .v80-review-empty{padding:14px 12px!important}
+ body.cpa-v128-app #mistakes .v80-review-empty strong{font-size:16px!important;margin-bottom:3px!important}
+ body.cpa-v128-app #mistakes .v80-review-empty p{font-size:12px!important;line-height:1.5!important}
+}

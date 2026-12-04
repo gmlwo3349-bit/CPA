@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v128.7.5</title>
-<meta content="v128.7.5" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v128.7.6</title>
+<meta content="v128.7.6" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3952,7 +3952,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
 <summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.7.5</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.7.6</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -7834,9 +7834,9 @@ function renderReviewCard(){
   activeReviewId=null;
   const allSeen=candidates.length>0;
   card.innerHTML=allSeen
-   ? '<div class="v80-review-empty"><strong>이번 목록의 문제를 모두 확인했어요.</strong><p>원하면 목록을 다시 시작하거나 추가 복습으로 다른 문제를 이어서 풀 수 있어요.</p></div>'
+   ? '<div class="v80-review-empty"><strong>목록 확인 완료</strong><p>다시 시작하거나 추가 복습을 진행하세요.</p></div>'
    : filter==='due'
-    ? '<div class="v80-review-empty"><strong>오늘의 기본 복습 대기열을 완료했어요.</strong><p>더 풀고 싶다면 ‘+50문제 더 풀기’ 또는 ‘오늘 추가 복습’을 사용하세요. 완료되지 않은 문제는 복습 대상에서 삭제되지 않습니다.</p></div>'
+    ? '<div class="v80-review-empty"><strong>오늘의 복습 완료</strong><p>추가 복습 가능 · 미완료 문항은 그대로 유지됩니다.</p></div>'
     : '<div class="v80-review-empty"><strong>조건에 맞는 문제가 없습니다.</strong><p>과목이나 복습 상태를 변경해 보세요.</p></div>';
   cpaV80SetReviewNav(false,allSeen);
   actions.classList.add("hidden");document.getElementById('v73OXReview')?.classList.add('hidden');document.getElementById('v77FixOXCurrent')?.classList.add('hidden');document.getElementById('v72EnableCurrentReview')?.classList.add('hidden');return;
@@ -12173,16 +12173,10 @@ activate('subject');
     <button type="button" data-v108-go="mistakes" data-v108-focus="reviewPractice"><span class="cpa-v108-icon" aria-hidden="true">✓</span><span><strong>오답 복습</strong><small>오늘 예정 문제 풀기</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
     <button type="button" data-v108-go="daily" data-v108-focus="studyTimer"><span class="cpa-v108-icon" aria-hidden="true">◷</span><span><strong>공부시간 측정</strong><small>과목별 타이머</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
     <button type="button" data-v108-go="timer" data-v108-focus="cpaV103SubjectPanel"><span class="cpa-v108-icon" aria-hidden="true">⌁</span><span><strong>문제풀이 타이머</strong><small>목표 문항 자동 표시</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
-    <button type="button" data-v108-go="recent" id="cpaV108Recent" hidden><span class="cpa-v108-icon" aria-hidden="true">↗</span><span><strong>최근 사용 화면으로 이동</strong><small id="cpaV108RecentLabel">최근 화면</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
    </div>`;
   hero.insertAdjacentElement('afterend',launcher);
   const names={dashboard:'홈',daily:'일일 기록',timer:'타이머',mistakes:'오답·복습',aiQuestions:'문제은행',yptTotal:'누적시간',scores:'성적',analytics:'통계·분석',calendar:'캘린더',books:'설정'};
-  let latest='';
-  try{const v=sessionStorage.getItem('cpaV108RecentTab');if(v&&names[v]&&v!=='dashboard')latest=v;}catch(_){}
-  function syncRecent(){const btn=document.getElementById('cpaV108Recent');const label=document.getElementById('cpaV108RecentLabel');if(!btn||!label)return;btn.hidden=!latest;if(latest)label.textContent=names[latest]+' 화면으로 이동';}
-  syncRecent();
   function navigate(tab,target){
-   if(tab==='recent')tab=latest;
    if(!names[tab])return;
    const existing=document.querySelector('#tabs button[data-tab="'+tab+'"]');
    if(!existing)return;
@@ -12193,14 +12187,6 @@ activate('subject');
    }));}
   }
   launcher.addEventListener('click',event=>{const btn=event.target.closest('button[data-v108-go]');if(btn)navigate(btn.dataset.v108Go,btn.dataset.v108Focus);});
-  document.addEventListener('click',event=>{
-   const btn=event.target.closest('button[data-tab]');if(!btn)return;
-   const tab=btn.getAttribute('data-tab');
-   if(tab&&names[tab]&&tab!=='dashboard'){
-    latest=tab;try{sessionStorage.setItem('cpaV108RecentTab',tab);}catch(_){}
-    syncRecent();
-   }
-  },true);
   // Prioritize the daily review card. Keep the original element and ID so
   // all previously registered listeners and review-engine data paths survive.
   const review=document.getElementById('reviewPractice');
@@ -12215,7 +12201,7 @@ activate('subject');
    details.id='cpaV108ReviewOptions';
    details.className='cpa-v108-review-options';
    details.open=window.matchMedia('(min-width: 860px)').matches;
-   const summary=document.createElement('summary');summary.textContent='복습 분량 · 과목 필터 · 일정 관리';
+   const summary=document.createElement('summary');summary.textContent='복습 설정';
    controls.parentNode.insertBefore(details,controls);details.appendChild(summary);details.appendChild(controls);details.appendChild(filters);
   }
   // Timer guidance is help text, not an action. Make it expandable without
