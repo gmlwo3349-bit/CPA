@@ -23,42 +23,55 @@
   container.setAttribute('aria-label','핵심 학습 데이터 시각화');
   root.insertBefore(container,$('cpaV126Core'));
 
-  // Read-only Home SVG line preview; leave the v128.7.0 Analytics screen unchanged.
-  const home=$('dashboard'),primary=home?.querySelector('.dash-primary-grid');
-  const preview=document.createElement('section');
-  preview.id='cpaVizHome';preview.className='panel cpa-viz-home';
-  preview.setAttribute('aria-label','최근 7일 공부시간 추이');
-  if(primary)primary.insertAdjacentElement('afterend',preview);
+  // The home chart presents the same daily totals as the existing Analytics view.
+  const home=$('dashboard');
+  const plot=$('cpaVizHome')?.querySelector('.cpa-viz-home-plot');
   let previewKey='';
   function renderPreview(s){
-    if(!primary||home.classList.contains('hidden'))return;
-    const days=studyData(s).slice(-7),stats=typeof v125DailyStats==='function'?v125DailyStats(dayAt(0)):null;
-    const key=JSON.stringify({days,count:stats?.uniqueDone??0});
+    if(!plot||home.classList.contains('hidden'))return;
+    const days=studyData(s).slice(-7);
+    const key=JSON.stringify(days);
     if(previewKey===key)return;
     previewKey=key;
-    const max=Math.max(1,...days.filter(d=>d.recorded).map(d=>d.hours)),W=420,H=124,T=10,B=27;
-    const x=i=>10+i*400/6,y=h=>T+(H-T-B)*(1-h/max);
-    let segments=[],current=[],dots=[];
-    function flush(){
-      if(current.length>1)segments.push('<path class="cpa-viz-line-path" d="'+current.join(' ')+'" pathLength="100" fill="none" stroke="#315f99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
-      current=[];
+
+    const step=Math.max(1,Math.ceil(Math.max(0,...days.map(d=>d.hours))/4));
+    const left=35,right=414,top=24,base=153;
+    const x=i=>left+i*(right-left)/6;
+    const y=h=>base-(base-top)*h/(step*4);
+    const ticks=Array.from({length:5},(_,i)=>{
+      const value=i*step, row=y(value);
+      return '<line x1="25" x2="424" y1="'+row+'" y2="'+row+'"/>'+
+        '<text x="21" y="'+(row+4)+'" text-anchor="end">'+value+'</text>';
+    }).join('');
+    const areas=[],lines=[],dots=[];
+    let segment=[];
+    function closeSegment(){
+      if(segment.length>1){
+        const first=segment[0],last=segment[segment.length-1];
+        const points=segment.map(point=>point.join(' ')).join(' L ');
+        lines.push('<path class="cpa-viz-line-path" d="M '+points+'"/>');
+        areas.push('<path class="cpa-viz-line-area" d="M '+points+' L '+last[0]+' '+base+' L '+first[0]+' '+base+' Z"/>');
+      }
+      segment=[];
     }
     days.forEach((d,i)=>{
-      if(!d.recorded){flush();return;}
+      if(!d.recorded){closeSegment();return;}
       const px=x(i).toFixed(2),py=y(d.hours).toFixed(2);
-      current.push((current.length?'L':'M')+px+' '+py);
-      dots.push('<circle class="cpa-viz-line-dot" cx="'+px+'" cy="'+py+'" r="4" fill="#fff" stroke="#315f99" stroke-width="2"><title>'+escapeHTML(d.date)+' · '+d.hours.toFixed(1)+'시간</title></circle>');
-    });flush();
-    const labels=days.map((d,i)=>'<text x="'+x(i).toFixed(2)+'" y="'+(H-3)+'" text-anchor="middle" font-size="11" fill="#70839a">'+escapeHTML(d.date.slice(8))+'</text>').join('');
-    const svg='<svg class="cpa-viz-home-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="최근 7일 일별 공부시간 선 그래프. 미기록 날짜 연결하지 않음"><line x1="10" x2="410" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#e2eaf4"/>'+segments.join('')+dots.join('')+labels+'</svg>';
-    preview.innerHTML='<div class="cpa-viz-home-head"><div><span class="dash-card-eyebrow">STUDY TREND</span><h2>최근 7일 학습 흐름</h2><p>일별 실제 기록 · 미기록 날짜는 선을 연결하지 않음</p></div><button type="button" class="secondary cpa-viz-detail-link">통계 자세히</button></div>'+
-      '<div class="cpa-viz-home-content"><div class="cpa-viz-home-plot">'+svg+(dots.length?'':'<span class="cpa-viz-home-empty">일별 공부 기록이 없습니다.</span>')+'</div><div class="cpa-viz-home-summary"><strong>오늘 복습 '+(stats?.uniqueDone??0)+'개</strong><span>필수 200문제 중 '+(stats?.mandatoryDone??0)+'개 달성</span><span>과목별 공부시간·상세 분석은 통계·분석에서 확인</span></div></div>';
-    preview.querySelector('.cpa-viz-detail-link')?.addEventListener('click',()=>{
-      document.querySelector('#tabs button[data-tab="analytics"]')?.click();
-      const group=$('v76StudyGroup');if(group)group.open=true;
+      segment.push([px,py]);
+      dots.push('<circle class="cpa-viz-line-dot" cx="'+px+'" cy="'+py+'" r="4"><title>'+
+        escapeHTML(d.date)+' · '+d.hours.toFixed(1)+'시간</title></circle>');
     });
-    requestAnimationFrame(()=>preview.classList.add('cpa-viz-line-ready'));
+    closeSegment();
+    const labels=days.map((d,i)=>'<text x="'+x(i)+'" y="176" text-anchor="middle">'+escapeHTML(dayLabel(d.date))+'</text>').join('');
+    const description=days.map(d=>dayLabel(d.date)+(d.recorded?' '+d.hours.toFixed(1)+'시간':' 미기록')).join(', ');
+    plot.innerHTML='<svg class="cpa-viz-home-svg" viewBox="0 0 448 187" role="img" aria-label="'+escapeHTML(description)+'">'+
+      '<g class="cpa-viz-home-axis" aria-hidden="true">'+ticks+labels+'</g>'+areas.join('')+lines.join('')+dots.join('')+'</svg>'+
+      (dots.length?'':'<span class="cpa-viz-home-empty">일별 공부 기록이 없습니다.</span>');
   }
+  $('cpaVizHome')?.querySelector('.cpa-viz-detail-link')?.addEventListener('click',()=>{
+    document.querySelector('#tabs button[data-tab="analytics"]')?.click();
+    const group=$('v76StudyGroup');if(group)group.open=true;
+  });
 
   let lastKey='', activeSelection=null;
   function studyData(s){
@@ -142,8 +155,8 @@
   const kpis=$('cpaV126Kpis');
   if(kpis)new MutationObserver(schedule).observe(kpis,{childList:true,subtree:true,characterData:true});
   $('tabs')?.addEventListener('click',schedule);
-  const homeDone=$('dashMistakeDone');
-  if(homeDone)new MutationObserver(schedule).observe(homeDone,{childList:true,characterData:true,subtree:true});
+  const homeTimes=document.querySelector('.cpa-home-times');
+  if(homeTimes)new MutationObserver(schedule).observe(homeTimes,{childList:true,characterData:true,subtree:true});
   $('v76RefreshAnalytics')?.addEventListener('click',schedule);
   window.addEventListener('focus',schedule);
   schedule();

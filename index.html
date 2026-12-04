@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v128.7.6</title>
-<meta content="v128.7.6" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v128.7.7</title>
+<meta content="v128.7.7" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3683,37 +3683,50 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="ux-section-intro"><span class="ux-eyebrow">WORKSPACE</span><strong id="uxPageTitle">대시보드</strong><span id="uxPageDescription">학습 현황을 한눈에 확인합니다.</span></div>
 <div aria-label="화면 내 바로가기" class="ux-jump-links" id="uxJumpLinks"></div><button type="button" class="secondary cpa-v102-open cpa-icon-action" id="cpaV102OpenSearch" aria-haspopup="dialog" aria-controls="cpaV102Dialog" aria-label="통합 검색" title="통합 검색"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
 </div>
-<section aria-label="핵심 학습 지표" class="metrics dash-metrics">
-<div class="metric"><small>시험 목표일</small><strong id="daysLeft">-</strong><small>2027년 2월 28일</small></div>
-<div class="metric"><small>목표 총점</small><strong id="targetTotalMetric">440점</strong><small>510점 만점 기준</small></div>
-<div class="metric"><small>이번 주 누적 공부시간</small><strong id="weekStudyHours">0.0h</strong><small>월요일~오늘 · 일일 기록 기준</small></div>
-<div class="metric"><small>이번 달 누적 공부시간</small><strong id="monthStudyHours">0.0h</strong><small>1일~오늘 · 일일 기록 기준</small></div>
-<div class="metric"><small>누적 공부시간 합계</small><strong id="totalStudyTime">0시간</strong><small>월별 과거 기록 + 이후 입력</small></div>
+<section aria-label="핵심 학습 지표" class="metrics dash-metrics cpa-home-metrics">
+<div class="cpa-home-goal">
+<div><strong id="daysLeft">-</strong><span>시험일 <time datetime="2027-02-28">2027년 2월 28일</time></span></div>
+<div><span>목표</span><strong id="targetTotalMetric">440점</strong><span class="cpa-home-goal-scale">510점 만점</span></div>
+</div>
+<div class="cpa-home-times">
+<div class="metric"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0h</strong><small>월요일~오늘</small></div>
+<div class="metric"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0h</strong><small>1일~오늘</small></div>
+<div class="metric"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong><small>월별 과거 기록 + 이후 입력</small></div>
+</div>
 </section>
 <div aria-hidden="true" class="dash-legacy-metrics" hidden="">
 <div class="metric"><small>오늘 순공부</small><strong id="todayHours">0.0h</strong><small>오늘 기록 기준</small></div>
 <div class="metric"><small>누적 기록일</small><strong id="recordDays">311일</strong><small>2025년 12월 31일부터 오늘까지</small></div>
 </div>
 <section aria-label="CPA 학습 대시보드" class="tab dashboard-pro" id="dashboard">
-<div class="dash-hero">
-<div class="dash-hero-copy">
-<span class="dash-eyebrow"><span class="dash-eyebrow-dot"></span> CPA 2027 · PERFORMANCE OVERVIEW</span>
-<h2>학습 현황 대시보드</h2>
-<p>오늘의 실행 현황과 취약 단원을 확인하고, 필요한 상세 분석으로 이동하세요.</p>
-</div>
-<div class="dash-hero-actions">
-<button class="dash-hero-btn" onclick="document.querySelector('#tabs button[data-tab=daily]').click()" type="button">＋ 공부 기록</button>
-<button class="dash-hero-btn dash-hero-btn-sub" onclick="document.querySelector('#tabs button[data-tab=timer]').click()" type="button">◷ 문제풀이 타이머</button>
-</div>
-</div>
+<h2 class="cpa-screen-reader-text">학습 현황 대시보드</h2>
 <!-- 타이머 지표 계산용 요소 유지: 화면에는 표시하지 않음 -->
 <div aria-hidden="true" class="dash-metrics-data-only" hidden=""><span id="cpaiAccuracy">—</span><span id="cpaiAccuracyMeta"></span><span id="cpaiSpeed">—</span><span id="cpaiSpeedMeta"></span><div id="cpaiKpis"></div></div>
 <div aria-hidden="true" class="dash-legacy-metrics" hidden="">
 <div class="cpai-kpi"><span class="cpai-label">이번 주 공부시간</span><strong id="cpaiWeek">—</strong><small>월~일 · 날짜별 기록 기준</small></div>
 <div class="cpai-kpi"><span class="cpai-label">이번 달 누적 공부시간</span><strong id="cpaiMonth">—</strong><small>월간 저장 합계 포함</small></div>
 </div>
-<div class="dash-section-title"><div><span class="dash-section-kicker">DAILY EXECUTION</span><h3>오늘의 실행 현황</h3></div><span class="dash-section-note">일일 기록 · 오답 복습</span></div>
-<div class="grid2 dash-primary-grid">
+<div class="cpa-home-trends">
+<section class="panel cpa-viz-home" id="cpaVizHome" aria-labelledby="cpaVizHomeTitle">
+<div class="cpa-viz-home-head"><div><h2 id="cpaVizHomeTitle">최근 7일 학습 추이</h2><p>일별 공부시간 (h)</p></div><button type="button" class="secondary cpa-viz-detail-link">통계 자세히</button></div>
+<div class="cpa-viz-home-plot"></div>
+</section>
+<div class="panel dash-review-card" id="dashboardMistakesPanel">
+<div class="dash-card-heading"><div><span class="dash-card-eyebrow">REVIEW QUEUE</span><h2>오늘의 오답 복습</h2></div></div>
+<button class="primary dash-review-btn" onclick="document.querySelector('#tabs button[data-tab=mistakes]').click()" type="button">복습 시작</button>
+<div class="grid3 dash-review-metrics">
+<div><div class="muted">오늘 복습 예정</div><div class="kpi" id="dashMistakeDue">0개</div></div>
+<div><div class="muted">오늘 복습 완료</div><div class="kpi good" id="dashMistakeDone">0개</div></div>
+<div><div class="muted">전체 오답</div><div class="kpi" id="dashMistakeTotal">0개</div></div>
+</div>
+<div class="bar"><span id="dashMistakeBar" style="width:0%"></span></div>
+<div class="muted" id="dashMistakeProgress">오늘 복습 진행률 0%</div>
+<details class="dash-review-details">
+<summary>과목별 오답 현황 <span aria-hidden="true">⌄</span></summary>
+<div class="dash-review-subjects" id="dashMistakeSubjects"></div>
+</details>
+</div>
+</div>
 <div class="panel dash-study-card">
 <div class="dash-card-heading"><div><span class="dash-card-eyebrow">TODAY'S STUDY</span><h2>오늘 공부 현황</h2></div><span aria-hidden="true" class="dash-card-icon">◷</span></div>
 <div class="dash-study-summary">
@@ -3728,21 +3741,6 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <summary>과목별 기록 펼쳐보기 <span aria-hidden="true">⌄</span></summary>
 <div id="dashSubject"></div>
 </details>
-</div>
-<div class="panel dash-review-card" id="dashboardMistakesPanel">
-<div class="dash-card-heading"><div><span class="dash-card-eyebrow">REVIEW QUEUE</span><h2>오늘의 오답 복습</h2></div><button class="primary dash-review-btn" onclick="document.querySelector('#tabs button[data-tab=mistakes]').click()" type="button">복습 시작</button></div>
-<div class="grid3 dash-review-metrics" style="margin-top:18px">
-<div><div class="muted">오늘 복습 예정</div><div class="kpi" id="dashMistakeDue">0개</div></div>
-<div><div class="muted">오늘 복습 완료</div><div class="kpi good" id="dashMistakeDone">0개</div></div>
-<div><div class="muted">전체 오답</div><div class="kpi" id="dashMistakeTotal">0개</div></div>
-</div>
-<div class="bar" style="margin:16px 0 10px"><span id="dashMistakeBar" style="width:0%"></span></div>
-<div class="muted" id="dashMistakeProgress">오늘 복습 진행률 0%</div>
-<details class="dash-review-details">
-<summary>과목별 오답 현황 <span aria-hidden="true">⌄</span></summary>
-<div class="dash-review-subjects" id="dashMistakeSubjects"></div>
-</details>
-</div>
 </div>
 <section aria-label="오늘의 학습 우선순위" class="panel cpa-focus-panel" id="cpaFocusPanel">
 <div class="cpa-focus-heading"><div><span class="dash-card-eyebrow">NEXT BEST ACTION</span><h2>오늘의 학습 전략</h2><p>우선순위와 권장시간을 한 곳에서 확인합니다. 실제 공부시간은 변경하지 않습니다.</p></div><button class="secondary" id="cpaFocusToAnalytics" onclick="document.querySelector('#tabs button[data-tab=scores]').click()" type="button">분석 자세히</button></div>
@@ -3971,7 +3969,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
 <summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.7.6</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.7.7</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -4339,17 +4337,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
  <div class="cpa-v128-toolbar-title">
   <span>오늘의 복습</span>
   <span class="cpa-p1-mode-badge" id="cpaP1ModeBadge" data-mode="mandatory">오늘 필수 200</span>
-  <span id="cpaV128Progress" aria-live="polite">오늘의 복습 진행률</span>
  </div>
- <div class="cpa-v128-actions" aria-label="가장 자주 사용하는 오답 작업">
-  <button type="button" class="secondary cpa-icon-action" id="cpaV128Focus" aria-pressed="false" aria-label="집중 모드" title="집중 모드"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-  <button type="button" class="secondary cpa-icon-action" id="cpaP1ToolsToggle" aria-expanded="false" aria-controls="cpaP1ToolsDrawer" aria-label="옵션·도구" title="옵션·도구"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/></svg></button>
-  <button class="secondary cpa-icon-action" id="v72QuickAdd" type="button" aria-label="오답 등록" title="오답 등록"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
-  <button class="secondary cpa-icon-action" type="button" id="cpaV123OpenArchive" aria-label="목록·FINAL" title="목록·FINAL"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M9 6h12M9 12h12M9 18h12M3.5 6l1.4 1.4L7 5M3.5 12l1.4 1.4L7 11M3.5 18l1.4 1.4L7 17"/></svg></button>
-  <button type="button" class="secondary cpa-p1-dedup-hidden" id="cpaV128QuickAdd" aria-hidden="true" tabindex="-1">오답 등록</button>
-  <button class="primary cpa-p1-dedup-hidden" id="v72StartReview" type="button" aria-hidden="true" tabindex="-1">▶ 오늘 복습</button>
- </div>
- <p id="cpaV128FocusNote">현재 복습 현황을 기준으로 바로 진행할 수 있습니다.</p>
+
 </div>
 <div class="cpa-p1-review-bar">
  <div class="review-summary-panel v75-quick-stats">
@@ -4358,17 +4347,14 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
     <span>오늘 대기<strong class="kpi" id="mistakeDueCount">0</strong></span>
     <span>전체 오답<strong class="kpi" id="mistakeTotalCount">0</strong></span>
    </div>
-   <button type="button" class="secondary cpa-p1-extra-pill cpa-icon-action" id="cpaP1ExtraQuick" aria-label="추가 복습" title="추가 복습"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+
   </div>
   <div class="bar"><span id="mistakeProgressBar" style="width:0%"></span></div>
   <div class="cpa-p1-progress-row">
-   <div class="muted" id="mistakeProgressText">오늘 복습 진행률 0%</div>
+   <div class="muted" id="mistakeProgressText" role="status">오늘 복습 진행률 0%</div>
   </div>
  </div>
- <div class="cpa-p1-filter-inline">
-  <div><label for="reviewSubject">과목 필터</label><select id="reviewSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
-  <div><label for="reviewFilter">복습 상태</label><select id="reviewFilter"><option value="due">복습 예정</option><option value="all">전체 문제</option><option value="done">오늘 완료</option></select></div>
- </div>
+
 </div>
 <div aria-atomic="true" aria-live="polite" class="review-feedback" hidden="" id="reviewFeedback" role="status"></div>
 <div aria-hidden="true" class="v74-ox-effect" id="v74OXEffect"><span id="v74OXEffectSymbol">✓</span><strong id="v74OXEffectText">정답!</strong></div>
@@ -4395,6 +4381,22 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
  </div>
 </div>
 </div>
+</div>
+<div class="cpa-review-workspace-controls" role="group" aria-label="복습 필터와 도구">
+ <div class="cpa-p1-filter-inline">
+  <div><label for="reviewSubject">과목 필터</label><select id="reviewSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
+  <div><label for="reviewFilter">복습 상태</label><select id="reviewFilter"><option value="due">복습 예정</option><option value="all">전체 문제</option><option value="done">오늘 완료</option></select></div>
+ </div>
+ <div class="cpa-v128-actions" aria-label="가장 자주 사용하는 오답 작업">
+  <button type="button" class="secondary cpa-icon-action" id="cpaV128Focus" aria-pressed="false" aria-label="집중 모드" title="집중 모드"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button type="button" class="secondary cpa-icon-action" id="cpaP1ToolsToggle" aria-expanded="false" aria-controls="cpaP1ToolsDrawer" aria-label="옵션·도구" title="옵션·도구"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/></svg></button>
+  <button class="secondary cpa-icon-action" id="v72QuickAdd" type="button" aria-label="오답 등록" title="오답 등록"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v5a2 2 0 0 0 2 2h5M12 12v6m-3-3h6"/></svg></button>
+  <button class="secondary cpa-icon-action" type="button" id="cpaV123OpenArchive" aria-label="목록·FINAL" title="목록·FINAL"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M9 6h12M9 12h12M9 18h12M3.5 6l1.4 1.4L7 5M3.5 12l1.4 1.4L7 11M3.5 18l1.4 1.4L7 17"/></svg></button>
+    <button type="button" class="secondary cpa-p1-extra-pill cpa-icon-action" id="cpaP1ExtraQuick" aria-label="추가 복습" title="추가 복습"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <button type="button" class="secondary cpa-p1-dedup-hidden" id="cpaV128QuickAdd" aria-hidden="true" tabindex="-1">오답 등록</button>
+  <button class="primary cpa-p1-dedup-hidden" id="v72StartReview" type="button" aria-hidden="true" tabindex="-1">▶ 오늘 복습</button>
+ </div>
+<p id="cpaV128FocusNote">현재 복습 현황을 기준으로 바로 진행할 수 있습니다.</p>
 </div>
 <div class="v80-review-nav">
  <button class="secondary" id="v80NextReview" type="button">건너뛰고 다음 문제 →</button>
@@ -7870,13 +7872,15 @@ function renderReviewCard(){
  document.getElementById('v77FixOXCurrent').classList.toggle('hidden',!pendingOX);
  document.getElementById('v73JudgmentInfo').classList.add('hidden');
  ['resultCorrect','resultUnsure','resultWrong'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
- card.innerHTML=`<div class="review-question-top"><span class="review-question-counter">문제 ${Math.max(1,candidates.findIndex(m=>m.id===current.id)+1)} / ${candidates.length}</span><span class="review-question-label">${esc(current.subject)}</span></div><div class="mistake-meta">${esc(current.subject)} · ${esc(current.subsubject)} · ${esc(current.book)} ${esc(current.page)} · ${esc(current.problemId)}</div>
+ card.innerHTML=`<div class="review-question-top"><span class="review-question-counter">문제 ${Math.max(1,candidates.findIndex(m=>m.id===current.id)+1)} / ${candidates.length}</span><span class="review-question-label">${esc(current.subject)}</span></div>
  ${current.aiOrigin?`<div class="v78-ai-tag">AI 생성문제 → OX · ${current.aiOx?.status==='inferred'?'원본 정답 기준 임시 OX · 내용 확인 권장':current.aiOx?.status==='manual'?'직접 확인한 OX':'정답 수동 확인 필요'}</div>`:''}
  ${current.choice&&!current.aiOrigin?`<div class="v77-legacy-choice">기존 선지 ${esc(current.choice)}</div>`:''}
  <div class="review-statement">${esc(current.statement||"등록된 문제 원문이 없습니다.")}</div>
+ <details class="cpa-review-question-meta"><summary>출처 · 복습 이력</summary>
+ <div class="mistake-meta">${esc(current.subject)} · ${esc(current.subsubject)} · ${esc(current.book)} ${esc(current.page)} · ${esc(current.problemId)}</div>
  <div class="mistake-meta">기록된 총 복습 ${Number(current.reviewCount||0)}회 · 다음 복습 ${esc(current.nextReview||'-')}</div>
  <div class="cpa-v122-item-priority">${esc(cpaV122Reason(current))}</div>
- <div class="cpa-v72-progress">${esc(v72ProgressLabel(current))}${useOX?'<span class="v73-old-label">OX 복습</span>':''}${pendingOX?'<span class="v77-review-warning">OX 정답 확인 필요</span>':''}</div>`;
+ <div class="cpa-v72-progress">${esc(v72ProgressLabel(current))}${useOX?'<span class="v73-old-label">OX 복습</span>':''}${pendingOX?'<span class="v77-review-warning">OX 정답 확인 필요</span>':''}</div></details>`;
  const convertButton=document.getElementById('v72EnableCurrentReview');if(convertButton)convertButton.classList.add('hidden');
  document.getElementById("reviewAnswerContent").innerHTML=(()=>{
   const _t=v=>String(v==null?"":v).trim();
@@ -12181,19 +12185,18 @@ activate('subject');
  'use strict';
  const init=()=>{
   const home=document.getElementById('dashboard');
-  const hero=home?.querySelector('.dash-hero');
-  if(!home||!hero||document.getElementById('cpaV108Launcher'))return;
+  const trends=home?.querySelector('.cpa-home-trends');
+  if(!trends||document.getElementById('cpaV108Launcher'))return;
   const launcher=document.createElement('section');
   launcher.id='cpaV108Launcher';
   launcher.className='cpa-v108-launcher';
   launcher.setAttribute('aria-label','자주 쓰는 학습 작업 바로가기');
-  launcher.innerHTML=`<div class="cpa-v108-launcher-title"><div><span>QUICK ACCESS</span><strong>바로 시작하기</strong></div><small>자주 사용하는 작업을 한 번에</small></div>
+  launcher.innerHTML=`<div class="cpa-v108-launcher-title"><strong>바로 시작하기</strong></div>
    <div class="cpa-v108-launcher-grid">
-    <button type="button" data-v108-go="mistakes" data-v108-focus="reviewPractice"><span class="cpa-v108-icon" aria-hidden="true">✓</span><span><strong>오답 복습</strong><small>오늘 예정 문제 풀기</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
     <button type="button" data-v108-go="daily" data-v108-focus="studyTimer"><span class="cpa-v108-icon" aria-hidden="true">◷</span><span><strong>공부시간 측정</strong><small>과목별 타이머</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
     <button type="button" data-v108-go="timer" data-v108-focus="cpaV103SubjectPanel"><span class="cpa-v108-icon" aria-hidden="true">⌁</span><span><strong>문제풀이 타이머</strong><small>목표 문항 자동 표시</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
    </div>`;
-  hero.insertAdjacentElement('afterend',launcher);
+  trends.insertAdjacentElement('afterend',launcher);
   const names={dashboard:'홈',daily:'일일 기록',timer:'타이머',mistakes:'오답·복습',aiQuestions:'문제은행',yptTotal:'누적시간',scores:'성적',analytics:'통계·분석',calendar:'캘린더',books:'설정'};
   function navigate(tab,target){
    if(!names[tab])return;

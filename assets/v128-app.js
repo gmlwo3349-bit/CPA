@@ -84,7 +84,11 @@
     }
     pills.appendChild(btn);
    }
+   const focusedTab=document.activeElement?.dataset.p3Tab;
    p3Bar.replaceChildren(badge,pills);
+   if(focusedTab){
+    [...pills.children].find(button=>button.dataset.p3Tab===focusedTab)?.focus({preventScroll:true});
+   }
   };
   p3Bar.addEventListener('click',e=>{
    const btn=e.target.closest('button[data-p3-tab]');
@@ -101,7 +105,7 @@
  function setFocus(enabled){
   document.body.classList.toggle('cpa-v128-focus',!!enabled);
   focus.setAttribute('aria-pressed',String(!!enabled));
-  focus.textContent=enabled?'집중 종료':'집중 모드';
+  focus.title=enabled?'집중 종료':'집중 모드';
   if(notes)notes.textContent=enabled?'복습 카드에 집중합니다. Esc로도 종료할 수 있습니다.':'현재 복습 현황을 기준으로 바로 진행할 수 있습니다.';
   if(enabled)requestAnimationFrame(()=>review.scrollIntoView({behavior:scrollBehavior(),block:'start'}));
  }
@@ -135,11 +139,10 @@
  });
 
  /* Phase 1: Live mirror for mandatory 200 vs extra review badge (read-only) */
- const status=$('mistakeProgressText'),mirror=$('cpaV128Progress'),badge=$('cpaP1ModeBadge'),queueInfo=$('v82QueueInfo');
+ const status=$('mistakeProgressText'),badge=$('cpaP1ModeBadge'),queueInfo=$('v82QueueInfo');
  function updateStatus(){
   const txt=(status?.textContent||'').trim();
   const qTxt=(queueInfo?.textContent||'').trim();
-  if(mirror)mirror.textContent=txt||'복습 진행률 확인';
   if(!badge)return;
   if(window.cpaV101Focus&&window.cpaV101Focus.active){
    badge.dataset.mode='focus';badge.textContent='집중 복습 · 일정 무변경';

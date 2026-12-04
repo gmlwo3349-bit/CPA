@@ -1,28 +1,26 @@
 {
-  "version": "v128.7.6",
-  "releaseDate": "2026-12-04",
+  "version": "v128.7.7",
+  "releaseDate": "2026-12-05",
   "activationDate": "2026-12-04",
-  "summary": "iPhone 홈 아이콘 렌더링 수정, 최근 사용 버튼 삭제, 복습 안내문 축약",
+  "summary": "학습 추이 중심 홈과 모바일 오답 복습 UI",
   "changes": [
-    "바로 시작하기 아이콘이 비어 보이는 DOM 초기화 순서 결함 수정: 바로가기 생성 후 SVG 아이콘 적용",
-    "최근 사용 화면으로 이동 버튼 및 관련 세션 추적·이동 로직 삭제",
-    "복습 완료·목록 완료 문구를 간결히 표시하고 미완료 문제 보존 안내 유지",
-    "모바일의 접힌 보조 복습 설명 숨김, 아이콘 렌더링 CSS 보강",
-    "저장·복습 일정·200문제 계산·Supabase 동기화 로직 변경 없음"
+    "홈 시험 목표·주·월·누적 공부시간 재배치와 7일 기록 그래프 개선",
+    "모바일 O/X와 문항을 필터·보조 도구 위에 배치",
+    "오답 등록과 추가 복습의 아이콘을 구별하고 키보드 초점 개선",
+    "저장·복습 일정·200문제 계산·Supabase 동기화 경로 유지"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.7.6 (PR 병합 후)",
-  "rollbackVersion": "main v128.7.5",
-  "sourceBranch": "fix/ios-quick-icons-review-copy-v128-7-6",
+  "productionBranch": "main v128.7.7 (PR 병합 후)",
+  "rollbackVersion": "main v128.7.6",
+  "sourceBranch": "codex/study-trends-design",
   "limitations": [
-    "iPhone Safari/PWA 실렌더링 및 VoiceOver 실기기 테스트 미실시",
-    "데이터 동기화 실제 운영 RLS/PC↔iPhone 미검증"
+    "iPhone Safari/PWA 실기기 및 VoiceOver 미검증",
+    "실계정 Supabase 로그인·RLS·PC↔iPhone 동기화 미검증"
   ],
   "requiresAfterMain": [
-    "모바일 홈 바로가기 3개 SVG 아이콘이 렌더링되는지 확인",
-    "최근 사용 화면 버튼이 표시되지 않는지 확인",
-    "오답 기본 대기열 완료 문구와 확장 설명 동작 확인"
+    "운영 배포 버전과 홈 추이 차트 확인",
+    "모바일 오답 복습 진입 및 탐색 확인"
   ]
 }
