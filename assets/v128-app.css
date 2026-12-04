@@ -629,6 +629,9 @@ body.cpa-v128-app main>.cpa-home-metrics:not(.ux-not-dashboard) {
  overflow:visible!important;
  padding:0!important;
 }
+body.cpa-v128-app :is(#dashboard,.cpa-home-metrics) {
+ font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
 .cpa-home-goal {
  display:flex;
  align-items:center;
@@ -651,7 +654,8 @@ body.cpa-v128-app main>.cpa-home-metrics:not(.ux-not-dashboard) {
  padding-inline-start:var(--cpa-space-4);
 }
 .cpa-home-goal strong {
- font-size:clamp(18px,2.6vw,26px);
+ font-size:clamp(18px,2.6vw,24px);
+ font-weight:720;
  font-variant-numeric:tabular-nums;
  line-height:1.15;
 }
@@ -675,6 +679,18 @@ body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric {
 }
 body.cpa-v128-app main>.cpa-home-metrics .metric strong {
  color:var(--cpa-navy-deep);
+ font-weight:720;
+ line-height:1.25;
+}
+body.cpa-v128-app #dashboard #dashboardMistakesPanel .dash-card-heading {
+ margin:0!important;
+}
+body.cpa-v128-app #dashboard #dashboardMistakesPanel .dash-card-heading h2 {
+ margin:0;
+ font-size:var(--cpa-text-md);
+ font-weight:720;
+ line-height:1.3;
+ letter-spacing:-.025em;
 }
 .cpa-home-trends {
  display:grid;
@@ -765,11 +781,13 @@ body.cpa-v128-app #mistakes .cpa-review-workspace-controls #cpaV128Focus[aria-pr
   justify-content:center;
   text-align:center;
   gap:var(--cpa-space-2);
+  padding:9px var(--cpa-space-3);
  }
  .cpa-home-goal>div {
   justify-content:center;
   flex:1;
   flex-wrap:wrap;
+  row-gap:5px;
  }
  .cpa-home-goal>div+div {
   padding-inline-start:var(--cpa-space-2);
@@ -781,39 +799,57 @@ body.cpa-v128-app #mistakes .cpa-review-workspace-controls #cpaV128Focus[aria-pr
   flex-basis:100%;
  }
  .cpa-home-times {
-  grid-template-columns:minmax(0,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:0;
-  padding:0 var(--cpa-space-3);
   border:1px solid var(--cpa-border);
   border-radius:var(--cpa-radius-card);
   background:var(--cpa-surface);
  }
  body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric {
-  display:flex;
+  display:grid;
+  align-content:center;
+  justify-content:stretch;
+  gap:3px;
   text-align:start;
-  align-items:center;
-  justify-content:space-between;
-  gap:var(--cpa-space-2);
-  padding:var(--cpa-space-2) 0!important;
+  padding:8px var(--cpa-space-3)!important;
   margin:0;
-  border:0;
+  border:0!important;
   border-radius:0!important;
   background:transparent;
-  box-shadow:none;
+  box-shadow:none!important;
+  order:0;
  }
- body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric+.metric {
-  border-top:1px solid var(--cpa-divider);
+ body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric:nth-child(2) {
+  border-inline-start:1px solid var(--cpa-divider)!important;
+ }
+ body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric:last-child {
+  grid-column:1 / -1;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  border-top:1px solid var(--cpa-divider)!important;
  }
  .cpa-home-times .metric::before,
  .cpa-home-times .metric small:last-child {
   display:none!important;
  }
+ body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric small:first-child {
+  color:var(--cpa-ink-body);
+  font-size:var(--cpa-text-xs);
+  font-weight:550;
+  line-height:1.35;
+ }
  body.cpa-v128-app main>.cpa-home-metrics .metric strong {
-  font-size:18px!important;
+  font-size:19px!important;
+  text-align:start;
   margin:0!important;
+ }
+ body.cpa-v128-app main>.cpa-home-metrics .metric:last-child strong {
+  font-size:16px!important;
+  text-align:end;
  }
  .cpa-home-trends {
   grid-template-columns:minmax(0,1fr);
+  gap:var(--cpa-space-2);
  }
  body.cpa-v128-app #dashboard .cpa-home-trends>.panel {
   padding:var(--cpa-space-3)!important;
@@ -832,6 +868,10 @@ body.cpa-v128-app #mistakes .cpa-review-workspace-controls #cpaV128Focus[aria-pr
 }
 body.cpa-v128-app #dashboard .dash-review-card .dash-review-btn {
  margin-top:0;
+ min-height:var(--cpa-ctl-touch);
+ font-size:var(--cpa-text-sm);
+ font-weight:720;
+ line-height:1.25;
 }
 body.cpa-v128-app #mistakes #reviewCard .cpa-review-question-meta {
  color:var(--cpa-ink-muted);
@@ -846,9 +886,6 @@ body.cpa-v128-app #mistakes #reviewCard .cpa-review-question-meta .mistake-meta 
  display:block;
 }
 @media(max-width:780px) {
- body.cpa-v128-app main>.cpa-home-metrics .cpa-home-times .metric {
-  order:0;
- }
  body.cpa-v128-app:has(#dashboard:not(.hidden)) main>#uxSectionBar {
   align-items:center!important;
   padding-block:0!important;
