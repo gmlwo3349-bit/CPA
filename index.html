@@ -3575,6 +3575,25 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <link rel="stylesheet" href="./assets/v127-shadow.css"/>
 <link rel="stylesheet" href="./assets/v128-app.css"/>
 <link rel="stylesheet" href="./assets/v1287-analytics.css"/>
+
+<style id="cpa-v128-icon-actions">
+/* Icon-only actions: preserve existing IDs, event handlers and accessibility. */
+.cpa-v128-actions .cpa-icon-action,
+.cpa-p1-review-bar .cpa-icon-action,
+#cpaP1ExtraQuick.cpa-icon-action,
+#cpaV102OpenSearch.cpa-icon-action {
+  box-sizing:border-box!important;
+  width:46px!important;min-width:46px!important;max-width:46px!important;
+  height:46px!important;min-height:46px!important;
+  padding:0!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  flex:0 0 46px!important;white-space:nowrap!important;
+  line-height:1!important;
+}
+.cpa-icon-action svg{display:block!important;width:22px;height:22px;flex:none;pointer-events:none}
+.cpa-icon-action:focus-visible{outline:2px solid #4a80ba!important;outline-offset:3px!important}
+.cpa-v128-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+</style>
 </head>
 <body>
 <header>
@@ -3662,7 +3681,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <nav aria-label="현재 그룹 하위 메뉴" class="cpa-p3-group-tabs" hidden="" id="cpaP3GroupTabs"></nav>
 <div aria-label="현재 메뉴의 빠른 이동" class="ux-section-bar" id="uxSectionBar">
 <div class="ux-section-intro"><span class="ux-eyebrow">WORKSPACE</span><strong id="uxPageTitle">대시보드</strong><span id="uxPageDescription">학습 현황을 한눈에 확인합니다.</span></div>
-<div aria-label="화면 내 바로가기" class="ux-jump-links" id="uxJumpLinks"></div><button type="button" class="secondary cpa-v102-open" id="cpaV102OpenSearch" aria-haspopup="dialog" aria-controls="cpaV102Dialog">⌕ 통합 검색</button>
+<div aria-label="화면 내 바로가기" class="ux-jump-links" id="uxJumpLinks"></div><button type="button" class="secondary cpa-v102-open cpa-icon-action" id="cpaV102OpenSearch" aria-haspopup="dialog" aria-controls="cpaV102Dialog" aria-label="통합 검색" title="통합 검색"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
 </div>
 <section aria-label="핵심 학습 지표" class="metrics dash-metrics">
 <div class="metric"><small>시험 목표일</small><strong id="daysLeft">-</strong><small>2027년 2월 28일</small></div>
@@ -4323,10 +4342,10 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
   <span id="cpaV128Progress" aria-live="polite">오늘의 복습 진행률</span>
  </div>
  <div class="cpa-v128-actions" aria-label="가장 자주 사용하는 오답 작업">
-  <button type="button" class="secondary" id="cpaV128Focus" aria-pressed="false">집중 모드</button>
-  <button type="button" class="secondary" id="cpaP1ToolsToggle" aria-expanded="false" aria-controls="cpaP1ToolsDrawer">옵션·도구 ⌄</button>
-  <button class="secondary" id="v72QuickAdd" type="button">＋ 오답 등록</button>
-  <button class="secondary" type="button" id="cpaV123OpenArchive">목록·FINAL</button>
+  <button type="button" class="secondary cpa-icon-action" id="cpaV128Focus" aria-pressed="false" aria-label="집중 모드" title="집중 모드"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button type="button" class="secondary cpa-icon-action" id="cpaP1ToolsToggle" aria-expanded="false" aria-controls="cpaP1ToolsDrawer" aria-label="옵션·도구" title="옵션·도구"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/></svg></button>
+  <button class="secondary cpa-icon-action" id="v72QuickAdd" type="button" aria-label="오답 등록" title="오답 등록"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <button class="secondary cpa-icon-action" type="button" id="cpaV123OpenArchive" aria-label="목록·FINAL" title="목록·FINAL"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M9 6h12M9 12h12M9 18h12M3.5 6l1.4 1.4L7 5M3.5 12l1.4 1.4L7 11M3.5 18l1.4 1.4L7 17"/></svg></button>
   <button type="button" class="secondary cpa-p1-dedup-hidden" id="cpaV128QuickAdd" aria-hidden="true" tabindex="-1">오답 등록</button>
   <button class="primary cpa-p1-dedup-hidden" id="v72StartReview" type="button" aria-hidden="true" tabindex="-1">▶ 오늘 복습</button>
  </div>
@@ -4339,7 +4358,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
     <span>오늘 대기<strong class="kpi" id="mistakeDueCount">0</strong></span>
     <span>전체 오답<strong class="kpi" id="mistakeTotalCount">0</strong></span>
    </div>
-   <button type="button" class="secondary cpa-p1-extra-pill" id="cpaP1ExtraQuick">＋ 추가 복습</button>
+   <button type="button" class="secondary cpa-p1-extra-pill cpa-icon-action" id="cpaP1ExtraQuick" aria-label="추가 복습" title="추가 복습"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a8 8 0 0 1 14-2l1 1M19 15a8 8 0 0 1-14 2l-1-1"/></svg></button>
   </div>
   <div class="bar"><span id="mistakeProgressBar" style="width:0%"></span></div>
   <div class="cpa-p1-progress-row">
