@@ -1,7 +1,7 @@
-/* CPA PASS TRACKER v128 + Phase 1 & Phase 2:
-   Unified design tokens (preserving primary navy palette; dark mode deferred),
-   formula/passage readability, action-first dashboard, analytics hierarchy,
-   header sync affordance, YPT OCR polish, and card-first review UX. */
+/* CPA PASS TRACKER v128.3.0:
+   Consolidated Phase C/D UI/UX styles: unified navy tokens (dark mode deferred),
+   linear mobile review flow, consolidated single mobile/narrow breakpoints,
+   nested-card/ghost-box removal, and zero-overlap scroll clearance. */
 
 body.cpa-v128-app{
  --cpa-navy-deep:#102541;
@@ -45,7 +45,7 @@ body.cpa-v128-app #tabs{gap:8px;scroll-padding:12px}
 body.cpa-v128-app #tabs button{min-height:40px;border-radius:11px;font-weight:680}
 body.cpa-v128-app #tabs button.active{box-shadow:0 4px 12px rgba(24,56,94,.16)}
 
-/* Phase 2: Header Sync Status Affordance (1-click accessible) */
+/* Header Sync Status Affordance (1-click accessible) */
 body.cpa-v128-app header .cpa-v107-status-stack{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:7px;padding:5px 10px;border-radius:11px;background:rgba(255,255,255,.11);border:1px solid rgba(214,228,244,.28);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
 body.cpa-v128-app header .cpa-v107-status-stack:hover{background:rgba(255,255,255,.18);border-color:rgba(214,228,244,.45)}
 body.cpa-v128-app header .cpa-v107-status-stack::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.22)}
@@ -57,7 +57,7 @@ body.cpa-v128-app header #cpaV79SaveStatus{color:#d3e4f9!important;font-size:11p
 body.cpa-v128-app header #cpaV79SaveStatus.ok{color:#a7f3d0!important}
 body.cpa-v128-app header #cpaV79SaveStatus.error{color:#fecaca!important}
 
-/* Phase 2: Action-First Home Dashboard (#dashboard) */
+/* Action-First Home Dashboard (#dashboard) */
 body.cpa-v128-app #dashboard .dash-hero{border-radius:18px;overflow:hidden;padding:18px 24px!important;margin-bottom:12px!important;background:linear-gradient(117deg,#0f2440 0%,#18385e 62%,#22527a 100%)!important;box-shadow:0 12px 28px rgba(16,37,65,.14)!important}
 body.cpa-v128-app #dashboard #cpaV108Launcher{margin:0 0 14px;padding:12px 14px;border-radius:var(--cpa-radius-card);border:1px solid var(--cpa-border);background:var(--cpa-surface);box-shadow:var(--cpa-shadow-card)}
 body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-title{margin-bottom:9px}
@@ -84,7 +84,7 @@ body.cpa-v128-app #dashboard .cpa-v63-forecast>summary{padding:10px 2px;font-siz
 body.cpa-v128-app #dashboard .dash-official-notices{background:#fbfcfe;border-color:#e2eaf3}
 body.cpa-v128-app #dashboard .metric{min-height:92px}
 
-/* Phase 2: Analytics Information Hierarchy (#analytics) */
+/* Analytics Information Hierarchy (#analytics) */
 body.cpa-v128-app #analytics .v76-page-hero{border-radius:18px;overflow:hidden;margin-bottom:12px}
 body.cpa-v128-app #analytics :is(.cpa-v126-kpi,.cpa-science-block,.cpa-a6-block){min-width:0}
 body.cpa-v128-app #analytics .cpa-v123-analytics-shortcuts{border-color:var(--cpa-border);border-radius:13px;padding:10px 12px;margin-bottom:12px;box-shadow:var(--cpa-shadow-card)}
@@ -100,7 +100,7 @@ body.cpa-v128-app #analytics .v76-navigation{gap:8px;margin-bottom:12px}
 body.cpa-v128-app #analytics .v76-navigation button{border-radius:11px;min-height:40px;border-color:var(--cpa-border)}
 body.cpa-v128-app #analytics .v76-group{border-color:var(--cpa-border);border-radius:var(--cpa-radius-card);box-shadow:var(--cpa-shadow-card)}
 
-/* Phase 2: YPT OCR Visual Polish (#daily) */
+/* YPT OCR Visual Polish (#daily) */
 body.cpa-v128-app #daily .ypt-import-panel{border-color:var(--cpa-border);border-radius:18px;box-shadow:var(--cpa-shadow-card)}
 body.cpa-v128-app #daily .ypt-import-summary{background:linear-gradient(120deg,#fbfdff,#f4f8fd)}
 body.cpa-v128-app #daily .ypt-summary-illustration{background:var(--cpa-accent-soft);color:var(--cpa-navy)}
@@ -119,14 +119,14 @@ body.cpa-v128-app #daily .ypt-correction-panel{background:var(--cpa-warn-bg);bor
 body.cpa-v128-app #daily .ypt-import-table thead th{background:var(--cpa-surface-soft);color:var(--cpa-navy)}
 body.cpa-v128-app #daily .ypt-import-table input[type=number]{border-color:#cfdce9;font-weight:700}
 
-/* Phase 1 + Phase 2: Card-first review workspace & Formula/Passage Readability (#mistakes) */
-body.cpa-v128-app #mistakes .review-practice-panel{min-width:0;border-color:var(--cpa-border);padding:16px 18px}
+/* Phase C/D: Consolidated Review Workspace (#mistakes) — Question -> O/X -> Explanation -> Result -> Next */
+body.cpa-v128-app #mistakes .review-practice-panel{min-width:0;border-color:var(--cpa-border);padding:16px 18px;margin-bottom:12px}
 body.cpa-v128-app #mistakes .cpa-p1-dedup-hidden{display:none!important}
 body.cpa-v128-app #reviewPractice button{min-height:42px}
 body.cpa-v128-app #reviewPractice :is(.review-statement,.mistake-meta){overflow-wrap:anywhere}
 
 /* Compact top command bar */
-body.cpa-v128-app #cpaV128Toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;padding:9px 12px;border:1px solid #dce6f2;background:linear-gradient(120deg,#f7faff,#f1f6fd);border-radius:12px;margin:0 0 10px}
+body.cpa-v128-app #cpaV128Toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;padding:8px 11px;border:1px solid #e1e9f3;background:var(--cpa-surface-soft);border-radius:var(--cpa-radius-sub);margin:0 0 8px}
 body.cpa-v128-app #cpaV128Toolbar .cpa-v128-toolbar-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--cpa-navy);font-size:12px;font-weight:760;min-width:0}
 body.cpa-v128-app #cpaV128Toolbar #cpaV128Progress{font-weight:620;color:#3d5876;font-variant-numeric:tabular-nums}
 body.cpa-v128-app .cpa-p1-mode-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:-.01em;background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe;white-space:nowrap}
@@ -140,12 +140,12 @@ body.cpa-v128-app #cpaV128FocusNote{display:none;color:var(--cpa-ink-muted);font
 body.cpa-v128-focus #cpaV128FocusNote{display:block}
 
 /* Compact progress + inline filter strip directly above #reviewCard */
-body.cpa-v128-app #mistakes .cpa-p1-review-bar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 14px;align-items:center;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:linear-gradient(135deg,#f8fafe,#f1f6fc);border:1px solid #e1eaf5}
+body.cpa-v128-app #mistakes .cpa-p1-review-bar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 14px;align-items:center;padding:9px 11px;margin:0 0 10px;border-radius:var(--cpa-radius-sub);background:var(--cpa-surface-soft);border:1px solid #e1eaf5}
 body.cpa-v128-app #mistakes .cpa-p1-review-bar .review-summary-panel{padding:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
-body.cpa-v128-app #mistakes .cpa-p1-stats-inline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:6px}
+body.cpa-v128-app #mistakes .cpa-p1-stats-inline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:5px}
 body.cpa-v128-app #mistakes .cpa-p1-stat-chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#4a607a}
 body.cpa-v128-app #mistakes .cpa-p1-stat-chips .kpi{display:inline;font-size:15px;font-weight:800;color:var(--cpa-navy);margin:0 2px 0 4px}
-body.cpa-v128-app #mistakes .cpa-p1-review-bar .bar{margin:0 0 5px!important;height:7px}
+body.cpa-v128-app #mistakes .cpa-p1-review-bar .bar{margin:0 0 4px!important;height:6px}
 body.cpa-v128-app #mistakes .cpa-p1-progress-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 body.cpa-v128-app #mistakes #mistakeProgressText{font-size:12px;font-weight:680;color:#274469;font-variant-numeric:tabular-nums}
 body.cpa-v128-app #mistakes .cpa-p1-extra-pill{min-height:28px!important;padding:3px 9px!important;font-size:11px!important;font-weight:700;border-radius:999px;border:1px solid #c5d7ee;background:#fff;color:#1f487e;white-space:nowrap}
@@ -154,32 +154,49 @@ body.cpa-v128-app #mistakes .cpa-p1-filter-inline>div{min-width:0}
 body.cpa-v128-app #mistakes .cpa-p1-filter-inline label{display:block;font-size:11px;font-weight:700;color:#536781;margin:0 0 3px}
 body.cpa-v128-app #mistakes .cpa-p1-filter-inline select{min-height:36px;padding:6px 8px;font-size:13px;margin:0;width:100%;border-radius:9px}
 
-/* Hero review card, passage/explanation/formula readability & ergonomic action deck */
-body.cpa-v128-app #mistakes #reviewCard{margin-top:0!important;padding:18px 20px;border-color:#d6e2f0;background:#fff}
+/* Question Card (flat prose accent inside card; zero nested card borders) */
+body.cpa-v128-app #mistakes #reviewCard{margin-top:0;padding:16px 18px;border:1px solid var(--cpa-border);border-radius:14px;background:#fff;box-shadow:none}
+body.cpa-v128-app #mistakes #reviewCard .review-question-top{margin-bottom:10px}
 body.cpa-v128-app #mistakes #reviewCard .review-statement,
-body.cpa-v128-app #mistakes .cpa-v124-exam-question{max-width:66ch;font-size:16.5px;line-height:1.84;letter-spacing:-.012em;color:var(--cpa-ink);background:#f9fbfe;border:1px solid #e4edf7;border-left:3px solid #2b5a99;border-radius:11px;padding:14px 16px;margin:10px 0 12px}
+body.cpa-v128-app #mistakes .cpa-v124-exam-question{max-width:66ch;font-size:16.5px;line-height:1.82;letter-spacing:-.012em;color:var(--cpa-ink);background:transparent;border:0;border-left:3px solid var(--cpa-navy-mid);border-radius:0;padding:2px 0 2px 12px;margin:10px 0 12px}
 body.cpa-v128-app #mistakes #reviewCard .mistake-meta{font-size:12px;color:var(--cpa-ink-muted);line-height:1.55}
-body.cpa-v128-app #mistakes #reviewAnswerContent,
-body.cpa-v128-app #mistakes .cpa-v124-exam-answer{max-width:68ch;font-size:14.5px;line-height:1.8;color:var(--cpa-ink-body)}
-body.cpa-v128-app #mistakes #reviewAnswerContent p{margin:8px 0;padding-bottom:9px;border-bottom:1px solid #e6eef7}
-body.cpa-v128-app #mistakes #reviewAnswerContent p:last-child{border-bottom:0;padding-bottom:0}
-body.cpa-v128-app #mistakes #reviewAnswerContent strong{color:var(--cpa-navy);font-weight:760}
-body.cpa-v128-app :is(.review-statement,.review-answer-panel,.mistake-item,.cpa-v124-exam-question,.cpa-v124-exam-answer) math{font-size:1.07em;line-height:1.5;vertical-align:-.06em;max-width:100%;overflow-x:auto;display:inline-block}
-body.cpa-v128-app #mistakes #reviewActions{margin-top:10px!important}
-body.cpa-v128-app #mistakes .cpa-v1222-review-utility{margin-bottom:8px;justify-content:space-between}
-body.cpa-v128-app #mistakes #v73OXReview{margin:0;padding:12px;border-radius:13px;background:#f7fafe;border:1px solid #dce7f5}
+
+/* Action Deck: frameless wrapper so hidden controls collapse cleanly to 0px */
+body.cpa-v128-app #mistakes #reviewActions{margin-top:0}
+body.cpa-v128-app #mistakes .cpa-p1-action-dock{position:static;padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+body.cpa-v128-app #mistakes #v73OXReview{margin:10px 0 0;padding:12px;border-radius:12px;background:var(--cpa-surface-soft);border:1px solid #dce7f5}
 body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button{min-height:48px;font-size:16px;font-weight:800;border-color:#c3d6ec;color:var(--cpa-navy)}
 body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button:hover{background:#eef5fe;border-color:var(--cpa-navy-mid)}
-body.cpa-v128-app #mistakes .review-reveal-button{width:100%;min-height:48px;font-size:15px;font-weight:750}
-body.cpa-v128-app #mistakes #answerPanel{border-color:#d4e2f2;background:#fcfdff}
-body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock button{min-height:46px;font-weight:760}
-body.cpa-v128-app #mistakes .v80-review-nav{margin-top:10px;justify-content:space-between;align-items:center}
+body.cpa-v128-app #mistakes .review-reveal-button,
+body.cpa-v128-app #mistakes #v77FixOXCurrent{width:100%;min-height:48px;font-size:15px;font-weight:750;margin-top:10px}
 
-/* Safe Delete Isolation */
-body.cpa-v128-app #mistakes .cpa-p1-danger-zone{margin-top:12px;padding-top:10px;border-top:1px dashed #dde5f0}
-body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:#6c7b8f;padding:4px 8px;border-radius:8px;user-select:none}
+/* Answer / Explanation Card + Inline Result Buttons (single tinted card) */
+body.cpa-v128-app #mistakes #answerPanel{background:var(--cpa-surface-soft);border:1px solid #d4e2f2;border-radius:13px;box-shadow:none;padding:14px 16px;margin-top:10px;overflow:visible}
+body.cpa-v128-app #mistakes #v73JudgmentInfo{margin:0 0 10px}
+body.cpa-v128-app #mistakes #reviewAnswerContent,
+body.cpa-v128-app #mistakes .cpa-v124-exam-answer{max-width:68ch;font-size:14.5px;line-height:1.75;color:var(--cpa-ink-body);overflow-wrap:anywhere;word-break:break-word}
+body.cpa-v128-app #mistakes #reviewAnswerContent p{margin:0;padding:8px 0;border-bottom:1px solid #e3ecf7;white-space:pre-line}
+body.cpa-v128-app #mistakes #reviewAnswerContent p:first-child{padding-top:0}
+body.cpa-v128-app #mistakes #reviewAnswerContent p:last-child{border-bottom:0;padding-bottom:0}
+body.cpa-v128-app #mistakes #reviewAnswerContent strong{color:var(--cpa-navy);font-weight:760}
+body.cpa-v128-app #mistakes #reviewAnswerContent .cpa-answer-empty{color:var(--cpa-ink-muted);font-size:13.5px}
+body.cpa-v128-app :is(.review-statement,.review-answer-panel,.mistake-item,.cpa-v124-exam-question,.cpa-v124-exam-answer) math{font-size:1.07em;line-height:1.5;vertical-align:-.06em;max-width:100%;overflow-x:auto;display:inline-block}
+body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock{position:static;background:transparent;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #d9e4f2}
+body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .review-result-label{margin:0!important;font-size:13px!important;line-height:1.4;display:block}
+body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3{display:flex;flex-wrap:nowrap;gap:8px;margin-top:8px}
+body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3 button:not(.hidden){flex:1 1 0;min-width:0;max-width:none;width:auto;min-height:46px;font-weight:760}
+
+/* Next / Restart Navigation + Card Footer (FINAL NOTE & Safe Delete) */
+body.cpa-v128-app #mistakes .v80-review-nav{margin-top:10px;display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+body.cpa-v128-app #mistakes .v80-review-nav:not(:has(button:not(.hidden))){display:none}
+body.cpa-v128-app #mistakes .v80-review-nav button{min-height:44px}
+body.cpa-v128-app #mistakes .cpa-p1-card-footer{margin-top:10px;padding-top:10px;border-top:1px dashed #dde5f0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+body.cpa-v128-app #mistakes #reviewActions.hidden~.cpa-p1-card-footer{display:none}
+body.cpa-v128-app #mistakes .cpa-v1222-review-utility{margin-bottom:0;gap:8px}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone{margin:0 0 0 auto;padding:0;border:0}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone[open]{flex-basis:100%}
+body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:12px;font-weight:650;color:#6c7b8f;padding:4px 8px;border-radius:8px;user-select:none}
 body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary::-webkit-details-marker{display:none}
 body.cpa-v128-app #mistakes .cpa-p1-danger-zone>summary:hover{background:#f5f7fb;color:#3d4e63}
 body.cpa-v128-app #mistakes .cpa-p1-danger-zone:not([open])>.cpa-p1-danger-body{display:none!important}
@@ -188,15 +205,18 @@ body.cpa-v128-app #mistakes .cpa-p1-danger-body small{color:#7a271a;font-size:12
 body.cpa-v128-app #mistakes #cpaV42DeleteActiveReview{border-color:var(--cpa-p1-danger-border);background:#fff;color:var(--cpa-p1-danger);min-height:38px;font-size:12px;font-weight:750;margin:0}
 
 /* Consolidated Secondary Tools Drawer */
-body.cpa-v128-app #mistakes .cpa-p1-tools-drawer{padding:0;overflow:hidden;border:1px solid var(--cpa-border);margin:0 0 14px}
-body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:linear-gradient(120deg,#f9fbfe,#f2f6fc)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer{padding:0!important;overflow:hidden;border:1px solid var(--cpa-border);margin:0 0 14px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]{overflow:visible}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:linear-gradient(120deg,#f9fbfe,#f2f6fc);min-width:0}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary::-webkit-details-marker{display:none}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary>span:first-child{flex:1 1 auto;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary>span:last-child{flex:0 0 20px;text-align:center}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary strong{display:block;font-size:14px;color:var(--cpa-navy)}
-body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary small{display:block;font-size:12px;color:var(--cpa-ink-muted);margin-top:2px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary small{display:block;font-size:12px;color:var(--cpa-ink-muted);margin-top:2px;overflow-wrap:anywhere}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>summary{border-bottom:1px solid #e2eaf4}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer:not([open])>.cpa-p1-tools-body{display:none!important}
-body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>.cpa-p1-tools-body{padding:14px 16px;display:grid;gap:14px}
-body.cpa-v128-app #mistakes .cpa-p1-tools-group{display:grid;gap:10px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>.cpa-p1-tools-body{padding:14px 16px;display:grid;gap:14px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group{display:grid;gap:10px;min-width:0}
 body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #e7edf5}
 body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{font-size:13px;color:var(--cpa-navy)}
 body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{font-size:11px;color:#62748b}
@@ -209,7 +229,7 @@ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer :is(#cpaV124ExamPanel,#cpaV101F
 body.cpa-v128-focus #mistakes>:not(#reviewPractice){display:none!important}
 body.cpa-v128-focus #mistakes #reviewPractice{max-width:930px;margin:0 auto 18px}
 body.cpa-v128-focus #reviewPractice .review-practice-panel{max-width:100%}
-body.cpa-v128-focus #reviewPractice .review-statement{font-size:18px;line-height:1.88}
+body.cpa-v128-focus #reviewPractice .review-statement{font-size:18px;line-height:1.86}
 body.cpa-v128-focus #mistakes{padding-bottom:24px}
 
 @media(min-width:1024px){
@@ -218,18 +238,21 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #analytics .cpa-v126-kpi{padding:15px}
 }
 
-/* Mobile Responsive, Action-First Dashboard & Thumb-Zone Flow */
-@media(max-width:740px){
+/* Unified Mobile Breakpoint (aligned to 780px bottom-dock transition) */
+@media(max-width:780px){
+ html{scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ body.cpa-v128-app #mistakes :is(#reviewCard,#v73OXReview,#answerPanel,.cpa-p1-judge-dock,.v80-review-nav,#cpaP1ToolsDrawer,#v82DailyTarget,#v122PriorityMode,#cpaP1DangerMenu){scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+
  body.cpa-v128-app :is(.panel,.metric){border-radius:14px}
  body.cpa-v128-app header .cpa-v107-status-stack{padding:4px 7px;gap:5px;max-width:136px}
  body.cpa-v128-app header #syncStatus{font-size:10.5px}
- body.cpa-v128-app #dashboard .dash-hero{padding:16px 15px;margin-bottom:12px;gap:12px}
- body.cpa-v128-app #dashboard .dash-hero-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
- body.cpa-v128-app #dashboard .dash-hero-btn{min-width:0;padding:8px 6px;font-size:12px;min-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.cpa-v128-app #dashboard .dash-hero{padding:16px 15px!important;margin-bottom:12px!important}
  body.cpa-v128-app #dashboard .dash-primary-grid{display:grid;grid-template-columns:1fr;gap:12px}
  body.cpa-v128-app #dashboard #dashboardMistakesPanel{order:-1}
  body.cpa-v128-app #dashboard .dash-review-metrics .kpi{font-size:18px}
  body.cpa-v128-app #tabs button{min-height:43px;padding:10px 13px}
+
+ /* Compact mobile review header & clean linear reading flow */
  body.cpa-v128-app #mistakes #reviewPractice{padding:10px!important}
  body.cpa-v128-app #cpaV128Toolbar{align-items:stretch;padding:7px 9px;gap:6px;margin-bottom:7px}
  body.cpa-v128-app #cpaV128Toolbar .cpa-v128-toolbar-title{width:100%;justify-content:space-between;flex-wrap:nowrap}
@@ -241,58 +264,32 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #mistakes .cpa-p1-review-bar .bar{margin:0 0 3px!important;height:6px}
  body.cpa-v128-app #mistakes .cpa-p1-filter-inline label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
  body.cpa-v128-app #mistakes .cpa-p1-filter-inline select{min-height:34px;padding:4px 8px;font-size:13px}
+
  body.cpa-v128-app #mistakes #reviewCard{padding:12px}
  body.cpa-v128-app #mistakes #reviewCard .review-statement,
- body.cpa-v128-app #mistakes .cpa-v124-exam-question{font-size:15.5px;line-height:1.8;padding:11px 12px;margin:8px 0 10px}
- body.cpa-v128-app #mistakes #reviewAnswerContent{font-size:14px;line-height:1.76}
-
- /* Sticky thumb-zone action dock above .mobile-quick-nav */
- body.cpa-v128-app #mistakes .cpa-p1-action-dock{position:static;bottom:auto;z-index:auto;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px;margin:8px 0 0;border:1px solid #d9e4f2;border-radius:14px;box-shadow:none}
- body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview{padding:4px 2px 2px;border:0;background:transparent}
- body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview>strong,
- body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview>p{display:none}
- body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview .v73-ox-answers{margin-top:0;gap:8px}
- body.cpa-v128-app #mistakes .cpa-p1-action-dock #v73OXReview .v73-ox-answers button{min-height:50px;font-size:17px}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock{position:static;bottom:auto;z-index:auto;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 0 0;margin:14px 0 0;border-top:1px solid #d9e4f2;border-radius:0;box-shadow:none}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .review-result-label{margin:0 0 6px!important;font-size:11px;display:block}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock button{min-height:48px;font-size:14px;padding:8px 4px}
- /* Normal-flow docks also apply in focus mode. */
+ body.cpa-v128-app #mistakes .cpa-v124-exam-question{font-size:15.5px;line-height:1.78;padding:2px 0 2px 10px;margin:8px 0 10px}
+ body.cpa-v128-app #mistakes #v73OXReview{padding:10px}
+ body.cpa-v128-app #mistakes #v73OXReview>strong,
+ body.cpa-v128-app #mistakes #v73OXReview>p{display:none}
+ body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers{margin-top:0;gap:8px}
+ body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button{min-height:48px;font-size:17px}
+ body.cpa-v128-app #mistakes #answerPanel{padding:12px!important}
+ body.cpa-v128-app #mistakes #reviewAnswerContent{font-size:14px;line-height:1.72}
+ body.cpa-v128-app #mistakes #reviewAnswerContent p{padding:7px 0}
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock{margin:10px 0 0;padding:10px 0 0}
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3{gap:6px}
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3 button:not(.hidden){min-height:48px;font-size:14px;padding:8px 4px}
+ body.cpa-v128-app #mistakes .v80-review-nav{justify-content:stretch}
+ body.cpa-v128-app #mistakes .v80-review-nav button{flex:1 1 100%;width:100%}
  body.cpa-v128-focus #reviewPractice .review-statement{font-size:16px;line-height:1.78}
-}
 
-@media(max-width:360px){
- body.cpa-v128-app header .cpa-v107-status-stack{max-width:96px;padding:4px 6px}
- body.cpa-v128-app #dashboard .dash-hero-btn{font-size:11px;padding:7px 4px}
- body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
- body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions button{font-size:10.5px;min-height:33px;padding:4px 2px}
- body.cpa-v128-app #mistakes .cpa-p1-filter-inline{gap:5px}
- body.cpa-v128-app #mistakes .cpa-p1-stat-chips{gap:6px;font-size:11px}
-}
-
-
-/* v128.2.2: Mobile review readability; presentation only, no state changes. */
-@media(max-width:740px){
- /* scrollIntoView must not park an explanation or an input under the fixed bottom nav. */
- html{scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
- body.cpa-v128-app #mistakes :is(#answerPanel,#reviewCard,#cpaP1ToolsDrawer,#v82DailyTarget,#v122PriorityMode){scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
- /* Result buttons share the available row even when one OX outcome is hidden. */
- body.cpa-v128-app #mistakes #answerPanel{padding:12px!important;overflow:visible}
- body.cpa-v128-app #mistakes #reviewAnswerContent p{margin:0;padding:10px 0;line-height:1.68}
- body.cpa-v128-app #mistakes #reviewAnswerContent p:first-child{padding-top:0}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock{margin:10px 0 0;padding:12px 0 0}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .review-result-label{font-size:13px!important;line-height:1.4}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:9px}
- body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3 button:not(.hidden){flex:1 1 0;min-width:0;max-width:none;width:auto}
- /* Avoid nested card frames, overflowing controls, and truncated drawer content. */
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer{padding:0!important;overflow:hidden;margin-top:16px}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer[open]{overflow:visible}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary{padding:13px 14px;align-items:center;min-width:0}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary>span:first-child{flex:1 1 auto;min-width:0}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary>span:last-child{flex:0 0 20px;text-align:center}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary small{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer[open]>.cpa-p1-tools-body{padding:12px 13px;gap:15px;min-width:0}
- body.cpa-v128-app #mistakes .cpa-p1-tools-group{gap:10px;min-width:0}
- body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:block;min-width:0;padding-bottom:8px}
+ /* Non-nested mobile tools drawer */
+ body.cpa-v128-app #mistakes #cpaP1ToolsDrawer{margin-top:12px}
+ body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary{padding:13px 14px;align-items:center}
+ body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary small{font-size:11.5px;line-height:1.45}
+ body.cpa-v128-app #mistakes #cpaP1ToolsDrawer[open]>.cpa-p1-tools-body{padding:12px 13px;gap:14px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-group{gap:10px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:block;padding-bottom:8px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{display:block;line-height:1.5;font-size:14px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{display:block;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;background:transparent;border:0;border-bottom:1px solid var(--cpa-border);border-radius:0;padding:2px 0 12px}
@@ -317,7 +314,14 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer :is(.v80-review-tools,.cpa-v122-priority){min-width:0}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-top{flex-wrap:wrap}
 }
+
+/* Unified Narrow Mobile Breakpoint (320px class) */
 @media(max-width:360px){
+ body.cpa-v128-app header .cpa-v107-status-stack{max-width:96px;padding:4px 6px}
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions button{font-size:10.5px;min-height:33px;padding:4px 2px}
+ body.cpa-v128-app #mistakes .cpa-p1-filter-inline{gap:5px}
+ body.cpa-v128-app #mistakes .cpa-p1-stat-chips{gap:6px;font-size:11px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal{grid-template-columns:minmax(0,1fr) 70px auto}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal #v82SaveTarget{grid-column:1/-1;width:100%}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta{grid-template-columns:minmax(0,1fr)}

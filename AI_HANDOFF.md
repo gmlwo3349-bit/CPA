@@ -4,13 +4,12 @@
 
 ## 1. 현재 인수인계 스냅샷
 - **갱신일**: 2026-12-04
-- **최종 작업 주체**: ChatGPT (GitHub 커넥터)
-- **운영 `main` 기준**: `e6225f7` (`v128.2.1`, PR #9 병합)
-- **활성 작업 브랜치**: `fix/v128-2-2-mobile-review-layout` (`v128.2.2`, 모바일 UI PR 승인 대기)
+- **최종 작업 주체**: Antigravity (Orchestrator + Hydrogen)
+- **운영 `main` 기준**: `4e70c27` (`v128.2.2`, PR #10 병합)
+- **활성 작업 브랜치**: `feat/phase-cd-mobile-review-refactor` (`v128.3.0`, Phase C/D 모바일 복습 UI 리팩터링)
 - **직전 완료 작업**:
-  - Phase 2 (`PR #8`, v128.2.0) 병합, 모바일 버튼 가림 (`PR #9`, v128.2.1) 병합 확인
-  - iPhone 첨부 화면에서 결과 버튼 너비, 복습 옵션 카드 중첩, 하단 메뉴 스크롤 겹침 지적; CSS 중심 v128.2.2 수정 PR 준비
-  - 앱 저장·5회독·일일 200문제·Supabase 동기화 로직 무변경, 실기기 검증 별도 필요
+  - PR #9 (`v128.2.1`), PR #10 (`v128.2.2`) 병합 확인
+  - 복습 UI 선형 흐름(문제→O/X→해설→결과→다음) 재구성, 빈 해설 요약 및 중첩/중복/충돌 CSS 통합 정리
 
 ## 2. 세션 시작 프로토콜 (Next Agent Start)
 1. **3-파일 최소 로드**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md` 순으로 읽습니다.
@@ -38,5 +37,5 @@
 - [ ] 보고를 **변경점 · 테스트 · PR · 미검증 사항**으로 간결히 정리했는가?
 
 ## 5. 다음 권장 작업
-1. **현재 v128.2.2 모바일 복습 UI PR 검토**: 코드·버전·캐시 정합성을 검토한 뒤 사용자 승인 시 병합. iPhone Safari/PWA 실기기에서 복습 결과 버튼, 보조 도구 스크롤, 하단 메뉴 가림을 점검하고 학습 JSON 백업 후 동기화 확인.
-2. **Phase 3 — NAVIGATION**: 모바일 UI Hotfix 병합 후 최신 `main` 기준 별도 브랜치·PR로 진행 (DOM ID·`data-tab` 유지).
+1. **Phase C/D PR 검토 (`feat/phase-cd-mobile-review-refactor`, `v128.3.0`)**: Chromium/WebKit 검증 및 PR 승인·병합 대기 후 iPhone Safari/PWA 실기기에서 복습 흐름·해설·하단 내비게이션 비가림 최종 확인.
+2. **Phase 3 — NAVIGATION**: 위 PR 병합 후 최신 `main` 기준 별도 브랜치·PR로 진행 (DOM ID·`data-tab` 유지).

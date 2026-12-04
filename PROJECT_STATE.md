@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **운영 `main` HEAD**: `e6225f7` (`v128.2.1`, PR #9 병합 완료)
+- **운영 `main` HEAD**: `4e70c27` (`v128.2.2`, PR #10 병합 완료)
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 
@@ -24,9 +24,9 @@
   - `Phase 0 — AI HANDOFF` (**PR #6**, MERGED)
   - `Phase 1 — REVIEW UX & PWA` (**PR #7**, `v128.1.0`, MERGED)
   - `Phase 2 — PREMIUM DESIGN` (**PR #8**, `v128.2.0`, MERGED)
-  - `v128.2.1` 모바일 복습 버튼 가림 Hotfix (**PR #9**, MERGED)
-- **진행 중 독립 브랜치**:
-  - `fix/v128-2-2-mobile-review-layout` (`v128.2.2`): 모바일 복습 옵션·하단 메뉴 스크롤 여유·결과 버튼 레이아웃 (검증 및 승인 대기)
+  - `v128.2.1` / `v128.2.2` 모바일 복습 레이아웃 Hotfix (**PR #9**, **PR #10**, MERGED)
+- **진행 중 독립 브랜치 (Phase C/D)**:
+  - `feat/phase-cd-mobile-review-refactor` (`v128.3.0`): 모바일 복습 흐름 선형 리팩터링(문제→O/X→해설→결과→다음), 중첩 테두리/빈 액션박스/빈 해설 나열 제거, `780px`/`360px` CSS 통합 및 충돌 규칙 정리 (승인 대기)
 - **승인된 후속 단계 (선행 PR 병합 후 순차 진행)**:
   - `Phase 3 — NAVIGATION`: 10개 메뉴 → 5개 목적 그룹화 검토, DOM ID/`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 부채 점진 정리
 
