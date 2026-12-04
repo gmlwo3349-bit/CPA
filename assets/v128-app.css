@@ -503,3 +503,54 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
 @media(prefers-reduced-motion:reduce){
  body.cpa-v128-app button:not(:disabled):active{transform:none}
 }
+
+
+/* v128.7.4 — iPhone Dynamic Island safe area + quiet mobile hierarchy. UI only. */
+@media(max-width:780px){
+ /* The preceding mobile rules set header padding:12px !important.
+    Keep all header controls in normal flow below the iOS sensor housing. */
+ body.cpa-v128-app>header{
+  padding-top:calc(10px + env(safe-area-inset-top,0px))!important;
+  padding-right:14px!important;
+  padding-bottom:10px!important;
+  padding-left:14px!important;
+  min-height:0!important;
+ }
+ body.cpa-v128-app>header .top{min-height:44px;align-items:center!important}
+ /* The primary sync state stays visible; verbose saved-at text is available in management.
+    Never conceal the warning state. */
+ body.cpa-v128-app>header .cpa-v107-status-stack{max-width:none;min-width:0;flex:0 1 auto}
+ body.cpa-v128-app>header #cpaV79SaveStatus:not(.error){display:none!important}
+ body.cpa-v128-app>header #cpaV79SaveStatus.error{display:block!important;max-width:125px!important}
+ body.cpa-v128-app>header .cpa-v107-utility-menu>summary{min-height:44px!important}
+ body.cpa-v128-app>header .actions.cpa-v107-header-actions{max-width:55%!important;min-width:0}
+ body.cpa-v128-app main>#uxSectionBar{padding:7px 2px 5px!important;margin-bottom:8px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ body.cpa-v128-app main>#uxSectionBar .ux-jump-links{display:none!important}
+ body.cpa-v128-app main>#uxSectionBar #uxPageDescription{display:none!important}
+ body.cpa-v128-app main>.metrics .metric{min-height:88px!important;padding:11px 12px!important}
+ body.cpa-v128-app main>.metrics .metric strong{font-size:20px!important}
+ body.cpa-v128-app #dashboard .dash-hero{padding:13px 15px!important;margin-bottom:9px!important;min-height:0}
+ body.cpa-v128-app #dashboard .dash-hero h2{font-size:19px!important;margin:2px 0!important}
+ body.cpa-v128-app #dashboard .dash-hero .dash-eyebrow,
+ body.cpa-v128-app #dashboard .dash-hero p,
+ body.cpa-v128-app #dashboard .dash-hero .dash-hero-actions{display:none!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher{padding:12px!important;margin:9px 0 15px!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-title{margin-bottom:9px!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-title>div>span{display:none!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button{min-width:0!important;min-height:78px!important;padding:10px 4px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;text-align:center!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button[hidden]{display:none!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button>span:nth-child(2){min-width:0!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button>span:nth-child(2)>strong{font-size:12px!important;line-height:1.3!important;overflow-wrap:break-word}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button>span:nth-child(2)>small,
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid .cpa-v108-chevron{display:none!important}
+ body.cpa-v128-app #dashboard .cpa-v108-icon{width:28px!important;height:28px!important;min-height:28px!important;display:grid;place-items:center}
+ body.cpa-v128-app #dashboard .dash-section-title{margin:13px 0 9px!important}
+ body.cpa-v128-app #dashboard .dash-section-kicker,
+ body.cpa-v128-app #dashboard .dash-section-note{display:none!important}
+}
+@media(max-width:360px){
+ body.cpa-v128-app>header{padding-left:10px!important;padding-right:10px!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid{gap:5px!important}
+ body.cpa-v128-app #dashboard .cpa-v108-launcher-grid>button>span:nth-child(2)>strong{font-size:11px!important}
+}
