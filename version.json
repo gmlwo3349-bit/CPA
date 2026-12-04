@@ -1,20 +1,19 @@
 {
-  "version": "v128.7.7",
+  "version": "v128.7.8",
   "releaseDate": "2026-12-05",
   "activationDate": "2026-12-04",
-  "summary": "학습 추이 중심 홈과 모바일 오답 복습 UI",
+  "summary": "모바일 홈 글자와 간격 개선",
   "changes": [
-    "홈 시험 목표·주·월·누적 공부시간 재배치와 7일 기록 그래프 개선",
-    "모바일 O/X와 문항을 필터·보조 도구 위에 배치",
-    "오답 등록과 추가 복습의 아이콘을 구별하고 키보드 초점 개선",
-    "저장·복습 일정·200문제 계산·Supabase 동기화 경로 유지"
+    "주·월 공부시간을 나란히 배치하고 누적 공부시간은 한 줄로 표시",
+    "시험 목표와 추이 그래프의 간격을 조정하고 통계 자세히 버튼 정리",
+    "기존 저장·복습·동기화 코드 유지"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.7.7 (PR 병합 후)",
-  "rollbackVersion": "main v128.7.6",
-  "sourceBranch": "codex/study-trends-design",
+  "productionBranch": "main v128.7.8 (PR 병합 후)",
+  "rollbackVersion": "main v128.7.7",
+  "sourceBranch": "codex/mobile-home-type-spacing",
   "limitations": [
     "iPhone Safari/PWA 실기기 및 VoiceOver 미검증",
     "실계정 Supabase 로그인·RLS·PC↔iPhone 동기화 미검증"

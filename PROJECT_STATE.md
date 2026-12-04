@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **개편 전 기준**: `main` `v128.7.6` (`d62989e`, PR #30 병합). `v128.7.7` 학습 추이 UI는 이 브랜치의 PR에서 배포합니다.
+- **개편 전 기준**: `main` `v128.7.7` (`23c4f43`, PR #31 병합). `v128.7.8`은 모바일 홈 글자와 간격을 조정합니다.
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 - 다중 탭 핫픽스는 같은 출처의 저장을 Web Locks로 직렬화합니다. Web Locks 미지원 환경의 동시 쓰기와 iOS PWA 권한 전환은 실기기 검증이 필요합니다.
