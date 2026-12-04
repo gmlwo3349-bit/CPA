@@ -26,14 +26,18 @@ test('legacy cloud fields stay pending until a conditional upload is confirmed',
   const row = {payload: legacy, updated_at: revision};
   let writes = 0;
   let readyForBackup = 0;
+  let omitOnWrite = false;
+  let conflicts = 0;
   const sbClient = {from: () => ({
     select: () => ({eq: () => ({maybeSingle: async () => ({data: row, error: null})})}),
     update: (update) => {
       const filters = [];
+      const expectedRevision = row.updated_at;
       return {eq(key, value) { filters.push([key, value]); return this; }, select() { return this; }, async maybeSingle() {
-        assert.deepEqual(filters, [['user_id', uid], ['updated_at', revision]]);
+        assert.deepEqual(filters, [['user_id', uid], ['updated_at', expectedRevision]]);
         writes++;
-        Object.assign(row, update);
+        Object.assign(row, structuredClone(update));
+        if (omitOnWrite) delete row.payload.mistakes;
         return {data: row, error: null};
       }};
     }
@@ -41,9 +45,12 @@ test('legacy cloud fields stay pending until a conditional upload is confirmed',
   rows.set('cpaPassTrackerCloudSafetyV1:' + uid, JSON.stringify({userId: uid, revision}));
   const context = vm.createContext({state, sbUser: {id: uid}, sbClient, account: () => uid, row, localStorage,
     defaultExamTargets: {}, initialPlan: {}, CPA_YPT_WEEKLY_SCREENSHOTS: [], cpaV85StorageCorrupt: false,
+    cpaV85HasCurrentState: () => true,
     passwordRecoveryMode: false, applyingCloud: false, normalizeMistakeDates: x => x, cpaV44NormalizeTrash: x => x ?? [],
     v77MapLabels: x => x, normalizeExamScoreRecord: x => x, v78BackfillAIWrongAnswers() {}, cpaV28SaveBase() {},
     cpaV34ClearRetry() {}, cloudSafetyStatus() {}, syncBadge() {}, syncMsg() {}, cpaV79SaveIndicator() {},
+    cloudSafetyConflict() { conflicts++; },
+    navigator: {onLine: true}, cpaV34ScheduleRetry(error) { throw error; },
     cloudSafetyFetch: async () => row, document: {getElementById: () => ({classList: {add() {}}})},
     window: {cpaV64OnConfirmedSync() { readyForBackup++; }}
   });
@@ -61,4 +68,12 @@ test('legacy cloud fields stay pending until a conditional upload is confirmed',
   assert.equal(JSON.stringify(backup.payload), JSON.stringify(state));
   assert.equal(await api.pushCloudState(), true);
   assert.equal(writes, 1);
+  omitOnWrite = true;
+  const confirmedBeforeIncompleteWrite = readyForBackup;
+  state.mistakes.push({id: 'new-review'});
+  assert.equal(await api.pushCloudState(), false);
+  assert.equal(writes, 2);
+  assert.equal(conflicts, 1);
+  assert.equal(api.cpaV34PendingLocal(), true);
+  assert.equal(readyForBackup, confirmedBeforeIncompleteWrite);
 });

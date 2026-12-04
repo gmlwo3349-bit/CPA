@@ -7015,26 +7015,30 @@ async function pushCloudState(force=false){
   let data,error;
   if(current){
    const result=await sbClient.from("user_data").update({payload:local,updated_at:new Date().toISOString()})
-    .eq("user_id",uid).eq("updated_at",current.updated_at).select("user_id,updated_at").maybeSingle();
+    .eq("user_id",uid).eq("updated_at",current.updated_at).select("user_id,updated_at,payload").maybeSingle();
    data=result.data;error=result.error;
    if(!error&&!data){requestCheck=true;syncMsg("다른 기기에서 먼저 저장해 최신 기록을 다시 확인합니다.");return false}
   }else{
    // First upload remains an explicit user-confirmed operation (force=true).
    if(!force){cloudSafetyConflict(null,null,"최초 업로드 승인 필요");return false}
-   const result=await sbClient.from("user_data").insert({user_id:uid,payload:local,updated_at:new Date().toISOString()}).select("user_id,updated_at").single();
+   const result=await sbClient.from("user_data").insert({user_id:uid,payload:local,updated_at:new Date().toISOString()}).select("user_id,updated_at,payload").single();
    data=result.data;error=result.error;
   }
   if(error)throw error;
   if(uid!==sbUser?.id)throw Error("저장 중 로그인 계정이 변경됨");
+  if(!cpaV28RemoteMatches(local,data?.payload)){
+   cloudSafetyConflict(data?.payload??null,data?.updated_at??null,"서버 저장 응답에 학습 기록이 누락됨 · 기기와 서버 기록을 다시 확인하세요.");
+   return false;
+  }
   const hash=cloudSafetyFingerprint(local);
   if(cloudSafetyFingerprint(state)!==hash){
    try{localStorage.setItem(cloudSafetyKey(),JSON.stringify({userId:uid,revision:data.updated_at,fingerprint:hash,at:new Date().toISOString()}))}catch(_){ }
-   cpaV28SaveBase(local,data.updated_at);
+   cpaV28SaveBase(data.payload,data.updated_at);
    cloudSafetyLastSaved=data.updated_at;
    cloudSafetyStatus("변경 사항 대기","저장 중 새 기록이 추가되어 이어서 저장합니다.");
    setTimeout(()=>queueCloudSave(),500);return true;
   }
-  cloudSafetyAcknowledge(local,data.updated_at);
+  cloudSafetyAcknowledge(data.payload,data.updated_at);
   syncMsg("자동 동기화 완료 · "+new Date(data.updated_at).toLocaleString("ko-KR"));
   return true;
  }catch(e){
