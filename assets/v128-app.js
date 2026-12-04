@@ -183,7 +183,7 @@
   return '<svg '+common+'>'+paths[name]+'</svg>';
  };
  function decorate(){
-  const icons={mistakes:'check',daily:'clock',timer:'timer',recent:'chart'};
+  const icons={mistakes:'check',daily:'clock',timer:'timer'};
   for(const [tab,name] of Object.entries(icons)){
    const button=document.querySelector('#cpaV108Launcher button[data-v108-go="'+tab+'"]');
    const holder=button?.querySelector('.cpa-v108-icon');
@@ -207,6 +207,16 @@
    detail.setAttribute('aria-label','통계 자세히');
   }
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate,{once:true});
- else decorate();
+ // Launcher is inserted by a separate DOMContentLoaded initializer; decorate after insertion.
+ function initializeIcons(){
+  decorate();
+  if(document.querySelector('#cpaV108Launcher'))return;
+  const observer=new MutationObserver(()=>{
+   if(!document.querySelector('#cpaV108Launcher'))return;
+   observer.disconnect();decorate();
+  });
+  observer.observe(document.getElementById('dashboard')||document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeIcons,{once:true});
+ else initializeIcons();
 })();
