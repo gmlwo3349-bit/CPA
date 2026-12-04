@@ -46,3 +46,4 @@
 - v124.1 학습과학 분석 기준·한계: `docs/v1241_science_methodology.md`
 - v125.0.0 일일 200문제·YPT OCR 릴리스 QA: `docs/v125_review_ocr_release.md`
 - v125.0.1 PC 캡처 UI·SVG 아이콘 패치 QA: `docs/v1251_pc_import_icons_qa.md`
+- OCR 핫픽스는 라이브러리 다운로드 재시도와 시간 범위 검증을 보완합니다.

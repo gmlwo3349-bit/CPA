@@ -10227,12 +10227,20 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    $('yptOcrConfirm').checked=false;
   }
  function getTime(s){
-  let m=String(s).match(/(\d{1,2})\s*[:：]\s*([0-5]?\d)(?:\s*[:：]\s*([0-5]?\d))?/);
-  if(m)return (+m[1])*60+(+m[2])+(m[3]&&+m[3]>=30?1:0);
-  m=String(s).match(/(\d{1,2})\s*(?:시간|h)\s*(\d{1,2})?\s*(?:분|m)?/i);
-  if(m)return (+m[1])*60+(+(m[2]||0));
-  m=String(s).match(/(\d{1,4})\s*(?:분|min|minutes)/i);
-  if(m)return +m[1];
+  const text=String(s);
+  let m=text.match(/(?:^|[^\d.:：-])(-?\d+(?:\.\d+)?)\s*[:：]\s*(-?\d+(?:\.\d+)?)(?:\s*[:：]\s*(-?\d+(?:\.\d+)?))?/);
+  if(m){
+   const h=Number(m[1]),min=Number(m[2]),sec=Number(m[3]||0);
+   if([h,min,sec].some(n=>!Number.isInteger(n)||n<0)||min>=60||sec>=60||h*3600+min*60+sec>86400||/^\s*[:：]/.test(text.slice(m.index+m[0].length)))return null;
+   return h*60+min+(sec>=30?1:0);
+  }
+  m=text.match(/(-?\d+(?:\.\d+)?)\s*(?:시간|h)\s*(-?\d+(?:\.\d+)?)?\s*(?:분|m)?/i);
+  if(m){
+   const h=Number(m[1]),min=Number(m[2]||0),total=h*60+min;
+   return Number.isInteger(h)&&h>=0&&Number.isInteger(min)&&min>=0&&min<60&&total<=1440?total:null;
+  }
+  m=text.match(/(-?\d+(?:\.\d+)?)\s*(?:분|minutes|min)/i);
+  if(m){const min=Number(m[1]);return Number.isInteger(min)&&min>=0&&min<=1440?min:null;}
   return null;
  }
   const status=t=>{$('yptImportStatus').textContent=t};
@@ -10290,11 +10298,21 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    if(file){parsed={};ocrCorrections=[];showCorrections();textDirty=false;lastParsedText='';$('yptOcrText').value='';render();objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');markFile(file);status('캡처를 선택했어요. 시간 인식하기를 누른 뒤 과목별 결과를 확인해 주세요.');}
    else{$('yptCapturePreview').classList.add('hidden');markFile(null)}
  });
- function loadOCR(){return new Promise((resolve,reject)=>{
-  if(window.Tesseract){resolve();return}
-  let script=document.querySelector('script[data-ypt-ocr]');if(script){script.addEventListener('load',resolve,{once:true});script.addEventListener('error',()=>reject(new Error('OCR 라이브러리 다운로드 실패')),{once:true});return}
-  script=document.createElement('script');script.dataset.yptOcr='1';script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('OCR 라이브러리 다운로드 실패 · 인터넷 연결을 확인해 줘'));document.head.append(script);
- })}
+ let ocrLibraryPromise=null;
+ function loadOCR(){
+  if(typeof window.Tesseract?.recognize==='function')return Promise.resolve();
+  if(!ocrLibraryPromise){
+   ocrLibraryPromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.dataset.yptOcr='1';
+    script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    const fail=()=>{script.remove();reject(Error('OCR 라이브러리 다운로드 실패 · 인터넷 연결을 확인해 줘'));};
+    script.onload=()=>{if(typeof window.Tesseract?.recognize==='function')resolve();else fail();};
+    script.onerror=fail;
+    document.head.append(script);
+   }).catch(error=>{ocrLibraryPromise=null;throw error;});
+  }
+  return ocrLibraryPromise;
+ }
  $('yptReadImage').onclick=async()=>{
   const file=$('yptCaptureFile').files?.[0];if(!file){status('먼저 열품타 캡처 이미지를 선택해 줘.');return}
   const btn=$('yptReadImage');btn.disabled=true;try{

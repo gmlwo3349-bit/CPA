@@ -43,4 +43,5 @@
 ## 5. 다음 권장 작업
 - 집중 연습과 정규 복습의 집계 경계는 `node --test tests/focus-practice-due.test.cjs`로 확인합니다.
 1. **`fix/review-daily-stats-sync` (`v128.6.1`) PR 검토·병합**: 홈·복습 집계 일치 및 `+50`/자유 추가 복습 검증 확인·병합 후 iPhone Safari/PWA 및 실 Supabase 동기화 확인. 승인 시 S2(오답 등록 `#mistakeEditor`) 진행.
+- OCR 다운로드 실패 복구와 시간 검증은 `node --test tests/ocr-input-retry.test.cjs`로 확인합니다.
 2. **실환경 검증 및 PR #1·#2 검토**: 실기기·실서버 Supabase 동기화 검증 후 구버전 PR #1·#2 v124 결함 잔존 여부 점검 및 정리.
