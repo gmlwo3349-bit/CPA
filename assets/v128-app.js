@@ -166,3 +166,47 @@
 
  window.CPA_V128_FOCUS={enabled:()=>document.body.classList.contains('cpa-v128-focus'),setFocus};
 })();
+/* v128.7.4 — compact line icons. Text labels remain available to assistive tech. */
+(() => {
+ 'use strict';
+ const icon = name => {
+  const common='xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const paths={
+   check:'<path d="M20 6 9 17l-5-5"/>',
+   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+   timer:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9m-3-6h6m-3 2v-2m7 3 1.5-1.5"/>',
+   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+   sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/>',
+   chart:'<path d="M3 19h18M5 16l5-5 4 3 5-8"/>'
+  };
+  return '<svg '+common+'>'+paths[name]+'</svg>';
+ };
+ function decorate(){
+  const icons={mistakes:'check',daily:'clock',timer:'timer',recent:'chart'};
+  for(const [tab,name] of Object.entries(icons)){
+   const button=document.querySelector('#cpaV108Launcher button[data-v108-go="'+tab+'"]');
+   const holder=button?.querySelector('.cpa-v108-icon');
+   if(holder&&!holder.querySelector('svg'))holder.innerHTML=icon(name);
+  }
+  for(const [selector,name,label] of [
+   ['#cpaV102OpenSearch','search','통합 검색'],
+   ['#cpaP1ToolsToggle','sliders','복습 옵션 및 도구'],
+   ['#cpaV107Utility>summary','settings','데이터 및 동기화 관리']
+  ]){
+   const target=document.querySelector(selector);
+   if(!target||target.querySelector('svg'))continue;
+   target.setAttribute('aria-label',label);
+   target.setAttribute('title',label);
+   const visible=selector.includes('cpaV107Utility')?'관리':selector.includes('cpaP1ToolsToggle')?'옵션·도구':label;
+   target.innerHTML=icon(name)+'<span class="cpa-v128-icon-label">'+visible+'</span>';
+  }
+  const detail=document.querySelector('#cpaVizHome .cpa-viz-detail-link');
+  if(detail&&!detail.querySelector('svg')){
+   detail.insertAdjacentHTML('afterbegin',icon('chart'));
+   detail.setAttribute('aria-label','통계 자세히');
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate,{once:true});
+ else decorate();
+})();
