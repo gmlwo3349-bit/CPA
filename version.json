@@ -1,29 +1,28 @@
 {
-  "version": "v128.7.0",
+  "version": "v128.7.1",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "통계·분석 상단 시각화 대시보드: 복습 200개 진행률, 14일 공부시간, 과목별 시간, 7일 정규 복습 정답률",
+  "summary": "학습시간 차트의 중복 UI 통합, 홈 7일 미니 차트, 상세 복습 분석의 기존 섹션 내 배치",
   "changes": [
-    "분석 첫 화면에 읽기 전용 4개 시각화(복습 필수 200 고유 문항 도넛, 14일 공부시간, 28일 과목별 공부시간, 7일 정규 복습 정답률) 추가",
-    "과목별 시간은 과목명이 있는 공부 기록만 사용하고, 월간 열품타 누적분의 일별·과목별 임의 배분을 금지하며 미기록 날짜는 0시간으로 간주하지 않음",
-    "모바일 320~430px 및 PC 반응형 배치, 막대 선택시 날짜별 값 표시, reduced-motion 적용, 짧은 진입 애니메이션",
-    "기존 통계·학습과학·취약단원·성적 로직과 데이터 스키마 및 Supabase 동기화 변경 없음",
-    "index.html·version.json v128.7.0 및 sw.js 캐시 v128-7, 외부 시각화 CSS/JS 오프라인 캐시 추가"
+    "기존 통계 '학습시간 · 과목별 배분'의 14일·과목별 상세 차트를 유지하고, 중복된 별도 '학습 데이터 한눈에 보기' 영역 및 중복 그래프를 정리",
+    "홈 '오늘의 실행 현황' 아래 7일 학습시간 요약 막대 및 고유 복습 200문제 진행도 안내, 통계 자세히 이동 버튼 배치",
+    "통계 '오답 · 취약 단원' 안에 필수 복습 진행률/정규 복습 7일 정답률을 통합",
+    "애니메이션 최초 등장 후 반복 억제, prefers-reduced-motion 준수. 상세 분석/복습·저장·Supabase 로직 무변경",
+    "index.html·version.json v128.7.1, sw.js cache v128-7-1 동기화"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.7.0 (병합 후)",
-  "rollbackVersion": "main v128.6.1 (병합 전 기준)",
-  "sourceBranch": "feat/analytics-visual-overview-v128-7",
+  "productionBranch": "main v128.7.1 (PR 병합 후)",
+  "rollbackVersion": "main v128.7.0 (병합 전 기준)",
+  "sourceBranch": "feat/analytics-home-integrated-v128-7-1",
   "limitations": [
-    "브라우저 실렌더링/실기기 시각 검증은 아직 미수행; PR 병합 전 Chromium/WebKit 회귀 검증 필요",
-    "실제 iPhone PWA 및 Supabase 운영 로그인/RLS/동기화 실환경 미검증",
-    "자동화 검증은 합성 픽스처 기반 오프라인 Chromium 환경에서 수행함"
+    "Chromium/WebKit에서 실제 홈·통계 렌더링/애니메이션 테스트 미실시; 병합 전 화면 검증 필요",
+    "운영 Supabase/RLS 및 iPhone Safari/PWA 실기기 검증 미실시"
   ],
   "requiresAfterMain": [
-    "분석 탭 최초 진입·기록 변경·차트 클릭 시 정상 작동 검증",
-    "320·390·430·1024·1440px Chromium/WebKit에서 가로 오버플로·레이아웃 검증",
-    "일별·과목별 미기록 데이터의 빈 상태 및 reduced-motion 동작 확인"
+    "홈 320·390·430·1024·1440px 차트 배치 및 통계 자세히 이동 검증",
+    "통계 학습시간 섹션에는 기존 차트만 노출되는지, 오답 섹션에 복습 차트가 정상 표시되는지 확인",
+    "데이터 변경·탭 이동·reduced-motion에서 차트 상태와 애니메이션 동작 검증"
   ]
 }
