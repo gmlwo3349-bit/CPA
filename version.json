@@ -1,9 +1,10 @@
 {
-  "version": "v128.2.0",
+  "version": "v128.2.1",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "Phase 2 기존 주조색 기반 디자인 토큰 통일, 수식·지문·해설 가독성, 행동 중심 홈 대시보드, 통계 위계·동기화 상태·OCR 시각 완성도 개선",
+  "summary": "모바일 O/X 및 복습 결과 버튼이 해설을 가리는 현상 수정(버튼을 본문 흐름에 배치)",
   "changes": [
+    "모바일 복습 O/X 및 정답·헷갈림·오답 결과 버튼의 sticky/z-index 고정을 제거해 해설 가림 방지",
     "기존 네이비 주조색을 유지하면서 v126/v127/v128 외부 모듈과 카드·버튼·타이포·tabular-nums 디자인 토큰 통일(다크 모드 보류 유지)",
     "복습 지문·판단 근거·해설(66~68ch, 행간 1.8+) 및 MathML 수식 정렬·오버플로 가독성 개선",
     "홈 대시보드 바로 시작하기(#cpaV108Launcher)의 '오답 복습' 주 행동 강조 및 모바일 오늘의 오답 복습 카드 최우선 배치",
@@ -15,15 +16,16 @@
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.2.0",
-  "rollbackVersion": "main v128.1.0 · 6c58fe4 · archive/pre-v126-v128-main-20261203",
-  "sourceBranch": "feat/phase2-premium-design",
+  "productionBranch": "main v128.2.1",
+  "rollbackVersion": "main v128.2.0 · 672e2484",
+  "sourceBranch": "fix/v128-2-1-mobile-review-dock",
   "limitations": [
     "자동화 검증은 합성 픽스처 기반 오프라인 환경에서 수행함",
     "iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수) 검증은 배포 후 별도 확인 필요",
     "실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화는 배포 후 별도 확인 필요"
   ],
   "requiresAfterMain": [
+    "iPhone Safari/PWA에서 해설 전체와 복습 결과 버튼이 겹치지 않고 스크롤되는지 확인",
     "웹앱 설정에서 v128.2.0 일치 및 자체 점검 21/21 통과 확인",
     "홈 대시보드·오답 복습·통계·열품타 OCR 화면 가독성 및 헤더 동기화 상태 표시 확인",
     "PC와 iPhone의 JSON 백업 확보 후 Supabase 동기화 상태 확인"
