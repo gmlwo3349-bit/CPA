@@ -1,28 +1,27 @@
 {
-  "version": "v128.7.1",
+  "version": "v128.7.2",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "학습시간 차트의 중복 UI 통합, 홈 7일 미니 차트, 상세 복습 분석의 기존 섹션 내 배치",
+  "summary": "통계·분석 v128.7.0 디자인 복원 및 홈 7일 공부시간 애니메이션 선 그래프 전환",
   "changes": [
-    "기존 통계 '학습시간 · 과목별 배분'의 14일·과목별 상세 차트를 유지하고, 중복된 별도 '학습 데이터 한눈에 보기' 영역 및 중복 그래프를 정리",
-    "홈 '오늘의 실행 현황' 아래 7일 학습시간 요약 막대 및 고유 복습 200문제 진행도 안내, 통계 자세히 이동 버튼 배치",
-    "통계 '오답 · 취약 단원' 안에 필수 복습 진행률/정규 복습 7일 정답률을 통합",
-    "애니메이션 최초 등장 후 반복 억제, prefers-reduced-motion 준수. 상세 분석/복습·저장·Supabase 로직 무변경",
-    "index.html·version.json v128.7.1, sw.js cache v128-7-1 동기화"
+    "분석 화면의 기존 v128.7.0 '학습 데이터 한눈에 보기' 최상단 구성과 상세 카드·차트 디자인을 완전히 복원",
+    "홈의 최근 7일 학습시간 요약은 막대 대신 SVG 선 그래프 사용, 점별 정확한 값 제목 제공",
+    "선 그리기 850ms 애니메이션, reduced-motion 시 즉시 표시, 미기록 날짜는 인접한 선을 연결하지 않음",
+    "오늘 200문제 고유 복습 진행도·상세 통계 이동 유지, 복습/시간 계산·Supabase·학습 데이터 불변",
+    "버전·서비스워커 캐시 이름 v128.7.2 일치"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.7.1 (PR 병합 후)",
-  "rollbackVersion": "main v128.7.0 (병합 전 기준)",
-  "sourceBranch": "feat/analytics-home-integrated-v128-7-1",
+  "productionBranch": "main v128.7.2 (병합 후)",
+  "rollbackVersion": "main v128.7.1 (병합 전)",
+  "sourceBranch": "fix/analytics-restore-home-line-v128-7-2",
   "limitations": [
-    "Chromium/WebKit에서 실제 홈·통계 렌더링/애니메이션 테스트 미실시; 병합 전 화면 검증 필요",
-    "운영 Supabase/RLS 및 iPhone Safari/PWA 실기기 검증 미실시"
+    "실브라우저 Chromium/WebKit 렌더링·애니메이션 검증 미실시",
+    "iPhone PWA와 운영 Supabase/RLS 동기화 미검증"
   ],
   "requiresAfterMain": [
-    "홈 320·390·430·1024·1440px 차트 배치 및 통계 자세히 이동 검증",
-    "통계 학습시간 섹션에는 기존 차트만 노출되는지, 오답 섹션에 복습 차트가 정상 표시되는지 확인",
-    "데이터 변경·탭 이동·reduced-motion에서 차트 상태와 애니메이션 동작 검증"
+    "320·390·430·1024·1440px Chromium/WebKit 홈 선 그래프와 통계 v128.7.0 디자인 확인",
+    "브라우저에서 애니메이션/reduced motion/일부 날짜 미기록·0시간/단일 데이터 포인트 확인"
   ]
 }

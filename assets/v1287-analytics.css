@@ -66,24 +66,26 @@
  #analytics .cpa-viz-day-fill,#analytics .cpa-viz-subject-fill,#analytics .cpa-viz-accuracy-fill{transition:none!important;transform:none!important}
 }
 
-/* v128.7.1: Home preview adopts the existing dashboard card vocabulary. */
+
+/* v128.7.2 Home chart only — Analytics styling above restored from v128.7.0. */
 #dashboard .cpa-viz-home{margin:14px 0 18px;padding:17px;border-radius:var(--cpa-radius-card,16px);border:1px solid var(--cpa-border,#dce5f0);background:var(--cpa-surface,#fff)}
 #dashboard .cpa-viz-home-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #dashboard .cpa-viz-home-head h2{font-size:17px;color:var(--cpa-navy,#18385e);margin:3px 0}
-#dashboard .cpa-viz-home-head p{font-size:12px;color:var(--cpa-ink-muted,#5b6e84);margin:0}
-#dashboard .cpa-viz-open-analysis{min-height:44px;white-space:nowrap}
-#dashboard .cpa-viz-home-content{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(170px,1fr);gap:17px;align-items:center;margin-top:15px}
-#dashboard .cpa-viz-mini-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:102px}
-#dashboard .cpa-viz-mini-day{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
-#dashboard .cpa-viz-mini-day small{font-size:11px;color:#728298}
-#dashboard .cpa-viz-mini-track{height:80px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #e1eaf3}
-#dashboard .cpa-viz-mini-fill{height:var(--viz-height);width:60%;max-width:27px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#407fbb,#255184);transform:scaleY(0);transform-origin:bottom;transition:transform .55s ease}
-#dashboard .cpa-viz-mini-missing{border-bottom:2px dashed #ccd7e4;width:60%}
-#dashboard .cpa-viz-ready .cpa-viz-mini-fill{transform:scaleY(1)}
-#dashboard .cpa-viz-home-summary{display:grid;gap:6px;font-size:12px;color:#62758d;line-height:1.5}
+#dashboard .cpa-viz-home-head p{font-size:12px;color:var(--cpa-ink-muted,#5b6e84);margin:0;line-height:1.5}
+#dashboard .cpa-viz-detail-link{min-height:44px;white-space:nowrap}
+#dashboard .cpa-viz-home-content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(170px,1fr);gap:16px;align-items:center;margin-top:14px}
+#dashboard .cpa-viz-home-plot{position:relative;min-width:0}
+#dashboard .cpa-viz-home-svg{display:block;width:100%;height:auto;overflow:visible}
+#dashboard .cpa-viz-line-path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .85s cubic-bezier(.22,.7,.25,1)}
+#dashboard .cpa-viz-line-ready .cpa-viz-line-path{stroke-dashoffset:0}
+#dashboard .cpa-viz-line-dot{opacity:0;transition:opacity .25s ease .7s}
+#dashboard .cpa-viz-line-ready .cpa-viz-line-dot{opacity:1}
+#dashboard .cpa-viz-home-summary{display:grid;gap:6px;font-size:12px;line-height:1.5;color:#61758e}
 #dashboard .cpa-viz-home-summary strong{font-size:17px;color:var(--cpa-navy,#18385e)}
-#analytics #cpaVizOverview{margin:0 0 16px}
-#analytics #cpaVizOverview .cpa-viz-panel{box-shadow:none}
+#dashboard .cpa-viz-home-empty{position:absolute;top:30%;left:0;right:0;text-align:center;font-size:12px;color:#788aa0}
 @media(max-width:760px){#dashboard .cpa-viz-home-content{grid-template-columns:minmax(0,1fr)}#dashboard .cpa-viz-home{padding:14px}}
-@media(max-width:360px){#dashboard .cpa-viz-home-head{flex-wrap:wrap}#dashboard .cpa-viz-open-analysis{width:100%}}
-@media(prefers-reduced-motion:reduce){#dashboard .cpa-viz-mini-fill{transform:none!important;transition:none!important}}
+@media(max-width:360px){#dashboard .cpa-viz-home-head{flex-wrap:wrap}#dashboard .cpa-viz-detail-link{width:100%}}
+@media(prefers-reduced-motion:reduce){
+ #dashboard .cpa-viz-line-path{stroke-dashoffset:0!important;transition:none!important}
+ #dashboard .cpa-viz-line-dot{opacity:1!important;transition:none!important}
+}
