@@ -38,6 +38,7 @@
 2. **실환경 미검증 경계**: iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수), 실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화, 실제 Tesseract 한국어 OCR 모델 인식 정확도.
 
 ## 4. 기존 문서 인덱스 (중복 작성 금지)
+- 복습 대기열 핫픽스는 집중 연습 후의 정규 복습을 복원합니다. 이미 집계한 문항은 일일 200건에서 다시 차감하지 않습니다.
 - 배포·홈 화면 설치 안내: `README.txt`
 - v124.1 학습과학 분석 기준·한계: `docs/v1241_science_methodology.md`
 - v125.0.0 일일 200문제·YPT OCR 릴리스 QA: `docs/v125_review_ocr_release.md`

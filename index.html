@@ -7547,17 +7547,27 @@ function cpaV1222FairQueue(ready){
 function v82DueQueue(){
  v82Rollover();
   const today=isoToday(),all=(state.mistakes||[]).filter(m=>v72Due(m,today));
-  const ready=all.filter(m=>!v82NeedsOX(m)&&(!v125Enabled()||!v125Seen(m,today))).sort(v82Priority);
-  const done=v125Enabled()?v125Done(today):v82CountCompleted(today);
-  const remaining=v125Enabled()&&v125ExtraMode?Number.MAX_SAFE_INTEGER:Math.max(0,v82Target()+v82ExtraAllowance-done);
+  const v125=v125Enabled();
+  const ready=all.filter(m=>!v82NeedsOX(m)&&(!v125||!cpaV80PracticeToday(m,today))).sort(v82Priority);
+  const done=v125?v125Done(today):v82CountCompleted(today);
+  const remaining=v125&&v125ExtraMode?Number.MAX_SAFE_INTEGER:Math.max(0,v82Target()+v82ExtraAllowance-done);
   // Do not turn an optional early retrieval into a scheduled spaced-repetition review.
   const ranked=(document.getElementById('v122PriorityMode')?.value==='date')?ready:cpaV1222FairQueue(ready);
-  const supplement=v125Enabled()?v125SupplementQueue(new Set(ready.map(m=>String(m.id)))):[];
-  const available=v125Enabled()?ranked.concat(supplement):ranked;
-  let queue=available.slice(0,remaining);
+  const readyIds=new Set(ready.map(m=>String(m.id)));
+  const supplement=v125?v125SupplementQueue(readyIds):[];
+  const available=ranked.concat(supplement);
+  // A due item already practiced today still needs its regular review and occupies no new unique slot.
+  const counted=new Set(v125?ready.filter(m=>v125Seen(m,today)).map(m=>String(m.id)):[]);
+  let slots=remaining;
+  const queue=[];
+  for(const item of available){
+   if(counted.has(String(item.id)))queue.push(item);
+   else if(slots>0){queue.push(item);slots--;}
+  }
   if(remaining>0&&activeReviewId!==null&&!queue.some(m=>String(m.id)===String(activeReviewId))){
    const pinned=available.find(m=>String(m.id)===String(activeReviewId));
-   if(pinned){queue=queue.slice(0,remaining-1).concat([pinned]);}
+   const lastSlot=queue.map(m=>counted.has(String(m.id))).lastIndexOf(false);
+   if(pinned&&lastSlot>=0){queue.splice(lastSlot,1);queue.push(pinned);}
   }
   return {all,ready,queue,remaining,blocked:all.length-ready.length,supplementCount:queue.filter(m=>!ready.includes(m)).length,eligible:available.length};
 }
