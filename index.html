@@ -6777,6 +6777,21 @@ function cpaV28Merge(base,local,remote){
    additions.set(id,v);
   }
   for(const id of additions.keys())if(Object.prototype.hasOwnProperty.call(tombstones,id))additions.delete(id);
+   if(key==='logs'){
+    const captures=new Map();
+    const baseCaptures=new Set(mergedBase.filter(row=>row.source==='열품타 캡처').map(row=>JSON.stringify([row.date,row.subject])));
+    for(const [id,row] of additions){
+     if(row.source!=='열품타 캡처')continue;
+     const captureKey=JSON.stringify([row.date,row.subject]);
+     if(baseCaptures.has(captureKey))return null;
+     const prior=captures.get(captureKey);
+     if(!prior){captures.set(captureKey,{id,row});continue;}
+     if((lm.has(prior.id)&&lm.has(id))||(rm.has(prior.id)&&rm.has(id)))return null;
+     if(!eq({...prior.row,id:null},{...row,id:null}))return null;
+     if(id<prior.id){additions.delete(prior.id);captures.set(captureKey,{id,row});}
+     else additions.delete(id);
+    }
+   }
   if(key==="yptDaily"){
    const dayMap=new Map();
    for(const v of [...bm.values(),...additions.values()]){

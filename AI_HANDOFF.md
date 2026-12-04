@@ -20,6 +20,7 @@
 4. **권한·환경 재검증 생략**: 이전 세션에서 확인된 GitHub 권한이나 외부 도구는 오류 발생 시에만 재점검합니다.
 
 ## 3. Codex ↔ Antigravity 간 역할 연계 및 토큰 최적화 기준
+- 열품타 캡처 중복과 수기 기록 보존은 `node --test tests/sync-ocr-dedup.test.cjs`로 검증합니다.
 | 항목 | 표준 규칙 |
 |---|---|
 | **문서 역할 분담** | 불변 규칙은 `AGENTS.md`, 현재 스냅샷·이슈는 `PROJECT_STATE.md`, 세션 인계는 `AI_HANDOFF.md`, 구조는 `ARCHITECTURE.md`, 보안은 `SECURITY.md`, 로드맵은 `MASTER_PLAN.md`, 이력은 `CHANGELOG.md`에 단 한 번만 기록(중복 서술 금지) |
