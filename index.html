@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v128.5.0</title>
-<meta content="v128.5.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v128.6.0</title>
+<meta content="v128.6.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -1443,7 +1443,6 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
  #daily .st-sync button{min-width:0;white-space:normal;min-height:44px}
  #mistakes .review-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  #mistakes .review-shortcuts button{min-width:0!important;white-space:normal!important;word-break:keep-all;padding:10px 5px!important;min-height:46px}
- #mistakes .review-practice-panel button{max-width:100%;white-space:normal;min-height:44px}
  .cpa-v5-heading>button{width:100%;min-height:43px}
  .cpa-v5-weak-row{align-items:stretch;flex-direction:column}
  .cpa-v5-weak-row button{width:100%;min-height:43px}
@@ -2453,7 +2452,6 @@ main{max-width:1160px}
 #mistakes .cpa-v72-new-plan select{margin-top:5px;max-width:100%}
 #mistakes .cpa-v72-listbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 #mistakes .cpa-v72-listbar button{font-size:12px}
-#mistakes .review-question-card .cpa-v72-progress{font-size:12px;color:#31588d;margin-top:10px;padding:8px 10px;background:#eef4fe;border-radius:9px}
 #mistakes #v72EnableCurrentReview{margin-top:6px}
 @media(max-width:650px){#mistakes .cpa-v72-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#mistakes .cpa-v72-overview{padding:12px}#mistakes .cpa-v72-actions button{min-height:48px;font-size:13px;padding:8px 4px}}
 </style>
@@ -2465,18 +2463,9 @@ main{max-width:1160px}
 #mistakes .review-hero-deco{width:35px;height:35px;font-size:21px}
 #mistakes .cpa-v72-actions{margin:0 0 12px;gap:8px}
 #mistakes .cpa-v72-actions button{min-height:44px;font-weight:750;letter-spacing:-.01em}
-#mistakes .review-practice-panel{margin:0 0 10px;padding:16px;border-radius:15px}
 #mistakes .review-practice-panel .review-panel-heading{margin-bottom:10px}
 #mistakes .review-practice-panel .review-panel-heading h2{font-size:19px}
 #mistakes .review-practice-panel .review-step-tag{font-size:11px;padding:5px 8px}
-#mistakes .v75-quick-stats{margin:0 0 13px;padding:10px 12px;border-radius:11px;border:1px solid #e0e8f3;background:#f8fbff;box-shadow:none}
-#mistakes .v75-quick-stats .review-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
-#mistakes .v75-quick-stats .review-stat{background:transparent;padding:0;border:0;min-width:0}
-#mistakes .v75-quick-stats .review-stat span{font-size:11px;line-height:1.4;color:#66758c}
-#mistakes .v75-quick-stats .review-stat .kpi{font-size:21px;line-height:1.12;margin-top:2px}
-#mistakes .v75-quick-stats .review-stat small{display:none}
-#mistakes .v75-quick-stats .bar{height:5px!important;margin:9px 0 4px!important}
-#mistakes .v75-quick-stats #mistakeProgressText{font-size:11px}
 #mistakes #mistakeEditor{margin:0 0 10px;border-radius:15px;scroll-margin-top:90px}
 #mistakes #mistakeEditor .mistake-editor-summary{padding:14px 16px}
 #mistakes #mistakeEditor .mistake-editor-summary strong{font-size:18px;letter-spacing:-.02em}
@@ -2508,8 +2497,6 @@ main{max-width:1160px}
  #mistakes .review-hero-deco{display:none}
  #mistakes .cpa-v72-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
  #mistakes .cpa-v72-actions button{padding:10px 7px!important;font-size:12px;min-width:0;white-space:normal}
- #mistakes .review-practice-panel{padding:13px 11px}
- #mistakes .v75-quick-stats{padding:9px 10px}
  #mistakes .review-practice-panel .review-step-tag{display:none}
  #mistakes #mistakeEditor .mistake-editor-summary{padding:12px}
  #mistakes #mistakeEditor .mistake-editor-summary strong{font-size:16px}
@@ -3012,7 +2999,7 @@ main>.metrics .metric{border:1px solid #e1e8f0!important;border-radius:16px!impo
 .tab button:not(.day button):not(.cpa-v96-corner):not(.bank-tab){border-radius:11px}
 .tab input:not([type=checkbox]):not([type=radio]),.tab select,.tab textarea{border-radius:11px!important}
 .tab .grid2,.tab .grid3{column-gap:14px}
-#timer .pt-panel,#timer .cpa-v103-tabs,#timer .cpa-v105-switch-panel,#mistakes #reviewPractice{border-radius:17px!important}
+#timer .pt-panel,#timer .cpa-v103-tabs,#timer .cpa-v105-switch-panel{border-radius:17px!important}
 .cpa-v107-mobile-dock{display:none!important}
 @media(min-width:1450px){#dashboard .dash-primary-grid{column-gap:20px!important}}
 @media(min-width:781px) and (max-width:1150px){
@@ -3422,10 +3409,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </style>
 <style id="cpaV125AppFeel">
 /* v125: app-like affordances, restrained transitions, existing color tokens */
-#mistakes .review-practice-panel,#mistakes .mistake-editor,#daily .ypt-import-panel{border-radius:22px;overflow:visible;box-shadow:0 6px 24px rgba(24,45,76,.055)}
-#mistakes .review-summary-panel{border-radius:17px;background:linear-gradient(135deg,#f8fafe,#f0f5fb);padding:15px;border:1px solid #e6edf6}
+#mistakes .mistake-editor,#daily .ypt-import-panel{border-radius:22px;overflow:visible;box-shadow:0 6px 24px rgba(24,45,76,.055)}
 #daily #yptParseText,#daily #yptImportSave{min-height:43px;border-radius:12px;touch-action:manipulation}
-#mistakes .review-question-card{border-radius:18px;transition:box-shadow .16s ease,border-color .16s ease;box-shadow:0 4px 15px rgba(23,38,65,.05)}
 #mistakes .review-feedback{border-radius:14px}
 #mistakes .v125-commitment{font-weight:750;color:#294b76}
 #daily #yptOcrSuggestions{border:1px solid #e0e8f2;border-radius:13px;background:#f8fafc;padding:12px;margin:10px 0;font-size:12px;line-height:1.75}
@@ -3436,7 +3421,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 #daily .ypt-import-panel button{touch-action:manipulation}
 #mistakes button:active,#daily .ypt-import-panel button:active,.mobile-quick-nav button:active{transform:scale(.985)}
 @media(max-width:740px){
- #mistakes .review-practice-panel,#mistakes .mistake-editor{border-radius:19px}
+ #mistakes .mistake-editor{border-radius:19px}
 }
 @media(prefers-reduced-motion:reduce){#mistakes .review-question-card,#mistakes button,#daily .ypt-import-panel button,.mobile-quick-nav button{transition:none!important;animation:none!important;transform:none!important}}
 </style>
@@ -3966,7 +3951,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
 <summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.5.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.6.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -12431,7 +12416,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
 .cpa-v1222-review-utility{display:flex;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
 .cpa-v1222-review-utility .muted{font-size:11px}
 #cpaV1222ToggleNote[aria-pressed="true"]{border-color:#7a8b91;background:#e9efeb;color:#203f33;font-weight:700}
-@media(max-width:640px){#mistakes .cpa-v123-entry .cpa-v72-actions{grid-template-columns:1fr 1fr}#cpaV123OpenArchive{grid-column:span 2}#mistakes .cpa-v123-entry{padding:12px}.cpa-v1222-review-utility .muted{display:none}}
+@media(max-width:640px){#mistakes .cpa-v123-entry .cpa-v72-actions{grid-template-columns:1fr 1fr}#mistakes .cpa-v123-entry{padding:12px}.cpa-v1222-review-utility .muted{display:none}}
 </style>
 <script id="cpa-v1222-extra">
 (()=>{'use strict';const $=id=>document.getElementById(id);
