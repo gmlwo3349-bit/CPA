@@ -20,8 +20,9 @@ function fixture() {
     setItem: (k, value) => values.set(k, value),
     removeItem: k => values.delete(k)
   };
-  const api = vm.runInNewContext(source + '\n({cpaV19CommitRestore,cpaV19ReadRestoreJournal,cpaV19RollbackRestore,cpaV85ReadState,cpaV85WriteState})',
-    {localStorage, key, btoa, atob, TextEncoder, TextDecoder});
+  const api = vm.runInNewContext(source + '\nif(typeof cpaV85KnownRaw !== "undefined")cpaV85KnownRaw=localStorage.getItem(key); ({cpaV19CommitRestore,cpaV19ReadRestoreJournal,cpaV19RollbackRestore,cpaV85ReadState,cpaV85WriteState})',
+    {localStorage, key, btoa, atob, TextEncoder, TextDecoder, navigator: {},
+      window: {addEventListener() {}}, document: {addEventListener() {}}});
   return {values, localStorage, api};
 }
 
