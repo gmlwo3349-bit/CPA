@@ -1,27 +1,28 @@
 {
-  "version": "v128.7.3",
+  "version": "v128.7.4",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "iPhone 터치 반응·안전 영역·입력 필드 가독성 개선",
+  "summary": "iPhone Dynamic Island 상단 안전 영역 확보 및 홈 모바일 UI 간결화",
   "changes": [
-    "iPhone 터치용 버튼 44px, 짧은 눌림 반응 160ms와 조작 하이라이트 억제",
-    "iPhone 16px 입력 확대 방지, 하단 safe-area 및 스크롤 위치 보정",
-    "기존 7건 안정화 PR #19·#20·#21·#24·#23·#22 병합된 main을 기반으로 UI CSS만 추가",
-    "학습 데이터·복습 알고리즘·Supabase·저장 스키마 변경 없음",
-    "index.html·version.json v128.7.3, sw.js cache v128-7-3 정합성"
+    "모바일 헤더를 iOS safe-area-inset-top 아래로 배치하여 Dynamic Island 겹침 방지",
+    "상단 동기화 상태는 유지하고 부가 저장 메시지는 숨기되 오류 메시지는 표시",
+    "하단 네비게이션과 중복되는 모바일 상단 빠른 이동 버튼 최소화",
+    "홈 대형 타이틀·장식·바로가기 카드 밀도를 조정하고 3개 핵심 바로가기를 1행으로 표시",
+    "기존 데이터·복습·Supabase·알고리즘 불변, CSS만 추가"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.7.3 (병합 후)",
-  "rollbackVersion": "main v128.7.2 + stability hotfix PR #19-#24",
-  "sourceBranch": "style/iphone-feel-v128-7-3",
+  "productionBranch": "main v128.7.4 (병합 후)",
+  "rollbackVersion": "main v128.7.3",
+  "sourceBranch": "style/ios-safearea-calm-v128-7-4",
   "limitations": [
-    "iPhone 실기기 Safari/PWA 320·390·430px 검증 미완료",
-    "운영 Supabase/RLS 실동기화 미검증"
+    "iPhone Safari/PWA 실기기에서 safe-area-inset-top 및 Dynamic Island 화면 검증 필요",
+    "390/430/320px 및 기존 탭/관리 메뉴 클릭 가능 여부 실제 렌더링 미검증"
   ],
   "requiresAfterMain": [
-    "iPhone Safari/PWA 터치·safe area·오답 OX·홈 선 그래프 시각 검증",
-    "입력 포커스 확대 방지·탭 스크롤 위치·reduced motion 점검"
+    "iPhone 상단 동기화/관리 버튼이 Dynamic Island와 겹치지 않는지 확인",
+    "홈 QUICK ACCESS 세 버튼 1열·하단 탭바와 상단 검색/관리 접근성 확인",
+    "클라우드 오류 표시 보존 및 320·390·430px 가로 넘침 검증"
   ]
 }
