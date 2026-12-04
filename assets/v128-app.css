@@ -1,7 +1,7 @@
-/* CPA PASS TRACKER v128.4.0:
-   Consolidated Phase C/D + Phase 3 UI/UX styles: unified navy tokens (dark mode deferred),
-   linear mobile review flow, 5-group unified navigation + contextual sub-tabs,
-   consolidated single mobile/narrow breakpoints, and zero-overlap scroll clearance. */
+/* CPA PASS TRACKER v128.5.0:
+   Consolidated Phase C/D + Phase 3 + Review Settings UI/UX styles: unified navy tokens
+   (dark mode deferred), linear mobile review flow, 5-group navigation + sub-tabs,
+   3-group desktop & single-column mobile review settings, and single mobile/narrow breakpoints. */
 
 body.cpa-v128-app{
  --cpa-navy-deep:#102541;
@@ -235,14 +235,66 @@ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary strong{display:block;fo
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer>summary small{display:block;font-size:12px;color:var(--cpa-ink-muted);margin-top:2px;overflow-wrap:anywhere}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>summary{border-bottom:1px solid #e2eaf4}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer:not([open])>.cpa-p1-tools-body{display:none!important}
-body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>.cpa-p1-tools-body{padding:14px 16px;display:grid;gap:14px;min-width:0}
-body.cpa-v128-app #mistakes .cpa-p1-tools-group{display:grid;gap:10px;min-width:0}
-body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #e7edf5}
-body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{font-size:13px;color:var(--cpa-navy)}
-body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{font-size:11px;color:#62748b}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer[open]>.cpa-p1-tools-body{padding:18px 20px;display:grid;gap:20px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group{display:grid;gap:12px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-review-settings{gap:14px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #e4ecf6}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{font-size:14.5px;font-weight:780;color:var(--cpa-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{font-size:12px;color:var(--cpa-ink-muted)}
 body.cpa-v128-app #mistakes .cpa-p1-tools-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--cpa-surface-soft);border:1px solid #e4ecf6;font-size:12px;color:#4a607a}
 body.cpa-v128-app #mistakes .cpa-p1-tools-meta button{min-height:34px;font-size:12px;padding:5px 10px}
-body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-controls{margin:0!important;padding:6px 0 10px!important}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-controls{display:grid;gap:16px;padding:16px 18px;margin:0;border-radius:14px;background:var(--cpa-surface-soft);border:1px solid #e1eaf5;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin:0;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal label{font-size:14px;font-weight:760;color:var(--cpa-navy);margin:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-control{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-field{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border:1px solid #cad8ea;border-radius:10px;background:#fff}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-field:has(input:disabled){background:#eff4fa;border-color:#d5e0ee}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-field:focus-within{border-color:var(--cpa-navy-mid);box-shadow:0 0 0 3px rgba(109,155,200,.24)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82DailyTarget{width:68px;max-width:68px;min-height:38px;border:0!important;background:transparent;padding:4px 2px;margin:0;text-align:right;font-size:15px;font-weight:800;color:var(--cpa-navy-deep);font-variant-numeric:tabular-nums;box-shadow:none}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82DailyTarget:focus{outline:none}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-unit{font-size:13px;font-weight:700;color:var(--cpa-ink-muted);white-space:nowrap}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82SaveTarget{min-height:44px;padding:0 16px;margin:0;border-radius:10px;font-size:13px;font-weight:750;white-space:nowrap;flex:0 0 auto}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-review-actions-block{display:grid;gap:10px;padding-top:14px;border-top:1px solid #e1eaf5;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons button{width:100%;min-width:0;min-height:44px;padding:8px 12px;margin:0;border-radius:10px;border:1px solid #ccd9ea;background:#fff;color:var(--cpa-navy);font-size:13px;font-weight:720;line-height:1.3;white-space:nowrap}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons button:hover:not(:disabled){background:var(--cpa-accent-soft);border-color:#acc4e2}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast{width:100%;min-width:0;margin:0;padding:0;border:1px solid #ccd9ea;border-radius:11px;background:#fff;overflow:hidden}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:44px;padding:10px 38px 10px 14px;position:relative;font-size:13px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary::-webkit-details-marker{display:none}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary::after{content:"⌄";position:absolute;right:14px;top:50%;transform:translateY(-54%);font-size:17px;color:var(--cpa-ink-muted);transition:transform .16s ease}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast[open]>summary::after{transform:translateY(-46%) rotate(180deg)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary strong{font-size:13.5px;font-weight:750;color:var(--cpa-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary span{font-size:12px;color:var(--cpa-ink-muted)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-body{padding:12px 14px 14px;border-top:1px solid #e5edf7;display:grid;gap:12px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-meta{font-size:12.5px;line-height:1.6;color:var(--cpa-ink-body);margin:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-bars{display:grid;gap:8px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-day{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-day strong{text-align:right;color:var(--cpa-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-track{height:8px;background:#e8eef6;overflow:hidden;border-radius:999px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-track i{display:block;height:100%;background:var(--cpa-ok);border-radius:999px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-track i.overload{background:var(--cpa-warn)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-details{margin:0;border-top:1px solid #edf2f8;padding-top:10px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-details>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--cpa-navy);min-height:36px;display:flex;align-items:center}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-table{max-height:260px;overflow:auto;margin-top:8px;border:1px solid #e6edf6;border-radius:9px}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-table table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-table th{background:var(--cpa-surface-soft);color:var(--cpa-navy);font-weight:700;padding:7px 10px;text-align:left;border-bottom:1px solid #e2eaf4}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-table td{padding:7px 10px;border-bottom:1px solid #eef3f9;text-align:left}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-warning{color:var(--cpa-p1-danger);font-weight:750}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-footnote{margin:0;font-size:11.5px;line-height:1.55;color:var(--cpa-ink-muted)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-review-status-block{display:grid;gap:5px;padding-top:12px;border-top:1px solid #e1eaf5;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82QueueInfo{margin:0;padding:0;background:transparent;border:0;font-size:13px;font-weight:620;line-height:1.6;color:var(--cpa-navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v80-review-tools{margin:0;padding:0;display:block}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v80-review-note{display:block;font-size:12px;line-height:1.55;color:var(--cpa-ink-muted);text-align:left;margin:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority{margin:0;padding:14px 18px;border:1px solid #dce6f2;border-radius:14px;background:#fff;color:var(--cpa-ink);display:grid;gap:8px;min-width:0}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-top{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-head strong{display:block;font-size:14px;font-weight:760;color:var(--cpa-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-head small{display:block;font-size:12px;color:var(--cpa-ink-muted);margin-top:2px;line-height:1.45}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-field{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--cpa-ink-body);margin:0;white-space:nowrap}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-field select{min-height:44px;min-width:176px;max-width:100%;padding:8px 12px;margin:0;border-radius:10px;border:1px solid #cad8ea;background:#fff;font-size:13px;font-weight:680;color:var(--cpa-ink)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-explain{margin:0;font-size:12px;line-height:1.55;color:var(--cpa-ink-muted)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV88Shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:8px 2px 0;border:0;border-top:1px dashed #e2eaf4;font-size:12px;color:var(--cpa-ink-muted)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV88Shortcuts span{font-weight:750;color:var(--cpa-navy)}
+body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV88Shortcuts small{font-size:11.5px}
 body.cpa-v128-app #mistakes .cpa-p1-tools-drawer :is(#cpaV124ExamPanel,#cpaV101FocusPanel,#cpaV127Shadow){margin:0}
 
 /* Focus Mode */
@@ -261,7 +313,7 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
 /* Unified Mobile Breakpoint (aligned to 780px bottom-dock transition) */
 @media(max-width:780px){
  html{scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
- body.cpa-v128-app #mistakes :is(#reviewCard,#v73OXReview,#answerPanel,.cpa-p1-judge-dock,.v80-review-nav,#cpaP1ToolsDrawer,#v82DailyTarget,#v122PriorityMode,#cpaP1DangerMenu){scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+ body.cpa-v128-app #mistakes :is(#reviewCard,#v73OXReview,#answerPanel,.cpa-p1-judge-dock,.v80-review-nav,#cpaP1ToolsDrawer,#v82DailyTarget,#v82MoreReview,#v82BalanceSchedule,#v80ExtraReview,#cpaV87Forecast,.cpa-v122-priority,#v122PriorityMode,#cpaP1DangerMenu){scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
 
  body.cpa-v128-app :is(.panel,.metric){border-radius:14px}
  body.cpa-v128-app header .cpa-v107-status-stack{padding:4px 7px;gap:5px;max-width:136px}
@@ -313,36 +365,43 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #mistakes .v80-review-nav button{flex:1 1 100%;width:100%}
  body.cpa-v128-focus #reviewPractice .review-statement{font-size:16px;line-height:1.78}
 
- /* Non-nested mobile tools drawer */
+ /* Non-nested single-column mobile tools drawer */
  body.cpa-v128-app #mistakes #cpaP1ToolsDrawer{margin-top:12px}
  body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary{padding:13px 14px;align-items:center}
  body.cpa-v128-app #mistakes #cpaP1ToolsDrawer>summary small{font-size:11.5px;line-height:1.45}
- body.cpa-v128-app #mistakes #cpaP1ToolsDrawer[open]>.cpa-p1-tools-body{padding:12px 13px;gap:14px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-group{gap:10px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:block;padding-bottom:8px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{display:block;line-height:1.5;font-size:14px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{display:block;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+ body.cpa-v128-app #mistakes #cpaP1ToolsDrawer[open]>.cpa-p1-tools-body{padding:14px;gap:18px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-group{gap:12px}
+ body.cpa-v128-app #mistakes .cpa-review-settings{gap:14px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-group-head{display:grid;gap:4px;padding-bottom:10px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-group-head strong{font-size:14.5px;line-height:1.4}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-group-head span{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;background:transparent;border:0;border-bottom:1px solid var(--cpa-border);border-radius:0;padding:2px 0 12px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta span{min-width:0;overflow-wrap:anywhere;line-height:1.5}
- body.cpa-v128-app #mistakes .cpa-p1-tools-meta button{min-height:42px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch;margin:0!important;padding:0!important;border:0!important;border-radius:0;background:transparent!important;min-width:0}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal{display:grid;grid-template-columns:minmax(0,1fr) 70px auto auto;gap:7px;align-items:center;justify-content:stretch;width:100%;min-width:0}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal label{min-width:0;margin:0;line-height:1.4}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal input{width:70px;max-width:70px;min-width:0;min-height:42px;margin:0;padding:5px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal button{min-height:42px;padding:6px 10px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons button{width:100%;min-width:0;min-height:44px;padding:8px 5px;white-space:normal;line-height:1.4}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast{width:100%;min-width:0;margin:0;padding:0!important;border:1px solid var(--cpa-border);border-radius:12px;background:var(--cpa-surface)}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;position:relative;min-height:0;padding:12px 30px 12px 12px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary::-webkit-details-marker{display:none}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary::after{content:"⌄";position:absolute;right:13px;top:10px;font-size:18px;color:var(--cpa-ink-muted)}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast[open]>summary::after{transform:rotate(180deg)}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-meta button{min-height:44px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-controls{padding:0;border:0;border-radius:0;background:transparent;gap:14px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal label{font-size:14px;line-height:1.4}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;align-items:stretch}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-goal-field{min-height:46px;width:100%;padding:0 12px 0 8px;justify-content:space-between}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82DailyTarget{width:100%;max-width:none;flex:1 1 auto;min-height:44px;font-size:16px!important;text-align:left;padding:6px 4px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82SaveTarget{min-height:46px;min-width:84px;padding:0 16px;font-size:14px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-review-actions-block{padding-top:14px;gap:10px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons{grid-template-columns:minmax(0,1fr);gap:8px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-buttons button{min-height:46px;padding:10px 14px;font-size:14px;white-space:normal;line-height:1.35}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast{background:var(--cpa-surface-soft);border:1px solid #dce6f2;border-radius:12px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary{flex-direction:column;align-items:flex-start;gap:3px;min-height:46px;padding:12px 38px 12px 14px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary strong{font-size:13.5px;line-height:1.4}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast>summary span{font-size:11.5px;line-height:1.4}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV87Forecast[open]>:not(summary){margin-left:12px;margin-right:12px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-meta{padding:7px 2px;margin:0;background:transparent;border-radius:0;line-height:1.55}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer :is(.v80-review-tools,.cpa-v122-priority){min-width:0}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-top{flex-wrap:wrap}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-body{padding:12px 14px 14px;background:#fff}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v87-day{grid-template-columns:44px minmax(0,1fr) 40px;gap:8px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-review-status-block{padding-top:12px;gap:6px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #v82QueueInfo{font-size:13px;line-height:1.6}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v80-review-note{font-size:12px;text-align:left}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority{padding:14px 0 0;border:0;border-top:1px solid #e1eaf5;border-radius:0;background:transparent;gap:10px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-top{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;white-space:normal}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .cpa-v122-priority-field select{width:100%;min-width:0;min-height:46px;padding:10px 12px;font-size:16px!important}
+ body.cpa-v128-app #mistakes .cpa-p1-tools-drawer #cpaV88Shortcuts{display:none}
 }
 
 /* Unified Narrow Mobile Breakpoint (320px class) */
@@ -352,8 +411,6 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #cpaV128Toolbar .cpa-v128-actions button{font-size:10.5px;min-height:33px;padding:4px 2px}
  body.cpa-v128-app #mistakes .cpa-p1-filter-inline{gap:5px}
  body.cpa-v128-app #mistakes .cpa-p1-stat-chips{gap:6px;font-size:11px}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal{grid-template-columns:minmax(0,1fr) 70px auto}
- body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal #v82SaveTarget{grid-column:1/-1;width:100%}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta{grid-template-columns:minmax(0,1fr)}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta button{width:100%}
  body.cpa-v128-app .cpa-p3-group-badge{display:none}
