@@ -2,7 +2,12 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
-## [v128.4.0] — 2026-12-04 (`feat/phase3-navigation` · Phase 3)
+## [v128.5.0] — 2026-12-04 (`feat/review-settings-ui`)
+- **일일 복습량 · 추가 복습 · 우선순위 3그룹 정렬**: 데스크톱(`1024/1440px`)에서 목표 설정(`#v82DailyTarget`·단위·적용), 보조 액션(`+50문제`·`예정일 분산`·`↻ 오늘 추가 복습`·`30일 미리보기`), 진행 상태(`#v82QueueInfo`·`#v80ReviewHint`)를 3개 시각 그룹으로 분리하고 컨트롤 높이를 44px 이상으로 통일했습니다.
+- **우선순위 섹션 & 모바일 단일 컬럼**: `.cpa-v122-priority`를 별도 컴팩트 카드로 분리해 `표시 순서` 줄바꿈을 방지하고, 모바일(`320~430px`)에서 단일 컬럼·46px 이상 터치 영역·8~20px 간격·하단 도크 safe-area 여백을 확보했습니다.
+- **CSS 부채·버전 정합성**: `index.html` 중복 `v82` 30블록과 충돌 인라인 스타일(`.cpa-v87-*`, `.v80-review-tools`, `.cpa-v122-priority*`, `#cpaV125AppFeel`/`#cpa-v123-layout`)을 제거해 `assets/v128-app.css`로 통합하고, `index.html`·`version.json` `v128.5.0`·`sw.js` `v128-5`를 동기화했습니다.
+
+## [v128.4.0] — 2026-12-04 (`feat/phase3-navigation` · Phase 3 · PR #12 MERGED)
 - **목적 중심 5그룹 내비게이션**: 기존 10개 메뉴(DOM ID·`data-tab`·기능 불변)를 `홈 · 복습·문제 · 공부·타이머 · 성적·분석 · 일정·설정` 5개 그룹으로 통합하고, `#tabs` 단일 소스와 동기화된 문맥 하위 탭(`#cpaP3GroupTabs`)을 추가했습니다.
 - **PC·모바일 일관성 및 도크 결함 수정**: 모바일 하단 5개 도크를 5그룹에 1:1 연결해 잘못된 아이콘(`daily`·`analytics`)과 `active` 0개/2개 중복 하이라이트를 수정하고, `전체 기능` 서랍을 2열 컴팩트 그리드로 정리했습니다.
 - **CSS 부채·버전 정합성**: `index.html` 구형 `nav#tabs`·`.mobile-quick-nav` 중복 CSS를 제거하고 `settings`(`#books`) 설명 보완, `index.html`·`version.json` `v128.4.0`, `sw.js` `v128-4`를 동기화했습니다.

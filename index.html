@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v128.4.0</title>
-<meta content="v128.4.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v128.5.0</title>
+<meta content="v128.5.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -1556,22 +1556,13 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 @keyframes v74GreenPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #c4efd5}}
 @keyframes v74RedPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #fbd1d4}}
 @media(prefers-reduced-motion:reduce){#reviewPractice .v74-ox-effect.is-playing{animation:v74Minimal 1.4s ease-out both}#reviewPractice.v74-ox-correct #reviewCard,#reviewPractice.v74-ox-wrong #reviewCard{animation:none}@keyframes v74Minimal{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 
 /* v86—v90: neutral compact UI, preserving the existing color tokens. */
-.cpa-v86-health,.cpa-v87-panel,.cpa-v89-panel{border:1px solid var(--line);background:var(--card);padding:15px;margin:14px 0;border-radius:10px}
+.cpa-v86-health,.cpa-v89-panel{border:1px solid var(--line);background:var(--card);padding:15px;margin:14px 0;border-radius:10px}
 .cpa-v86-top,.cpa-v86-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cpa-v86-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0}.cpa-v86-kpis>div{border:1px solid var(--line);padding:12px;background:#f8fafc;border-radius:6px;min-width:0}.cpa-v86-kpis small,.cpa-v86-kpis strong{display:block;overflow-wrap:anywhere}.cpa-v86-kpis small{font-size:11px;color:var(--muted);margin-bottom:5px}.cpa-v86-kpis strong{font-size:12px}.cpa-v86-health p{font-size:12px}
-.cpa-v87-panel>summary,.cpa-v89-panel>summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;align-items:center}.cpa-v87-panel>summary span,.cpa-v89-panel>summary span{font-size:12px;color:var(--muted)}.cpa-v87-meta,.cpa-v89-status{font-size:12px;color:var(--muted);margin:12px 0}.cpa-v87-bars{display:grid;gap:9px}.cpa-v87-day{display:grid;grid-template-columns:52px minmax(50px,1fr) 54px;gap:9px;align-items:center;font-size:12px}.cpa-v87-day strong{text-align:right}.cpa-v87-track{height:8px;background:#ecf0f6;overflow:hidden;border-radius:5px}.cpa-v87-track i{display:block;height:100%;background:var(--green);border-radius:5px}.cpa-v87-track i.overload{background:var(--amber)}.cpa-v87-details{margin:14px 0}.cpa-v87-details summary{cursor:pointer;font-size:12px;font-weight:600}.cpa-v87-table{max-height:280px;overflow:auto;margin-top:10px}.cpa-v87-table table{width:100%;font-size:12px}.cpa-v87-table td,.cpa-v87-table th{padding:7px;border-bottom:1px solid var(--line);text-align:left}.cpa-v87-warning{color:var(--red)}
-.cpa-v88-shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cpa-v88-shortcuts span{font-size:12px;font-weight:700}.cpa-v88-shortcuts small{color:var(--muted);font-size:11px;flex:1;min-width:150px}
+.cpa-v89-panel>summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;align-items:center}.cpa-v89-panel>summary span{font-size:12px;color:var(--muted)}.cpa-v89-status{font-size:12px;color:var(--muted);margin:12px 0}
 .cpa-v89-results{display:grid;gap:8px}.cpa-v89-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 4px}.cpa-v89-row>div{display:flex;flex-direction:column;gap:4px}.cpa-v89-row small,.cpa-v89-row span{font-size:11px;color:var(--muted)}.cpa-v89-row strong{font-size:13px}.cpa-v89-row>div:last-child{text-align:right;min-width:85px}.cpa-v89-row b{font-size:13px}
-@media(max-width:650px){.cpa-v86-health,.cpa-v87-panel,.cpa-v89-panel{padding:12px;margin:10px 0}.cpa-v86-kpis{grid-template-columns:1fr 1fr}.cpa-v86-actions button{flex:1;min-width:120px}.cpa-v88-shortcuts small{display:none}.cpa-v88-shortcuts button{margin-left:auto}#reviewPractice #v74OXEffect{pointer-events:none}}
+@media(max-width:650px){.cpa-v86-health,.cpa-v89-panel{padding:12px;margin:10px 0}.cpa-v86-kpis{grid-template-columns:1fr 1fr}.cpa-v86-actions button{flex:1;min-width:120px}#reviewPractice #v74OXEffect{pointer-events:none}}
 @media(max-width:650px){header{padding:12px 14px!important}header .top{gap:8px!important}header .brand-eyebrow,header .brand-subtitle-secondary{display:none!important}header .brand-copy h1{font-size:18px!important;margin:0!important}header .brand-copy p{margin:3px 0 0!important;font-size:11px!important}header .actions{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 5px!important}header .actions::-webkit-scrollbar{display:none}header .actions>button,header .actions>label,header .actions>.pill{flex:none!important;white-space:nowrap!important;padding:7px 9px!important;font-size:11px!important}header .actions #cpaV79SaveStatus{display:none!important}}
 @media(prefers-reduced-motion:reduce){#mistakes .v74-ox-effect,#mistakes .review-feedback{animation:none!important;transition:none!important}}
 </style>
@@ -1895,26 +1886,10 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tab button,nav#tabs button{transition:none!important}}
 
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="stStyles">
 .st-panel{max-width:900px}.st-top{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.st-state{border:1px solid #dce5f2;color:#355481;background:#f2f6fc;border-radius:20px;padding:6px 11px;font-size:12px;font-weight:700}.st-clock{margin:16px 0;padding:30px 12px;text-align:center;border-radius:16px;background:linear-gradient(125deg,#102541,#234a79);color:#fff}.st-clock span{display:block;font-size:clamp(48px,11vw,86px);font-weight:780;line-height:1.18;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.st-clock small{display:block;margin-top:12px;color:#d5e2f2}.st-buttons{display:flex;flex-wrap:wrap;gap:8px}.st-buttons button{min-height:44px;flex:1 1 140px}.st-buttons button:disabled{opacity:.42;cursor:not-allowed}.st-summary .subject{padding:8px 0;border-bottom:1px solid #e4eaf2}.st-summary strong{font-variant-numeric:tabular-nums}#stMessage{line-height:1.65}
  .st-sync{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.st-sync span{font-size:12px;color:#51657d;flex:1}.st-sync button{font-size:12px;padding:8px 10px}@media(max-width:720px){#studyTimer .st-panel{max-width:100%}.st-sync button{flex:1 1 130px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="stPushMobileFinalFix">
 /* Strict vertical stack: protects the alert card from parent grid/flex styles. */
@@ -1931,14 +1906,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 #studyTimer .st-sync{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 #studyTimer .st-sync #stCloudStatus{flex:1 1 100%;min-width:0;word-break:keep-all;overflow-wrap:break-word;line-height:1.5}
 @media(max-width:600px){#studyTimer .st-sync button{flex:1 1 135px;min-width:0;white-space:normal}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaA6Style">
 /* Analytical focus: existing record / timer / alert functionality is not touched. */
@@ -2005,14 +1972,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 
 /* v8: settings for book and repetition management */
 .cpa-book-panel{max-width:1050px}.cpa-book-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.cpa-book-heading p{margin:6px 0 0}.cpa-book-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:10px;margin-top:12px}.cpa-book-item{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:15px;border:1px solid #e0e8f2;border-radius:13px;background:#fbfdff;min-width:0}.cpa-book-detail{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}.cpa-book-detail strong{color:#1b3659;font-size:14px}.cpa-book-detail>span:last-child{color:#62758c;font-size:12px;line-height:1.5}.cpa-book-subject{font-size:11px;font-weight:750;color:#4777b8}.cpa-book-edit{flex-shrink:0;min-height:40px}.cpa-book-panel textarea{width:100%;min-height:72px;resize:vertical}@media(max-width:600px){.cpa-book-heading>button{width:100%}.cpa-book-item{padding:12px}.cpa-book-panel .actions button{flex:1 1 auto;min-height:44px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaForecastV12Style">
 .cpa-fc-panel{border:1px solid #dce6f1;border-radius:17px;background:#fff;padding:20px;margin:20px 0;box-shadow:0 5px 20px rgba(16,42,74,.04)}
@@ -2026,14 +1985,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-fc-meter{height:9px;background:#e6edf5;border-radius:30px;overflow:hidden;margin:12px 0 7px}.cpa-fc-meter>span{display:block;height:100%;background:#527cac;max-width:100%}.cpa-fc-detail{margin-top:12px;padding-top:10px;border-top:1px solid #e6edf5}.cpa-fc-detail summary{cursor:pointer;font-size:12px;color:#315c8b;font-weight:750;padding:4px 0;list-style:revert;line-height:1.5}.cpa-fc-detail p,.cpa-fc-detail li{font-size:12px;line-height:1.7;color:#536b86;overflow-wrap:anywhere}.cpa-fc-detail p{margin:8px 0}.cpa-fc-detail ul{margin:8px 0 0;padding-left:18px}
 .cpa-fc-footer{font-size:11px;line-height:1.7;color:#75859a;margin:12px 0 0}.cpa-fc-dash{margin:16px 0 18px}.cpa-fc-dash .cpa-fc-head h2{font-size:17px}.cpa-fc-dash #cpaFcDashSummary{font-size:12px;line-height:1.7;color:#48607d}.cpa-fc-risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cpa-fc-risk>div{background:#f5f8fc;border-radius:11px;padding:13px}.cpa-fc-risk strong{display:block;font-size:20px;color:#1b406c}.cpa-fc-risk small{display:block;font-size:11px;margin-bottom:8px;color:#667f99}
 @media(max-width:720px){.cpa-fc-panel{padding:14px;margin:14px 0}.cpa-fc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cpa-fc-kpi{padding:12px}.cpa-fc-rows{gap:9px}.cpa-fc-row{padding:12px}.cpa-fc-risk{grid-template-columns:1fr}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaMobileV14">
 /* CPA PASS TRACKER v14: mobile-only presentation layer. No data or JS changes. */
@@ -2148,14 +2099,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
   #dashboard .dash-hero-actions { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) { nav#tabs{scroll-behavior:auto} }
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaMobileProgressiveV15">
 /* v15 mobile progressive disclosure: preserve charts, KPIs, forecast and review actions. */
@@ -2173,14 +2116,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
   #dashboard #cpaFocusPanel .cpa-focus-footnote{line-height:1.6}
 }
 @media(prefers-reduced-motion:reduce){.cpa-mobile-more::after{transition:none}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaTextHierarchyV16">
 /* v16: compact mobile copy; preserve data visualizations and important warnings. */
@@ -2230,14 +2165,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-v18 summary{font-size:12px;font-weight:700;cursor:pointer;color:#315e91;min-height:36px}
 .cpa-v18-status{font-size:12px;color:#556b83;margin-top:10px;line-height:1.5}
 @media(max-width:700px){.cpa-v18{padding:14px;margin:14px 0 19px}.cpa-v18-actions{width:100%}.cpa-v18-actions button{flex:1 1 auto;min-width:0}.cpa-v18-metrics{gap:7px}.cpa-v18-kpi{padding:11px 9px}.cpa-v18-kpi strong{font-size:19px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV19SafetyStyle">
 /* v19 backup/restore usability. No changes to existing study/navigation styles. */
@@ -2256,14 +2183,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-v19-consent{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.65;color:#263f60}
 .cpa-v19-consent input{width:18px;height:18px;flex:none;margin-top:2px}
 @media(max-width:700px){.cpa-v19-preview{padding:13px}.cpa-v19-preview-head{flex-wrap:wrap}.cpa-v19-preview-head button{min-height:42px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV20ConsolidatedStyle">
 /* v20-22 visual system: critical metrics first, secondary explanations collapsible */
@@ -2300,14 +2219,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
   #mistakes .cpa-v20-row span{font-size:10px}
 }
 @media(max-width:370px){.cpa-v20-strip{grid-template-columns:1fr 1fr}.cpa-v20-tile em{font-size:10px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV24OverlapConfirmStyles">
 /* v24: normal overlapping source records can be acknowledged; source records are unchanged. */
@@ -2322,14 +2233,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-v24-history-entry button{min-height:36px;font-size:11px;padding:7px 10px;border-radius:8px}
 .cpa-v24-history-entry.is-stale{color:#a05d19}
 @media(max-width:700px){.cpa-v18-issue.cpa-v24-overlap{gap:8px}.cpa-v24-action{width:100%;min-height:43px}.cpa-v24-history-entry button{min-height:40px}.cpa-v24-confirm-history{padding:10px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style>
 
@@ -2343,14 +2246,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 #dashboard .cpa-v33-actions li{margin-bottom:4px;overflow-wrap:anywhere}
 #dashboard .cpa-v33-actions details small{display:block;font-size:10.5px;line-height:1.5;color:#74869c}
 @media(max-width:720px){#dashboard .cpa-v33-item{padding:14px}#dashboard .cpa-v33-actions>button{min-height:44px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV34SyncStyles">
 .cpa-v34-health{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;padding:12px 14px;background:#f4f7fb;border:1px solid #dde7f1;border-radius:12px;color:#1d416d}
@@ -2361,58 +2256,18 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-v34-health.ok{border-color:#bee1d1;background:#f2faf6}
 .cpa-v34-health button{flex-shrink:0;font-size:11px}
 @media(max-width:540px){.cpa-v34-health{align-items:stretch;flex-direction:column}.cpa-v34-health button{width:100%;min-height:39px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV35TopicStyles">
 .cpa-v35-topic{align-items:center;gap:14px}.cpa-v35-info{min-width:0;flex:1}.cpa-v35-info strong{overflow-wrap:anywhere}.cpa-v35-action{margin:8px 0 7px;color:var(--text,#243955);font-size:13px;line-height:1.5}.cpa-v35-info details{margin-top:5px;font-size:12px}.cpa-v35-info summary{cursor:pointer;color:var(--muted,#61758f);font-weight:650}.cpa-v35-info details p{line-height:1.55;margin:7px 0 4px}.cpa-v35-info details small{display:block;line-height:1.5}.cpa-v35-topic button{white-space:nowrap}@media(max-width:640px){.cpa-v35-topic{flex-wrap:wrap}.cpa-v35-topic button{width:100%}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV36DailyAllocationStyles">
 .cpa-v36-panel{margin-top:16px}.cpa-v36-panel>summary{cursor:pointer;font-weight:750;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.cpa-v36-panel>summary::-webkit-details-marker{display:none}.cpa-v36-lead{font-size:12px;color:var(--muted,#64748b);margin:10px 0 14px;line-height:1.6}.cpa-v36-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:10px 0 14px}.cpa-v36-controls label{font-size:12px;max-width:160px;flex:0 1 160px}.cpa-v36-controls input{max-width:140px;margin-top:5px}.cpa-v36-item{display:grid;grid-template-columns:94px 1fr 73px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--border,#e3e8ef)}.cpa-v36-item b{font-size:13px}.cpa-v36-item small{display:block;color:var(--muted,#64748b);font-size:11px;margin-top:3px;line-height:1.5}.cpa-v36-track{height:8px;border-radius:20px;background:#e6ebf2;overflow:hidden;margin-top:5px}.cpa-v36-track>span{display:block;height:100%;border-radius:inherit;background:var(--accent,#3978b8)}.cpa-v36-time{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}.cpa-v36-explain{font-size:11px;color:var(--muted,#64748b);line-height:1.65;margin-top:12px}.cpa-v36-empty{font-size:13px;color:var(--muted,#64748b)}@media(max-width:520px){.cpa-v36-item{grid-template-columns:75px 1fr 60px;gap:7px}.cpa-v36-item b{font-size:12px}.cpa-v36-item small{font-size:10px}.cpa-v36-time{font-size:12px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV37ReviewEffectStyles">
 .cpa-v37-panel{margin-top:14px}.cpa-v37-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.cpa-v37-head h2{margin:4px 0 2px}.cpa-v37-head p{margin:0;color:var(--muted,#64748b);font-size:12px;line-height:1.6}.cpa-v37-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.cpa-v37-metric{background:#f4f7fb;border:1px solid #e0e7f0;border-radius:10px;padding:12px}.cpa-v37-metric strong{display:block;font-size:21px;line-height:1.5;color:#193c67;font-variant-numeric:tabular-nums}.cpa-v37-metric span{font-size:11px;color:#64748b;line-height:1.5}.cpa-v37-status{font-size:12px;color:#37536f;line-height:1.7;margin:10px 0}.cpa-v37-topic{padding:11px 0;border-top:1px solid #e6ebf2}.cpa-v37-topic strong{font-size:13px}.cpa-v37-topic small{display:block;color:#64748b;font-size:11px;margin-top:4px;line-height:1.5}.cpa-v37-track{height:7px;margin-top:7px;border-radius:8px;background:#e7edf5;overflow:hidden}.cpa-v37-track span{display:block;background:#4d8a9f;height:100%}.cpa-v37-disclaimer{font-size:11px;line-height:1.65;color:#64748b;margin:12px 0 0}.cpa-v37-filter{display:flex;gap:10px;align-items:center;font-size:12px}.cpa-v37-filter select{max-width:175px}.cpa-v37-panel details summary{cursor:pointer;font-size:12px;font-weight:700}.cpa-v37-panel details{margin-top:12px}.cpa-v37-panel details p{font-size:12px;line-height:1.7}.cpa-v37-delta{font-weight:750}.cpa-v37-panel button{font-size:12px}@media(max-width:540px){.cpa-v37-metrics{gap:6px}.cpa-v37-metric{padding:9px}.cpa-v37-metric strong{font-size:17px}.cpa-v37-metric span{font-size:10px}.cpa-v37-filter{width:100%;justify-content:space-between}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV38Styles">
 .cpa-v38-panel{margin-top:14px}.cpa-v38-heading h2{margin:4px 0 7px}.cpa-v38-controls{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.cpa-v38-controls label{flex:1 1 170px;font-weight:650;font-size:.9rem}.cpa-v38-controls select{display:block;margin-top:7px;width:100%;max-width:100%}.cpa-v38-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.cpa-v38-kpi{border:1px solid var(--line,#dce5ef);border-radius:13px;padding:14px;min-width:0;background:var(--panel,#fff)}.cpa-v38-kpi small{display:block;color:var(--muted,#64748b);font-size:.75rem}.cpa-v38-kpi strong{display:block;font-size:1.15rem;margin-top:6px;overflow-wrap:anywhere}.cpa-v38-note{font-size:.83rem;color:var(--muted,#64748b);line-height:1.65;margin:9px 0}.cpa-v38-changes{border:1px solid var(--line,#dce5ef);border-radius:13px;padding:14px;margin:12px 0}.cpa-v38-tbl{width:100%;border-collapse:collapse;font-size:.85rem}.cpa-v38-tbl td,.cpa-v38-tbl th{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line,#e2e8f0)}.cpa-v38-tbl td:last-child{text-align:right}.cpa-v38-empty{padding:16px;border:1px dashed var(--line,#cbd5e1);border-radius:12px;color:var(--muted,#64748b)}.cpa-v38-method{margin-top:12px}.cpa-v38-method summary{cursor:pointer;font-weight:650}.cpa-v38-method p{line-height:1.7;font-size:.85rem}.cpa-v38-ok{color:#16815f}.cpa-v38-warn{color:#bc7131}@media(max-width:560px){.cpa-v38-kpis{grid-template-columns:1fr 1fr}.cpa-v38-kpi:last-child{grid-column:1/-1}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV39ScoreStatisticsStyles">
 .cpa-score-stats{border-top:3px solid #244c9a!important}
@@ -2429,28 +2284,12 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-score-stats-positive{color:#157b61}.cpa-score-stats-negative{color:#a66c16}
 .cpa-score-stats-note{margin-top:12px;line-height:1.6}
 @media(max-width:650px){.cpa-score-stats-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cpa-score-stats-metric{padding:9px 7px}.cpa-score-stats-metric small{font-size:10px}.cpa-score-stats-metric strong{font-size:17px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpa-v42-delete-style">
 .cpa-v42-delete{color:#a43e45!important;border-color:#e7c4c7!important;background:#fff8f8!important}
 .cpa-v42-delete:hover{background:#ffeded!important;border-color:#d9a4aa!important}
 .cpa-v42-item-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:520px){#aiSetList .actions .cpa-v42-delete{min-height:42px}#reviewActions>.cpa-v42-delete{margin-left:8px;min-height:42px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpa-v50-bundle-css">
 .cpa-v44-panel,.cpa-v47-panel,.cpa-v49-panel{scroll-margin-top:100px}
@@ -2466,14 +2305,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 #mistakeList .mistake-item{content-visibility:auto;contain-intrinsic-size:auto 175px}
 body.cpa-v49-compact main .panel{padding:13px!important;margin-bottom:10px!important}body.cpa-v49-compact .dash-hero{padding:18px 21px!important}body.cpa-v49-compact .metrics{gap:8px!important}
 @media(max-width:600px){.cpa-v47-kpis{grid-template-columns:1fr 1fr}.cpa-v44-row{align-items:flex-start}.cpa-v44-row button{min-width:84px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpa-v61-style">
 .cpa-v61-panel{scroll-margin-top:105px}
@@ -2489,14 +2320,6 @@ body.cpa-v49-compact main .panel{padding:13px!important;margin-bottom:10px!impor
 .cpa-v61-brief-item{padding:10px 0;border-bottom:1px solid #e7ecf3;font-size:13px;line-height:1.6}.cpa-v61-brief-item:last-child{border-bottom:0}
 #v61ExamRound{max-width:100%}
 @media(max-width:650px){.cpa-v61-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cpa-v61-tablewrap table{min-width:500px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpa-v62-clean-ui">
 /* v62 · restrained, crisp UI (presentation only) */
@@ -2561,14 +2384,6 @@ main{max-width:1160px}
  .dashboard-pro .panel{padding:14px 12px!important}
 }
 @media(prefers-reduced-motion:reduce){.cpa-v62-jump-focus{animation:none}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV63MinimalStyles">
 /* v63 minimal home + selectable mistake cause; UI-only apart from extra mistakeCause field. */
@@ -2592,14 +2407,6 @@ main{max-width:1160px}
 #mistakes .cpa-v63-cause-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:650;color:#44607d;margin:9px 0}
 #mistakes .cpa-v63-cause-quick select{width:auto;min-width:165px;max-width:100%;padding:7px 10px;font-size:12px}
 @media(max-width:720px){#dashboard .dash-hero{padding:16px}#dashboard .cpa-v63-allocation{margin-top:10px}#mistakes .cpa-v63-cause-quick{align-items:stretch}#mistakes .cpa-v63-cause-quick select{width:100%}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV71Styles">
 .cpa-v71-panel{border:1px solid #dce6f2;border-radius:13px;scroll-margin-top:120px}
@@ -2623,14 +2430,6 @@ main{max-width:1160px}
 .cpa-v71-cause small{display:block;color:#63758b;margin-top:5px;line-height:1.65}
 .cpa-v71-cause .actions{margin-top:8px}
 @media(max-width:650px){.cpa-v71-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cpa-v71-panel>summary{display:block}.cpa-v71-panel>summary .muted{display:block;margin-top:4px}.cpa-v71-inline select{flex:1}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV72Styles">
 /* v72: compact dual workflows, preserving v71 theme and tab structure. */
@@ -2657,14 +2456,6 @@ main{max-width:1160px}
 #mistakes .review-question-card .cpa-v72-progress{font-size:12px;color:#31588d;margin-top:10px;padding:8px 10px;background:#eef4fe;border-radius:9px}
 #mistakes #v72EnableCurrentReview{margin-top:6px}
 @media(max-width:650px){#mistakes .cpa-v72-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#mistakes .cpa-v72-overview{padding:12px}#mistakes .cpa-v72-actions button{min-height:48px;font-size:13px;padding:8px 4px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpaV75ReviewLayout">
 /* v75: review-first UX — presentation-only, no data/schema/sync changes */
@@ -2726,14 +2517,6 @@ main{max-width:1160px}
  #mistakes .v75-secondary-summary{padding:14px 13px}
 }
 @media(prefers-reduced-motion:reduce){#mistakes .v75-secondary-details *,#mistakes .v75-secondary-details{scroll-behavior:auto!important}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 
 <style id="cpaV76StatsAndSettingsStyles">
@@ -2831,33 +2614,14 @@ main{max-width:1160px}
 .v78-ai-editor{margin:10px 0;padding:12px;border-radius:12px;background:#f2f6ff;border:1px solid #d5e3f9}
 .v78-ai-editor label{font-weight:750;color:#284879;margin:0 0 7px}
 .v78-ai-editor p{font-size:11px;color:#576b88;line-height:1.6;margin:7px 0 0}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpa-v80-review-style">
-.v80-review-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px;margin-bottom:4px}
-.v80-review-tools button{min-height:40px;white-space:nowrap;border-radius:8px;font-weight:750}
-.v80-review-note{font-size:12px;color:#627287;flex:1;line-height:1.55}
 .v80-review-nav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
 .v80-review-nav button{min-height:44px;border-radius:8px;font-weight:750}
 .v80-review-empty{padding:14px 5px;text-align:center}
 .v80-review-empty strong{display:block;font-size:16px;color:#18365e;margin-bottom:8px}
 .v80-review-empty p{margin:0;color:#627287;font-size:13px;line-height:1.55}
-@media(max-width:560px){.v80-review-tools button,.v80-review-nav button{width:100%}.v80-review-note{text-align:center}.v80-review-nav{margin-top:8px}}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
+@media(max-width:560px){.v80-review-nav button{width:100%}.v80-review-nav{margin-top:8px}}
 </style>
 <style id="cpaV81PushStyles">
 .cpa-v81-push-diagnosis{margin:12px 0;border:1px solid #dce5f1;border-radius:12px;background:#fbfcff;overflow:hidden}
@@ -2867,14 +2631,6 @@ main{max-width:1160px}
 .cpa-v81-push-result{white-space:pre-line;word-break:break-word;border:1px solid #e4eaf5;background:#fff;border-radius:9px;font-size:12px;line-height:1.8;color:#34506b;padding:10px 12px;margin-top:10px}
 .cpa-v81-push-result.is-warning{color:#8c470d;border-color:#e8cc94}
 .cpa-v81-push-diagnosis button{font-size:12px}
-/* v82 · compact balanced review workload (no new visual theme) */
-#mistakes .v82-review-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 14px;padding:10px 2px 12px;border-bottom:1px solid var(--line,rgba(128,128,128,.20));margin:0 0 12px}
-#mistakes .v82-review-goal,#mistakes .v82-review-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#mistakes .v82-review-goal label{font-size:12px;font-weight:650;margin:0}
-#mistakes .v82-review-goal input{width:69px;max-width:69px;min-height:34px;text-align:center;padding:5px}
-#mistakes .v82-review-controls button{font-size:12px;min-height:34px;padding:6px 10px}
-#mistakes .v82-review-meta{flex-basis:100%;font-size:12px;margin:1px 0 0}
-@media(max-width:480px){#mistakes .v82-review-controls{align-items:stretch}#mistakes .v82-review-buttons{width:100%}#mistakes .v82-review-buttons button{flex:1}}
 </style>
 <style id="cpa-v96-motion-style">
 /* CPA PASS TRACKER · v96 Motion Design System (visual-only). */
@@ -3049,7 +2805,7 @@ html[data-cpa-motion="off"] #reviewPractice .v74-ox-effect.is-playing{animation:
   --cpa-ui-ease: cubic-bezier(.22,.68,0,1);
 }
 /* Cards throughout all ten workspaces share the same geometry. */
-main .tab :is(.panel,.metric,.cpa-book-panel,.cpa-v86-health,.cpa-v87-panel,.cpa-v89-panel),
+main .tab :is(.panel,.metric,.cpa-book-panel,.cpa-v86-health,.cpa-v89-panel),
 #dashboard .panel,.dashboard-pro .panel {
   border-radius: var(--cpa-ui-radius-card) !important;
   box-shadow: var(--cpa-ui-shadow) !important;
@@ -3408,7 +3164,6 @@ main>.metrics .metric{border:1px solid #e1e8f0!important;border-radius:16px!impo
  .cpa-v108-launcher-grid button strong{font-size:12px}
  .cpa-v108-launcher-grid button small{font-size:9px}
  .cpa-v108-chevron{display:none}
- #mistakes .cpa-v88-shortcuts small{display:none}
  #cpaV103SubjectPanel .timer-workspace .timer-guide{font-size:12px}
 }
 @media(max-width:350px){.cpa-v108-launcher-grid button{padding:9px 6px;gap:5px}.cpa-v108-launcher-grid button strong{font-size:11px}.cpa-v108-launcher-grid button small{font-size:9px}}
@@ -3669,14 +3424,9 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 /* v125: app-like affordances, restrained transitions, existing color tokens */
 #mistakes .review-practice-panel,#mistakes .mistake-editor,#daily .ypt-import-panel{border-radius:22px;overflow:visible;box-shadow:0 6px 24px rgba(24,45,76,.055)}
 #mistakes .review-summary-panel{border-radius:17px;background:linear-gradient(135deg,#f8fafe,#f0f5fb);padding:15px;border:1px solid #e6edf6}
-#mistakes .v82-review-controls{background:#f8fafc;border:1px solid #e5ebf3;border-radius:17px;padding:14px;margin:12px 0 16px;gap:12px}
-#mistakes .v82-review-goal label{font-size:13px;font-weight:750;color:#293f59}
-#mistakes .v82-review-goal input{background:white;font-weight:750;font-variant-numeric:tabular-nums}
-#mistakes .v82-review-buttons button,#mistakes #v80ExtraReview,#mistakes #v82MoreReview,#daily #yptParseText,#daily #yptImportSave{min-height:43px;border-radius:12px;touch-action:manipulation}
-#mistakes #v82MoreReview,#mistakes #v80ExtraReview{font-weight:750}
+#daily #yptParseText,#daily #yptImportSave{min-height:43px;border-radius:12px;touch-action:manipulation}
 #mistakes .review-question-card{border-radius:18px;transition:box-shadow .16s ease,border-color .16s ease;box-shadow:0 4px 15px rgba(23,38,65,.05)}
 #mistakes .review-feedback{border-radius:14px}
-#mistakes .v82-review-meta{padding:7px 9px;line-height:1.7;background:#fff;border-radius:10px;color:#354f69}
 #mistakes .v125-commitment{font-weight:750;color:#294b76}
 #daily #yptOcrSuggestions{border:1px solid #e0e8f2;border-radius:13px;background:#f8fafc;padding:12px;margin:10px 0;font-size:12px;line-height:1.75}
 #daily #yptOcrSuggestions[hidden]{display:none!important}
@@ -3686,10 +3436,6 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 #daily .ypt-import-panel button{touch-action:manipulation}
 #mistakes button:active,#daily .ypt-import-panel button:active,.mobile-quick-nav button:active{transform:scale(.985)}
 @media(max-width:740px){
- #mistakes .v82-review-controls{padding:13px 11px;border-radius:16px}
- #mistakes .v82-review-buttons{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
- #mistakes .v82-review-buttons button{min-width:0;font-size:12px}
- #mistakes .v82-review-goal{justify-content:space-between;width:100%}
  #mistakes .review-practice-panel,#mistakes .mistake-editor{border-radius:19px}
 }
 @media(prefers-reduced-motion:reduce){#mistakes .review-question-card,#mistakes button,#daily .ypt-import-panel button,.mobile-quick-nav button{transition:none!important;animation:none!important;transform:none!important}}
@@ -4220,7 +3966,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
 <summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.4.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.5.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -4667,20 +4413,34 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
    <span id="cpaV123QuickSummary" aria-live="polite">오늘 복습과 등록을 한곳에서</span>
    <button type="button" class="secondary" id="cpaV128OpenAnalytics">통계·분석 보기</button>
   </div>
-  <div class="cpa-p1-tools-group">
+  <div class="cpa-p1-tools-group cpa-review-settings" id="cpaReviewSettingsGroup">
    <div class="cpa-p1-tools-group-head"><strong>일일 복습량 · 추가 복습 · 우선순위</strong><span>필수 200문제와 추가 복습은 별도로 집계됩니다</span></div>
    <div class="v82-review-controls" aria-label="일일 복습량 관리">
-    <div class="v82-review-goal"><label for="v82DailyTarget" id="v125DailyLabel">하루 기본 복습량</label><input id="v82DailyTarget" type="number" inputmode="numeric" min="50" max="500" step="25" value="200" aria-label="하루 목표 복습 문제 수"/><span>문제</span><button class="secondary" id="v82SaveTarget" type="button">적용</button></div>
-    <div class="v82-review-buttons"><button class="secondary" id="v82MoreReview" type="button">+50문제 더 풀기</button><button class="secondary" id="v82BalanceSchedule" type="button">예정일 분산</button></div>
-    <details class="cpa-v87-panel" id="cpaV87Forecast"><summary><strong>향후 30일 복습량 미리보기</strong><span>과부하 날짜·분산 필요량</span></summary><div class="cpa-v87-meta" id="cpaV87Summary" aria-live="polite">복습 일정을 분석합니다.</div><div id="cpaV87Bars" class="cpa-v87-bars"></div><details class="cpa-v87-details"><summary>30일 날짜별 예상 분량 펼치기</summary><div id="cpaV87Table" class="cpa-v87-table"></div></details><p class="muted">수치는 현재 예정일 기준으로 계산합니다. 미완료 이월 문제는 오늘에 포함하며, 과부하는 숨기지 않습니다. ‘예정일 분산’을 누를 때만 기존 일정이 변경됩니다.</p></details><p class="muted v82-review-meta" id="v82QueueInfo" aria-live="polite">기본 목표 200문제 · 복습 기한과 난이도를 고려해 분산합니다.</p>
-   </div>
-   <div class="v80-review-tools">
-    <button class="secondary" id="v80ExtraReview" type="button">↻ 오늘 추가 복습</button>
-    <span class="v80-review-note" id="v80ReviewHint">5회독 진도는 하루 한 번만 인정 · 추가 복습은 횟수 제한 없음</span>
+    <div class="v82-review-goal">
+     <label for="v82DailyTarget" id="v125DailyLabel">하루 기본 복습량</label>
+     <div class="cpa-goal-control">
+      <div class="cpa-goal-field"><input id="v82DailyTarget" type="number" inputmode="numeric" min="50" max="500" step="25" value="200" aria-label="하루 목표 복습 문제 수"/><span class="cpa-goal-unit">문제</span></div>
+      <button class="secondary" id="v82SaveTarget" type="button">적용</button>
+     </div>
+    </div>
+    <div class="cpa-review-actions-block">
+     <div class="v82-review-buttons">
+      <button class="secondary" id="v82MoreReview" type="button">+50문제 더 풀기</button>
+      <button class="secondary" id="v82BalanceSchedule" type="button">예정일 분산</button>
+      <button class="secondary" id="v80ExtraReview" type="button">↻ 오늘 추가 복습</button>
+     </div>
+     <details class="cpa-v87-panel" id="cpaV87Forecast"><summary><strong>향후 30일 복습량 미리보기</strong><span>과부하 날짜·분산 필요량</span></summary><div class="cpa-v87-body"><div class="cpa-v87-meta" id="cpaV87Summary" aria-live="polite">복습 일정을 분석합니다.</div><div id="cpaV87Bars" class="cpa-v87-bars"></div><details class="cpa-v87-details"><summary>30일 날짜별 예상 분량 펼치기</summary><div id="cpaV87Table" class="cpa-v87-table"></div></details><p class="muted cpa-v87-footnote">수치는 현재 예정일 기준으로 계산합니다. 미완료 이월 문제는 오늘에 포함하며, 과부하는 숨기지 않습니다. ‘예정일 분산’을 누를 때만 기존 일정이 변경됩니다.</p></div></details>
+    </div>
+    <div class="cpa-review-status-block">
+     <p class="muted v82-review-meta" id="v82QueueInfo" aria-live="polite">기본 목표 200문제 · 복습 기한과 난이도를 고려해 분산합니다.</p>
+     <div class="v80-review-tools"><span class="v80-review-note" id="v80ReviewHint">5회독 진도는 하루 한 번만 인정 · 추가 복습은 횟수 제한 없음</span></div>
+    </div>
    </div>
    <section class="cpa-v122-priority" aria-label="복습 우선순위 설정">
-    <div class="cpa-v122-priority-top"><div><strong>오늘 복습 우선순위</strong><small>5회독 일정·복습 횟수·다음 복습일 변경 없음</small></div>
-    <label for="v122PriorityMode">표시 순서 <select id="v122PriorityMode"><option value="smart">취약 개념 우선</option><option value="date">복습 예정일 우선</option></select></label></div>
+    <div class="cpa-v122-priority-top">
+     <div class="cpa-v122-priority-head"><strong>오늘 복습 우선순위</strong><small>5회독 일정·복습 횟수·다음 복습일 변경 없음</small></div>
+     <label class="cpa-v122-priority-field" for="v122PriorityMode"><span>표시 순서</span><select id="v122PriorityMode"><option value="smart">취약 개념 우선</option><option value="date">복습 예정일 우선</option></select></label>
+    </div>
     <p id="v122PriorityExplain" class="cpa-v122-explain">최근 오답·헷갈림, 반복 실패, 복습 지연, 중요도로 순서를 정합니다. 일정 자체는 바꾸지 않습니다.</p>
    </section>
    <div class="cpa-v88-shortcuts" id="cpaV88Shortcuts"><span>빠른 복습</span><small>PC 단축키: O / X 판단 · 1 정답 · 2 헷갈림 · 3 오답 · N 다음</small><button class="secondary cpa-p1-dedup-hidden" type="button" id="cpaV88JumpRegister" aria-hidden="true" tabindex="-1">오답 등록으로 이동</button></div>
@@ -12492,13 +12252,10 @@ activate('subject');
 <!-- v120: archived lab module v118_ui; not shipped on production main -->
 <!-- v120: archived lab module v118_block_legacy_trial_import; not shipped on production main -->
 <style id="cpa-v122-style">
-.cpa-v122-priority,.cpa-v122-note-toolbar{border:1px solid var(--line,#e3e8ef);padding:13px 14px;background:#fcfcfd;margin:12px 0;color:var(--ink,#1e293b);border-radius:9px}
-.cpa-v122-priority-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.cpa-v122-priority strong,.cpa-v122-note-toolbar strong{font-size:13px}
-.cpa-v122-priority small,.cpa-v122-note-toolbar small{display:block;color:var(--muted,#64748b);font-size:11px;margin-top:4px}
-.cpa-v122-priority label{font-size:12px;display:flex;align-items:center;gap:8px}
-.cpa-v122-priority select{font-size:12px;min-width:150px;max-width:100%;padding:8px}
-.cpa-v122-explain,.cpa-v122-math-help{font-size:12px;line-height:1.7;color:var(--muted,#64748b);margin:8px 0 0}
+.cpa-v122-note-toolbar{border:1px solid var(--line,#e3e8ef);padding:13px 14px;background:#fcfcfd;margin:12px 0;color:var(--ink,#1e293b);border-radius:9px}
+.cpa-v122-note-toolbar strong{font-size:13px}
+.cpa-v122-note-toolbar small{display:block;color:var(--muted,#64748b);font-size:11px;margin-top:4px}
+.cpa-v122-math-help{font-size:12px;line-height:1.7;color:var(--muted,#64748b);margin:8px 0 0}
 .cpa-v122-item-priority{font-size:12px;color:#465778;padding:8px 10px;background:#eef2f7;border-radius:6px;margin:8px 0}
 .cpa-v122-math-help{background:#f7f8fa;padding:9px 11px;border-left:3px solid #64748b;margin:10px 0}
 .cpa-v122-math-help code{font-size:11px;background:#eff2f4;padding:2px 3px;white-space:normal;overflow-wrap:anywhere}
@@ -12518,7 +12275,7 @@ activate('subject');
 .cpa-v122-note-check input{accent-color:#35465d;width:17px;height:17px}
 .review-statement math,.mistake-item math,.review-answer-panel math,.cpa-v122-math-preview math{font-family:serif;font-size:1.04em}
 math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;overflow-y:hidden}
-@media(max-width:640px){.cpa-v122-priority-top,.cpa-v122-note-toolbar{align-items:stretch}.cpa-v122-note-toolbar .actions{width:100%}.cpa-v122-note-toolbar button{flex:1}}
+@media(max-width:640px){.cpa-v122-note-toolbar{align-items:stretch}.cpa-v122-note-toolbar .actions{width:100%}.cpa-v122-note-toolbar button{flex:1}}
 </style>
 <script id="cpa-v122-features">
 (function(){'use strict';
@@ -12703,10 +12460,9 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 .cpa-v123-analytics-shortcuts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 13px;background:#fff;border:1px solid #e1e6eb;border-radius:12px;margin-bottom:14px}
 .cpa-v123-analytics-shortcuts span{font-weight:700;font-size:12px;color:#435267;margin-right:7px}
 .cpa-v123-analytics-shortcuts button{padding:8px 10px;font-size:12px;border:1px solid #d5dde4;background:#f6f8fa;color:#283d55;border-radius:9px}
-#mistakes .v82-review-controls{gap:8px}#mistakes .cpa-v122-priority{margin-top:9px}
 #mistakes #mistakeEditor[open]{scroll-margin-top:90px}
 #mistakes #mistakeArchive[open],#mistakes #reviewPractice{scroll-margin-top:85px}
-@media(max-width:780px){.cpa-v123-analytics-shortcuts button{flex:1 1 38%}#mistakes .cpa-v88-shortcuts small{display:none}#mistakes .cpa-v123-entry-head>strong{font-size:17px}}
+@media(max-width:780px){.cpa-v123-analytics-shortcuts button{flex:1 1 38%}#mistakes .cpa-v123-entry-head>strong{font-size:17px}}
 @media(max-width:400px){#mistakes .cpa-v123-entry .cpa-v72-actions button{font-size:12px;padding:10px 6px}.cpa-v123-analytics-shortcuts{padding:9px;gap:5px}}
 </style>
 <script id="cpa-v123-navigation">
