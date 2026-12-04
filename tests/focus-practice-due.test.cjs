@@ -1,0 +1,56 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const take = (start, end) => html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)));
+const source = [
+  take('const V72_OFFSETS=', 'function v72ProgressLabel('),
+  take('const REVIEW_INTERVALS=', 'function v82SpreadExisting('),
+  take('function recordReview(', 'function showReviewFeedback(')
+].join('\n');
+const day = '2026-12-04';
+
+function fixture(mistakes) {
+  const state = {mistakes};
+  const window = {cpaV101Focus: {active: false}};
+  const context = vm.createContext({state, window, doc: {}, document: {getElementById: () => null},
+    dateISO: () => day, v73IsOX: () => true, v73AnswerOf: () => 'O', v73ReviewChoice: null,
+    sessionStorage: {getItem: () => null, setItem() {}}, save: () => true, showReviewFeedback() {}
+  });
+  return vm.runInContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;recordReview(result);}})', context);
+}
+
+test('focused practice does not remove a due review or count a second unique item at the 200 limit', () => {
+  const due = {id: 'due', nextReview: day, reviewHistory: [], memoryPlan: {kind: 'spaced5-v72', anchorDate: '2026-12-03'}};
+  const other = {id: 'new-due', nextReview: day, reviewHistory: [], memoryPlan: {kind: 'spaced5-v72', anchorDate: '2026-12-03'}};
+  const reviewed = Array.from({length: 199}, (_, i) => ({id: String(i), reviewHistory: [{date: day, schedule: 'practice-v80'}]}));
+  const state = {mistakes: [due, other, ...reviewed]};
+  const window = {cpaV101Focus: {active: true}};
+  const api = vm.runInNewContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;recordReview(result);}})',
+    {state, window, document: {getElementById: () => null}, dateISO: () => day, v73IsOX: () => true, v73AnswerOf: () => 'O',
+      v73ReviewChoice: null, sessionStorage: {getItem: () => null, setItem() {}}, save: () => true, showReviewFeedback() {}});
+  api.record('due', '정답');
+  window.cpaV101Focus.active = false;
+  assert.equal(due.nextReview, day);
+  assert.equal(api.v72Count(due), 0);
+  assert.equal(api.v125DailyStats().uniqueDone, 200);
+  assert.equal(api.v82DueQueue().queue.map(item => item.id).join(','), 'due');
+  api.record('due', '정답');
+  assert.equal(api.v125DailyStats().uniqueDone, 200);
+  assert.equal(api.v125DailyStats().regularDone, 1);
+  assert.equal(api.v72Count(due), 1);
+  assert.ok(due.nextReview > day);
+  assert.equal(api.v82DueQueue().queue.length, 0);
+});
+
+test('the ordinary queue still prioritizes due items and fills the goal with supplements', () => {
+  const due = Array.from({length: 80}, (_, i) => ({id: 'due-' + i, nextReview: day, reviewHistory: []}));
+  const future = Array.from({length: 130}, (_, i) => ({id: 'future-' + i, nextReview: '2026-12-10', reviewHistory: []}));
+  const queue = fixture([...due, ...future]).v82DueQueue();
+  assert.equal(queue.queue.length, 200);
+  assert.equal(queue.supplementCount, 120);
+  assert.ok(queue.queue.slice(0, 80).every(item => item.id.startsWith('due-')));
+});
