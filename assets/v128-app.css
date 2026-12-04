@@ -473,3 +473,33 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
 @media(prefers-reduced-motion:reduce){
  body.cpa-v128-app *,body.cpa-v128-app *::before,body.cpa-v128-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* v128.7.3 — restrained iPhone-like touch polish (visual only). */
+@media(max-width:760px) and (pointer:coarse){
+ body.cpa-v128-app button,
+ body.cpa-v128-app select,
+ body.cpa-v128-app summary,
+ body.cpa-v128-app a{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+ }
+ body.cpa-v128-app button:not(:disabled){
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .18s ease,box-shadow .18s ease;
+ }
+ body.cpa-v128-app button:not(:disabled):active{transform:scale(.975)}
+ body.cpa-v128-app #tabs button[data-tab],
+ body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button,
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock button{
+  min-height:44px;
+ }
+ body.cpa-v128-app input:not([type=checkbox]):not([type=radio]),
+ body.cpa-v128-app textarea,
+ body.cpa-v128-app select{font-size:max(16px,1em)}
+ body.cpa-v128-app #tabs{padding-bottom:max(0px,env(safe-area-inset-bottom))}
+ body.cpa-v128-app .panel,
+ body.cpa-v128-app .cpa-viz-home{scroll-margin-top:calc(64px + env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:reduce){
+ body.cpa-v128-app button:not(:disabled):active{transform:none}
+}
