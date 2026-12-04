@@ -4802,8 +4802,64 @@ function cpaV85EncodeState(plain){
  if(cpaV85DecodeState(encoded)!==plain)throw Error('압축 저장 데이터 검증 실패');
  return encoded;
 }
-function cpaV85ReadState(){return cpaV85DecodeState(localStorage.getItem(key))}
+const CPA_V19_RESTORE_JOURNAL=key+':restore';
+function cpaV19AuxiliaryKey(k){
+ return (/^cpa_calendar_events_v1$|^cpa_calendar_deleted_v1$|^cpa_timer_/i.test(k))&&!/(auth|token|session|key|secret|config|user)/i.test(k);
+}
+function cpaV19ReadRestoreJournal(){
+ const raw=localStorage.getItem(CPA_V19_RESTORE_JOURNAL);
+ if(raw===null)return null;
+ const before=JSON.parse(cpaV85DecodeState(raw));
+ if(!Array.isArray(before)||before[0]?.[0]!==key||new Set(before.map(entry=>entry?.[0])).size!==before.length||
+    before.some((entry,i)=>!Array.isArray(entry)||entry.length!==2||(i>0&&!cpaV19AuxiliaryKey(entry[0]))||(entry[1]!==null&&typeof entry[1]!=='string'))){
+  throw Error('복원 안전사본의 형식을 확인할 수 없습니다.');
+ }
+ return before;
+}
+function cpaV19VerifyRestore(entries){
+ if(entries.some(([k,value])=>localStorage.getItem(k)!==value))throw Error('복원 저장값을 검증하지 못했습니다.');
+}
+function cpaV19ClearRestoreJournal(){
+ localStorage.removeItem(CPA_V19_RESTORE_JOURNAL);
+ cpaV19VerifyRestore([[CPA_V19_RESTORE_JOURNAL,null]]);
+}
+function cpaV19RollbackRestore(before){
+ const changed=before.filter(([k,value])=>localStorage.getItem(k)!==value);
+ for(const [k] of changed)localStorage.removeItem(k);
+ for(const [k,value] of changed)if(value!==null)localStorage.setItem(k,value);
+ cpaV19VerifyRestore(before);
+ cpaV19ClearRestoreJournal();
+}
+function cpaV19CommitRestore(app,auxiliary){
+ if(cpaV19ReadRestoreJournal())throw Error('중단된 복원의 안전사본을 먼저 복구해야 합니다.');
+ if(typeof cpaV85AssertWritable==='function')cpaV85AssertWritable();
+ const entries=[[key,cpaV85EncodeState(JSON.stringify(app))],...auxiliary];
+ const before=entries.map(([k])=>[k,localStorage.getItem(k)]);
+ const journal=cpaV85EncodeState(JSON.stringify(before));
+ try{
+  localStorage.setItem(CPA_V19_RESTORE_JOURNAL,journal);
+  cpaV19VerifyRestore([[CPA_V19_RESTORE_JOURNAL,journal]]);
+  for(const [k,value] of entries)localStorage.setItem(k,value);
+  cpaV19VerifyRestore(entries);
+  cpaV19ClearRestoreJournal();
+ }catch(error){
+  try{
+   if(localStorage.getItem(CPA_V19_RESTORE_JOURNAL)!==null)cpaV19RollbackRestore(before);
+  }catch(rollbackError){
+   throw Error('자동 원복을 완료하지 못했습니다. 안전사본을 보존했으니 앱을 다시 열어 복구하세요.',{cause:rollbackError});
+  }
+  throw error;
+ }
+}
+function cpaV19WithRestoreLock(work){
+ return globalThis.navigator?.locks?.request(CPA_V19_RESTORE_JOURNAL,work)??Promise.resolve().then(work);
+}
+function cpaV85ReadState(){
+ const before=cpaV19ReadRestoreJournal();
+ return cpaV85DecodeState(before?before[0][1]:localStorage.getItem(key));
+}
 function cpaV85WriteState(data){
+ if(localStorage.getItem(CPA_V19_RESTORE_JOURNAL)!==null)throw Error('복원 트랜잭션이 진행 중입니다.');
  if(cpaV85StorageCorrupt)throw Error('기존 학습 데이터 읽기 오류 · 원본 JSON 백업/복구 후 저장하세요');
  const serialized=JSON.stringify(data),compressed=cpaV85EncodeState(serialized);
  localStorage.setItem(key,compressed);
@@ -9421,7 +9477,7 @@ if ("serviceWorker" in navigator) {
   // Capture only app-owned auxiliary keys; credentials/tokens and cloud config are intentionally excluded.
   for(let i=0;i<localStorage.length;i++){
    const k=localStorage.key(i);
-   if(k && (/^cpa_calendar_events_v1$|^cpa_calendar_deleted_v1$|^cpa_timer_/i.test(k)) && !/(auth|token|session|key|secret|config|user)/i.test(k))extra[k]=localStorage.getItem(k);
+   if(k&&cpaV19AuxiliaryKey(k))extra[k]=localStorage.getItem(k);
   }
   return {format:'CPA_PASS_TRACKER_COMPLETE_V2',exportedAt:new Date().toISOString(),app:JSON.parse(JSON.stringify(state)),auxiliary:extra};
  }
@@ -9485,26 +9541,30 @@ if ("serviceWorker" in navigator) {
  }
  window.cpaV64PreviewRestore=showPreview; // v64: reuse audited local restore preview and consent flow.
  function closePreview(){pendingRestore=null;preview.classList.add('hidden');$('cpaV19Consent').checked=false;$('cpaV19Restore').disabled=true}
- function performRestore(){
-  if(!pendingRestore||!$('cpaV19Consent').checked)return;
+ let restoring=false;
+ async function performRestore(){
+  if(restoring||!pendingRestore||!$('cpaV19Consent').checked)return;
   if(!confirm('현재 이 기기의 데이터를 복원 내용으로 교체합니다. 복원 후 클라우드 데이터는 별도 확인해야 합니다. 정말 실행할까요?'))return;
   const entry=pendingRestore;
-  // Attempt to preserve a local rollback, then request the external backup as an extra safety measure.
-  snapshot(true);
-  download(grab(),'CPA_복원직전_안전백업_'+today()+'.json');
-  const appText=JSON.stringify(entry.app);
   const aux=entry.auxiliary||{};
-  const allowed=Object.entries(aux).filter(([k,v])=>(/^cpa_calendar_events_v1$|^cpa_calendar_deleted_v1$|^cpa_timer_/i.test(k))&&typeof v==='string'&&!/(auth|token|session|key|secret|config|user)/i.test(k));
+  const allowed=Object.entries(aux).filter(([k,v])=>cpaV19AuxiliaryKey(k)&&typeof v==='string');
+  restoring=true;
   try{
-   localStorage.setItem(APPKEY,appText);
-   for(const [k,v] of allowed)localStorage.setItem(k,v);
+   snapshot(true);
+   download(grab(),'CPA_복원직전_안전백업_'+today()+'.json');
+   await cpaV19WithRestoreLock(()=>cpaV19CommitRestore(entry.app,allowed));
   }catch(err){
-   // Do not report partial restore as success. A pre-restore backup has been requested.
-   alert('복원 중 저장 오류가 발생했습니다. 기존 데이터가 일부 변경됐을 수 있으니 새로고침 전 복원 직전 JSON을 보관하고 기록을 점검하세요: '+err.message);
+   alert('복원에 실패했습니다. '+err.message);
    return;
-  }
+  }finally{restoring=false;}
   alert('이 기기에 복원 데이터를 저장했습니다. 새로고침 후 기록과 Supabase 동기화 충돌 여부를 확인하세요.');
   window.location.reload();
+ }
+ if(localStorage.getItem(CPA_V19_RESTORE_JOURNAL)!==null){
+  cpaV19WithRestoreLock(()=>{
+   const before=cpaV19ReadRestoreJournal();
+   if(before)cpaV19RollbackRestore(before);
+  }).then(()=>window.location.reload(),err=>setStatus('중단된 복원을 원복하지 못했습니다. '+err.message));
  }
  $('fullBackupBtn')?.addEventListener('click',()=>{download(grab(),'CPA_PASS_TRACKER_전체백업_'+today()+'.json');$('resilienceDetails').textContent='JSON 다운로드 요청 완료 · 다운로드 폴더에서 파일 저장을 확인하세요.'});
  $('recoveryPointBtn')?.addEventListener('click',()=>{const ok=snapshot(true);if(!ok)alert('복구 지점을 저장하지 못했습니다. 저장 공간을 확인하고 JSON 백업을 사용하세요.')});

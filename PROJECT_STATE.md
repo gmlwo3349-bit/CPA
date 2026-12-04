@@ -33,6 +33,7 @@
   - `fix/analytics-restore-home-line-v128-7-2` (`v128.7.2`): 분석 v128.7.0 디자인 복원, 홈 7일 선 그래프 전환. PR 승인 대기.
 
 ## 3. 미해결 사항 (Known Unresolved Issues)
+- 원자적 복원 핫픽스의 실패 주입 검증에는 `node --test tests/atomic-restore.test.cjs`를 사용합니다. iOS 저장소 한도와 앱 종료 후 복구는 실기기 검증이 필요합니다.
 - *(해결됨 · Phase 1)* `version.json` 버전 불일치(`v128.1.0` 동기화) 및 `sw.js` 외부 자산 캐시 누락(`assets/v126~v128.{css,js}` 포함, `v128-1`)
 1. **구버전 PR #1·#2 잔존 및 v124 결함 재확인 필요**: PR #2에서 보고된 4건의 `v128` 재현 여부 확인 및 PR 정리 여부 결정 필요.
 2. **실환경 미검증 경계**: iPhone 실기기(Safari/PWA 설치·업데이트·스토리지 회수), 실제 Supabase 운영 로그인·RLS·PC↔iPhone 실시간 동기화, 실제 Tesseract 한국어 OCR 모델 인식 정확도.
