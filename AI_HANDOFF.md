@@ -4,12 +4,13 @@
 
 ## 1. 현재 인수인계 스냅샷
 - **갱신일**: 2026-12-04
-- **최종 작업 주체**: Antigravity
-- **운영 `main` 기준**: `6c58fe4` (`v128.1.0`, Phase 1 PR #7 병합)
-- **활성 작업 브랜치**: `feat/phase2-premium-design` (`v128.2.0`, Phase 2 — PREMIUM DESIGN)
+- **최종 작업 주체**: ChatGPT (GitHub 커넥터)
+- **운영 `main` 기준**: `e6225f7` (`v128.2.1`, PR #9 병합)
+- **활성 작업 브랜치**: `fix/v128-2-2-mobile-review-layout` (`v128.2.2`, 모바일 UI PR 승인 대기)
 - **직전 완료 작업**:
-  - Phase 1 (`PR #7`) 병합 완료
-  - Phase 2 디자인 토큰 통일·가독성·홈/통계/OCR/동기화 상태 개선 및 Chromium/WebKit `1440·1024·430·390·320px` 검증 완료
+  - Phase 2 (`PR #8`, v128.2.0) 병합, 모바일 버튼 가림 (`PR #9`, v128.2.1) 병합 확인
+  - iPhone 첨부 화면에서 결과 버튼 너비, 복습 옵션 카드 중첩, 하단 메뉴 스크롤 겹침 지적; CSS 중심 v128.2.2 수정 PR 준비
+  - 앱 저장·5회독·일일 200문제·Supabase 동기화 로직 무변경, 실기기 검증 별도 필요
 
 ## 2. 세션 시작 프로토콜 (Next Agent Start)
 1. **3-파일 최소 로드**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md` 순으로 읽습니다.
@@ -36,6 +37,6 @@
 - [ ] 미검증 영역(실제 Supabase, PC↔iPhone 동기화, iOS PWA, 실 OCR 모델)을 명시했는가?
 - [ ] 보고를 **변경점 · 테스트 · PR · 미검증 사항**으로 간결히 정리했는가?
 
-## 5. 다음 권장 작업 (Phase별 승인·병합 후 순차 착수)
-1. **Phase 2 마감 (현재)**: `feat/phase2-premium-design` (`v128.2.0`) PR 사용자 승인 및 `main` 병합 대기
-2. **Phase 3 — NAVIGATION** (Phase 2 병합 후 독립 브랜치 · 단일 PR): 10개 메뉴 → 5개 목적 그룹화 검토, 기존 DOM ID·`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 부채 점진 정리
+## 5. 다음 권장 작업
+1. **현재 v128.2.2 모바일 복습 UI PR 검토**: 코드·버전·캐시 정합성을 검토한 뒤 사용자 승인 시 병합. iPhone Safari/PWA 실기기에서 복습 결과 버튼, 보조 도구 스크롤, 하단 메뉴 가림을 점검하고 학습 JSON 백업 후 동기화 확인.
+2. **Phase 3 — NAVIGATION**: 모바일 UI Hotfix 병합 후 최신 `main` 기준 별도 브랜치·PR로 진행 (DOM ID·`data-tab` 유지).
