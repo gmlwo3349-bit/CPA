@@ -2,7 +2,12 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
-## [v128.3.0] — 2026-12-04 (`feat/phase-cd-mobile-review-refactor` · Phase C/D)
+## [v128.4.0] — 2026-12-04 (`feat/phase3-navigation` · Phase 3)
+- **목적 중심 5그룹 내비게이션**: 기존 10개 메뉴(DOM ID·`data-tab`·기능 불변)를 `홈 · 복습·문제 · 공부·타이머 · 성적·분석 · 일정·설정` 5개 그룹으로 통합하고, `#tabs` 단일 소스와 동기화된 문맥 하위 탭(`#cpaP3GroupTabs`)을 추가했습니다.
+- **PC·모바일 일관성 및 도크 결함 수정**: 모바일 하단 5개 도크를 5그룹에 1:1 연결해 잘못된 아이콘(`daily`·`analytics`)과 `active` 0개/2개 중복 하이라이트를 수정하고, `전체 기능` 서랍을 2열 컴팩트 그리드로 정리했습니다.
+- **CSS 부채·버전 정합성**: `index.html` 구형 `nav#tabs`·`.mobile-quick-nav` 중복 CSS를 제거하고 `settings`(`#books`) 설명 보완, `index.html`·`version.json` `v128.4.0`, `sw.js` `v128-4`를 동기화했습니다.
+
+## [v128.3.0] — 2026-12-04 (`feat/phase-cd-mobile-review-refactor` · Phase C/D · PR #11 MERGED)
 - **복습 흐름 리팩터링**: 문제 → O/X → 해설 → 결과 → 다음 문항 → 부가 관리(FINAL NOTE·삭제) 순으로 선형 정리(`.v80-review-nav` 분리로 전체 확인 시 재시작 버튼 표시 복구).
 - **CSS 통합·중첩 제거**: `v128-app.css` 모바일(`780px`)·초소형(`360px`) 브레이크포인트 통합, 지문 내부 박스/빈 액션 도크/결과 내부 흰 바 제거, 빈 해설 1줄 요약, `index.html` 충돌 규칙 4건 정리, 전 뷰포트 flex 결과 버튼(1/2/3개) 적용.
 - **정합성·무손실**: `index.html`·`version.json` `v128.3.0`, `sw.js` `v128-3` 동기화. 기존 데이터·5회독·일일 200문제·Supabase 동기화 무변경.

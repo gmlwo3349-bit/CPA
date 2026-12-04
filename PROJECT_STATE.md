@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **운영 `main` HEAD**: `4e70c27` (`v128.2.2`, PR #10 병합 완료)
+- **운영 `main` HEAD**: `de8ce44` (`v128.3.0`, PR #11 병합 완료)
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 
@@ -25,10 +25,9 @@
   - `Phase 1 — REVIEW UX & PWA` (**PR #7**, `v128.1.0`, MERGED)
   - `Phase 2 — PREMIUM DESIGN` (**PR #8**, `v128.2.0`, MERGED)
   - `v128.2.1` / `v128.2.2` 모바일 복습 레이아웃 Hotfix (**PR #9**, **PR #10**, MERGED)
-- **진행 중 독립 브랜치 (Phase C/D)**:
-  - `feat/phase-cd-mobile-review-refactor` (`v128.3.0`): 모바일 복습 흐름 선형 리팩터링(문제→O/X→해설→결과→다음), 중첩 테두리/빈 액션박스/빈 해설 나열 제거, `780px`/`360px` CSS 통합 및 충돌 규칙 정리 (승인 대기)
-- **승인된 후속 단계 (선행 PR 병합 후 순차 진행)**:
-  - `Phase 3 — NAVIGATION`: 10개 메뉴 → 5개 목적 그룹화 검토, DOM ID/`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 부채 점진 정리
+  - `Phase C/D — MOBILE REVIEW REFACTOR` (**PR #11**, `v128.3.0`, MERGED)
+- **진행 중 독립 브랜치 (Phase 3)**:
+  - `feat/phase3-navigation` (`v128.4.0`): 10개 메뉴 → 목적 중심 5그룹 재편(DOM ID·`data-tab` 보존), 모바일 5도크 1:1 정렬, 문맥 하위 탭(`#cpaP3GroupTabs`), 2열 전체 메뉴 서랍 및 내비게이션 CSS 부채 정리 (승인 대기)
 
 ## 3. 미해결 사항 (Known Unresolved Issues)
 - *(해결됨 · Phase 1)* `version.json` 버전 불일치(`v128.1.0` 동기화) 및 `sw.js` 외부 자산 캐시 누락(`assets/v126~v128.{css,js}` 포함, `v128-1`)

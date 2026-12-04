@@ -1,7 +1,7 @@
-/* CPA PASS TRACKER v128.3.0:
-   Consolidated Phase C/D UI/UX styles: unified navy tokens (dark mode deferred),
-   linear mobile review flow, consolidated single mobile/narrow breakpoints,
-   nested-card/ghost-box removal, and zero-overlap scroll clearance. */
+/* CPA PASS TRACKER v128.4.0:
+   Consolidated Phase C/D + Phase 3 UI/UX styles: unified navy tokens (dark mode deferred),
+   linear mobile review flow, 5-group unified navigation + contextual sub-tabs,
+   consolidated single mobile/narrow breakpoints, and zero-overlap scroll clearance. */
 
 body.cpa-v128-app{
  --cpa-navy-deep:#102541;
@@ -41,9 +41,29 @@ body.cpa-v128-app button{touch-action:manipulation;transition:background-color .
 body.cpa-v128-app button:active:not(:disabled){transform:translateY(.5px)}
 body.cpa-v128-app :is(.panel,.metric){box-shadow:var(--cpa-shadow-card);border-radius:var(--cpa-radius-card);border-color:var(--cpa-border)}
 body.cpa-v128-app :is(.kpi,.metric strong,.timer-clock,.st-clock,.cpa-v126-kpi strong,.cpa-science-kpi strong,.weekly-review-kpis strong,.dash-review-metrics .kpi){font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-body.cpa-v128-app #tabs{gap:8px;scroll-padding:12px}
-body.cpa-v128-app #tabs button{min-height:40px;border-radius:11px;font-weight:680}
-body.cpa-v128-app #tabs button.active{box-shadow:0 4px 12px rgba(24,56,94,.16)}
+/* Phase 3: Unified 5-group Navigation & Contextual Sub-Tabs */
+body.cpa-v128-app nav#tabs{gap:2px!important;padding:12px 10px!important}
+body.cpa-v128-app #tabs .cpa-v107-rail-identity{padding:2px 6px 11px;margin-bottom:2px}
+body.cpa-v128-app #tabs .cpa-v107-group-heading{padding:9px 10px 4px;margin-top:4px;border-top:1px solid #edf2f8;font-size:10px;letter-spacing:.04em;color:#6c7f96}
+body.cpa-v128-app #tabs .cpa-v107-drawer-head + .cpa-v107-group-heading{border-top:0;margin-top:0;padding-top:4px}
+body.cpa-v128-app #tabs button[data-tab]{min-height:39px!important;padding:8px 11px!important;border-radius:10px!important;font-size:13px!important;gap:10px!important}
+body.cpa-v128-app #tabs button[data-tab].active{background:var(--cpa-accent-soft)!important;color:var(--cpa-navy)!important;border-color:#cde0f5!important;box-shadow:inset 3px 0 0 var(--cpa-navy)!important;font-weight:780!important}
+body.cpa-v128-app #cpaP3GroupTabs{display:flex;align-items:center;gap:8px;padding:5px 7px;margin:0 0 11px;border:1px solid var(--cpa-border);border-radius:13px;background:var(--cpa-surface);box-shadow:var(--cpa-shadow-card);min-width:0}
+body.cpa-v128-app #cpaP3GroupTabs[hidden],body.cpa-v128-focus #cpaP3GroupTabs{display:none!important}
+body.cpa-v128-app .cpa-p3-group-badge{font-size:11px;font-weight:800;color:var(--cpa-ink-muted);padding:0 8px 0 5px;border-right:1px solid var(--cpa-border);white-space:nowrap;flex:0 0 auto}
+body.cpa-v128-app .cpa-p3-group-pills{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+body.cpa-v128-app .cpa-p3-group-pills::-webkit-scrollbar{display:none}
+body.cpa-v128-app .cpa-p3-group-pills button{flex:0 0 auto;min-height:34px;padding:6px 13px;border-radius:9px;border:1px solid transparent;background:transparent;color:#475a73;font-size:12.5px;font-weight:700;white-space:nowrap;margin:0}
+body.cpa-v128-app .cpa-p3-group-pills button:hover{background:#eff4fa;color:var(--cpa-navy)}
+body.cpa-v128-app .cpa-p3-group-pills button.active{background:var(--cpa-navy);color:#fff;border-color:var(--cpa-navy);box-shadow:0 2px 8px rgba(16,37,65,.16)}
+@media(min-width:781px) and (max-width:1150px){
+ body.cpa-v128-app nav#tabs{padding:8px 5px!important;gap:2px!important}
+ body.cpa-v128-app #tabs .cpa-v107-rail-identity{padding:2px 2px 6px;margin-bottom:2px}
+ body.cpa-v128-app #tabs .cpa-v107-group-heading{font-size:8.5px;padding:5px 2px 2px;margin-top:3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.cpa-v128-app #tabs .cpa-v107-drawer-head + .cpa-v107-group-heading{padding-top:2px;margin-top:0}
+ body.cpa-v128-app #tabs button[data-tab]{min-height:42px!important;padding:4px 2px!important;gap:3px!important;font-size:10px!important}
+ body.cpa-v128-app #tabs button[data-tab].active{box-shadow:inset 0 3px 0 var(--cpa-navy)!important}
+}
 
 /* Header Sync Status Affordance (1-click accessible) */
 body.cpa-v128-app header .cpa-v107-status-stack{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:7px;padding:5px 10px;border-radius:11px;background:rgba(255,255,255,.11);border:1px solid rgba(214,228,244,.28);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
@@ -250,7 +270,17 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #dashboard .dash-primary-grid{display:grid;grid-template-columns:1fr;gap:12px}
  body.cpa-v128-app #dashboard #dashboardMistakesPanel{order:-1}
  body.cpa-v128-app #dashboard .dash-review-metrics .kpi{font-size:18px}
- body.cpa-v128-app #tabs button{min-height:43px;padding:10px 13px}
+ body.cpa-v128-app nav#tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start;gap:6px!important;height:auto!important;max-height:min(74dvh,560px)!important;padding:12px 12px 16px!important}
+ body.cpa-v128-app #tabs :is(.cpa-v107-drawer-head,.cpa-v107-group-heading,button[data-tab="dashboard"],button[data-tab="analytics"]){grid-column:1 / -1}
+ body.cpa-v128-app #tabs .cpa-v107-drawer-head{padding:2px 4px 10px}
+ body.cpa-v128-app #tabs .cpa-v107-group-heading{padding:8px 4px 2px;margin-top:2px;border-top:1px solid #edf2f8;font-size:10px}
+ body.cpa-v128-app #tabs .cpa-v107-drawer-head + .cpa-v107-group-heading{border-top:0;margin-top:0;padding-top:4px}
+ body.cpa-v128-app #tabs button[data-tab]{min-height:43px!important;padding:9px 11px!important;font-size:13.5px!important;gap:9px!important;border:1px solid #edf2f8!important;background:var(--cpa-surface-soft)!important}
+ body.cpa-v128-app #tabs button[data-tab].active{background:var(--cpa-accent-soft)!important;border-color:#c5daf1!important;box-shadow:inset 3px 0 0 var(--cpa-navy)!important}
+ body.cpa-v128-app #cpaP3GroupTabs{padding:4px 5px;gap:6px;margin:0 0 8px;border-radius:12px}
+ body.cpa-v128-app .cpa-p3-group-pills button{flex:1 1 0;min-width:0;min-height:34px;padding:6px 8px;font-size:12.5px;text-align:center}
+ body.cpa-v128-app .mobile-quick-nav.cpa-v107-mobile-dock{border-color:#d8e3f0!important;border-radius:18px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 10px 30px rgba(16,37,65,.16)!important}
+ body.cpa-v128-app .cpa-v107-mobile-dock button.active{color:var(--cpa-navy)!important}
 
  /* Compact mobile review header & clean linear reading flow */
  body.cpa-v128-app #mistakes #reviewPractice{padding:10px!important}
@@ -326,6 +356,8 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #mistakes .cpa-p1-tools-drawer .v82-review-goal #v82SaveTarget{grid-column:1/-1;width:100%}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta{grid-template-columns:minmax(0,1fr)}
  body.cpa-v128-app #mistakes .cpa-p1-tools-meta button{width:100%}
+ body.cpa-v128-app .cpa-p3-group-badge{display:none}
+ body.cpa-v128-app #tabs button[data-tab]{padding:8px 8px!important;font-size:12.5px!important;gap:6px!important}
 }
 
 @media(hover:hover){body.cpa-v128-app button:not(:disabled):hover{filter:brightness(.985)}}

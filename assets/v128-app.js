@@ -1,4 +1,4 @@
-/* CPA PASS TRACKER v128 + Phase 1 & Phase 2: interaction and layout only; no persistence or schedule mutations. */
+/* CPA PASS TRACKER v128 + Phase 1, Phase 2 & Phase 3: interaction and layout only; no persistence or schedule mutations. */
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  document.body.classList.add('cpa-v128-app');
@@ -36,6 +36,63 @@
   [syncPill,saveStatus].filter(Boolean).forEach(el=>{
    new MutationObserver(updateSyncTone).observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
   });
+ }
+
+ /* Phase 3: Contextual Group Sub-Tabs synced dynamically with nav#tabs */
+ const p3Nav=$('tabs'),p3Bar=$('cpaP3GroupTabs');
+ if(p3Nav&&p3Bar){
+  const readGroups=()=>{
+   const titles=Object.create(null);
+   for(const h of p3Nav.querySelectorAll('.cpa-v107-group-heading[data-nav-group]')){
+    titles[h.dataset.navGroup]=h.textContent.trim();
+   }
+   const groups=Object.create(null);
+   for(const b of p3Nav.querySelectorAll('button[data-tab][data-nav-group]')){
+    const g=b.dataset.navGroup;
+    if(!groups[g])groups[g]=[];
+    groups[g].push({tab:b.dataset.tab,label:(b.querySelector('.cpa-v107-nav-label')?.textContent||b.textContent).trim()});
+   }
+   return {titles,groups};
+  };
+  const renderGroupBar=()=>{
+   const {titles,groups}=readGroups();
+   const activeBtn=p3Nav.querySelector('button[data-tab].active')||p3Nav.querySelector('button[data-tab="dashboard"]');
+   const current=activeBtn?.dataset.tab||'dashboard';
+   const activeGroup=activeBtn?.dataset.navGroup||'home';
+   const members=groups[activeGroup]||[];
+   if(members.length<=1){
+    p3Bar.hidden=true;
+    p3Bar.replaceChildren();
+    delete p3Bar.dataset.navGroup;
+    return;
+   }
+   p3Bar.hidden=false;
+   p3Bar.dataset.navGroup=activeGroup;
+   const badge=document.createElement('span');
+   badge.className='cpa-p3-group-badge';
+   badge.textContent=titles[activeGroup]||'';
+   const pills=document.createElement('div');
+   pills.className='cpa-p3-group-pills';
+   for(const m of members){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.dataset.p3Tab=m.tab;
+    btn.textContent=m.label;
+    if(m.tab===current){
+     btn.classList.add('active');
+     btn.setAttribute('aria-current','page');
+    }
+    pills.appendChild(btn);
+   }
+   p3Bar.replaceChildren(badge,pills);
+  };
+  p3Bar.addEventListener('click',e=>{
+   const btn=e.target.closest('button[data-p3-tab]');
+   if(!btn)return;
+   p3Nav.querySelector('button[data-tab="'+btn.dataset.p3Tab+'"]')?.click();
+  });
+  renderGroupBar();
+  new MutationObserver(renderGroupBar).observe(p3Nav,{attributes:true,attributeFilter:['class'],subtree:true});
  }
 
  const focus=$('cpaV128Focus'),notes=$('cpaV128FocusNote'),review=$('reviewPractice');
