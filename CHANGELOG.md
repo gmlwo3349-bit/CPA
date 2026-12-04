@@ -2,7 +2,13 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
-## [v128.6.0] — 2026-12-04 (`feat/design-s1-review` · S1 Design Foundations & Review Redesign)
+## [v128.6.1] — 2026-12-04 (`fix/review-daily-stats-sync`)
+- **홈·복습 일일 고유 복습 집계 단일화**: 읽기 전용 공통 통계 헬퍼 `v125DailyStats()`를 추가해 홈 대시보드(`renderDashboardMistakeSummary`)와 복습 화면(`#mistakeProgressText`·`#v82QueueInfo`)이 동일한 일일 고유 문항 기준(`uniqueDone = regularDone + practiceOnlyDone`)을 사용하도록 통일했습니다(정규만 집계해 76 vs 211로 어긋나던 불일치 수정).
+- **의무 200 · 정규 · 보충·추가 · 반복 제외 · 대기열 분리**: 의무 200 진행률, 정규 복습 완료, 보충·추가 고유 문항, 당일 반복 횟수 제외 내역, 현재 남은 대기열을 명확히 구분 표시합니다.
+- **200문제 초과 시 `+50문제 선택 추가` 수정**: 당일 완료량이 200개를 넘은 상태(예: 211개)에서 `#v82MoreReview`를 눌러도 실제 +50문항이 대기열에 추가되도록 `v82ExtraAllowance` 산식을 보정했습니다.
+- **정합성·무손실**: `index.html`·`version.json` `v128.6.1`·`sw.js` `v128-6-1` 동기화. 기존 학습 데이터·5회독 일정·`localStorage`·Supabase 동기화 로직 무변경.
+
+## [v128.6.0] — 2026-12-04 (`feat/design-s1-review` · S1 Design Foundations & Review Redesign · PR #14 MERGED)
 - **디자인 토큰 체계 단일화**: `assets/v128-app.css`에 최소 12px 타이포그래피(`--cpa-text-*`), 4px 간격(`--cpa-space-*`), 데스크톱 40px·모바일 44px·핵심 판정 48px+ 컨트롤 높이 토큰을 통합했습니다.
 - **복습 화면 평탄화 & 첫 화면 O/X 즉시 노출**: `#reviewPractice` 외곽 패널을 평탄화(중첩 카드 깊이 2+→1)하고, `#uxSectionBar` 1행 통합·툴바 4열 44px 균등 배치(≤360px 2×2)·`#reviewCard` 하단 메타 1줄화로 `390px` 모바일 첫 화면(스크롤 없이)에서 O/X 버튼(50px)을 바로 노출합니다.
 - **데스크톱 정렬·CSS 부채 통합·버전 정합성**: `#uxJumpLinks`(`휴지통`)와 `#cpaV102OpenSearch`를 우측에 함께 정렬하고, `index.html`의 충돌 인라인 리뷰 규칙(`v75-quick-stats`, `review-practice-panel`, `cpa-v72-progress`, `cpaV125AppFeel` 리뷰 카드, `#cpaV123OpenArchive` span-2 등)을 제거하며 `index.html`·`version.json` `v128.6.0`·`sw.js` `v128-6`을 동기화했습니다.

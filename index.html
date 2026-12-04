@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v128.6.0</title>
-<meta content="v128.6.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v128.6.1</title>
+<meta content="v128.6.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3951,7 +3951,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
 <summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.6.0</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.6.1</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>
@@ -6063,15 +6063,18 @@ function renderAll(){
 
 function renderDashboardMistakeSummary(){
  const items=state.mistakes||[];
- const today=dateISO();
- const due=v82DueQueue().queue;
- const done=v82CountCompleted(today),target=v82Target();
+ const today=isoToday();
+ const dueObj=v82DueQueue(),due=dueObj.queue;
+ const stats=v125DailyStats(today),v125=v125Enabled();
+ const done=v125?stats.uniqueDone:stats.regularDone,target=stats.target;
  const pct=Math.min(100,Math.round(done/Math.max(1,target)*100));
  document.getElementById("dashMistakeDue").textContent=due.length+"개";
  document.getElementById("dashMistakeDone").textContent=done+"개";
  document.getElementById("dashMistakeTotal").textContent=items.length+"개";
  document.getElementById("dashMistakeBar").style.width=pct+"%";
- document.getElementById("dashMistakeProgress").textContent=`오늘 기본 목표 ${target}개 · 달성 ${pct}%`;
+ document.getElementById("dashMistakeProgress").textContent=v125
+  ?`의무 복습 ${stats.mandatoryDone}/200개${stats.uniqueDone>=200?' · 달성 ✓'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):` (${pct}%)`} · 고유 ${stats.uniqueDone}개 (정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone})${stats.repeatAttempts?' · 반복 '+stats.repeatAttempts+'회 제외':''} · 남은 대기 ${due.length}개${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}`
+  :`오늘 기본 목표 ${target}개 · 완료 ${done}개 · 달성 ${pct}%`;
  const subjects=["세법","경영학","재무관리","재무회계","경제학","정부회계","원가관리회계","감사","기업법"];
  document.getElementById("dashMistakeSubjects").innerHTML=subjects.map(s=>{
   const n=due.filter(m=>m.subject===s).length;
@@ -7434,6 +7437,32 @@ function v125Seen(m,day=isoToday()){return (m.reviewHistory||[]).some(h=>h&&h.da
 function v125Done(day=isoToday()){
  return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true&&v125Seen(m,day)).length;
 }
+function v125DailyStats(day=isoToday()){
+ let uniqueDone=0,regularDone=0,practiceOnlyDone=0,repeatAttempts=0;
+ for(const m of state.mistakes||[]){
+  if(!m||m.sample==='예'||m.sample===true||!Array.isArray(m.reviewHistory))continue;
+  let regRows=0,pracRows=0,pracAttempts=0;
+  for(const h of m.reviewHistory){
+   if(!h||h.date!==day)continue;
+   if(h.schedule==='practice-v80'){pracRows++;pracAttempts+=Math.max(1,Number(h.attempts)||1);}
+   else regRows++;
+  }
+  if(!regRows&&!pracRows)continue;
+  uniqueDone++;
+  if(regRows){
+   regularDone++;
+   repeatAttempts+=Math.max(0,regRows-1)+pracAttempts;
+  }else{
+   practiceOnlyDone++;
+   repeatAttempts+=Math.max(0,pracAttempts-1);
+  }
+ }
+ const target=v82Target();
+ const mandatoryDone=Math.min(uniqueDone,200);
+ const mandatoryRemaining=Math.max(0,200-uniqueDone);
+ const extraUniqueDone=Math.max(0,uniqueDone-200);
+ return {uniqueDone,regularDone,practiceOnlyDone,repeatAttempts,target,mandatoryDone,mandatoryRemaining,extraUniqueDone};
+}
 function v125LastSeen(m){
  let last=String(m.lastReview||'');for(const h of m.reviewHistory||[])if(h&&typeof h.date==='string'&&h.date>last)last=h.date;
  return /^\d{4}-\d{2}-\d{2}$/.test(last)?last:'';
@@ -7599,13 +7628,13 @@ function v82SpreadExisting(){
 function v82RefreshControls(){
  const el=document.getElementById('v82DailyTarget');if(!el)return;
  if(document.activeElement!==el)el.value=String(v82Target());
- const q=v82DueQueue(),done=v125Enabled()?v125Done():v82CountCompleted();
+ const q=v82DueQueue(),stats=v125DailyStats(),v125=v125Enabled(),done=v125?stats.uniqueDone:stats.regularDone,regularInQueue=Math.max(0,q.queue.length-q.supplementCount);
  const info=document.getElementById('v82QueueInfo');
- if(info)info.textContent=v125Enabled()
-  ?`의무 복습 ${done}/200개${done>=200?' · 오늘 목표 달성!':''} · 남은 기본 목표 ${Math.max(0,200-done)}개 · 현재 대기 ${q.queue.length}개 (정규 ${Math.min(q.ready.length,q.queue.length)}, 보충 ${q.supplementCount})${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}${q.queue.length===0&&done<200?' · 오늘 복습 가능한 문제가 부족합니다':''}`
-  :`오늘 ${done}/${v82Target()}문제${v82ExtraAllowance?' · 추가 '+v82ExtraAllowance+'개 허용':''} · 기본 대기 ${q.queue.length}개 · 전체 기한 도래 ${q.ready.length}개${q.blocked?' · OX 정답 확인 '+q.blocked+'개':''}${q.ready.length>q.queue.length?' · 초과 '+(q.ready.length-q.queue.length)+'개는 이월 대기':''}`;
- const more=document.getElementById('v82MoreReview');if(more)more.disabled=v125Enabled()?!v125SupplementQueue(new Set()).length&&!q.ready.length:!q.ready.length&&done===0;
- if(v125Enabled()){
+ if(info)info.textContent=v125
+  ?`의무 복습 ${stats.mandatoryDone}/200개${stats.uniqueDone>=200?' · 오늘 목표 달성!'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):''} · 고유 ${stats.uniqueDone}개 (정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone})${stats.repeatAttempts?' · 반복 '+stats.repeatAttempts+'회 제외':''} · 남은 의무 ${stats.mandatoryRemaining}개 · 현재 대기 ${q.queue.length}개 (정규 ${regularInQueue}, 보충 ${q.supplementCount})${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}${q.queue.length===0&&stats.uniqueDone<200?' · 오늘 복습 가능한 문제가 부족합니다':''}`
+  :`오늘 ${done}/${stats.target}문제${v82ExtraAllowance?' · 추가 '+v82ExtraAllowance+'개 허용':''} · 기본 대기 ${q.queue.length}개 · 전체 기한 도래 ${q.ready.length}개${q.blocked?' · OX 정답 확인 '+q.blocked+'개':''}${q.ready.length>q.queue.length?' · 초과 '+(q.ready.length-q.queue.length)+'개는 이월 대기':''}`;
+ const more=document.getElementById('v82MoreReview');if(more)more.disabled=v125?!v125SupplementQueue(new Set()).length&&!q.ready.length:!q.ready.length&&done===0;
+ if(v125){
   const label=document.getElementById('v125DailyLabel');if(label)label.textContent='하루 의무 복습';
   const btn=document.getElementById('v82SaveTarget');if(btn){btn.disabled=true;btn.title='2026-12-04부터 의무 복습은 하루 200문제로 고정됩니다.'}
   el.disabled=true;el.value='200';
@@ -7620,12 +7649,14 @@ function getDueMistakes(){
 function renderMistakes(){
  renderDashboardMistakeSummary();
  const list=state.mistakes||[];
- const due=v82DueQueue(),done=v125Enabled()?v125Done():v82CountCompleted(),target=v82Target();
+ const due=v82DueQueue(),stats=v125DailyStats(),v125=v125Enabled(),done=v125?stats.uniqueDone:stats.regularDone,target=stats.target;
  document.getElementById("mistakeDueCount").textContent=due.queue.length;
  document.getElementById("mistakeTotalCount").textContent=list.length;
  const pct=Math.min(100,Math.round(done/Math.max(1,target)*100));
  document.getElementById("mistakeProgressBar").style.width=pct+"%";
- document.getElementById("mistakeProgressText").textContent=v125Enabled()?`의무 복습 ${Math.min(done,200)}/200개${done>=200?' · 달성 ✓ · 추가 '+(done-200)+'개':''}`:`오늘 복습 ${done}/${target}개 · 기본 목표 ${pct}% 달성`;
+ document.getElementById("mistakeProgressText").textContent=v125
+  ?`의무 복습 ${stats.mandatoryDone}/200개${stats.uniqueDone>=200?' · 달성 ✓'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):''} · 정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone}`
+  :`오늘 복습 ${done}/${target}개 · 기본 목표 ${pct}% 달성`;
  v82RefreshControls();
  renderReviewCard();
  renderMistakeList();
@@ -7815,7 +7846,11 @@ document.getElementById('v82SaveTarget')?.addEventListener('click',()=>{
  cpaV80ResetReviewSession();renderMistakes();
 });
 document.getElementById('v82MoreReview')?.addEventListener('click',()=>{
- v82Rollover();v82ExtraAllowance+=50;
+ v82Rollover();
+ const baseDone=v125Enabled()?v125Done():v82CountCompleted();
+ const currentCap=v82Target()+v82ExtraAllowance;
+ v82ExtraAllowance=Math.max(currentCap,baseDone)-v82Target()+50;
+ if(v125Enabled())v125ExtraMode=false;
  document.getElementById('reviewFilter').value='due';
  cpaV80ResetReviewSession();renderMistakes();
  document.getElementById('reviewCard')?.scrollIntoView({block:'nearest',behavior:'smooth'});
