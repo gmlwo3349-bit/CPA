@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **운영 `main` HEAD**: `2fbc0f9` (`v128.5.0`, PR #13 병합 완료)
+- **운영 `main` HEAD**: `ae5692e` (`v128.6.0`, PR #14 병합 완료)
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 
@@ -28,8 +28,9 @@
   - `Phase C/D — MOBILE REVIEW REFACTOR` (**PR #11**, `v128.3.0`, MERGED)
   - `Phase 3 — NAVIGATION` (**PR #12**, `v128.4.0`, MERGED)
   - `일일 복습량 · 추가 복습 · 우선순위 UI/UX` (**PR #13**, `v128.5.0`, MERGED)
+  - `S1 — 디자인 시스템 토큰 & 복습 화면 재설계` (**PR #14**, `v128.6.0`, MERGED)
 - **진행 중 독립 브랜치**:
-  - `feat/design-s1-review` (`v128.6.0`): S1 디자인 시스템 토큰 정립 및 복습 화면(`#mistakes`) 평탄화·모바일 첫 화면 O/X 즉시 노출·가독성 개선 (승인 대기)
+  - `fix/review-daily-stats-sync` (`v128.6.1`): 홈·복습 일일 고유 복습 집계 규칙 단일화 및 의무 200·정규·보충·추가·반복 제외 표시 정렬 (승인 대기)
 
 ## 3. 미해결 사항 (Known Unresolved Issues)
 - *(해결됨 · Phase 1)* `version.json` 버전 불일치(`v128.1.0` 동기화) 및 `sw.js` 외부 자산 캐시 누락(`assets/v126~v128.{css,js}` 포함, `v128-1`)

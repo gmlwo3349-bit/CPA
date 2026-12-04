@@ -5,11 +5,11 @@
 ## 1. 현재 인수인계 스냅샷
 - **갱신일**: 2026-12-04
 - **최종 작업 주체**: Antigravity (Orchestrator + Hydrogen)
-- **운영 `main` 기준**: `2fbc0f9` (`v128.5.0`, PR #13 병합)
-- **활성 작업 브랜치**: `feat/design-s1-review` (`v128.6.0`, S1 디자인 토큰 기반 및 복습 화면 재설계)
+- **운영 `main` 기준**: `ae5692e` (`v128.6.0`, PR #14 병합)
+- **활성 작업 브랜치**: `fix/review-daily-stats-sync` (`v128.6.1`, 홈·복습 일일 고유 복습 집계 일관성 수정)
 - **직전 완료 작업**:
-  - PR #13 (`v128.5.0`, `#cpaReviewSettingsGroup` 3그룹·모바일 단일 컬럼 개선) 병합 확인
-  - S1 디자인 시스템 토큰 단일화(최소 12px·4px 간격·데스크톱 40px/모바일 44px+/판정 48px+), `#reviewPractice` 카드 중첩 제거 및 메타 1줄화로 모바일 첫 화면 O/X 즉시 노출·가독성 개선, `index.html` 충돌 리뷰 CSS 제거
+  - PR #14 (`v128.6.0`, S1 디자인 토큰 및 복습 화면 재설계) 병합 확인
+  - 공통 일일 고유 복습 통계 `v125DailyStats()` 도입으로 홈 대시보드·복습 화면 불일치(76 vs 211) 해소, 의무 200·정규·보충·추가·반복 제외 분리 표시 및 200 초과 상태 `+50` 추가 대기열 버그 수정
 
 ## 2. 세션 시작 프로토콜 (Next Agent Start)
 1. **3-파일 최소 로드**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md` 순으로 읽습니다.
@@ -37,5 +37,5 @@
 - [ ] 보고를 **변경점 · 테스트 · PR · 미검증 사항**으로 간결히 정리했는가?
 
 ## 5. 다음 권장 작업
-1. **`feat/design-s1-review` (`v128.6.0`) S1 PR 검토·병합**: Chromium/WebKit `320~1440px` 전후 비교 및 승인·병합 후 iPhone Safari/PWA 실기기 확인. 승인 시 S2(오답 등록 `#mistakeEditor`) 진행.
+1. **`fix/review-daily-stats-sync` (`v128.6.1`) PR 검토·병합**: 홈·복습 집계 일치 및 `+50`/자유 추가 복습 검증 확인·병합 후 iPhone Safari/PWA 및 실 Supabase 동기화 확인. 승인 시 S2(오답 등록 `#mistakeEditor`) 진행.
 2. **실환경 검증 및 PR #1·#2 검토**: 실기기·실서버 Supabase 동기화 검증 후 구버전 PR #1·#2 v124 결함 잔존 여부 점검 및 정리.
