@@ -4743,6 +4743,42 @@ const key="cpaPassTrackerLocalV1";
    Never delete a preexisting study record during migration. */
 const CPA_V85_PREFIX='~CPA85LZW16~';
 let cpaV85StorageCorrupt=false;
+// Hold the origin's write lock in the foreground so existing synchronous saves can share it.
+const cpaV85Locks=globalThis.navigator?.locks;
+let cpaV85KnownRaw=null,cpaV85LockRequest=null,cpaV85ReleaseLock=null;
+function cpaV85RequestWriteLock(){
+ if(!cpaV85Locks||cpaV85LockRequest||document.visibilityState==='hidden')return;
+ const request=new AbortController();
+ cpaV85LockRequest=request;
+ cpaV85Locks.request(key+':writer',{signal:request.signal},async()=>{
+  if(request.signal.aborted||document.visibilityState==='hidden')return;
+  const held=new Promise(resolve=>{cpaV85ReleaseLock=resolve});
+  try{v77PersistInitialMigration();}catch(err){console.warn('기기 초기 마이그레이션 실패',err)}
+  await held;
+ }).catch(err=>{if(err.name!=='AbortError')console.warn('기기 저장 잠금 실패',err)})
+   .finally(()=>{if(cpaV85LockRequest===request)cpaV85LockRequest=null});
+}
+function cpaV85YieldWriteLock(){
+ const request=cpaV85LockRequest,release=cpaV85ReleaseLock;
+ cpaV85LockRequest=null;cpaV85ReleaseLock=null;
+ if(release)release();else request?.abort();
+}
+function cpaV85HasCurrentState(){
+ try{return !(typeof CPA_V19_RESTORE_JOURNAL!=='undefined'&&localStorage.getItem(CPA_V19_RESTORE_JOURNAL)!==null)&&localStorage.getItem(key)===cpaV85KnownRaw}catch(_){return false}
+}
+function cpaV85AssertWritable(){
+ if(!cpaV85HasCurrentState())throw Error('다른 탭에서 학습 기록을 저장했습니다. 현재 입력을 복사해 둔 뒤 새로고침하세요.');
+ if(cpaV85Locks&&!cpaV85ReleaseLock)throw Error('이 탭의 저장 권한을 기다리는 중입니다. 학습 앱을 연 다른 탭을 닫거나 이 탭에서 다시 시도하세요.');
+}
+window.addEventListener('focus',cpaV85RequestWriteLock);
+window.addEventListener('blur',cpaV85YieldWriteLock);
+window.addEventListener('pagehide',cpaV85YieldWriteLock);
+window.addEventListener('pageshow',cpaV85RequestWriteLock);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')cpaV85YieldWriteLock();
+ else cpaV85RequestWriteLock();
+});
+cpaV85RequestWriteLock();
 function cpaV85Hash(s){
  let h=2166136261;
  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
@@ -4806,8 +4842,10 @@ function cpaV85ReadState(){return cpaV85DecodeState(localStorage.getItem(key))}
 function cpaV85WriteState(data){
  if(cpaV85StorageCorrupt)throw Error('기존 학습 데이터 읽기 오류 · 원본 JSON 백업/복구 후 저장하세요');
  const serialized=JSON.stringify(data),compressed=cpaV85EncodeState(serialized);
+ cpaV85AssertWritable();
  localStorage.setItem(key,compressed);
  if(localStorage.getItem(key)!==compressed)throw Error('저장 후 데이터 검증 실패');
+ cpaV85KnownRaw=compressed;
  return true;
 }
 
@@ -4986,7 +5024,10 @@ const CPA_YPT_WEEKLY_SCREENSHOTS = [["2025-12-29",86713],["2026-01-05",242830],[
 let state=migrateSubjectLabels(load());
 // Durable, one-time local migration. Keep original JSON as a rollback copy where possible.
 // Cloud sync conflict detection and manual resolution remain exactly as before.
-(function v77PersistInitialMigration(){
+let cpaV85InitialMigrationChecked=false;
+function v77PersistInitialMigration(){
+   if(cpaV85InitialMigrationChecked||!cpaV85HasCurrentState())return;
+   cpaV85InitialMigrationChecked=true;
   try{
    const raw=cpaV85ReadState();if(!raw)return;
    const original=JSON.parse(raw);
@@ -5000,8 +5041,9 @@ let state=migrateSubjectLabels(load());
    const backupKey='CPA_PASS_TRACKER_v78_BEFORE_AI_OX_MIGRATION_V1';
    if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,raw);
    cpaV85WriteState(state);
-  }catch(error){console.warn('v77 migration: original records remain available; use JSON export to back up.',error)}
- })();
+   }catch(error){console.warn('v77 migration: original records remain available; use JSON export to back up.',error)}
+ }
+ if(!cpaV85Locks)v77PersistInitialMigration();
 const CPA_YPT_WEEKLY_END_EXCLUSIVE = "2026-11-01"; // legacy Nov baseline covers Nov 1–6
 function cpaYptWeeklyArchive(){
  const saved=Array.isArray(state?.yptWeeklyArchive)?state.yptWeeklyArchive:null;
@@ -5154,6 +5196,7 @@ function cpaV42DeleteItem(kind,id){
 
 function load(){
  try{
+  cpaV85KnownRaw=localStorage.getItem(key);
   const saved=JSON.parse(cpaV85ReadState())||{};
    const legacyPlan=saved.plan||{};
    const plan={...initialPlan,...v77MapLabels(legacyPlan)};
@@ -6956,6 +6999,7 @@ window.addEventListener('pagehide',()=>{
 async function pushCloudState(force=false){
  if(cpaV85StorageCorrupt){syncMsg('기존 기기 저장 데이터가 손상되어 업로드를 중단했습니다. JSON 복구 후 다시 시도하세요.');return false}
  if(passwordRecoveryMode||!sbClient||!sbUser||applyingCloud||cloudSafetyBusy||(!force&&cloudSafetyPending))return false;
+ if(!cpaV85HasCurrentState()){syncMsg('다른 탭에서 저장한 기록이 있습니다. 새로고침 후 동기화를 확인하세요.');return false}
  if(cpaV84Pulling){setTimeout(()=>queueCloudSave(),500);return false}
  cloudSafetyBusy=true;
  let requestCheck=false;
@@ -6963,6 +7007,7 @@ async function pushCloudState(force=false){
   const uid=sbUser.id;
   const current=await cloudSafetyFetch();
   if(uid!==sbUser?.id)throw Error("저장 도중 계정이 변경되었습니다.");
+   if(!cpaV85HasCurrentState()){syncMsg('동기화 중 다른 탭이 저장했습니다. 새로고침 후 다시 확인하세요.');return false}
   const meta=cloudSafetyMeta();
   const remote=current?.payload?mergeCloudState(current.payload):null;
   let local=JSON.parse(JSON.stringify(state));
@@ -9513,7 +9558,11 @@ if ("serviceWorker" in navigator) {
  $('cpaV19Cancel')?.addEventListener('click',closePreview);
  $('cpaV19Consent')?.addEventListener('change',()=>{$('cpaV19Restore').disabled=!$('cpaV19Consent').checked});
  $('cpaV19PreBackup')?.addEventListener('click',()=>{download(grab(),'CPA_복원전_안전백업_'+today()+'.json');setStatus('백업 다운로드를 요청했습니다. 실제 파일이 저장됐는지 확인 후 동의란을 선택하세요.')});
- $('cpaV19Restore')?.addEventListener('click',performRestore);
+ $('cpaV19Restore')?.addEventListener('click',()=>{
+  if(!pendingRestore||!$('cpaV19Consent').checked)return;
+  try{cpaV85AssertWritable();}catch(error){setStatus(error.message);return;}
+  performRestore();
+ });
  // Snapshot does not overwrite an already-populated safety history merely by opening the app.
  renderPoints();
  // Review priority: only actionable, real mistakes, overdue first, then importance and prior performance.
