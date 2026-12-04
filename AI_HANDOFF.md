@@ -5,11 +5,11 @@
 ## 1. 현재 인수인계 스냅샷
 - **갱신일**: 2026-12-04
 - **최종 작업 주체**: Antigravity
-- **운영 `main` 기준**: `1a64504` (`v128.0.0` + Phase 0 PR #6 병합)
-- **활성 작업 브랜치**: `feat/phase1-review-ux-pwa` (`v128.1.0`, Phase 1 — REVIEW UX & PWA)
+- **운영 `main` 기준**: `6c58fe4` (`v128.1.0`, Phase 1 PR #7 병합)
+- **활성 작업 브랜치**: `feat/phase2-premium-design` (`v128.2.0`, Phase 2 — PREMIUM DESIGN)
 - **직전 완료 작업**:
-  - Phase 0 (`PR #6`) 병합 완료
-  - Phase 1 구현 및 합성 fixture 기반 Chromium/WebKit `1440·1024·430·390·320px`·오프라인 SW 캐시 검증 완료
+  - Phase 1 (`PR #7`) 병합 완료
+  - Phase 2 디자인 토큰 통일·가독성·홈/통계/OCR/동기화 상태 개선 및 Chromium/WebKit `1440·1024·430·390·320px` 검증 완료
 
 ## 2. 세션 시작 프로토콜 (Next Agent Start)
 1. **3-파일 최소 로드**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md` 순으로 읽습니다.
@@ -37,6 +37,5 @@
 - [ ] 보고를 **변경점 · 테스트 · PR · 미검증 사항**으로 간결히 정리했는가?
 
 ## 5. 다음 권장 작업 (Phase별 승인·병합 후 순차 착수)
-1. **Phase 1 마감 (현재)**: `feat/phase1-review-ux-pwa` (`v128.1.0`) PR 사용자 승인 및 `main` 병합 대기
-2. **Phase 2 — PREMIUM DESIGN** (Phase 1 병합 후 독립 브랜치 · 단일 PR): 기존 주조색 유지, 디자인 토큰·타이포·여백·카드·버튼 통일, 수식·지문·해설 가독성, 홈 대시보드 행동 중심 배치, 통계·분석 위계 및 동기화 상태 표시, 열품타 OCR 시각 정제 (**다크 모드는 별도 승인 전 보류**)
-3. **Phase 3 — NAVIGATION** (Phase 2 병합 후 독립 브랜치 · 단일 PR): 10개 메뉴 → 5개 목적 그룹화 검토, 기존 DOM ID·`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 점진 정리
+1. **Phase 2 마감 (현재)**: `feat/phase2-premium-design` (`v128.2.0`) PR 사용자 승인 및 `main` 병합 대기
+2. **Phase 3 — NAVIGATION** (Phase 2 병합 후 독립 브랜치 · 단일 PR): 10개 메뉴 → 5개 목적 그룹화 검토, 기존 DOM ID·`data-tab` 보존, PC·모바일 일관성, 관련 영역 CSS 부채 점진 정리

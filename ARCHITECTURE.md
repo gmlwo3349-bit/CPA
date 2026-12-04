@@ -10,9 +10,9 @@ GitHub Pages 정적 호스팅 앱이며 별도 빌드 도구를 두지 않습니
 | `index.html` | 핵심 SPA 본체(10개 탭, 61개 `<style>`, 59개 인라인 `<script>`, 약 1.4MB) | 데이터/핵심 로직 포함 — 최소 범위 수정 |
 | `assets/v126-core.{css,js}` | 공통 비파괴 학습·복습 지표 집계(열품타 일별 우선, 중복 합산 방지) | Read-only 모듈 |
 | `assets/v127-shadow.{css,js}` | 스마트 복습 우선순위 비교 실험(기존 200문제 목록/일정 미변경) | Observational-only 모듈 |
-| `assets/v128-app.{css,js}` | 복습 카드 최우선 UX, 집중 모드 툴바(`#cpaV128Toolbar`), 보조 도구 서랍(`#cpaP1ToolsDrawer`), 삭제 안전 격리(`#cpaP1DangerMenu`), 모바일 하단 동선 | UI/Interaction-only 모듈 |
-| `sw.js` | 네트워크 우선 앱 셸, `assets/v126~v128.{css,js}` 오프라인 캐시(`v128-1`), `version.json` no-store, 공식 공고 Web Push | PWA 네트워크 경계 |
-| `version.json` | 릴리스 버전(`v128.1.0`)/요약/동기화 플래그 메타데이터 | 릴리스 디스크립터 |
+| `assets/v128-app.{css,js}` | 공통 네이비 디자인 토큰(다크 모드 보류), 수식·지문 가독성, 홈·통계·OCR 시각 정제, 헤더 1클릭 동기화 상태, 복습 카드 최우선 UX·도구 서랍·삭제 격리 | UI/Interaction-only 모듈 |
+| `sw.js` | 네트워크 우선 앱 셸, `assets/v126~v128.{css,js}` 오프라인 캐시(`v128-2`), `version.json` no-store, 공식 공고 Web Push | PWA 네트워크 경계 |
+| `version.json` | 릴리스 버전(`v128.2.0`)/요약/동기화 플래그 메타데이터 | 릴리스 디스크립터 |
 | `manifest*.webmanifest`, `icon*`, `apple-touch-icon*`, `favicon*` | PWA 매니페스트 및 아이콘 자산 | 정적 자산 |
 
 - **스크립트 로드 불변 조건**: `assets/v126~v128.js`는 반드시 `index.html`의 모든 인라인 `<script>`가 끝난 뒤 문서 말미에서 `defer`로 로드됩니다(`46d397a`).
@@ -39,5 +39,5 @@ GitHub Pages 정적 호스팅 앱이며 별도 빌드 도구를 두지 않습니
    - `version.json`은 항상 `cache: 'no-store'`로 조회합니다.
 
 ## 4. 알려진 구조적 부채 (향후 개선 대상)
-- `index.html` 내 `<style>` 블록 61개(`353KB`) 및 `!important` 831회 누적, 네이비/세이지-그린 스타일 혼재 *(Phase 2~3 대상)*.
+- `index.html` 내 `<style>` 블록 61개 및 `!important` 누적 *(Phase 3에서 내비게이션 관련 영역 중심 점진 정리)*.
 - `#tabs` 내 인라인 base64 PNG 포함으로 초기 HTML 용량 증가 *(Phase 3 대상)*.
