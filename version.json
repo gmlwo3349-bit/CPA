@@ -1,27 +1,27 @@
 {
-  "version": "v128.7.2",
+  "version": "v128.7.3",
   "releaseDate": "2026-12-04",
   "activationDate": "2026-12-04",
-  "summary": "통계·분석 v128.7.0 디자인 복원 및 홈 7일 공부시간 애니메이션 선 그래프 전환",
+  "summary": "iPhone 터치 반응·안전 영역·입력 필드 가독성 개선",
   "changes": [
-    "분석 화면의 기존 v128.7.0 '학습 데이터 한눈에 보기' 최상단 구성과 상세 카드·차트 디자인을 완전히 복원",
-    "홈의 최근 7일 학습시간 요약은 막대 대신 SVG 선 그래프 사용, 점별 정확한 값 제목 제공",
-    "선 그리기 850ms 애니메이션, reduced-motion 시 즉시 표시, 미기록 날짜는 인접한 선을 연결하지 않음",
-    "오늘 200문제 고유 복습 진행도·상세 통계 이동 유지, 복습/시간 계산·Supabase·학습 데이터 불변",
-    "버전·서비스워커 캐시 이름 v128.7.2 일치"
+    "iPhone 터치용 버튼 44px, 짧은 눌림 반응 160ms와 조작 하이라이트 억제",
+    "iPhone 16px 입력 확대 방지, 하단 safe-area 및 스크롤 위치 보정",
+    "기존 7건 안정화 PR #19·#20·#21·#24·#23·#22 병합된 main을 기반으로 UI CSS만 추가",
+    "학습 데이터·복습 알고리즘·Supabase·저장 스키마 변경 없음",
+    "index.html·version.json v128.7.3, sw.js cache v128-7-3 정합성"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.7.2 (병합 후)",
-  "rollbackVersion": "main v128.7.1 (병합 전)",
-  "sourceBranch": "fix/analytics-restore-home-line-v128-7-2",
+  "productionBranch": "main v128.7.3 (병합 후)",
+  "rollbackVersion": "main v128.7.2 + stability hotfix PR #19-#24",
+  "sourceBranch": "style/iphone-feel-v128-7-3",
   "limitations": [
-    "실브라우저 Chromium/WebKit 렌더링·애니메이션 검증 미실시",
-    "iPhone PWA와 운영 Supabase/RLS 동기화 미검증"
+    "iPhone 실기기 Safari/PWA 320·390·430px 검증 미완료",
+    "운영 Supabase/RLS 실동기화 미검증"
   ],
   "requiresAfterMain": [
-    "320·390·430·1024·1440px Chromium/WebKit 홈 선 그래프와 통계 v128.7.0 디자인 확인",
-    "브라우저에서 애니메이션/reduced motion/일부 날짜 미기록·0시간/단일 데이터 포인트 확인"
+    "iPhone Safari/PWA 터치·safe area·오답 OX·홈 선 그래프 시각 검증",
+    "입력 포커스 확대 방지·탭 스크롤 위치·reduced motion 점검"
   ]
 }
