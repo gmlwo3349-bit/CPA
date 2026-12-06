@@ -5,7 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const take = (start, end) => html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)));
-const parseTime = vm.runInNewContext(take('function getTime(s)', 'const status=t=>') + '\ngetTime');
+const parseTime = vm.runInNewContext(take('function normalizeOcrTimeText', 'const status=t=>') + '\ngetTime');
 
 test('valid YPT time values are parsed and invalid partial matches are rejected', () => {
   for (const [label, minutes] of [['세법 01:59:59', 120], ['경제학 1：05', 65], ['상법 2시간 10분', 130], ['35분', 35], ['24:00', 1440]]) {
