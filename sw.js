@@ -27,8 +27,17 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     // New cache namespace isolates this candidate from the active release.
     // A required-file failure must reject installation before activation/old-cache cleanup.
+    const existed = await caches.has(CACHE_NAME);
     const cache = await caches.open(CACHE_NAME);
     const required = [indexURL, ...[...assets].filter(url => new URL(url).pathname.startsWith(new URL('assets/', scope).pathname))];
+    // A registration URL change may reinstall the same build. Never overwrite or
+    // delete an already-active cache during a same-namespace install.
+    if (existed && self.registration.active) {
+      const present = await Promise.all(required.map(url => cache.match(url)));
+      if (!present.every(Boolean)) throw new Error('Existing candidate cache incomplete; retain active release');
+      await self.skipWaiting();
+      return;
+    }
     try {
       const results = await Promise.allSettled(required.map(async url => {
         const r = await fresh(url);
