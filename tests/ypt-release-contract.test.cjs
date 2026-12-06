@@ -15,7 +15,7 @@ test('Every inline executable script compiles',()=>{
  assert.ok(count>=30);
 });
 test('Core external scripts compile and follow inline scripts',()=>{
- const scripts=['v126-core.js','v127-shadow.js','v128-app.js','v1287-analytics.js'];
+ const scripts=['v126-core.js','v127-shadow.js','v128-app.js','v1289-evidence-core.js','v1287-analytics.js'];
  let previous=-1;
  for(const name of scripts){const at=html.indexOf('./assets/'+name);assert.ok(at>previous&&at>=0);previous=at;assert.doesNotThrow(()=>new Function(read('assets/'+name)));assert.ok(sw.includes("'assets/"+name+"'"));}
  assert.doesNotThrow(()=>new Function(sw));
@@ -28,7 +28,14 @@ test('Release preserves legacy sync and disables record-wise migration',()=>{
 });
 
 test('Integrated release retains D evidence and the required PWA test contracts',()=>{
- assert.ok(read('assets/v1287-analytics.js').includes('CPA_D_EVIDENCE'));
+ assert.ok(read('assets/v1289-evidence-core.js').includes('CPA_D_EVIDENCE'));
  for(const p of ['tests/d-evidence-analytics.test.cjs','tests/pwa-install-policy.test.cjs','tests/pwa-browser-smoke.cjs'])assert.ok(read(p).length>0);
  assert.ok(v.requiresAfterMain.some(x=>x.includes('iPhone')));
+});
+
+test('Evidence module is loaded before its UI, cached and independent of the DOM',()=>{
+ const core=read('assets/v1289-evidence-core.js');
+ assert.ok(!/\bdocument\b|\blocalStorage\b|\bsessionStorage\b/.test(core));
+ assert.ok(html.indexOf('./assets/v1289-evidence-core.js')<html.indexOf('./assets/v1287-analytics.js'));
+ assert.ok(sw.includes("'assets/v1289-evidence-core.js'"));
 });
