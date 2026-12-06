@@ -1,0 +1,28 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const html=read('index.html'),sw=read('sw.js'),v=JSON.parse(read('version.json'));
+test('App title, version metadata and service worker cache namespace match',()=>{
+ assert.ok(html.includes('<title>CPA PASS TRACKER · '+v.version+'</title>'));
+ assert.ok(html.includes('content="'+v.version+'" name="cpa-tracker-version"'));
+ assert.ok(sw.includes("cpa-pass-tracker-network-"+v.version.replace(/\./g,'-')));
+});
+test('Every inline executable script compiles',()=>{
+ const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+ let count=0;
+ for(const [_,attrs,body] of scripts){if(/\bsrc\s*=/.test(attrs)||/\btype\s*=\s*["'](?:application\/json|application\/ld\+json|module)["']/i.test(attrs)||!body.trim())continue;assert.doesNotThrow(()=>new Function(body),attrs);count++;}
+ assert.ok(count>=30);
+});
+test('Core external scripts compile and follow inline scripts',()=>{
+ const scripts=['v126-core.js','v127-shadow.js','v128-app.js','v1287-analytics.js'];
+ let previous=-1;
+ for(const name of scripts){const at=html.indexOf('./assets/'+name);assert.ok(at>previous&&at>=0);previous=at;assert.doesNotThrow(()=>new Function(read('assets/'+name)));assert.ok(sw.includes("'assets/"+name+"'"));}
+ assert.doesNotThrow(()=>new Function(sw));
+});
+test('Release preserves legacy sync and disables record-wise migration',()=>{
+ assert.equal(v.liveServerSyncMode,'existing_legacy_user_data_only');
+ assert.equal(v.recordWiseMigrationEnabled,false);
+ assert.ok(html.includes('cpaPassTrackerLocalV1'));
+ assert.ok(html.includes("const CPA_V125_START='2026-12-04'"));
+});
