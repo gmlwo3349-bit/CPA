@@ -8,7 +8,11 @@ async function check(browser,width,height){
  // Never use a real account or reach external services.
  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
  const page=await context.newPage();
- const visible=async selector=>assert.equal(await page.locator(selector).isVisible(),true,selector);
+ const caseName=browser.browserType().name()+'-'+width;
+ const pageErrors=[];
+ page.on('pageerror',error=>pageErrors.push(String(error).slice(0,300)));
+ console.log('START '+caseName+' '+width+'x'+height);
+ const visible=async selector=>{await page.locator(selector).waitFor({state:'visible',timeout:5000});assert.equal(await page.locator(selector).isVisible(),true,selector)};
  const box=async selector=>{await visible(selector);const b=await page.locator(selector).boundingBox();assert.ok(b,selector);return b};
  const bounded=async selector=>{const b=await box(selector);assert.ok(b.x>=-1&&b.x+b.width<=width+1,selector+' horizontal bounds '+JSON.stringify(b));return b};
  const active=async tab=>{await page.waitForFunction(t=>!document.getElementById(t).classList.contains('hidden'),tab);};
@@ -24,13 +28,19 @@ async function check(browser,width,height){
   for(const id of ['weekStudyHours','monthStudyHours','totalStudyTime'])await bounded('#'+id);
   if(width<=780){
    await page.locator('#cpaV107More').click();
+   await page.waitForFunction(()=>document.body.classList.contains('cpa-v107-drawer-open')&&document.getElementById('cpaV107More').getAttribute('aria-expanded')==='true',null,{timeout:5000});
    await visible('#tabs');
+   await visible('#cpaV107Scrim');
    const dock=page.locator('.mobile-quick-nav.cpa-v107-mobile-dock');
    assert.equal(await dock.getAttribute('aria-hidden'),'true');
    assert.equal(await dock.evaluate(el=>el.inert),true);
+   await dock.waitFor({state:'hidden',timeout:5000});
    assert.equal(await dock.isVisible(),false);
    const close=await bounded('#cpaV107CloseMenu');assert.ok(close.height>=43.5);
    await page.locator('#cpaV107CloseMenu').click();
+   await page.waitForFunction(()=>!document.body.classList.contains('cpa-v107-drawer-open'),null,{timeout:5000});
+   await dock.waitFor({state:'visible',timeout:5000});
+   await page.locator('#tabs').waitFor({state:'hidden',timeout:5000});
    assert.equal(await dock.isVisible(),true);
    assert.equal(await dock.getAttribute('aria-hidden'),null);
    assert.equal(await page.locator('#cpaV107More').getAttribute('aria-expanded'),'false');
@@ -52,13 +62,27 @@ async function check(browser,width,height){
   await go('dashboard');await bounded('#totalStudyTime');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-home.png',fullPage:false});
   console.log('PASS '+browser.browserType().name()+' '+width+'x'+height);
+ }catch(error){
+  // Capture the isolated synthetic page even when the first assertion fails.
+  const diagnostic=await page.evaluate(()=>{
+   const selectors=['#tabs','#cpaV107More','#cpaV107CloseMenu','#cpaV107Scrim','.mobile-quick-nav.cpa-v107-mobile-dock'];
+   return {bodyClass:document.body.className,viewport:{width:innerWidth,height:innerHeight},mobileMedia:matchMedia('(max-width:780px)').matches,reducedMotion:matchMedia('(prefers-reduced-motion:reduce)').matches,activeElement:document.activeElement?.id,els:Object.fromEntries(selectors.map(selector=>{const el=document.querySelector(selector);if(!el)return [selector,null];const style=getComputedStyle(el),r=el.getBoundingClientRect();return [selector,{display:style.display,visibility:style.visibility,opacity:style.opacity,pointerEvents:style.pointerEvents,rect:{x:r.x,y:r.y,width:r.width,height:r.height},expanded:el.getAttribute('aria-expanded'),hidden:el.getAttribute('aria-hidden'),inert:el.inert}]}))};
+  }).catch(e=>({diagnosticError:String(e)}));
+  fs.writeFileSync('browser-artifacts/'+caseName+'-failure.json',JSON.stringify({error:String(error),pageErrors,diagnostic},null,2));
+  console.error('FAIL '+caseName,JSON.stringify(diagnostic),pageErrors);
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-failure.png',fullPage:false,timeout:5000}).catch(e=>console.error('Failure screenshot:',String(e)));
+  throw error;
  }finally{await context.close()}
 }
 (async()=>{
  fs.mkdirSync('browser-artifacts',{recursive:true});
+ const failures=[];
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
-  try{for(const [w,h] of [[320,640],[390,844],[430,932],[1024,768],[1440,900]])await check(browser,w,h)}
+  try{for(const [w,h] of [[320,640],[390,844],[430,932],[1024,768],[1440,900]]){
+   try{await check(browser,w,h)}catch(error){failures.push(engine.name()+' '+w+'x'+h+': '+String(error))}
+  }}
   finally{await browser.close()}
  }
+ assert.equal(failures.length,0,failures.join('\n'));
 })().catch(e=>{console.error(e);process.exitCode=1});
