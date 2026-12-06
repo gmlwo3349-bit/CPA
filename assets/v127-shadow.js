@@ -173,7 +173,7 @@
   q.selected.slice(0,10).forEach((x,i)=>{const tr=document.createElement('tr');for(const v of [i+1,x.subject,x.kind==='regular'?'정규':'보충',x.score+'점']){const td=document.createElement('td');td.textContent=String(v);tr.append(td);}body.append(tr);});table.append(body);scroll.append(table);box.append(scroll);
  }
  function render(){
-  if(typeof state==='undefined'||!$('cpaV127Results'))return;
+  if(typeof state==='undefined'||!$('cpaV127Rows'))return;
   const snapshot=liveSnapshot(),candidates=snapshot.candidates,base=candidates.slice().sort((a,b)=>(typeof cpaV122Score==='function'?cpaV122Score(b)-cpaV122Score(a):0)||String(a.id).localeCompare(String(b.id)));
   const baselineRank=new Map(base.map((m,i)=>[String(m.id),i+1]));
   const shadow=candidates.map(m=>({m,risk:risk(m,normal(m,day()),day())})).sort((a,b)=>b.risk.points-a.risk.points||(a.m.nextReview||'9999').localeCompare(b.m.nextReview||'9999')||String(a.m.id).localeCompare(String(b.m.id)));
