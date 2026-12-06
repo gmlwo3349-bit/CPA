@@ -5,7 +5,7 @@
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **개편 전 기준**: `main` `v128.7.8` (`10c0168`, PR #32 병합). `v128.8.0` (`ui/precision-editorial-v128-8-0`)은 Precision Editorial UI 디자인 정교화(색상·기능·저장·복습·동기화 로직 무변경)를 적용합니다.
+- **개편 전 기준**: `main` `v128.7.8` (`10c0168`, PR #32 병합). `v128.8.0` (`ui/precision-editorial-v128-8-0`)은 Precision Editorial UI 디자인 정교화 및 홈 7일 선+도넛 듀얼 차트(색상·기능·저장·복습·동기화 로직 무변경)를 적용합니다.
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 - 다중 탭 핫픽스는 같은 출처의 저장을 Web Locks로 직렬화합니다. Web Locks 미지원 환경의 동시 쓰기와 iOS PWA 권한 전환은 실기기 검증이 필요합니다.

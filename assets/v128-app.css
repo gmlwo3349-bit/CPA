@@ -1273,7 +1273,7 @@ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric strong {
  margin:4px 0 2px!important;
 }
 body.cpa-v128-app #dashboard .cpa-home-trends {
- grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);
+ grid-template-columns:minmax(0,2.15fr) minmax(260px,1fr);
  gap:14px;
  margin:0 0 14px;
 }

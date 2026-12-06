@@ -23,25 +23,63 @@
   container.setAttribute('aria-label','핵심 학습 데이터 시각화');
   root.insertBefore(container,$('cpaV126Core'));
 
-  // The home chart presents the same daily totals as the existing Analytics view.
+  const SUBJECT_COLORS=['#18385e','#244db5','#315f99','#17867c','#9a5b13','#5b6e84'];
+  const SUBJECT_ALIAS={'일반경영':'경영학','경제원론':'경제학','상법':'기업법','세법개론':'세법','고급회계':'재무회계'};
+  const normalizeSubject=raw=>{
+    const base=typeof v77Subject==='function'?v77Subject(raw):String(raw||'').trim();
+    return SUBJECT_ALIAS[base]||base;
+  };
+  function subjectDataRange(s,dayCount){
+    const end=dayAt(0),start=dayAt(Math.max(1,dayCount)-1),values=new Map();
+    for(const row of s?.logs||[]){
+      if(!row||typeof row.date!=='string'||row.date<start||row.date>end)continue;
+      const key=normalizeSubject(row.subject),mins=num(Number(row.minutes));
+      if(key&&mins>0)values.set(key,(values.get(key)||0)+mins);
+    }
+    return [...values].map(([subject,minutes])=>({subject,hours:minutes/60}))
+      .sort((a,b)=>b.hours-a.hours);
+  }
+  function computeHomeDualData(s){
+    const days=studyData(s).slice(-7);
+    const recorded=days.filter(d=>d.recorded);
+    const totalHours=recorded.reduce((a,d)=>a+d.hours,0);
+    const avgHours=recorded.length?totalHours/recorded.length:null;
+    const rawSubjects=subjectDataRange(s,7);
+    const subjectTotalHours=rawSubjects.reduce((a,x)=>a+x.hours,0);
+    const compacted=rawSubjects.length>6
+      ?[...rawSubjects.slice(0,5),{subject:'기타',hours:rawSubjects.slice(5).reduce((a,x)=>a+x.hours,0)}]
+      :rawSubjects;
+    const subjectItems=compacted.map((x,i)=>({
+      subject:x.subject,
+      hours:x.hours,
+      ratio:subjectTotalHours>0?x.hours/subjectTotalHours:0,
+      pct:subjectTotalHours>0?Math.round(x.hours/subjectTotalHours*100):0,
+      color:SUBJECT_COLORS[i%SUBJECT_COLORS.length]
+    }));
+    return {days,recordedCount:recorded.length,totalHours,avgHours,subjectItems,subjectTotalHours};
+  }
+  window.CPA_V1287_HOME_SUMMARY=Object.freeze({computeHomeDualData,subjectDataRange});
+
+  // The home card pairs actual 7-day daily totals with actual 7-day subject logs.
   const home=$('dashboard');
   const plot=$('cpaVizHome')?.querySelector('.cpa-viz-home-plot');
   let previewKey='';
   function renderPreview(s){
     if(!plot||home.classList.contains('hidden'))return;
-    const days=studyData(s).slice(-7);
-    const key=JSON.stringify(days);
+    const dual=computeHomeDualData(s);
+    const key=JSON.stringify({days:dual.days,subjects:dual.subjectItems});
     if(previewKey===key)return;
     previewKey=key;
 
+    const {days,recordedCount,totalHours,avgHours,subjectItems,subjectTotalHours}=dual;
     const step=Math.max(1,Math.ceil(Math.max(0,...days.map(d=>d.hours))/4));
-    const left=35,right=414,top=24,base=153;
+    const left=26,right=342,top=14,base=128;
     const x=i=>left+i*(right-left)/6;
     const y=h=>base-(base-top)*h/(step*4);
     const ticks=Array.from({length:5},(_,i)=>{
-      const value=i*step, row=y(value);
-      return '<line x1="25" x2="424" y1="'+row+'" y2="'+row+'"/>'+
-        '<text x="21" y="'+(row+4)+'" text-anchor="end">'+value+'</text>';
+      const value=i*step,row=y(value);
+      return '<line x1="20" x2="348" y1="'+row+'" y2="'+row+'"/>'+
+        '<text x="16" y="'+(row+3.5)+'" text-anchor="end">'+value+'</text>';
     }).join('');
     const areas=[],lines=[],dots=[];
     let segment=[];
@@ -58,15 +96,42 @@
       if(!d.recorded){closeSegment();return;}
       const px=x(i).toFixed(2),py=y(d.hours).toFixed(2);
       segment.push([px,py]);
-      dots.push('<circle class="cpa-viz-line-dot" cx="'+px+'" cy="'+py+'" r="4"><title>'+
+      dots.push('<circle class="cpa-viz-line-dot" cx="'+px+'" cy="'+py+'" r="3.5"><title>'+
         escapeHTML(d.date)+' · '+d.hours.toFixed(1)+'시간</title></circle>');
     });
     closeSegment();
-    const labels=days.map((d,i)=>'<text x="'+x(i)+'" y="176" text-anchor="middle">'+escapeHTML(dayLabel(d.date))+'</text>').join('');
+    const labels=days.map((d,i)=>'<text x="'+x(i).toFixed(2)+'" y="146" text-anchor="middle">'+escapeHTML(dayLabel(d.date))+'</text>').join('');
+    const lineSummary=recordedCount?'총 '+totalHours.toFixed(1)+'h · 평균 '+avgHours.toFixed(1)+'h':'기록 없음';
     const description=days.map(d=>dayLabel(d.date)+(d.recorded?' '+d.hours.toFixed(1)+'시간':' 미기록')).join(', ');
-    plot.innerHTML='<svg class="cpa-viz-home-svg" viewBox="0 0 448 187" role="img" aria-label="'+escapeHTML(description)+'">'+
-      '<g class="cpa-viz-home-axis" aria-hidden="true">'+ticks+labels+'</g>'+areas.join('')+lines.join('')+dots.join('')+'</svg>'+
-      (dots.length?'':'<span class="cpa-viz-home-empty">일별 공부 기록이 없습니다.</span>');
+
+    const r=44,cx=60,cy=60,circ=2*Math.PI*r;
+    let offset=0;
+    const donutSegs=subjectItems.map(item=>{
+      const segLen=item.ratio*circ;
+      const seg='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+item.color+'" stroke-width="14" stroke-dasharray="'+segLen.toFixed(2)+' '+(circ-segLen).toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'"><title>'+escapeHTML(item.subject)+' '+item.hours.toFixed(1)+'h ('+item.pct+'%)</title></circle>';
+      offset+=segLen;
+      return seg;
+    }).join('');
+    const legendHtml=subjectItems.map(item=>
+      '<div class="cpa-viz-legend-row"><span class="cpa-viz-legend-dot" style="background:'+item.color+'"></span><span class="cpa-viz-legend-name">'+escapeHTML(item.subject)+'</span><strong class="cpa-viz-legend-val">'+item.hours.toFixed(1)+'h</strong><span class="cpa-viz-legend-pct">'+item.pct+'%</span></div>'
+    ).join('');
+    const donutBody=subjectTotalHours>0
+      ?'<div class="cpa-viz-donut-body"><div class="cpa-viz-donut-wrap"><svg class="cpa-viz-donut-svg" viewBox="0 0 120 120" role="img" aria-label="최근 7일 과목별 공부 비중 총 '+subjectTotalHours.toFixed(1)+'시간"><circle cx="60" cy="60" r="44" fill="none" stroke="#e7edf6" stroke-width="14"/><g transform="rotate(-90 60 60)">'+donutSegs+'</g></svg><div class="cpa-viz-donut-center"><strong>'+subjectTotalHours.toFixed(1)+'h</strong><span>7일 합계</span></div></div><div class="cpa-viz-donut-legend">'+legendHtml+'</div></div>'
+      :'<div class="cpa-viz-donut-empty">최근 7일 과목별 기록이 없습니다.</div>';
+
+    plot.innerHTML=
+      '<div class="cpa-viz-dual">'+
+        '<div class="cpa-viz-dual-line">'+
+          '<div class="cpa-viz-subhead"><span>일별 공부시간</span><strong>'+escapeHTML(lineSummary)+'</strong></div>'+
+          '<div class="cpa-viz-line-box"><svg class="cpa-viz-home-svg" viewBox="0 0 360 156" role="img" aria-label="'+escapeHTML(description)+'">'+
+            '<g class="cpa-viz-home-axis" aria-hidden="true">'+ticks+labels+'</g>'+areas.join('')+lines.join('')+dots.join('')+'</svg>'+
+            (dots.length?'':'<span class="cpa-viz-home-empty">일별 공부 기록이 없습니다.</span>')+'</div>'+
+        '</div>'+
+        '<div class="cpa-viz-dual-donut">'+
+          '<div class="cpa-viz-subhead"><span>과목별 비중</span><span class="cpa-viz-subnote">과목 기록 기준</span></div>'+
+          donutBody+
+        '</div>'+
+      '</div>';
   }
   $('cpaVizHome')?.querySelector('.cpa-viz-detail-link')?.addEventListener('click',()=>{
     document.querySelector('#tabs button[data-tab="analytics"]')?.click();
@@ -81,14 +146,7 @@
     });
   }
   function subjectData(s){
-    const start=dayAt(27),values=new Map();
-    for(const row of s.logs||[]){
-      if(typeof row.date!=='string'||row.date<start||row.date>dayAt(0))continue;
-      const key=String(row.subject||'').trim(),mins=num(Number(row.minutes));
-      if(key&&mins>0)values.set(key,(values.get(key)||0)+mins);
-    }
-    return [...values].map(([subject,minutes])=>({subject,hours:minutes/60}))
-      .sort((a,b)=>b.hours-a.hours).slice(0,7);
+    return subjectDataRange(s,28).slice(0,7);
   }
   function accuracyData(s){
     return Array.from({length:7},(_,i)=>{
