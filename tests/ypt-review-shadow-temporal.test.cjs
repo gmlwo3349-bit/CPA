@@ -117,3 +117,47 @@ test('Distribution and explanation are read-only',()=>{
  api.riskExplanation(api.risk(s[0],s[0].reviewHistory,'2026-12-06'));
  assert.equal(JSON.stringify(s),before);
 });
+
+
+const today='2026-12-06';
+const question=(id,attrs={})=>({id,subject:'세법',nextReview:'2026-12-05',reviewHistory:[],...attrs});
+const qids=x=>Array.from(x.selected,m=>m.id);
+test('Mandatory preview prioritizes all due candidates before supplement',()=>{
+ const due=[question('a'),question('b',{lastResult:'오답'})],extra=[question('c',{importance:'상'})];
+ const x=api.previewQueue(due,extra,3,today);
+ assert.deepEqual(qids(x),['b','a','c']);assert.equal(x.regular,2);assert.equal(x.supplement,1);assert.equal(x.shortage,0);
+});
+test('Due candidates fill limited slots without displacing them with high-risk supplements',()=>{
+ const x=api.previewQueue([question('a'),question('b')],[question('c',{importance:'상'})],1,today);
+ assert.equal(x.regular,1);assert.equal(x.supplement,0);assert.equal(x.newUnique,1);
+});
+test('Already-counted eligible regular review consumes no new unique slot',()=>{
+ const due=[question('a',{reviewHistory:[row(today)]}),question('b')];
+ const x=api.previewQueue(due,[question('c')],1,today);
+ assert.equal(x.regular,2);assert.equal(x.alreadyCounted,1);assert.equal(x.newUnique,1);assert.equal(x.supplement,0);
+ const zero=api.previewQueue(due,[],0,today);assert.deepEqual(qids(zero),['a']);assert.equal(zero.newUnique,0);
+});
+test('Supplements preserve longest-unseen priority before risk ties',()=>{
+ const old=question('old',{reviewHistory:[row('2026-11-01','정답')]}),recent=question('recent',{importance:'상',reviewHistory:[row('2026-12-01','오답')]});
+ assert.deepEqual(qids(api.previewQueue([], [recent,old],1,today)),['old']);
+});
+test('Duplicate IDs, sample rows and same-day supplements cannot enter the preview',()=>{
+ const a=question('a'),b=question('b',{reviewHistory:[row(today,'정답','practice-v80')]});
+ const x=api.previewQueue([a,a,question('sample',{sample:true})],[a,b,question('c'),question('')],5,today);
+ assert.deepEqual(qids(x),['a','c']);assert.equal(x.shortage,3);assert.equal(x.eligibleSupplement,1);
+});
+test('Preview has a maximum of 200 new unique questions',()=>{
+ const due=Array.from({length:205},(_,i)=>question('q'+i));
+ const x=api.previewQueue(due,[],999,today);
+ assert.equal(x.budget,200);assert.equal(x.selected.length,200);assert.equal(x.newUnique,200);
+});
+test('Preview order is deterministic and input records are unchanged',()=>{
+ const due=[question('z'),question('a')],extra=[question('c'),question('b')],before=JSON.stringify({due,extra});
+ const x=api.previewQueue(due,extra,4,today);
+ assert.deepEqual(qids(x),qids(api.previewQueue(due.slice().reverse(),extra.slice().reverse(),4,today)));
+ assert.equal(JSON.stringify({due,extra}),before);
+});
+test('Empty preview reports shortfall and never manufactures candidates',()=>{
+ const x=api.previewQueue([],[],200,today);
+ assert.equal(x.selected.length,0);assert.equal(x.shortage,200);assert.equal(x.newUnique,0);
+});
