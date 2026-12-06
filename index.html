@@ -3854,6 +3854,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <button type="button" id="yptOCRQualityCheck" class="secondary" aria-controls="yptOCRQualityReport">캡처 인식 품질 비교</button>
 <div id="yptIntegrityReport" class="ypt-integrity-report" role="status" aria-live="polite" hidden></div>
 <div id="yptOCRQualityReport" class="ypt-integrity-report" role="status" aria-live="polite" hidden></div>
+<button type="button" id="yptOCRQualitySessionClear" class="secondary" aria-controls="yptOCRQualitySessionReport">비교 누적 초기화</button>
+<div id="yptOCRQualitySessionReport" class="ypt-integrity-report" role="status" aria-live="polite" hidden></div>
 </div>
 <div class="ypt-import-review-gate"><label for="yptReviewConfirmed"><input type="checkbox" id="yptReviewConfirmed"/> 원본 열품타 화면과 날짜·과목별 시간·총합을 대조했습니다.</label><small>인식 결과가 틀리면 위 숫자를 수정하세요. 기록은 확인 후에만 저장됩니다.</small></div><div id="yptOcrWarnings" class="ypt-import-warnings" role="status" hidden></div>
 <div id="yptNumericSuggestions" class="ypt-numeric-suggestions" aria-live="polite" hidden></div>
@@ -10795,6 +10797,27 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    mae:reference?Math.round(absoluteError/reference*10)/10:null,
    discrepancies};
  }
+ // Session-only aggregate: one reviewed sample per selected date, no persistent storage.
+ const yptQualitySamples=new Map();
+ function yptQualitySessionRecord(samples,key,result){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||!result||!Number.isInteger(result.reference)||result.reference<=0)return false;
+  const {reference,exact,missed,mismatched,unexpected}=result;
+  const error=result.discrepancies.filter(x=>x.kind!=='extra').reduce((n,x)=>n+Math.abs(x.predicted-x.actual),0);
+  samples.set(key,{reference,exact,missed,mismatched,unexpected,error});
+  return true;
+ }
+ function yptQualitySessionSummary(samples){
+  const total={count:samples.size,reference:0,exact:0,missed:0,mismatched:0,unexpected:0,error:0};
+  for(const sample of samples.values())for(const k of ['reference','exact','missed','mismatched','unexpected','error'])total[k]+=sample[k];
+  return {...total,accuracy:total.reference?Math.round(total.exact/total.reference*1000)/10:null,
+   mae:total.reference?Math.round(total.error/total.reference*10)/10:null};
+ }
+ function yptRenderQualitySession(){
+  const box=$('yptOCRQualitySessionReport');if(!box)return;
+  const t=yptQualitySessionSummary(yptQualitySamples);
+  box.hidden=false;
+  box.textContent=t.count?'이번 세션 '+t.count+'일 · '+t.exact+'/'+t.reference+'과목 일치 ('+t.accuracy+'%) · 누락 '+t.missed+'건 · 시간 불일치 '+t.mismatched+'건 · 불필요 후보 '+t.unexpected+'건 · 평균 절대 오차 '+t.mae+'분':'이번 세션에 누적된 비교가 없습니다.';
+ }
  function yptRenderOCRQuality(){
   const box=$('yptOCRQualityReport');
   box.replaceChildren();
@@ -10820,6 +10843,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    }
    checked[input.dataset.name]=Number(input.value);
   }
+  if(Object.values(checked).reduce((n,v)=>n+v,0)>1440){msg('확인한 공부시간의 합계가 24시간을 초과합니다. 원본과 다시 대조해 주세요.');return;}
   const result=yptCompareOCR(ocrBaseline.values,checked,subjectNames);
   if(result.reference===0){
    msg('확인된 학습시간이 없습니다. 과목별 공부시간을 수정한 뒤 비교해 주세요.');return;
@@ -10844,11 +10868,13 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    box.append(ul);
   }
   const note=document.createElement('p');
-  note.textContent='참고: 사용자가 확인·수정한 값과 비교한 이 캡처 1장의 참고 지표입니다. 실제 인식 정확도 통계나 독립적인 정답 검증은 아닙니다. 이 결과는 저장하거나 서버로 전송하지 않습니다.';
+  note.textContent='사용자가 확인한 값과 비교한 참고 지표이며 전체 OCR 성능을 대표하지 않습니다. 선택 날짜별로 1건만 이번 세션에 누적하며 같은 날짜는 교체됩니다. 새로고침하면 사라지고 서버로 전송하지 않습니다.';
   box.append(note);
+  if(yptQualitySessionRecord(yptQualitySamples,date(),result))yptRenderQualitySession();
   box.hidden=false;
  }
  $('yptOCRQualityCheck')?.addEventListener('click',yptRenderOCRQuality);
+ $('yptOCRQualitySessionClear')?.addEventListener('click',()=>{yptQualitySamples.clear();yptRenderQualitySession();});
 
  $('yptImportClear').onclick=()=>{captureVersion++;ocrBaseline=null;yptClearNumericSuggestions();parsed={};ocrCorrections=[];ocrWarnings=[];lastParsedText='';textDirty=false;showCorrections();yptShowWarnings();yptResetReview();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
  $('yptImportSave').onclick=()=>{
