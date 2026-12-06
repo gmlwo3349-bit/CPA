@@ -37,3 +37,9 @@
 - **미검증 항목 명시**: 오프라인/모의 테스트 결과를 실제 Supabase 로그인·RLS·PC↔iPhone 동기화·iOS PWA 검증 통과로 표기하지 않습니다.
 - **세션 종료 업데이트**: 의미 있는 변경 PR에는 `PROJECT_STATE.md`, `AI_HANDOFF.md`, 필요 시 `CHANGELOG.md`를 최신 상태로 반영합니다.
 - **간결한 보고**: 작업 보고는 **변경점 · 검증 결과 · PR · 미해결 사항** 중심으로 사실만 기록합니다.
+
+## 5. MCP 선택적 사용 규칙 (Token-Minimized Selective MCP Usage)
+1. **Context7**: 외부 라이브러리·SDK 최신 API/시그니처 확인이 필요할 때만 `resolve-library-id` → 핵심 쿼리 1회로 제한해 사용합니다. 바닐라 JS/CSS나 이미 확인된 로컬 코드에는 호출하지 않습니다.
+2. **Firecrawl**: 공개 외부 웹 페이지·공식 공고·배포 엔드포인트 본문 추출이 필요할 때만 최소 호출합니다. 비밀정보·인증 세션·로컬 저장소 파일 조회에는 사용하지 않습니다.
+3. **Playwright**: 다중 뷰포트(`320–1440px`) 반응형·오버플로·터치 영역·Service Worker·합성 픽스처 기반 UI/E2E 및 스크린샷 검증에 우선 사용합니다.
+4. **Chrome DevTools**: Playwright로 확인하기 어려운 심층 DOM/계산 스타일·네트워크·콘솔·접근성·성능(Lighthouse) 진단에 한해 선택 사용하며, 동일 검증을 Playwright와 중복 실행하지 않습니다.
