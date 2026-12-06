@@ -5445,6 +5445,16 @@ function yptMonthSum(month){
  const daily=yptDailyMonthSum(month);
  return ((state.yptExactMonths||[]).includes(month) ? daily : (cpaYptHasEstimatedMonth(month)?cpaYptWeeklyMonthEstimates()[month]:Number((state.yptMonthly||{})[month]||0))+daily) + cpaYptNovReconciliation(month);
 }
+// Shared month inventory for every cumulative view; does not allocate historical totals to days.
+function yptRecordedMonths(){
+ return [...new Set([
+  ...Object.keys(cpaYptWeeklyMonthEstimates()),
+  ...Object.keys(state.yptMonthly||{}),
+  ...(state.yptExactMonths||[]),
+  ...(state.yptDaily||[]).map(x=>String(x.date||'').slice(0,7)),
+  ...(state.logs||[]).filter(x=>x.date>=YPT_DAILY_AUTO_FROM).map(x=>String(x.date||'').slice(0,7))
+ ])].filter(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m)).sort();
+}
 function cpaRenderYptWeeklyArchive(){
  const table=document.getElementById("cpaYptWeeklyArchiveTable");if(!table)return;
  const archive=cpaYptWeeklyArchive();
@@ -5465,8 +5475,8 @@ function renderYptTotal(){
  const base=exact?0:(estimated?cpaYptWeeklyMonthEstimates()[month]:Number((state.yptMonthly||{})[month]||0)),added=yptDailyMonthSum(month),reconciled=cpaYptNovReconciliation(month);
  document.getElementById("yptMonthTotal").textContent=hms(yptMonthSum(month));
  document.getElementById("yptMonthDetail").textContent=estimated?`주간 원본을 달력 날짜에 균등 배분한 월별 추정치 ${hms(base)} · 월별 정확값 아님` : reconciled?`열품타 날짜 표시 합계 ${hms(added)} + 초 단위 미표시분 월간 보정 ${hms(reconciled)} · 원본 월 합계와 일치 (일자에 임의 분배 없음)` : exact?`날짜별 수동 기록과 일일 공부 기록 자동 합계 ${hms(added)} (중복 날짜는 날짜별 수동 기록 우선)`:`과거 월간 기록 ${hms(base)} · 이후 수동 입력 기록 및 일일 공부 기록 자동 합계 ${hms(added)}`;
- const months=[...new Set([...Object.keys(state.yptMonthly||{}),...Object.keys(cpaYptWeeklyMonthEstimates())])].sort();
- document.getElementById("yptMonthlyTable").innerHTML=`<table><thead><tr><th>월</th><th>과거 공부시간</th><th>이후 자동 반영</th><th>합계</th></tr></thead><tbody>${months.map(m=>`<tr><td>${m}</td><td>${hms(cpaYptHasEstimatedMonth(m)?cpaYptWeeklyMonthEstimates()[m]:state.yptMonthly[m])}${cpaYptHasEstimatedMonth(m)?'<small> 주간 기반 월별 추정</small>':''}</td><td>${hms(yptDailyMonthSum(m))}${cpaYptNovReconciliation(m)?'<small> + 월간 초 단위 보정 6분</small>':''}</td><td><b>${hms(yptMonthSum(m))}</b></td></tr>`).join("")}</tbody></table>`;
+ const months=yptRecordedMonths();
+ document.getElementById("yptMonthlyTable").innerHTML=`<table><thead><tr><th>월</th><th>과거 공부시간</th><th>이후 자동 반영</th><th>합계</th></tr></thead><tbody>${months.map(m=>`<tr><td>${m}</td><td>${hms((state.yptExactMonths||[]).includes(m)?0:cpaYptHasEstimatedMonth(m)?cpaYptWeeklyMonthEstimates()[m]:(state.yptMonthly||{})[m])}${!(state.yptExactMonths||[]).includes(m)&&cpaYptHasEstimatedMonth(m)?'<small> 주간 기반 월별 추정</small>':''}</td><td>${hms(yptDailyMonthSum(m))}${cpaYptNovReconciliation(m)?'<small> + 월간 초 단위 보정 6분</small>':''}</td><td><b>${hms(yptMonthSum(m))}</b></td></tr>`).join("")}</tbody></table>`;
  const sorted=[...months].sort().reverse();
  document.getElementById("yptTotalHistory").innerHTML=`<p class="kpi">${hms(months.reduce((a,m)=>a+yptMonthSum(m),0))}</p><p class="muted">2026-10까지 주간 원본 기반 월별 추정 · 2026-11은 화면에서 적용한 열품타 날짜별 원본과 월간 미표시 초 보정 · 과목별 시간은 중복 제외.</p>`;
  const dailyDates=new Set([
@@ -5532,7 +5542,7 @@ document.getElementById("clearYptTotal").onclick=()=>{
 window.deleteYptTotal=id=>{state.yptDaily=(state.yptDaily||[]).filter(x=>x.id!==id);save()};
 function chartEmpty(message){return `<div class="chart-empty">${message}</div>`}
 function renderStudyTrendChart(){
- const recordedMonths=[...Object.keys(state.yptMonthly||{}),...(state.yptDaily||[]).map(x=>x.date.slice(0,7)),...(state.logs||[]).filter(x=>x.date>=YPT_DAILY_AUTO_FROM).map(x=>x.date.slice(0,7))].filter(Boolean).sort();
+ const recordedMonths=yptRecordedMonths();
  const currentMonth=new Date().toISOString().slice(0,7);
  const lastMonth=recordedMonths.length?([recordedMonths[recordedMonths.length-1],currentMonth].sort().slice(-1)[0]):currentMonth;
  const allMonths=[];
@@ -6279,7 +6289,7 @@ function renderDashboard(){
  const recordToday=new Date(); recordToday.setHours(0,0,0,0);
  const elapsedRecordDays=Math.max(0,Math.floor((recordToday-recordStart)/86400000)+1);
  document.getElementById("recordDays").textContent=elapsedRecordDays.toLocaleString("ko-KR")+"일";
- const yptMonths=new Set([...Object.keys(cpaYptWeeklyMonthEstimates()),...Object.keys(state.yptMonthly||{}),...(state.yptDaily||[]).map(x=>x.date.slice(0,7)),...(state.logs||[]).filter(x=>x.date>=YPT_DAILY_AUTO_FROM).map(x=>x.date.slice(0,7))]);
+ const yptMonths=yptRecordedMonths();
  const yptTotalSeconds=[...yptMonths].reduce((sum,month)=>sum+yptMonthSum(month),0);
  document.getElementById("totalStudyTime").textContent=`${Math.floor(yptTotalSeconds/3600).toLocaleString("ko-KR")}시간`;
  document.getElementById("totalStudyTime").title=hms(yptTotalSeconds);
@@ -11391,7 +11401,7 @@ try{update()}catch(e){console.warn('analytics init:',e)}
   // Diagnostic for the known distinction: monthly historical totals do not imply daily/subject coverage.
   const oldLogs=logs.filter(x=>validDate(x.date)&&x.date<'2026-11-07');
   if(oldLogs.length&&!rangeIsConfirmed())issue(warnings,'warning','과거 월간 누적과 일일 기록의 범위 확인',`2026-11-07 이전 일일 기록 ${oldLogs.length}건은 과거 월간 누적에 자동으로 더해지지 않습니다. 기존 누적 포함 여부를 확인했다면 정상 확인할 수 있습니다.`,{rangeReview:true});
-  const actualMonths=new Set([...Object.keys(months),...manual.map(x=>String(x.date||'').slice(0,7)),...logs.filter(x=>String(x.date||'')>='2026-11-07').map(x=>String(x.date||'').slice(0,7))]);
+  const actualMonths=typeof yptRecordedMonths==='function'?yptRecordedMonths():[];
   const reported=[...actualMonths].reduce((sum,month)=>sum+(typeof yptMonthSum==='function'?yptMonthSum(month):0),0);
   if(!Number.isFinite(reported)||reported<0)issue(warnings,'error','누적 합계 계산 오류','월별 누적을 집계하는 중 비정상값이 발견됐습니다.');
   const currentShown=$('totalStudyTime')?.textContent||'';
