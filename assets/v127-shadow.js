@@ -15,8 +15,9 @@
   const wrong=recent.filter(x=>x.result==='오답').length,unsure=recent.filter(x=>x.result==='헷갈림').length;
   const lastFail=latest?.result==='오답'?15:latest?.result==='헷갈림'?7:0;
   const novelty=h.length===0?14:0;
-  const points=Math.min(40,Math.max(0,gap-strength)*3)+Math.min(24,wrong*8)+Math.min(15,unsure*5)+lastFail+novelty+(m.importance==='상'?10:m.importance==='중'?5:0);
-  return {points:Math.round(points),gap,wrong,unsure,novelty,strength};
+  const components={gap:Math.min(40,Math.max(0,gap-strength)*3),wrong:Math.min(24,wrong*8),unsure:Math.min(15,unsure*5),lastFail,novelty,importance:m.importance==='상'?10:m.importance==='중'?5:0};
+  const points=Object.values(components).reduce((sum,x)=>sum+x,0);
+  return {points:Math.round(points),gap,wrong,unsure,novelty,strength,components};
  }
  function liveCandidates(){
   if(typeof state==='undefined'||typeof v82DueQueue!=='function')return [];
@@ -82,6 +83,43 @@
   return {past,n,questions:unique.size,positive,negative,ready,
    proxyAuc:ready?rankAuc(observations,'proxy'):null,shadowAuc:ready?rankAuc(observations,'shadow'):null};
  }
+ const subjectKey=raw=>{
+  const s=String(raw||'').trim();
+  return ({'일반경영':'경영학','상법':'기업법','경제원론':'경제학','세법개론':'세법','고급회계':'재무회계'})[s]||s||'미분류';
+ };
+ function riskExplanation(r){
+  const names={gap:'경과 간격',wrong:'최근 오답',unsure:'최근 헷갈림',lastFail:'직전 비정답',novelty:'정규 이력 없음',importance:'중요도'};
+  return Object.entries(r.components).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>names[k]+' +'+v+'점').join(' · ')||'가산점 없음';
+ }
+ // Compare the same eligible pool and identical top-K lengths, not daily quota compliance.
+ function subjectBalance(base,shadow,limit=20){
+  const pool=new Map();
+  for(const m of base){const id=String(m?.id||'');if(!id||pool.has(id)||m.sample===true||m.sample==='예')continue;pool.set(id,subjectKey(m.subject));}
+  const uniqueRank=items=>{const seen=new Set();return items.map(m=>String(m?.id||'')).filter(id=>pool.has(id)&&!seen.has(id)&&(seen.add(id),true));};
+  const baseline=uniqueRank(base),alternative=uniqueRank(shadow);
+  const k=Math.min(Math.max(0,Math.floor(Number(limit)||0)),baseline.length,alternative.length);
+  const totals=new Map();
+  for(const subject of pool.values()){if(!totals.has(subject))totals.set(subject,{subject,eligible:0,baseline:0,shadow:0});totals.get(subject).eligible++;}
+  for(const id of baseline.slice(0,k))totals.get(pool.get(id)).baseline++;
+  for(const id of alternative.slice(0,k))totals.get(pool.get(id)).shadow++;
+  const share=(n,d)=>d?n/d*100:0;
+  const subjects=[...totals.values()].map(x=>({...x,poolPct:share(x.eligible,pool.size),baselinePct:share(x.baseline,k),shadowPct:share(x.shadow,k),delta:share(x.shadow-x.baseline,k),poolDelta:share(x.shadow,k)-share(x.eligible,pool.size)})).sort((a,b)=>b.shadow-a.shadow||b.eligible-a.eligible||a.subject.localeCompare(b.subject));
+  return {k,eligible:pool.size,subjects};
+ }
+ function renderBalance(report){
+  const box=$('cpaV127Balance');if(!box)return;box.replaceChildren();
+  const heading=document.createElement('p');heading.className='cpa-v127-summary';
+  heading.textContent=report.k?'과목별 추천 분포 · 동일 후보 '+report.eligible+'개 / 상위 '+report.k+'개 비교':'과목별 추천 분포 · 비교 대상 없음';
+  box.append(heading);if(!report.k)return;
+  const scroll=document.createElement('div');scroll.className='cpa-v127-scroll';
+  const table=document.createElement('table');table.setAttribute('aria-label','과목별 추천 분포 비교');
+  const head=document.createElement('thead'),hr=document.createElement('tr');
+  for(const label of ['과목','후보 비중','기존 상위','대안 상위','변화']){const th=document.createElement('th');th.scope='col';th.textContent=label;hr.append(th);}head.append(hr);table.append(head);
+  const body=document.createElement('tbody');
+  for(const x of report.subjects){const tr=document.createElement('tr');const values=[x.subject,x.eligible+'개 · '+x.poolPct.toFixed(1)+'%',x.baseline+'개 · '+x.baselinePct.toFixed(1)+'%',x.shadow+'개 · '+x.shadowPct.toFixed(1)+'%',(x.delta>0?'+':'')+x.delta.toFixed(1)+'%p'];for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);}
+  table.append(body);scroll.append(table);box.append(scroll);
+  const note=document.createElement('p');note.className='cpa-v127-note';note.textContent='후보군과 상위 추천의 분포 차이만 표시합니다. 편중이 반드시 잘못된 것은 아니며 과목별 의무 배정·실제 대기열 변경은 하지 않습니다. 동일 후보의 점수 순위 비교이며 정규/보충 배정 순서를 재현하지 않습니다.';box.append(note);
+ }
  function render(){
   if(typeof state==='undefined'||!$('cpaV127Results'))return;
   const candidates=liveCandidates(),base=candidates.slice().sort((a,b)=>(typeof cpaV122Score==='function'?cpaV122Score(b)-cpaV122Score(a):0)||String(a.id).localeCompare(String(b.id)));
@@ -101,18 +139,19 @@
     ?' · 순위 구분력 AUC: 기존 점수의 과거 재구성 대용치 '+comparison.proxyAuc.toFixed(3)+' / 대안 '+comparison.shadowAuc.toFixed(3)+'. 0.5는 무작위 수준, 1은 완전 구분. 실제 운영 점수 전체의 재현이 아니며 반복 문항·선택 편향이 있어 우수성을 확정할 수 없습니다.'
     :' · AUC 표시 보류 (100회·30문항·정답 및 비정답 각각 20회 이상 필요). 이 기준은 표시용이며 통계적 검정이 아닙니다.');
   }
+  renderBalance(subjectBalance(base,shadow.map(x=>x.m),20));
   const body=$('cpaV127Rows');if(!body)return;body.replaceChildren();
   for(let i=0;i<Math.min(10,shadow.length);i++){
    const x=shadow[i],tr=document.createElement('tr'),name=String(x.m.subject||'미분류')+' · '+String(x.m.subsubject||x.m.chapter||'단원 미지정');
    const label=x.risk.points>=60?'집중 점검':x.risk.points>=30?'주의':'일반';
-   const cells=[String(i+1),name,label+' ('+x.risk.points+'점)',String(baselineRank.get(String(x.m.id))||'—'),'최근 실패 '+x.risk.wrong+'회 · 간격 '+x.risk.gap+'일'];
+   const cells=[String(i+1),name,label+' ('+x.risk.points+'점)',String(baselineRank.get(String(x.m.id))||'—'),riskExplanation(x.risk)+' · 정규 복습 경과 '+(x.risk.novelty?'이력 없음':x.risk.gap+'일')];
    for(let j=0;j<cells.length;j++){const td=document.createElement('td');td.textContent=cells[j];if(j===1)td.className='cpa-v127-topic';tr.append(td)}
    body.append(tr);
   }
   if(!shadow.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='현재 분석 가능한 복습 대상이 없습니다.';tr.append(td);body.append(tr)}
   window.CPA_V127_LAST_DIAGNOSTICS={eligible:candidates.length,overlap,topN:n,historyHigh:past.high,historyLow:past.low};
  }
- window.CPA_V127_SHADOW=Object.freeze({risk,walkForward,baselineProxy,rankAuc,compareHistory});
+ window.CPA_V127_SHADOW=Object.freeze({risk,walkForward,baselineProxy,rankAuc,compareHistory,riskExplanation,subjectBalance});
  window.CPA_V127_RENDER=render;
  $('cpaV127Shadow')?.addEventListener('toggle',e=>{if(e.target.open)render()});
  $('cpaV127Refresh')?.addEventListener('click',render);
