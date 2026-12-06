@@ -52,7 +52,7 @@ test('Other dates excluded',()=>{
  assert.equal(r.count,0);assert.equal(r.minutes,0);
 });
 test('Result UI uses safe textContent, no automatic repair or save call',()=>{
- const view=pick(' function yptRenderIntegrity(){',' function existing(n)');
+ const view=pick(' function yptRenderIntegrity(){',' function render(){');
  assert.match(view,/\.textContent=/);
  assert.ok(!view.includes('innerHTML='));
  assert.ok(!view.includes('save('));
@@ -60,7 +60,7 @@ test('Result UI uses safe textContent, no automatic repair or save call',()=>{
  assert.match(html,/id="yptIntegrityScan"/);
 });
 test('Date change hides outdated scan',()=>{
- const listener=pick(" $('yptIntegrityScan')?.addEventListener", ' function existing(n)');
+ const listener=pick(" $('yptIntegrityScan')?.addEventListener", ' function render(){');
  assert.match(listener,/yptImportDate/);
  assert.match(listener,/yptIntegrityReport'\)\.hidden=true/);
 });
