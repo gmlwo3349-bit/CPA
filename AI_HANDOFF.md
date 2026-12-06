@@ -78,3 +78,5 @@
 - C안 3단계 PR #52 main 병합(`2e5bf2f`, 전체 176/176 CI). 4단계 `perf/ui-render-dedup`: 하위 탭 DOM 재사용, 상태 표시 중복 쓰기 및 관찰자 감소, 분석 렌더 서명에 정규/보충 표시 건수 추가. 실제 계산·복습·저장·동기화 불변. 모의 DOM 테스트 5건 추가. 실기기 성능/화면 미검증으로 자동 병합 보류.
 
 - C안 4단계 PR #53 main 병합(`7795dc0`, 전체 181/181 CI). 5단계 v128.8.3 릴리스 후보: 버전 및 PWA 캐시 정합화, Chromium·WebKit 다중 뷰포트 브라우저 검증 CI 추가(외부 요청 및 SW 차단, 합성 환경). 실제 데이터·복습·동기화 변경 없음. 브라우저 결과는 PR CI 로그 기준, 실제 실기기·실계정·PWA 오프라인·성능 미검증. 병합 전 검토.
+
+- C안 후속 #55 main 병합 및 push 모바일 CI 성공(`312fce3`). 다음 브랜치 `test/pwa-cache-lifecycle`의 `node tests/pwa-browser-smoke.cjs` CI 로그 확인 → 실패 시 원인 분리 → 통과 후 검토/병합. 합성 Chromium 테스트는 실제 iPhone·Pages·Supabase 검증을 대체하지 않는다. 제품 SW 정책은 그대로 유지한다.
