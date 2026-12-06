@@ -49,7 +49,7 @@ test('Quality score requires snapshot from an OCR image, not typed text',()=>{
  assert.match(code,/\$\('yptImportClear'\)\.onclick=\(\)=>\{ocrBaseline=null;/);
 });
 test('Comparison requires explicit original-image review',()=>{
- const render=code.slice(code.indexOf(' function yptRenderOCRQuality()'),code.indexOf(' function yptRenderIntegrity()'));
+ const render=code.slice(code.indexOf(' function yptRenderOCRQuality()'),code.indexOf(" $('yptOCRQualityCheck')?.addEventListener"));
  assert.ok(render.includes("if(!$('yptReviewConfirmed').checked)"));
  assert.ok(render.includes("if(textDirty)"));
  assert.ok(render.includes("!ocrBaseline||ocrBaseline.version!==captureVersion"));
