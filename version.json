@@ -1,26 +1,26 @@
 {
-  "version": "v128.8.0",
+  "version": "v128.8.1",
   "releaseDate": "2026-12-06",
   "activationDate": "2026-12-04",
-  "summary": "Precision Editorial UI 디자인 시스템 정교화",
+  "summary": "A안 데이터 신뢰성 안정화",
   "changes": [
-    "통합 Pretendard/시스템 산세리프 타이포그래피(4단계 굵기, tabular-nums) 및 12px/8px 라디우스·1px 헤어라인 토큰 정렬",
-    "데스크톱 플러시 컴팩트 사이드바, 통합 세그먼트 홈 KPI 카드, 언더라인 하위 탭 및 장식 영문 아이브로우 정리",
-    "모바일 반투명 하단 탭바·네이티브 바텀 시트 및 1.75px 통일 SVG 아이콘 적용 (기존 기능·데이터·복습·동기화 로직 불변)",
-    "홈 최근 7일 학습 추이를 일별 선 그래프(55%, 총/평균) + 과목별 도넛(45%, 실제 과목 기록만 집계·YPT 중복 합산 금지) 2분할로 정교화"
+    "열품타 OCR 전처리·과목/시간 판정·비동기 결과 안전성 개선",
+    "원본 대조·숫자 재인식 제안·세션 품질 평가 및 기록 무결성 검사",
+    "월별 내역·홈 누적·학습 추이의 월 목록 정합화",
+    "이미지 픽셀 버퍼 요청 분할 및 실패 시 캔버스 해제"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
-  "productionBranch": "main v128.8.0 (PR 병합 후)",
-  "rollbackVersion": "main v128.7.8",
-  "sourceBranch": "ui/precision-editorial-v128-8-0",
+  "productionBranch": "main (PR 병합 후)",
+  "rollbackVersion": "44f4fbb (릴리스 메타데이터 변경 직전; A안 이전 디자인 기준 PR #33)",
+  "sourceBranch": "release/v128-8-1-data-stability",
   "limitations": [
-    "iPhone Safari/PWA 실기기 및 VoiceOver 미검증",
-    "실계정 Supabase 로그인·RLS·PC↔iPhone 동기화 미검증"
+    "실제 iPhone OCR 표본의 인식률·처리 지연·전체 메모리 미측정",
+    "iPhone Safari/PWA 및 실제 계정 Supabase 로그인·RLS·PC↔iPhone 동기화 미검증"
   ],
   "requiresAfterMain": [
-    "운영 배포 버전과 데스크톱·모바일 UI 레이아웃 확인",
-    "모바일 오답 복습 진입 및 하단 탭바 터치 영역 확인"
+    "Pages 배포 버전·온라인/오프라인 앱 셸 확인",
+    "실제 캡처 대조 및 iPhone/PC 데이터 보존·동기화 확인"
   ]
 }
