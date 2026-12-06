@@ -1,0 +1,29 @@
+name: YPT import safety regression
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'tests/ypt-*.test.cjs'
+      - '.github/workflows/ypt-import-safety.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'tests/ypt-*.test.cjs'
+      - '.github/workflows/ypt-import-safety.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ypt-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: OCR and import integrity regression tests
+        run: node --test tests/ypt-ocr-regression.test.cjs tests/ypt-import-integrity.test.cjs
