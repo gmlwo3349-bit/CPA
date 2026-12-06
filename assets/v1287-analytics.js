@@ -157,9 +157,10 @@
   window.CPA_V1289_ANALYTICS_WINDOWS=Object.freeze({studyData,accuracyData});
   function render(){
     const s=safeState();if(!s)return;
-    renderPreview(s);
+    const study=studyData(s);
+    renderPreview(s,study);
     if(root.classList.contains('hidden'))return;
-    const study=studyData(s),subject=subjectData(s),accuracy=accuracyData(s);
+    const subject=subjectData(s),accuracy=accuracyData(s);
     const stats=typeof v125DailyStats==='function' ? v125DailyStats(dayAt(0)) : null;
     const done=stats?stats.mandatoryDone:0,unique=stats?stats.uniqueDone:0;
     const signature=JSON.stringify({study,subject,accuracy,done,unique,regularDone:stats?stats.regularDone:0,practiceOnlyDone:stats?stats.practiceOnlyDone:0});
