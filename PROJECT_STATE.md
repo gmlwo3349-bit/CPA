@@ -87,3 +87,6 @@
 
 - C안 후속 PR #55 main 병합(`312fce3`, PR 및 main push 모바일 브라우저 CI 성공; main run 47649951614). 기존 #54 실패의 원인이 실제 UI 결함이었다고 단정하지 않음.
 - PWA 후속 `test/pwa-cache-lifecycle`: 실제 Chromium Service Worker를 로컬 `/CPA/` 격리 스코프에서 실행하는 테스트 추가. 설치·필수 자산 캐시·version.json 네트워크 강제·합성 쿼리 URL 캐시 오염 방지·503 및 오프라인 앱 셸·온라인 복귀·합성 구버전 워커 교체와 타 캐시 보존을 확인하도록 구성. 제품 코드/캐시 정책/학습 데이터 변경 없음. CI 미확인; iPhone PWA 및 실제 Pages 배포, 운영 계정 검증 별도. `install`의 자산별 실패 허용(예: 일부 CSS/JS 누락 상태에서 활성화 가능)은 남은 설계 위험이며 별도 PR에서 검증/개선 여부 판단.
+
+- PWA 1단계 PR #56 main 병합(`8af49d9`). PR run 47650492482에서 반응형 10/10, 워커 설치·version.json 네트워크 조회·쿼리 캐시 오염 방지·503 복구 통과. 브라우저 context offline 설정 후 version.json fetch가 성공하여 테스트 실패; 서비스워커 요청까지 오프라인이 적용되지 않았을 가능성은 미확정이며 제품 결함으로 단정하지 않음.
+- PWA 2단계 `test/pwa-install-failure`: 로컬 서버 소켓 차단 및 실제 실패 요청 카운터로 오프라인 주입을 검증. 셸 다운로드 실패 시 이전 캐시와 워커 보존, 필수 JS 다운로드 실패 시 불완전 캐시 활성화 위험을 별도 characterization으로 기록. 후자는 알려진 위험을 출력하며 안전성 통과로 취급하지 않음. 운영 SW·학습 데이터 변경 없음. CI 및 실제 iPhone/Pages 검증 미완료.
