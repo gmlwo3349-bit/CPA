@@ -10249,21 +10249,28 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    });
    $('yptOcrConfirm').checked=false;
   }
+
+ function normalizeOcrTimeText(s){
+  return String(s||'').replace(/[０-９]/g,ch=>String(ch.charCodeAt(0)-65296))
+   .replace(/[：∶꞉]/g,':').replace(/[\u200b-\u200d\uFEFF]/g,'');
+ }
  function getTime(s){
-  const text=String(s);
-  let m=text.match(/(?:^|[^\d.:：-])(-?\d+(?:\.\d+)?)\s*[:：]\s*(-?\d+(?:\.\d+)?)(?:\s*[:：]\s*(-?\d+(?:\.\d+)?))?/);
-  if(m){
+  const text=normalizeOcrTimeText(s);
+  const colon=/(?:^|[^\d.:+-])(\d{1,2})\s*:\s*(\d{2})(?:\s*:\s*(\d{2}))?(?![\w:])/g;
+  let m;
+  while((m=colon.exec(text))){
    const h=Number(m[1]),min=Number(m[2]),sec=Number(m[3]||0);
-   if([h,min,sec].some(n=>!Number.isInteger(n)||n<0)||min>=60||sec>=60||h*3600+min*60+sec>86400||/^\s*[:：]/.test(text.slice(m.index+m[0].length)))return null;
-   return h*60+min+(sec>=30?1:0);
+   if(h<=24&&min<60&&sec<60&&h*3600+min*60+sec<=86400)
+    return h*60+min+(sec>=30?1:0);
   }
-  m=text.match(/(-?\d+(?:\.\d+)?)\s*(?:시간|h)\s*(-?\d+(?:\.\d+)?)?\s*(?:분|m)?/i);
-  if(m){
-   const h=Number(m[1]),min=Number(m[2]||0),total=h*60+min;
-   return Number.isInteger(h)&&h>=0&&Number.isInteger(min)&&min>=0&&min<60&&total<=1440?total:null;
+  const hours=/(\d{1,2})\s*(?:시간|hours?|hrs?|h)(?:\s*(\d{1,2})\s*(?:분|minutes?|mins?|m))?/gi;
+  while((m=hours.exec(text))){
+   const h=Number(m[1]),min=Number(m[2]||0);
+   if(!m[2]&&/^\s*\d/.test(text.slice(m.index+m[0].length)))continue;
+   if(min<60&&h*60+min<=1440)return h*60+min;
   }
-  m=text.match(/(-?\d+(?:\.\d+)?)\s*(?:분|minutes|min)/i);
-  if(m){const min=Number(m[1]);return Number.isInteger(min)&&min>=0&&min<=1440?min:null;}
+  const minutes=/(\d{1,4})\s*(?:분|minutes?|mins?)(?![a-z0-9])/gi;
+  while((m=minutes.exec(text))){const min=Number(m[1]);if(min<=1440)return min;}
   return null;
  }
   const status=t=>{$('yptImportStatus').textContent=t};
@@ -10336,13 +10343,138 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   }
   return ocrLibraryPromise;
  }
+
+ function yptVisualRows(data){
+  let lines=Array.isArray(data?.lines)?data.lines:[];
+  if(!lines.length&&Array.isArray(data?.blocks))
+   lines=data.blocks.flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[]));
+  const items=lines.filter(l=>l&&typeof l.text==='string'&&l.text.trim()&&
+   l.bbox&&Number.isFinite(l.bbox.x0)&&Number.isFinite(l.bbox.y0)&&
+   Number.isFinite(l.bbox.y1)).map(l=>({
+    text:l.text.trim().replace(/\s+/g,' '),x:l.bbox.x0,
+    center:(l.bbox.y0+l.bbox.y1)/2,height:Math.max(1,l.bbox.y1-l.bbox.y0)
+   })).sort((a,b)=>a.center-b.center||a.x-b.x);
+  if(items.length<2)return '';
+  const rows=[];
+  items.forEach(item=>{
+   let nearest=null,dist=Infinity;
+   for(const row of rows){
+    const diff=Math.abs(item.center-row.center);
+    if(diff<=Math.max(5,Math.min(item.height,row.height)*0.62)&&diff<dist){
+     nearest=row;dist=diff;
+    }
+   }
+   if(nearest){
+    nearest.items.push(item);
+    nearest.center=(nearest.center*(nearest.items.length-1)+item.center)/nearest.items.length;
+   }else rows.push({center:item.center,height:item.height,items:[item]});
+  });
+  return rows.sort((a,b)=>a.center-b.center).map(row=>
+   row.items.sort((a,b)=>a.x-b.x).map(x=>x.text).join(' ')
+  ).join('\n');
+ }
+ function yptCaptureScore(text){
+  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const found=new Set();let duplicates=0;
+  lines.forEach((line,i)=>{
+   const info=identifyWithOCR(line);if(!info)return;
+   let mins=getTime(line);
+   if(mins===null&&i+1<lines.length&&!identifyWithOCR(lines[i+1])&&
+     /^[\s\d０-９:：∶꞉시간분hms.]+$/i.test(lines[i+1]))mins=getTime(lines[i+1]);
+   if(mins!==null&&mins>0&&mins<=1440){
+    if(found.has(info.name))duplicates++;else found.add(info.name);
+   }
+  });
+  return found.size*10-duplicates*4;
+ }
+ function yptBestText(result){
+  const raw=String(result?.data?.text||'');
+  const visual=yptVisualRows(result?.data);
+  return yptCaptureScore(visual)>yptCaptureScore(raw)?visual:raw;
+ }
+ // Keep screenshots on the device. Reversible failure: fall back to the raw image.
+ async function yptPrepareCapture(file){
+  let img,temporaryUrl=null;
+  try{
+   if(typeof createImageBitmap==='function')img=await createImageBitmap(file);
+   else{
+    temporaryUrl=URL.createObjectURL(file);
+    img=new Image();img.src=temporaryUrl;
+    if(typeof img.decode==='function')await img.decode();
+    else await new Promise((ok,bad)=>{img.onload=ok;img.onerror=bad});
+   }
+   const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;
+   if(!w||!h||w*h>30000000)throw Error('invalid image size');
+   const scale=Math.min(2,2800/Math.max(w,h),Math.sqrt(4500000/(w*h)));
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(w*scale));
+   canvas.height=Math.max(1,Math.round(h*scale));
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});
+   if(!ctx)throw Error('image canvas unavailable');
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),p=pixels.data;
+   let total=0,dark=0,samples=0;
+   const stride=Math.max(4,Math.floor(p.length/16000/4)*4);
+   for(let i=0;i<p.length;i+=stride){
+    const lum=p[i]*.299+p[i+1]*.587+p[i+2]*.114;
+    total+=lum;dark+=Number(lum<110);samples++;
+   }
+   const invert=samples>0&&total/samples<118&&dark/samples>.57;
+   for(let i=0;i<p.length;i+=4){
+    let lum=p[i]*.299+p[i+1]*.587+p[i+2]*.114;
+    if(invert)lum=255-lum;
+    const v=Math.max(0,Math.min(255,Math.round((lum-128)*1.26+136)));
+    p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;
+   }
+   ctx.putImageData(pixels,0,0);
+   return canvas;
+  }finally{
+   if(img&&typeof img.close==='function')img.close();
+   if(temporaryUrl)URL.revokeObjectURL(temporaryUrl);
+  }
+ }
+
  $('yptReadImage').onclick=async()=>{
   const file=$('yptCaptureFile').files?.[0];if(!file){status('먼저 열품타 캡처 이미지를 선택해 줘.');return}
-  const btn=$('yptReadImage');btn.disabled=true;try{
-   status('OCR 한국어 모델을 준비 중이야. 첫 실행은 다운로드가 필요해.');await loadOCR();
-   const result=await window.Tesseract.recognize(file,'kor+eng',{logger:m=>{if(m.status&&m.progress!=null)status(`이미지 인식: ${m.status} ${Math.round(m.progress*100)}%`);}});
-   $('yptOcrText').value=result?.data?.text||'';if(!$('yptOcrText').value.trim())throw new Error('문자를 인식하지 못했어');parse();
-  }catch(e){status('이미지 인식 실패: '+(e.message||e)+'. 텍스트 직접 입력 또는 과목별 시간 수정을 이용해 줘.');}finally{btn.disabled=false}
+  const btn=$('yptReadImage');btn.disabled=true;
+  let prepared=null,ocrWorker=null;
+  try{
+   status('한국어 OCR 모델을 준비 중이에요. 처음에는 다운로드가 필요합니다.');await loadOCR();
+   try{prepared=await yptPrepareCapture(file)}
+   catch(_){prepared=null;status('이미지 보정이 어려워 원본으로 인식합니다.')}
+   const logger=m=>{if(m.status&&m.progress!=null)
+    status('이미지 인식: '+m.status+' '+Math.round(m.progress*100)+'%')};
+   if(typeof window.Tesseract.createWorker==='function')
+    ocrWorker=await window.Tesseract.createWorker('kor+eng',1,{logger});
+   const read=image=>ocrWorker?ocrWorker.recognize(image):
+    window.Tesseract.recognize(image,'kor+eng',{logger});
+   const first=await read(prepared||file);
+   let chosen=yptBestText(first),chosenScore=yptCaptureScore(chosen);
+   let disagreement=false;
+   if(prepared&&(chosenScore<40||Number(first?.data?.confidence)<55)){
+    status('일부 과목이 불확실해 원본 이미지로 다시 확인하고 있어요.');
+    const second=await read(file),alternative=yptBestText(second);
+    const altScore=yptCaptureScore(alternative);
+    disagreement=chosenScore>0&&altScore>0&&alternative.trim()!==chosen.trim();
+    if(altScore>chosenScore||(altScore===chosenScore&&
+     Number(second?.data?.confidence||0)>Number(first?.data?.confidence||0))){
+     chosen=alternative;chosenScore=altScore;
+    }
+   }
+   $('yptOcrText').value=chosen;
+   if(!chosen.trim())throw new Error('문자를 인식하지 못했어요');
+   parse();
+   if(disagreement)status($('yptImportStatus').textContent+
+    ' 두 번의 인식 결과가 달라요. 원본 이미지와 과목별 시간을 반드시 대조해 주세요.');
+  }catch(e){status('이미지 인식 실패: '+(e.message||e)+
+   '. 텍스트 직접 입력 또는 과목별 시간 수정을 이용해 주세요.')}
+  finally{
+   btn.disabled=false;
+   if(ocrWorker)try{await ocrWorker.terminate()}catch(_){}
+   if(prepared&&prepared!==file){prepared.width=0;prepared.height=0;}
+  }
  };
  $('yptImportClear').onclick=()=>{parsed={};ocrCorrections=[];lastParsedText='';textDirty=false;showCorrections();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
  $('yptImportSave').onclick=()=>{
