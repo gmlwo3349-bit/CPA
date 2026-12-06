@@ -170,7 +170,7 @@
     const study=studyData(s),subject=subjectData(s),accuracy=accuracyData(s);
     const stats=typeof v125DailyStats==='function' ? v125DailyStats(dayAt(0)) : null;
     const done=stats?stats.mandatoryDone:0,unique=stats?stats.uniqueDone:0;
-    const signature=JSON.stringify({study,subject,accuracy,done,unique});
+    const signature=JSON.stringify({study,subject,accuracy,done,unique,regularDone:stats?stats.regularDone:0,practiceOnlyDone:stats?stats.practiceOnlyDone:0});
     if(signature===lastKey)return;
     lastKey=signature;
     const maxH=Math.max(1,...study.filter(x=>x.recorded).map(x=>x.hours));

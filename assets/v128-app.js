@@ -30,11 +30,12 @@
    if(saveStatus?.classList.contains('error')||/오류|실패|충돌|불가|경고/.test(combined))tone='error';
    else if(saveStatus?.classList.contains('ok')||/완료|동기화됨|일치|저장됨/.test(combined))tone='ok';
    else if(/확인 중|진행|대기/.test(combined))tone='checking';
-   syncStack.dataset.syncTone=tone;
+   if(syncStack.dataset.syncTone!==tone)syncStack.dataset.syncTone=tone;
   };
   updateSyncTone();
+  const syncObserver=new MutationObserver(updateSyncTone);
   [syncPill,saveStatus].filter(Boolean).forEach(el=>{
-   new MutationObserver(updateSyncTone).observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+   syncObserver.observe(el,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
   });
  }
 
@@ -54,20 +55,32 @@
    }
    return {titles,groups};
   };
+  let groupKey=null,renderedPills=null;
   const renderGroupBar=()=>{
    const {titles,groups}=readGroups();
    const activeBtn=p3Nav.querySelector('button[data-tab].active')||p3Nav.querySelector('button[data-tab="dashboard"]');
    const current=activeBtn?.dataset.tab||'dashboard';
    const activeGroup=activeBtn?.dataset.navGroup||'home';
    const members=groups[activeGroup]||[];
+   const key=JSON.stringify([activeGroup,titles[activeGroup]||'',members]);
    if(members.length<=1){
+    if(!p3Bar.hidden||p3Bar.childNodes.length)p3Bar.replaceChildren();
     p3Bar.hidden=true;
-    p3Bar.replaceChildren();
     delete p3Bar.dataset.navGroup;
+    groupKey=key;renderedPills=null;
     return;
    }
    p3Bar.hidden=false;
    p3Bar.dataset.navGroup=activeGroup;
+   if(key===groupKey&&renderedPills&&renderedPills.parentNode===p3Bar){
+    for(const btn of renderedPills.children){
+     const selected=btn.dataset.p3Tab===current;
+     if(btn.classList.contains('active')!==selected)btn.classList.toggle('active',selected);
+     if(selected){if(btn.getAttribute('aria-current')!=='page')btn.setAttribute('aria-current','page');}
+     else if(btn.hasAttribute('aria-current'))btn.removeAttribute('aria-current');
+    }
+    return;
+   }
    const badge=document.createElement('span');
    badge.className='cpa-p3-group-badge';
    badge.textContent=titles[activeGroup]||'';
@@ -86,6 +99,7 @@
    }
    const focusedTab=document.activeElement?.dataset.p3Tab;
    p3Bar.replaceChildren(badge,pills);
+   groupKey=key;renderedPills=pills;
    if(focusedTab){
     [...pills.children].find(button=>button.dataset.p3Tab===focusedTab)?.focus({preventScroll:true});
    }
@@ -144,21 +158,23 @@
   const txt=(status?.textContent||'').trim();
   const qTxt=(queueInfo?.textContent||'').trim();
   if(!badge)return;
+  let mode='mandatory',label='오늘 필수 200';
   if(window.cpaV101Focus&&window.cpaV101Focus.active){
-   badge.dataset.mode='focus';badge.textContent='집중 복습 · 일정 무변경';
+   mode='focus';label='집중 복습 · 일정 무변경';
   }else if(qTxt.includes('자유 추가 복습 중')){
-   badge.dataset.mode='extra';badge.textContent='자유 추가 복습';
+   mode='extra';label='자유 추가 복습';
   }else if(txt.includes('달성')){
-   badge.dataset.mode='extra';badge.textContent='필수 200 달성 · 추가 가능';
+   mode='extra';label='필수 200 달성 · 추가 가능';
   }else if(/\+\d+개/.test(qTxt)){
-   badge.dataset.mode='extra';badge.textContent='필수 200 + 선택 추가';
-  }else{
-   badge.dataset.mode='mandatory';badge.textContent='오늘 필수 200';
+   mode='extra';label='필수 200 + 선택 추가';
   }
+  if(badge.dataset.mode!==mode)badge.dataset.mode=mode;
+  if(badge.textContent!==label)badge.textContent=label;
  }
  updateStatus();
+ const statusObserver=new MutationObserver(updateStatus);
  [status,queueInfo,$('cpaV101Status')].filter(Boolean).forEach(el=>{
-  new MutationObserver(updateStatus).observe(el,{childList:true,characterData:true,subtree:true});
+  statusObserver.observe(el,{childList:true,characterData:true,subtree:true});
  });
 
  /* Phase 1: Auto-collapse safe delete menu whenever question card changes */
