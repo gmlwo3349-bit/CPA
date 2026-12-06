@@ -12719,6 +12719,7 @@ activate('subject');
  function opened(){return document.body.classList.contains('cpa-v107-drawer-open')}
  function hide({restoreFocus=false}={}){
   document.body.classList.remove('cpa-v107-drawer-open');more.setAttribute('aria-expanded','false');
+  dock.removeAttribute('inert');dock.removeAttribute('aria-hidden');
   refresh();if(restoreFocus)more.focus();
  }
  function show(){
@@ -12727,7 +12728,9 @@ activate('subject');
   document.body.classList.add('cpa-v107-drawer-open');
   more.setAttribute('aria-expanded','true');refresh();
   const active=nav.querySelector('button.active[data-tab]')||nav.querySelector('button[data-tab]');
-  active?.focus({preventScroll:true});
+  (active||close).focus({preventScroll:true});
+  dock.setAttribute('inert','');dock.setAttribute('aria-hidden','true');
+  if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
  }
  more.addEventListener('click',()=>opened()?hide({restoreFocus:true}):show());
  close.addEventListener('click',()=>hide({restoreFocus:true}));
@@ -12743,7 +12746,8 @@ activate('subject');
   const visible=[...nav.querySelectorAll('button')].filter(b=>b.offsetParent!==null&&!b.disabled);
   if(!visible.length)return;
   const first=visible[0],last=visible[visible.length-1];
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+  if(!nav.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first).focus()}
+  else if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
  });
  document.addEventListener('pointerdown',event=>{
