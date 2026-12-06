@@ -1,6 +1,6 @@
 /* CPA PASS TRACKER — network-first app shell, offline fallback, official notice push. */
 'use strict';
-const CACHE_NAME = 'cpa-pass-tracker-network-v128-8-3';
+const CACHE_NAME = 'cpa-pass-tracker-network-v128-8-3-install-gate1';
 const scope = new URL(self.registration.scope);
 const indexURL = new URL('index.html', scope).href;
 const versionURL = new URL('version.json', scope).href;
@@ -25,14 +25,32 @@ const isHTML = r => r.ok && (r.headers.get('content-type') || '').toLowerCase().
 async function fresh(request) { return fetch(request, {cache:'no-store'}); }
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    // New cache namespace isolates this candidate from the active release.
+    // A required-file failure must reject installation before activation/old-cache cleanup.
     const cache = await caches.open(CACHE_NAME);
-    const response = await fresh(indexURL);
-    if (!isHTML(response)) throw new Error('App shell unavailable');
-    await cache.put(indexURL, response);
-    await Promise.allSettled([...assets].map(async url => {
-      const r = await fresh(url);
-      if (r.ok) await cache.put(url, r);
-    }));
+    const required = [indexURL, ...[...assets].filter(url => new URL(url).pathname.startsWith(new URL('assets/', scope).pathname))];
+    try {
+      const results = await Promise.allSettled(required.map(async url => {
+        const r = await fresh(url);
+        const type = (r.headers.get('content-type') || '').toLowerCase();
+        const pathname = new URL(url).pathname;
+        const valid = url === indexURL ? isHTML(r) : r.ok &&
+          (pathname.endsWith('.css') ? type.includes('text/css') : /(?:javascript|ecmascript)/.test(type));
+        if (!valid) throw new Error('Required app asset unavailable: ' + pathname);
+        await cache.put(url, r);
+      }));
+      const failed = results.find(r => r.status === 'rejected');
+      if (failed) throw failed.reason;
+      // Optional icons/manifests must not block a complete executable app shell.
+      await Promise.allSettled([...assets].filter(url => !required.includes(url)).map(async url => {
+        const r = await fresh(url);
+        if (r.ok) await cache.put(url, r);
+      }));
+    } catch (err) {
+      // All required tasks have settled before cleanup; never delete another release.
+      await caches.delete(CACHE_NAME).catch(() => {});
+      throw err;
+    }
     await self.skipWaiting();
   })());
 });
