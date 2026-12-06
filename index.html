@@ -10340,6 +10340,8 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  }
 
 
+ function existing(n){return (state.logs||[]).filter(x=>x.date===date()&&yptCanonicalSubject(x.subject)===yptCanonicalSubject(n))}
+ function classify(n){const arr=existing(n);return {arr,other:arr.filter(x=>x.source!==source),imported:arr.filter(x=>x.source===source)}}
  // Read-only scanner: source records are not modified.
  function yptIntegrityFindings(logs,targetDate){
   const selected=(Array.isArray(logs)?logs:[]).filter(x=>x&&x.date===targetDate);
@@ -10395,8 +10397,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  }
  $('yptIntegrityScan')?.addEventListener('click',yptRenderIntegrity);
  $('yptImportDate')?.addEventListener('change',()=>{$('yptIntegrityReport').hidden=true;});
- function existing(n){return (state.logs||[]).filter(x=>x.date===date()&&yptCanonicalSubject(x.subject)===yptCanonicalSubject(n))}
- function classify(n){const arr=existing(n);return {arr,other:arr.filter(x=>x.source!==source),imported:arr.filter(x=>x.source===source)}}
+
  function render(){
   const table=$('yptImportRows');table.innerHTML='';
   subjectNames.forEach(name=>{
