@@ -83,4 +83,8 @@
 
 - PWA #56 main 병합(`8af49d9`), PR CI의 오프라인 version.json 조회 차단 검사 실패. 다음 브랜치 `test/pwa-install-failure` CI 확인: 로컬 origin transport 차단의 유효성, 앱 셸 실패 시 구버전 보존, 핵심 JS 실패 시 위험 재현 여부를 분리한다. 실제 설치 정책 수정은 이후 별도 검증 PR로 진행. 실기기·실계정 검증 별도.
 
+- PWA #57 병합(`da3c7cb`), `fix/pwa-required-precache`에서 필수 자산 설치 게이트 및 실패 후 재시도 구현. `tests/pwa-browser-smoke.cjs` 결과를 확인하고 정책 변경 검토 후 병합. 현재 앱 표시 버전 유지, 캐시 이름에 설치 정책 리비전 추가. 실제 iPhone/Pages/계정 검증 별도.
+
 - D안 `feat/d-evidence-analytics`: 성적 근거/동일 회차 총점/순차 비교 벤치마크 패널. `node --test tests/d-evidence-analytics.test.cjs` 및 브라우저 smoke 확인 후 PWA 안정화와 충돌 여부 검토. 운영 예측 효과·실기기 미검증. 별도 승인 전 병합 금지.
+
+- PR #58 main 병합(`8f03280`), main push Node 통과/브라우저 PWA 구버전 교체 검증 실패. D안 #59는 기존 191/191 Node·10/10 화면 검증 확인 후 최신 main과 통합; PWA 테스트 보완 및 전체 CI 성공 전 병합 금지.

@@ -31,7 +31,7 @@ const server=http.createServer((req,res)=>{
  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(full).pipe(res);
 });
 async function register(page){
- await page.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js',{scope:'./'});await navigator.serviceWorker.ready});
+ await page.evaluate(async version=>{await navigator.serviceWorker.register('./sw.js?tracker='+encodeURIComponent(version),{scope:'./'});await navigator.serviceWorker.ready},version);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:15000});
 }
 async function cacheSnapshot(page){return page.evaluate(async name=>{
@@ -66,13 +66,15 @@ async function run(){
    const outage=await ctx.newPage();const nav=await outage.goto(base+'index.html',{waitUntil:'domcontentloaded'});assert.equal(nav.status(),200);
    assert.equal(await outage.locator('meta[name=cpa-tracker-version]').getAttribute('content'),version);await outage.close();failShell=false;
    console.log('PASS HTTP 503 navigation uses cached shell');
+   const offline=await ctx.newPage();await offline.goto(base+'__probe.html');
+   await offline.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:15000});
    const failuresBefore=transportFailures;
    failTransport=true;
    const directOffline=await page.evaluate(async()=>{try{await fetch('./__probe.html',{cache:'no-store'});return false}catch{return true}});
    assert.equal(directOffline,true,'origin transport failure control');
    const versionOffline=await page.evaluate(async()=>{try{await fetch('./version.json');return false}catch{return true}});
    assert.equal(versionOffline,true);
-   const offline=await ctx.newPage();await offline.goto(base+'index.html',{waitUntil:'domcontentloaded'});
+   await offline.goto(base+'index.html',{waitUntil:'domcontentloaded'});
    await offline.waitForSelector('body.cpa-v128-app',{timeout:15000});
    assert.equal(await offline.locator('meta[name=cpa-tracker-version]').getAttribute('content'),version);
    const css=await offline.evaluate(async()=>{const r=await fetch('./assets/v128-app.css');return r.ok&&(await r.text()).length>0});assert.equal(css,true);
@@ -80,7 +82,15 @@ async function run(){
    failTransport=false;
    const resumed=await page.evaluate(async()=> (await (await fetch('./version.json')).json()).version);assert.equal(resumed,version);
    console.log('PASS offline shell and UI asset load; offline version failure; online recovery');
-  }finally{failTransport=false;await ctx.close()}
+   await offline.close();
+   // Simulate a same-build registration URL change while a required asset is unavailable.
+   failAsset='assets/v128-app.js';
+   await page.evaluate(async version=>{await navigator.serviceWorker.register('./sw.js?tracker='+encodeURIComponent(version)+'&repeat=1',{scope:'./'})},version);
+   await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('repeat=1'),null,{timeout:20000});
+   const retained=await cacheSnapshot(page);for(const file of required)assert.ok(retained.urls.includes(prefix+file),'same-build cache lost '+file);
+   failAsset='';
+   console.log('PASS same-build registration preserves complete active cache');
+  }finally{failTransport=false;failAsset='';await ctx.close()}
   const upgrade=await browser.newContext({serviceWorkers:'allow'});
   try{
    serveOld=true;const page=await upgrade.newPage();await page.goto(base+'__probe.html');
@@ -115,7 +125,7 @@ async function run(){
    assert.equal(oldBody,'old synthetic shell');assert.ok(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)));
    console.log('PASS shell install failure: previous cache and controller retained');
   }finally{failShell=false;await failed.close()}
-  // Characterization only: do not confuse this known product risk with a successful safety check.
+  // Required asset failure must reject the candidate; retry after network recovery.
   const partial=await browser.newContext({serviceWorkers:'allow'});
   try{
    serveOld=true;const page=await partial.newPage();await page.goto(base+'__probe.html');await register(page);
@@ -138,11 +148,19 @@ async function run(){
     const keys=await caches.keys();const c=keys.includes(cacheName)?await caches.open(cacheName):null;
     return {oldRetained:keys.includes(oldName),assetPresent:!!(c&&await c.match('./assets/v128-app.js'))};
    },[oldName,cacheName]);
-   if(state==='activated'&&!result.assetPresent&&!result.oldRetained){
-    console.warn('KNOWN RISK (not a safety pass): incomplete required asset cache activated and previous cache removed');
-   }else if(state==='redundant'&&result.oldRetained){
-    console.log('PASS required asset failure rejects update and preserves previous cache');
-   }else{assert.fail('unexpected partial install outcome '+JSON.stringify({state,...result}))}
+   assert.equal(state,'redundant','incomplete required asset install must reject');
+   assert.equal(result.oldRetained,true,'previous cache must survive');
+   assert.equal(result.assetPresent,false);
+   assert.equal(await page.evaluate(async name=>(await caches.keys()).includes(name),cacheName),false,'failed candidate cache removed');
+   const oldBody=await page.evaluate(async name=>{const c=await caches.open(name);return (await c.match('./index.html')).text()},oldName);
+   assert.equal(oldBody,'old synthetic shell');
+   console.log('PASS required asset failure rejects update and preserves previous cache');
+   failAsset='';
+   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
+   await page.waitForFunction(async ([oldName,cacheName])=>{const keys=await caches.keys();return keys.includes(cacheName)&&!keys.includes(oldName)},[oldName,cacheName],{timeout:20000});
+   const recovered=await cacheSnapshot(page);
+   for(const file of required)assert.ok(recovered.urls.includes(prefix+file),'recovered cache missing '+file);
+   console.log('PASS failed update retries and completes after origin recovery');
   }finally{failAsset='';await partial.close()}
  }finally{await browser.close();server.close()}
 }
