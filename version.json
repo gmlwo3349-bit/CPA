@@ -1,21 +1,20 @@
 {
-  "version": "v128.9.0",
+  "version": "v128.9.1",
   "releaseDate": "2026-12-06",
   "activationDate": "2026-12-04",
-  "summary": "A~D안 및 PWA 통합 안정화",
+  "summary": "E~H안 운영 품질 개선 후보",
   "changes": [
-    "A안: OCR 입력 검증·중복 방지·공부시간 집계 정합성",
-    "B안: 관찰 전용 복습 모델 비교 및 대기열 미리보기 (실제 추천 순서 유지)",
-    "C안: 모바일 메뉴·복습·홈 지표·입력 화면 및 반응형 UI 개선",
-    "PWA: 필수 자산 설치 게이트·실패 시 정상 캐시 보존·업데이트 재시도",
-    "D안: 동일 회차 510점 실측 총점·목표 차이·시간순 예측 검증"
+    "E안: 공개 배포 파일 정합성 점검 도구와 실기기 검증 경계",
+    "F안: 성적 근거 계산 모듈과 표시 계층 분리",
+    "G안: 날짜별 공부 및 복습 집계의 반복 탐색 감소",
+    "H안: 미완성 회차와 누락 과목 안내, 성적 입력 이동"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "7349930 (릴리스 직전 main)",
-  "sourceBranch": "release/v128-9-0-integrated-stability",
+  "rollbackVersion": "c66925a (v128.9.0)",
+  "sourceBranch": "feat/e-h-operational-quality",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",

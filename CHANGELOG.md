@@ -2,6 +2,10 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
+## [v128.9.1] — 2026-12-06 (release candidate)
+
+- v128.9.0 PR #61 main 병합(`c66925a`); PR/main Node·Review shadow·Mobile/PWA CI 성공. E~H 통합 후보 v128.9.1: 공개 Pages 파일 검증 도구, D 계산 모듈 분리, 분석 날짜별 인덱스 최적화, 회차별 누락 과목 및 성적 이동 UI. 기존 학습 기록·저장·동기화·OCR·복습 정책 유지. 새 CI, 실제 배포·iPhone·실계정 및 실성능 미검증. docs/E_H_OPERATIONAL_QUALITY.md.
+
 ## [v128.9.0] — 2026-12-06 (release candidate)
 
 - PR #59 main 병합(`c1715ad`), Node 및 Chromium/WebKit/PWA CI 성공(PR 47652560488, main push 47652779370). PR #60 main 병합(`7349930`), Node 200/200(main push 47653227747). v128.9.0 통합 릴리스 후보는 제목/메타·version.json·캐시 이름 및 릴리스 계약/문서만 변경. 기존 데이터·복습·동기화 계산 유지. 신규 PR CI와 실제 Pages/iPhone/운영 계정은 별도 확인. docs/V128_9_0_RELEASE_QA.md.
