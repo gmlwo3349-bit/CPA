@@ -26,4 +26,4 @@ jobs:
         with:
           node-version: '22'
       - name: OCR and import integrity regression tests
-        run: node --test tests/ypt-ocr-regression.test.cjs tests/ypt-import-integrity.test.cjs tests/ypt-read-only-integrity.test.cjs tests/ypt-ocr-quality-benchmark.test.cjs
+        run: node --test tests/ypt-ocr-regression.test.cjs tests/ypt-import-integrity.test.cjs tests/ypt-read-only-integrity.test.cjs tests/ypt-ocr-quality-benchmark.test.cjs tests/ypt-numeric-crop.test.cjs
