@@ -11,14 +11,14 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const csp="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'";
 const oldName='cpa-pass-tracker-test-old';
 const oldWorker="self.addEventListener('install',e=>e.waitUntil((async()=>{await caches.open('"+oldName+"');await self.skipWaiting()})()));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));";
-let serveOld=false,failShell=false,queryShell=false,versionRequests=0,failTransport=false,transportFailures=0,failAsset='',assetFailures=0;
+let failShell=false,queryShell=false,versionRequests=0,failTransport=false,transportFailures=0,failAsset='',assetFailures=0;
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  // Browser offline emulation can leave worker-originated requests online. Fail at the origin instead.
  if(failTransport){transportFailures++;req.socket.destroy();return}
  res.setHeader('Cache-Control','no-store');res.setHeader('Content-Security-Policy',csp);
  if(u.pathname===prefix+'__probe.html'){res.setHeader('Content-Type',mime['.html']);return res.end('<!doctype html><title>Isolated PWA probe</title>')}
- if(u.pathname===prefix+'sw.js'){res.setHeader('Content-Type',mime['.js']);return res.end(serveOld?oldWorker:worker)}
+ if(u.pathname===prefix+'sw.js'){res.setHeader('Content-Type',mime['.js']);return res.end(u.searchParams.get('tracker')==='synthetic-old'?oldWorker:worker)}
  if(u.pathname===prefix+'version.json')versionRequests++;
  if(!u.pathname.startsWith(prefix)){res.statusCode=404;return res.end('outside scope')}
  const file=u.pathname.slice(prefix.length)||'index.html';
@@ -30,14 +30,43 @@ const server=http.createServer((req,res)=>{
  if(!fs.existsSync(full)||!fs.statSync(full).isFile()){res.statusCode=404;return res.end()}
  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(full).pipe(res);
 });
-async function register(page){
- await page.evaluate(async version=>{await navigator.serviceWorker.register('./sw.js?tracker='+encodeURIComponent(version),{scope:'./'});await navigator.serviceWorker.ready},version);
- await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:15000});
+async function register(page,build=version){
+ await page.evaluate(async build=>{await navigator.serviceWorker.register('./sw.js?tracker='+encodeURIComponent(build),{scope:'./'});await navigator.serviceWorker.ready},build);
+ await page.waitForFunction(build=>navigator.serviceWorker.controller?.state==='activated'&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('tracker')===build,build,{timeout:15000});
 }
 async function cacheSnapshot(page){return page.evaluate(async name=>{
- const keys=await caches.keys();const cache=await caches.open(name);
- return {keys,urls:(await cache.keys()).map(r=>new URL(r.url).pathname)};
+ const keys=await caches.keys();const cache=keys.includes(name)?await caches.open(name):null;
+ return {keys,urls:cache?(await cache.keys()).map(r=>new URL(r.url).pathname):[],controller:navigator.serviceWorker.controller?.scriptURL||null};
 },cacheName)}
+async function assertComplete(page,label){
+ const snap=await cacheSnapshot(page);
+ const missing=required.filter(file=>!snap.urls.includes(prefix+file));
+ assert.deepEqual(missing,[],label+' '+JSON.stringify(snap));
+ return snap;
+}
+// The app registers version-qualified script URLs. Keep the synthetic prior
+// script immutable at its own URL instead of changing one URL behind the browser.
+async function transition(page){
+ const state=await page.evaluate(async version=>{
+  const old=await navigator.serviceWorker.getRegistration();
+  const target=new URL('./sw.js?tracker='+encodeURIComponent(version),location.href).href;
+  return new Promise((resolve,reject)=>{
+   let settled=false;
+   const timer=setTimeout(()=>finish(new Error('candidate terminal timeout '+target)),20000);
+   function finish(err,value){if(settled)return;settled=true;clearTimeout(timer);old.removeEventListener('updatefound',inspect);err?reject(err):resolve(value)}
+   function observe(w){
+    if(!w||w.scriptURL!==target)return;
+    const check=()=>{if(['redundant','activated'].includes(w.state))finish(null,w.state)};
+    w.addEventListener('statechange',check);check();
+   }
+   function inspect(){observe(old.installing);observe(old.waiting);observe(old.active)}
+   old.addEventListener('updatefound',inspect);
+   navigator.serviceWorker.register(target,{scope:'./'}).then(reg=>{observe(reg.installing);observe(reg.waiting);observe(reg.active)},err=>finish(err));
+  });
+ },version);
+ if(state==='activated')await page.waitForFunction(version=>navigator.serviceWorker.controller?.state==='activated'&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('tracker')===version,version,{timeout:15000});
+ return state;
+}
 async function run(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port+prefix;
@@ -48,8 +77,7 @@ async function run(){
    const page=await ctx.newPage();await page.goto(base+'__probe.html');
    await page.evaluate(async()=>{await caches.open('unrelated-test-cache')});
    await register(page);
-   const snap=await cacheSnapshot(page);
-   for(const file of required)assert.ok(snap.urls.includes(prefix+file),'missing precache '+file);
+   const snap=await assertComplete(page,'initial install');
    assert.ok(snap.keys.includes('unrelated-test-cache'));
    assert.ok(!snap.urls.includes(prefix+'version.json'));
    console.log('PASS install: real worker controls scope and precaches app shell and eight UI assets');
@@ -87,62 +115,39 @@ async function run(){
    failAsset='assets/v128-app.js';
    await page.evaluate(async version=>{await navigator.serviceWorker.register('./sw.js?tracker='+encodeURIComponent(version)+'&repeat=1',{scope:'./'})},version);
    await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('repeat=1'),null,{timeout:20000});
-   const retained=await cacheSnapshot(page);for(const file of required)assert.ok(retained.urls.includes(prefix+file),'same-build cache lost '+file);
+   await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',null,{timeout:15000});
+   await assertComplete(page,'same-build cache');
    failAsset='';
    console.log('PASS same-build registration preserves complete active cache');
   }finally{failTransport=false;failAsset='';await ctx.close()}
   const upgrade=await browser.newContext({serviceWorkers:'allow'});
   try{
-   serveOld=true;const page=await upgrade.newPage();await page.goto(base+'__probe.html');
-   await register(page);await page.evaluate(async()=>{await caches.open('unrelated-test-cache')});
+   const page=await upgrade.newPage();await page.goto(base+'__probe.html');
+   await register(page,'synthetic-old');await page.evaluate(async()=>{await caches.open('unrelated-test-cache')});
    assert.ok((await page.evaluate(()=>caches.keys())).includes(oldName));
-   serveOld=false;
-   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
-   await page.waitForFunction(async ([oldName,cacheName])=>{const keys=await caches.keys();return keys.includes(cacheName)&&!keys.includes(oldName)},[oldName,cacheName],{timeout:20000});
-   const snap=await cacheSnapshot(page);assert.ok(snap.keys.includes('unrelated-test-cache'));for(const file of required)assert.ok(snap.urls.includes(prefix+file));
+   assert.equal(await transition(page),'activated');
+   const snap=await assertComplete(page,'upgrade after actual activation');assert.ok(snap.keys.includes('unrelated-test-cache'));assert.ok(!snap.keys.includes(oldName));
    console.log('PASS synthetic previous worker upgrades; obsolete app cache removed and unrelated cache retained');
   }finally{await upgrade.close()}
   // Negative install scenario: a failed shell must not evict the prior cache.
   const failed=await browser.newContext({serviceWorkers:'allow'});
   try{
-   serveOld=true;const page=await failed.newPage();await page.goto(base+'__probe.html');await register(page);
+   const page=await failed.newPage();await page.goto(base+'__probe.html');await register(page,'synthetic-old');
    await page.evaluate(async oldName=>{const c=await caches.open(oldName);await c.put('./index.html',new Response('old synthetic shell'))},oldName);
-   serveOld=false;failShell=true;
-   const state=await page.evaluate(async()=>{
-    const reg=await navigator.serviceWorker.getRegistration();
-    const terminal=new Promise((resolve,reject)=>{
-     const timer=setTimeout(()=>reject(new Error('update terminal state timeout')),20000);
-     reg.addEventListener('updatefound',()=>{
-      const w=reg.installing;if(!w)return;
-      const check=()=>{if(['redundant','activated'].includes(w.state)){clearTimeout(timer);resolve(w.state)}};
-      w.addEventListener('statechange',check);check();
-     },{once:true});
-    });
-    await reg.update();return terminal;
-   });
+   failShell=true;
+   const state=await transition(page);
    assert.equal(state,'redundant','failed shell install must reject');
    const oldBody=await page.evaluate(async oldName=>{const c=await caches.open(oldName);const r=await c.match('./index.html');return r?await r.text():null},oldName);
-   assert.equal(oldBody,'old synthetic shell');assert.ok(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)));
+   assert.equal(oldBody,'old synthetic shell');assert.equal(await page.evaluate(()=>new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('tracker')),'synthetic-old');
    console.log('PASS shell install failure: previous cache and controller retained');
   }finally{failShell=false;await failed.close()}
   // Required asset failure must reject the candidate; retry after network recovery.
   const partial=await browser.newContext({serviceWorkers:'allow'});
   try{
-   serveOld=true;const page=await partial.newPage();await page.goto(base+'__probe.html');await register(page);
+   const page=await partial.newPage();await page.goto(base+'__probe.html');await register(page,'synthetic-old');
    await page.evaluate(async oldName=>{const c=await caches.open(oldName);await c.put('./index.html',new Response('old synthetic shell'))},oldName);
-   serveOld=false;failAsset='assets/v128-app.js';const before=assetFailures;
-   const state=await page.evaluate(async()=>{
-    const reg=await navigator.serviceWorker.getRegistration();
-    const terminal=new Promise((resolve,reject)=>{
-     const timer=setTimeout(()=>reject(new Error('partial install terminal state timeout')),20000);
-     reg.addEventListener('updatefound',()=>{
-      const w=reg.installing;if(!w)return;
-      const check=()=>{if(['redundant','activated'].includes(w.state)){clearTimeout(timer);resolve(w.state)}};
-      w.addEventListener('statechange',check);check();
-     },{once:true});
-    });
-    await reg.update();return terminal;
-   });
+   failAsset='assets/v128-app.js';const before=assetFailures;
+   const state=await transition(page);
    assert.ok(assetFailures>before,'asset failure was actually injected');
    const result=await page.evaluate(async ([oldName,cacheName])=>{
     const keys=await caches.keys();const c=keys.includes(cacheName)?await caches.open(cacheName):null;
@@ -156,10 +161,8 @@ async function run(){
    assert.equal(oldBody,'old synthetic shell');
    console.log('PASS required asset failure rejects update and preserves previous cache');
    failAsset='';
-   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
-   await page.waitForFunction(async ([oldName,cacheName])=>{const keys=await caches.keys();return keys.includes(cacheName)&&!keys.includes(oldName)},[oldName,cacheName],{timeout:20000});
-   const recovered=await cacheSnapshot(page);
-   for(const file of required)assert.ok(recovered.urls.includes(prefix+file),'recovered cache missing '+file);
+   assert.equal(await transition(page),'activated');
+   const recovered=await assertComplete(page,'retry after actual activation');assert.ok(!recovered.keys.includes(oldName));
    console.log('PASS failed update retries and completes after origin recovery');
   }finally{failAsset='';await partial.close()}
  }finally{await browser.close();server.close()}
