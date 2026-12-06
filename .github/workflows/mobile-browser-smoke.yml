@@ -8,6 +8,15 @@ on:
       - 'sw.js'
       - 'tests/mobile-browser-smoke.cjs'
       - '.github/workflows/mobile-browser-smoke.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'version.json'
+      - 'sw.js'
+      - 'tests/mobile-browser-smoke.cjs'
+      - '.github/workflows/mobile-browser-smoke.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +37,7 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/cpa-browser-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/version.json && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/version.json > /dev/null
           node tests/mobile-browser-smoke.cjs
       - name: Upload synthetic browser screenshots
         if: always()
