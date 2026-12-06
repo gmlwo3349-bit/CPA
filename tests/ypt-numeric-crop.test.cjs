@@ -7,7 +7,7 @@ const i=html.indexOf(marker);assert.ok(i>=0);
 const source=html.slice(i+marker.length,html.indexOf('</script>',i));
 const part=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i);
  assert.ok(i>=0&&j>i,'Missing '+a);return source.slice(i,j);};
-const aliases=part(' const subjectNames=','  function showCorrections()');
+const aliases=part(' const subjectNames=','  function showCorrections()').replace(/ let parsed=\{\},[^\n]*\n/, '');
 const time=part(' function normalizeOcrTimeText','  const status=t=>');
 const numeric=part(' function yptStrictNumericMinutes('," $('yptReadImage').onclick=");
 const mockCanvas=()=>({width:1,height:1,getContext:()=>({
