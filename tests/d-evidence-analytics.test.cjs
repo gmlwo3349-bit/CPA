@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../assets/v1287-analytics.js'),'utf8');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../assets/v1289-evidence-core.js'),'utf8');
 const ctx={window:{},document:{getElementById:()=>null}};
 vm.runInNewContext(source,ctx);
 const analyze=(data,asOf='2026-12-06')=>JSON.parse(JSON.stringify(ctx.window.CPA_D_EVIDENCE.analyze(data,asOf)));
@@ -51,4 +51,10 @@ test('future rows do not leak into reference, independent kinds are not pooled',
 test('frozen inputs remain unchanged and incomplete or invalid targets are withheld',()=>{
  const rows=Object.freeze(full().map(Object.freeze)),state=Object.freeze({scores:rows,examTargets:Object.freeze({'경영학':80})});
  const before=JSON.stringify(state);assert.equal(analyze(state).target,null);assert.equal(JSON.stringify(state),before);
+});
+
+test('partial round coverage lists only absent official first-attempt subjects',()=>{
+ const rows=full().slice(0,2),x=analyze({scores:rows});
+ assert.equal(x.sessions.length,0);assert.deepEqual(x.coverage,[{date:'2026-11-01',kind:'기출',round:'r1',count:2,missing:['기업법','세법개론','회계학']}]);
+ assert.deepEqual(analyze({scores:full()}).coverage,[]);
 });
