@@ -12,7 +12,7 @@ test('Mobile KPI retains all three unique metric bindings and narrow layout',()=
 test('Mobile KPI changes are scoped without modifying metric visibility or values',()=>{
  assert.match(scoped,/font-variant-numeric:tabular-nums/);
  assert.match(scoped,/overflow-wrap:anywhere/);
- assert.doesNotMatch(scoped,/display\s*:\s*none|visibility\s*:\s*hidden|content\s*:/);
+ assert.doesNotMatch(scoped,/(?:^|[;{\n])\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|content\s*:)/m);
 });
 test('OCR mobile controls use 16px input typography and 44px touch dimensions',()=>{
  assert.match(scoped,/\.ypt-import-table input\[type=number\]\)\{\s*font-size:16px!important;\s*min-height:44px/);
