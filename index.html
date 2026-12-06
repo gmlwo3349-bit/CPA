@@ -10313,13 +10313,15 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    if(h<=24&&min<60&&sec<60&&h*3600+min*60+sec<=86400)
     return h*60+min+(sec>=30?1:0);
   }
-  const hours=/(\d{1,2})\s*(?:시간|hours?|hrs?|h)(?:\s*(\d{1,2})\s*(?:분|minutes?|mins?|m))?/gi;
+  const hours=/(?:^|[^\d.:+-])(\d{1,2})\s*(?:시간|hours?|hrs?|h)(?:\s*(\d{1,2})\s*(?:분|minutes?|mins?|m))?/gi;
   while((m=hours.exec(text))){
    const h=Number(m[1]),min=Number(m[2]||0);
    if(!m[2]&&/^\s*\d/.test(text.slice(m.index+m[0].length)))continue;
    if(min<60&&h*60+min<=1440)return h*60+min;
   }
-  const minutes=/(\d{1,4})\s*(?:분|minutes?|mins?)(?![a-z0-9])/gi;
+  // A malformed hours expression must not fall through to its minute component.
+  if(/\d\s*(?:시간|hours?|hrs?|h)(?![a-z])/i.test(text))return null;
+  const minutes=/(?:^|[^\d.:+-])(\d{1,4})\s*(?:분|minutes?|mins?)(?![a-z0-9])/gi;
   while((m=minutes.exec(text))){const min=Number(m[1]);if(min<=1440)return min;}
   return null;
  }
