@@ -75,3 +75,45 @@ test('Historical comparison ignores present importance, due date and recovery fi
  const other=s.map(m=>({...m,importance:'하',nextReview:'2027-01-10',memoryPlan:{recovery:false}}));
  assert.deepEqual(api.compareHistory(other),x);
 });
+
+
+test('Explanation components sum exactly to unchanged risk score',()=>{
+ const h=[row('2026-11-01','오답'),row('2026-11-02','헷갈림'),row('2026-11-03','오답')];
+ const x=api.risk({importance:'상'},h,'2026-12-01');
+ assert.equal(x.points,86);
+ assert.equal(Object.values(x.components).reduce((a,b)=>a+b,0),x.points);
+ assert.match(api.riskExplanation(x),/최근 오답 \+16점/);
+ assert.match(api.riskExplanation(x),/중요도 \+10점/);
+});
+test('Zero score has no invented reason and unseen question has explicit novelty',()=>{
+ const x=api.risk({},[row('2026-12-05')],'2026-12-06');
+ assert.equal(x.points,0);assert.equal(api.riskExplanation(x),'가산점 없음');
+ const fresh=api.risk({},[],'2026-12-06');assert.match(api.riskExplanation(fresh),/정규 이력 없음 \+14점/);
+});
+test('Subject balance compares equal top-K on the same candidate pool, preserving aliases',()=>{
+ const a={id:'a',subject:'일반경영'},b={id:'b',subject:'경영학'},c={id:'c',subject:'상법'},d={id:'d',subject:'세법'};
+ const x=api.subjectBalance([a,b,c,d],[c,d,a,b],2);
+ assert.equal(x.k,2);assert.equal(x.eligible,4);
+ const m=x.subjects.find(v=>v.subject==='경영학');
+ assert.equal(m.eligible,2);assert.equal(m.baselinePct,100);assert.equal(m.shadowPct,0);assert.equal(m.delta,-100);
+ assert.equal(x.subjects.find(v=>v.subject==='기업법').shadowPct,50);
+ assert.equal(x.subjects.reduce((n,v)=>n+v.shadow,0),2);
+ assert.equal(x.subjects.reduce((n,v)=>n+v.baseline,0),2);
+});
+test('Unknown and duplicate IDs cannot inflate the alternative ranking',()=>{
+ const a={id:'a',subject:'세법'},b={id:'b',subject:'경제원론'};
+ const x=api.subjectBalance([a,a,b,{id:'s',sample:true}],[a,a,{id:'external'},b],20);
+ assert.equal(x.k,2);assert.equal(x.eligible,2);assert.equal(x.subjects.length,2);
+ assert.equal(x.subjects.find(v=>v.subject==='경제학').shadow,1);
+});
+test('Empty or shorter ranking does not fabricate assignments',()=>{
+ const a={id:'a',subject:'세법'},b={id:'b',subject:'감사'};
+ assert.equal(api.subjectBalance([a,b],[],20).k,0);
+ const x=api.subjectBalance([a,b],[b],20);assert.equal(x.k,1);assert.equal(x.subjects.find(v=>v.subject==='감사').shadow,1);
+});
+test('Distribution and explanation are read-only',()=>{
+ const s=cohort(50),before=JSON.stringify(s);
+ api.subjectBalance(s,s.slice().reverse(),20);
+ api.riskExplanation(api.risk(s[0],s[0].reviewHistory,'2026-12-06'));
+ assert.equal(JSON.stringify(s),before);
+});
