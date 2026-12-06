@@ -115,7 +115,7 @@ async function run(){
    assert.equal(oldBody,'old synthetic shell');assert.ok(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)));
    console.log('PASS shell install failure: previous cache and controller retained');
   }finally{failShell=false;await failed.close()}
-  // Characterization only: do not confuse this known product risk with a successful safety check.
+  // Required asset failure must reject the candidate; retry after network recovery.
   const partial=await browser.newContext({serviceWorkers:'allow'});
   try{
    serveOld=true;const page=await partial.newPage();await page.goto(base+'__probe.html');await register(page);
@@ -138,11 +138,19 @@ async function run(){
     const keys=await caches.keys();const c=keys.includes(cacheName)?await caches.open(cacheName):null;
     return {oldRetained:keys.includes(oldName),assetPresent:!!(c&&await c.match('./assets/v128-app.js'))};
    },[oldName,cacheName]);
-   if(state==='activated'&&!result.assetPresent&&!result.oldRetained){
-    console.warn('KNOWN RISK (not a safety pass): incomplete required asset cache activated and previous cache removed');
-   }else if(state==='redundant'&&result.oldRetained){
-    console.log('PASS required asset failure rejects update and preserves previous cache');
-   }else{assert.fail('unexpected partial install outcome '+JSON.stringify({state,...result}))}
+   assert.equal(state,'redundant','incomplete required asset install must reject');
+   assert.equal(result.oldRetained,true,'previous cache must survive');
+   assert.equal(result.assetPresent,false);
+   assert.equal(await page.evaluate(async name=>(await caches.keys()).includes(name),cacheName),false,'failed candidate cache removed');
+   const oldBody=await page.evaluate(async name=>{const c=await caches.open(name);return (await c.match('./index.html')).text()},oldName);
+   assert.equal(oldBody,'old synthetic shell');
+   console.log('PASS required asset failure rejects update and preserves previous cache');
+   failAsset='';
+   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
+   await page.waitForFunction(async ([oldName,cacheName])=>{const keys=await caches.keys();return keys.includes(cacheName)&&!keys.includes(oldName)},[oldName,cacheName],{timeout:20000});
+   const recovered=await cacheSnapshot(page);
+   for(const file of required)assert.ok(recovered.urls.includes(prefix+file),'recovered cache missing '+file);
+   console.log('PASS failed update retries and completes after origin recovery');
   }finally{failAsset='';await partial.close()}
  }finally{await browser.close();server.close()}
 }
