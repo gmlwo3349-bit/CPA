@@ -88,3 +88,11 @@ test('Changing an input resets the acknowledgement',()=>{
 test('Clearing the photo discards provisional OCR results',()=>{
  assert.match(sourceCode,/else\{parsed=\{\};ocrCorrections=\[\];ocrWarnings=\[\];showCorrections\(\);yptShowWarnings\(\);yptResetReview\(\);lastParsedText='';textDirty=false;/);
 });
+
+test('Stale OCR results are discarded when another screenshot is selected',()=>{
+ assert.match(sourceCode,/captureVersion\+\+;/);
+ const read=sourceCode.slice(sourceCode.indexOf(" $('yptReadImage').onclick="),sourceCode.indexOf(" $('yptImportClear').onclick="));
+ assert.ok(read.includes('const currentVersion=captureVersion'));
+ assert.ok(read.includes('if(currentVersion!==captureVersion)'));
+ assert.ok(read.lastIndexOf('if(currentVersion!==captureVersion)')<read.indexOf("$('yptOcrText').value=chosen"));
+});
