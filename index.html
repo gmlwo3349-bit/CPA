@@ -10208,7 +10208,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   ['상법',['기업법','상법','회사법']],
   ['세법',['세법','세무회계','국세기본법','소득세법','법인세법','부가가치세법']]
  ];
- let parsed={}, objectURL=null, worker=null,ocrCorrections=[],ocrWarnings=[],lastParsedText="",textDirty=false;
+ let parsed={}, objectURL=null, worker=null,ocrCorrections=[],ocrWarnings=[],lastParsedText="",textDirty=false,captureVersion=0;
  const source='열품타 캡처';
  const clean=s=>String(s||'').replace(/\s+/g,'').replace(/[·•|]/g,'').toLowerCase();
  function identify(line){const normalized=clean(line);for(const [name,aliases] of alias){if(aliases.some(a=>normalized.includes(clean(a))))return name}return null}
@@ -10372,6 +10372,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  $('yptImportDate').addEventListener('change',()=>{yptResetReview();summary()});
  $('yptExpectedTotal').addEventListener('input',()=>{yptResetReview();summary()});
  $('yptCaptureFile').addEventListener('change',()=>{
+  captureVersion++;
   if(objectURL)URL.revokeObjectURL(objectURL);const file=$('yptCaptureFile').files?.[0];
    if(file){parsed={};ocrCorrections=[];ocrWarnings=[];showCorrections();yptShowWarnings();yptResetReview();textDirty=false;lastParsedText='';$('yptOcrText').value='';render();objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');markFile(file);status('캡처를 선택했어요. 시간 인식하기를 누른 뒤 과목별 결과를 확인해 주세요.');}
    else{parsed={};ocrCorrections=[];ocrWarnings=[];showCorrections();yptShowWarnings();yptResetReview();lastParsedText='';textDirty=false;$('yptOcrText').value='';$('yptCapturePreview').classList.add('hidden');markFile(null);render();status('캡처 선택이 해제됐습니다. 이전 이미지에서 추출한 임시 인식값은 초기화했습니다.')}
@@ -10487,6 +10488,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  $('yptReadImage').onclick=async()=>{
   const file=$('yptCaptureFile').files?.[0];if(!file){status('먼저 열품타 캡처 이미지를 선택해 줘.');return}
   const btn=$('yptReadImage');btn.disabled=true;
+  const currentVersion=captureVersion;
   let prepared=null,ocrWorker=null;
   try{
    status('한국어 OCR 모델을 준비 중이에요. 처음에는 다운로드가 필요합니다.');await loadOCR();
@@ -10499,11 +10501,14 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    const read=image=>ocrWorker?ocrWorker.recognize(image):
     window.Tesseract.recognize(image,'kor+eng',{logger});
    const first=await read(prepared||file);
+   if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
    let chosen=yptBestText(first),chosenScore=yptCaptureScore(chosen);
    let disagreement=false;
    if(prepared&&(chosenScore<40||Number(first?.data?.confidence)<55)){
     status('일부 과목이 불확실해 원본 이미지로 다시 확인하고 있어요.');
-    const second=await read(file),alternative=yptBestText(second);
+    const second=await read(file);
+    if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
+    const alternative=yptBestText(second);
     const altScore=yptCaptureScore(alternative);
     disagreement=chosenScore>0&&altScore>0&&alternative.trim()!==chosen.trim();
     if(altScore>chosenScore||(altScore===chosenScore&&
@@ -10511,6 +10516,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
      chosen=alternative;chosenScore=altScore;
     }
    }
+   if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
    $('yptOcrText').value=chosen;
    if(!chosen.trim())throw new Error('문자를 인식하지 못했어요');
    parse();
