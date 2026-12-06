@@ -94,5 +94,7 @@ test('Stale OCR results are discarded when another screenshot is selected',()=>{
  const read=sourceCode.slice(sourceCode.indexOf(" $('yptReadImage').onclick="),sourceCode.indexOf(" $('yptImportClear').onclick="));
  assert.ok(read.includes('const currentVersion=captureVersion'));
  assert.ok(read.includes('if(currentVersion!==captureVersion)'));
- assert.ok(read.lastIndexOf('if(currentVersion!==captureVersion)')<read.indexOf("$('yptOcrText').value=chosen"));
+ const beforeWrite=read.slice(0,read.indexOf("$('yptOcrText').value=chosen"));
+ assert.ok(beforeWrite.includes('if(currentVersion!==captureVersion)'));
+ assert.ok(read.includes('yptNumericRecheck(ocrWorker,prepared,first?.data,currentVersion)'));
 });
