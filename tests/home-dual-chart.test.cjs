@@ -13,7 +13,7 @@ function localDate(daysBack) {
 
 function mountAnalytics(state, autoFrom) {
   const plot = { innerHTML: '' };
-  const container = { className: '', id: '', style: {}, classList: { add() {} }, setAttribute() {}, querySelector: () => null };
+  const container = { className: '', id: '', style: {}, classList: { add() {} }, setAttribute() {}, append() {}, addEventListener() {}, querySelector: () => null };
   const home = { classList: { contains: () => false }, querySelector: sel => (sel === '.cpa-viz-home-plot' ? plot : null) };
   const root = { classList: { contains: () => true }, insertBefore() {} };
   const map = { analytics: root, cpaV126Core: {}, dashboard: home, cpaVizHome: home };

@@ -59,6 +59,13 @@ async function check(browser,width,height){
   const save=await bounded('#yptImportSave'),clear=await bounded('#yptImportClear');
   if(width<=360)assert.ok(clear.y>=save.y+save.height-1,'save/reset stack');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-daily.png',fullPage:false});
+  await go('analytics');
+  await bounded('#cpaDEvidence');
+  const evidence=page.locator('#cpaDEvidence');
+  if(!(await evidence.evaluate(el=>el.open)))await evidence.locator('summary').click();
+  await visible('#cpaDEvidenceResults');
+  await page.waitForFunction(()=>document.getElementById('cpaDEvidenceResults')?.textContent.includes('510점'));
+  await bounded('#cpaDEvidenceResults');
   await go('dashboard');await bounded('#totalStudyTime');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-home.png',fullPage:false});
   console.log('PASS '+browser.browserType().name()+' '+width+'x'+height);

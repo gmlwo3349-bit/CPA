@@ -92,3 +92,7 @@
 - PWA 2단계 `test/pwa-install-failure`: 로컬 서버 소켓 차단 및 실제 실패 요청 카운터로 오프라인 주입을 검증. 셸 다운로드 실패 시 이전 캐시와 워커 보존, 필수 JS 다운로드 실패 시 불완전 캐시 활성화 위험을 별도 characterization으로 기록. 후자는 알려진 위험을 출력하며 안전성 통과로 취급하지 않음. 운영 SW·학습 데이터 변경 없음. CI 및 실제 iPhone/Pages 검증 미완료.
 
 - PWA #57 main 병합(`da3c7cb`), 브라우저 CI 실행 중 확인. PWA 3~4단계 `fix/pwa-required-precache`: 기존 v128.8.3 앱 버전은 유지하고 설치 정책 전용 새 캐시 이름 사용. 필수 HTML·CSS·JS HTTP/MIME 검증 및 캐시 쓰기 완료 후만 skipWaiting, 실패 후보 캐시 삭제, 기존 정상 캐시 유지. 선택 아이콘/manifest는 best effort. 필수 JS 장애 시 실패를 엄격하게 단언하고 복구 후 재시도 검증. 제품 SW 정책 변경으로 CI 및 사용자 검토 전 병합 보류. 네트워크 우선 런타임 자산 혼합/실제 iOS 업데이트는 별도 검증 필요.
+
+- D안 독립 브랜치 `feat/d-evidence-analytics` (기준 `da3c7cb`): 공식 배점·회차·날짜 검증, 동일 회차 510점 실측 합계와 설정 목표 차이, 과목·유형별 시간순 직전값/4회 중앙값 MAE 비교 및 표본 부족 예측 보류, 분석 접이식 UI 구현. 합성 테스트 10건 및 반응형 브라우저 검사 추가. 실제 예측 성과 미검증, 학습/복습/동기화/저장 무변경. PWA 안정화 및 병합 검토 선행. docs/D_EVIDENCE_ANALYTICS_PLAN.md.
+
+- PR #58 main 병합(`8f03280`), main push Node 통과/브라우저 PWA 구버전 교체 검증 실패. D안 #59는 기존 191/191 Node·10/10 화면 검증 확인 후 최신 main과 통합; PWA 테스트 보완 및 전체 CI 성공 전 병합 금지.
