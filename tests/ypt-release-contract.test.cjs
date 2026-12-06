@@ -6,7 +6,7 @@ const html=read('index.html'),sw=read('sw.js'),v=JSON.parse(read('version.json')
 test('App title, version metadata and service worker cache namespace match',()=>{
  assert.ok(html.includes('<title>CPA PASS TRACKER · '+v.version+'</title>'));
  assert.ok(html.includes('content="'+v.version+'" name="cpa-tracker-version"'));
- assert.ok(sw.includes("cpa-pass-tracker-network-"+v.version.replace(/\./g,'-')));
+ assert.equal(sw.match(/const CACHE_NAME = '([^']+)'/)[1],"cpa-pass-tracker-network-"+v.version.replace(/\./g,'-'));
 });
 test('Every inline executable script compiles',()=>{
  const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
@@ -25,4 +25,10 @@ test('Release preserves legacy sync and disables record-wise migration',()=>{
  assert.equal(v.recordWiseMigrationEnabled,false);
  assert.ok(html.includes('cpaPassTrackerLocalV1'));
  assert.ok(html.includes("const CPA_V125_START='2026-12-04'"));
+});
+
+test('Integrated release retains D evidence and the required PWA test contracts',()=>{
+ assert.ok(read('assets/v1287-analytics.js').includes('CPA_D_EVIDENCE'));
+ for(const p of ['tests/d-evidence-analytics.test.cjs','tests/pwa-install-policy.test.cjs','tests/pwa-browser-smoke.cjs'])assert.ok(read(p).length>0);
+ assert.ok(v.requiresAfterMain.some(x=>x.includes('iPhone')));
 });
