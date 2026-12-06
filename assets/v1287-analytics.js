@@ -11,10 +11,12 @@
   const dayAt = back => { const d=today();d.setDate(d.getDate()-back);return localDate(d); };
   const dayLabel = iso => iso.slice(5).replace('-','/');
   const safeState = () => typeof state !== 'undefined' && state ? state : null;
-  const hasDate = (s,date) => (s.yptDaily||[]).some(x=>x.date===date) || (s.logs||[]).some(x=>x.date===date);
+  const autoFrom=()=>typeof YPT_DAILY_AUTO_FROM==='string'?YPT_DAILY_AUTO_FROM:'2026-11-07';
+  const hasDate = (s,date) => (s.yptDaily||[]).some(x=>x.date===date) || (date>=autoFrom()&&(s.logs||[]).some(x=>x.date===date));
   const dayHours = (s,date) => {
     const dayRows=(s.yptDaily||[]).filter(x=>x.date===date);
     if(dayRows.length) return Math.max(0,dayRows.reduce((a,x)=>a+num(Number(x.seconds)),0)/3600);
+    if(date<autoFrom())return 0;
     return Math.max(0,(s.logs||[]).filter(x=>x.date===date).reduce((a,x)=>a+num(Number(x.minutes)),0)/60);
   };
   const container=document.createElement('section');
