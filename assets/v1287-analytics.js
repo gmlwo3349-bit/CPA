@@ -12,13 +12,6 @@
   const dayLabel = iso => iso.slice(5).replace('-','/');
   const safeState = () => typeof state !== 'undefined' && state ? state : null;
   const autoFrom=()=>typeof YPT_DAILY_AUTO_FROM==='string'?YPT_DAILY_AUTO_FROM:'2026-11-07';
-  const hasDate = (s,date) => (s.yptDaily||[]).some(x=>x.date===date) || (date>=autoFrom()&&(s.logs||[]).some(x=>x.date===date));
-  const dayHours = (s,date) => {
-    const dayRows=(s.yptDaily||[]).filter(x=>x.date===date);
-    if(dayRows.length) return Math.max(0,dayRows.reduce((a,x)=>a+num(Number(x.seconds)),0)/3600);
-    if(date<autoFrom())return 0;
-    return Math.max(0,(s.logs||[]).filter(x=>x.date===date).reduce((a,x)=>a+num(Number(x.minutes)),0)/60);
-  };
   const container=document.createElement('section');
   container.className='cpa-viz-overview';
   container.id='cpaVizOverview';
@@ -41,8 +34,8 @@
     return [...values].map(([subject,minutes])=>({subject,hours:minutes/60}))
       .sort((a,b)=>b.hours-a.hours);
   }
-  function computeHomeDualData(s){
-    const days=studyData(s).slice(-7);
+  function computeHomeDualData(s,study=studyData(s)){
+    const days=study.slice(-7);
     const recorded=days.filter(d=>d.recorded);
     const totalHours=recorded.reduce((a,d)=>a+d.hours,0);
     const avgHours=recorded.length?totalHours/recorded.length:null;
@@ -66,9 +59,9 @@
   const home=$('dashboard');
   const plot=$('cpaVizHome')?.querySelector('.cpa-viz-home-plot');
   let previewKey='';
-  function renderPreview(s){
+  function renderPreview(s,study){
     if(!plot||home.classList.contains('hidden'))return;
-    const dual=computeHomeDualData(s);
+    const dual=computeHomeDualData(s,study);
     const key=JSON.stringify({days:dual.days,subjects:dual.subjectItems});
     if(previewKey===key)return;
     previewKey=key;
@@ -141,28 +134,27 @@
   });
 
   let lastKey='', activeSelection=null;
+  // One bounded date index per render; preserve manual total precedence and explicit zero.
   function studyData(s){
-    return Array.from({length:14},(_,i)=>{
-      const date=dayAt(13-i),recorded=hasDate(s,date);
-      return {date,recorded,hours:recorded?dayHours(s,date):0};
-    });
+    const dates=Array.from({length:14},(_,i)=>dayAt(13-i)),wanted=new Set(dates);
+    const manual=new Map(),logs=new Map(),cutoff=autoFrom();
+    for(const row of s.yptDaily||[])if(row&&wanted.has(row.date))manual.set(row.date,(manual.get(row.date)||0)+num(Number(row.seconds)));
+    for(const row of s.logs||[])if(row&&wanted.has(row.date)&&row.date>=cutoff)logs.set(row.date,(logs.get(row.date)||0)+num(Number(row.minutes)));
+    return dates.map(date=>({date,recorded:manual.has(date)||logs.has(date),hours:manual.has(date)?Math.max(0,manual.get(date)/3600):logs.has(date)?Math.max(0,logs.get(date)/60):0}));
   }
-  function subjectData(s){
-    return subjectDataRange(s,28).slice(0,7);
-  }
+  function subjectData(s){return subjectDataRange(s,28).slice(0,7)}
   function accuracyData(s){
-    return Array.from({length:7},(_,i)=>{
-      const date=dayAt(6-i);let total=0,correct=0;
-      for(const item of s.mistakes||[]){
-        if(!item||item.sample==='예'||item.sample===true)continue;
-        const regular=(item.reviewHistory||[]).filter(h=>h&&h.date===date&&h.schedule!=='practice-v80');
-        if(!regular.length)continue;
-        total++;
-        if(regular[regular.length-1].result==='정답')correct++;
-      }
-      return {date,total,correct,rate:total?Math.round(correct/total*100):null};
-    });
+    const dates=Array.from({length:7},(_,i)=>dayAt(6-i)),counts=new Map(dates.map(date=>[date,{date,total:0,correct:0}]));
+    for(const item of s.mistakes||[]){
+      if(!item||item.sample==='예'||item.sample===true)continue;
+      const latest=new Map();
+      // Last regular result in original history order for each date, just as before.
+      for(const h of item.reviewHistory||[])if(h&&counts.has(h.date)&&h.schedule!=='practice-v80')latest.set(h.date,h.result);
+      for(const [date,result] of latest){const row=counts.get(date);row.total++;if(result==='정답')row.correct++}
+    }
+    return dates.map(date=>{const x=counts.get(date);return {...x,rate:x.total?Math.round(x.correct/x.total*100):null}});
   }
+  window.CPA_V1289_ANALYTICS_WINDOWS=Object.freeze({studyData,accuracyData});
   function render(){
     const s=safeState();if(!s)return;
     renderPreview(s);
