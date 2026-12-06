@@ -2,6 +2,10 @@
 
 세부 방법론·QA 근거는 기존 `docs/` 릴리스 문서를 참조하며, 본 문서는 `main` 기준 연대기 인덱스를 유지합니다.
 
+## [v128.9.0] — 2026-12-06 (release candidate)
+
+- PR #59 main 병합(`c1715ad`), Node 및 Chromium/WebKit/PWA CI 성공(PR 47652560488, main push 47652779370). PR #60 main 병합(`7349930`), Node 200/200(main push 47653227747). v128.9.0 통합 릴리스 후보는 제목/메타·version.json·캐시 이름 및 릴리스 계약/문서만 변경. 기존 데이터·복습·동기화 계산 유지. 신규 PR CI와 실제 Pages/iPhone/운영 계정은 별도 확인. docs/V128_9_0_RELEASE_QA.md.
+
 ## [v128.8.3] — 2026-12-06 (release candidate)
 
 - C안 4단계 PR #53 main 병합(`7795dc0`, 전체 181/181 CI). 5단계 v128.8.3 릴리스 후보: 버전 및 PWA 캐시 정합화, Chromium·WebKit 다중 뷰포트 브라우저 검증 CI 추가(외부 요청 및 SW 차단, 합성 환경). 실제 데이터·복습·동기화 변경 없음. 브라우저 결과는 PR CI 로그 기준, 실제 실기기·실계정·PWA 오프라인·성능 미검증. 병합 전 검토.
