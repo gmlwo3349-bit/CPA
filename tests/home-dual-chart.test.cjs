@@ -11,7 +11,7 @@ function localDate(daysBack) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function mountAnalytics(state) {
+function mountAnalytics(state, autoFrom) {
   const plot = { innerHTML: '' };
   const container = { className: '', id: '', style: {}, classList: { add() {} }, setAttribute() {}, querySelector: () => null };
   const home = { classList: { contains: () => false }, querySelector: sel => (sel === '.cpa-viz-home-plot' ? plot : null) };
@@ -25,6 +25,7 @@ function mountAnalytics(state) {
   const window = { matchMedia: () => ({ matches: true }), addEventListener() {} };
   const context = vm.createContext({
     state,
+    ...(autoFrom ? {YPT_DAILY_AUTO_FROM:autoFrom} : {}),
     window,
     document,
     MutationObserver: class { observe() {} },
@@ -98,4 +99,16 @@ test('home subject donut renders empty state when 7-day subject logs are absent 
   assert.equal(data.subjectTotalHours, 0);
   assert.equal(data.subjectItems.length, 0);
   assert.ok(plot.innerHTML.includes('최근 7일 과목별 기록이 없습니다.'));
+});
+
+
+test('Daily chart excludes pre-cutoff subject logs but preserves actual daily totals',()=>{
+ const d0=localDate(0),d1=localDate(1),d2=localDate(2);
+ const state={yptDaily:[{date:d2,seconds:7200}],logs:[{date:d0,subject:'세법',minutes:60},{date:d1,subject:'세법',minutes:90},{date:d2,subject:'세법',minutes:100}],mistakes:[]};
+ const {summary}=mountAnalytics(state,d0);
+ const data=summary.computeHomeDualData(state);
+ assert.equal(data.totalHours,3);
+ assert.equal(data.recordedCount,2);
+ assert.equal(data.days.find(x=>x.date===d1).recorded,false);
+ assert.equal(data.subjectTotalHours,250/60);
 });
