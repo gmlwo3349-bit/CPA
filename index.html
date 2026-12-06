@@ -10694,22 +10694,25 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   let prepared=null,ocrWorker=null;
   try{
    status('한국어 OCR 모델을 준비 중이에요. 처음에는 다운로드가 필요합니다.');await loadOCR();
+   if(currentVersion!==captureVersion)return;
    try{prepared=await yptPrepareCapture(file)}
-   catch(_){prepared=null;status('이미지 보정이 어려워 원본으로 인식합니다.')}
-   const logger=m=>{if(m.status&&m.progress!=null)
+   catch(_){prepared=null;if(currentVersion===captureVersion)status('이미지 보정이 어려워 원본으로 인식합니다.')}
+   if(currentVersion!==captureVersion)return;
+   const logger=m=>{if(currentVersion===captureVersion&&m.status&&m.progress!=null)
     status('이미지 인식: '+m.status+' '+Math.round(m.progress*100)+'%')};
    if(typeof window.Tesseract.createWorker==='function')
     ocrWorker=await window.Tesseract.createWorker('kor+eng',1,{logger});
+   if(currentVersion!==captureVersion)return;
    const read=image=>ocrWorker?ocrWorker.recognize(image):
     window.Tesseract.recognize(image,'kor+eng',{logger});
    const first=await read(prepared||file);
-   if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
+   if(currentVersion!==captureVersion)return;
    let chosen=yptBestText(first),chosenScore=yptCaptureScore(chosen);
    let disagreement=false;
    if(prepared&&(chosenScore<40||Number(first?.data?.confidence)<55)){
     status('일부 과목이 불확실해 원본 이미지로 다시 확인하고 있어요.');
     const second=await read(file);
-    if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
+    if(currentVersion!==captureVersion)return;
     const alternative=yptBestText(second);
     const altScore=yptCaptureScore(alternative);
     disagreement=chosenScore>0&&altScore>0&&alternative.trim()!==chosen.trim();
@@ -10718,7 +10721,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
      chosen=alternative;chosenScore=altScore;
     }
    }
-   if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
+   if(currentVersion!==captureVersion)return;
    $('yptOcrText').value=chosen;
    if(!chosen.trim())throw new Error('문자를 인식하지 못했어요');
    parse();
@@ -10735,12 +10738,12 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    }
    if(disagreement)status($('yptImportStatus').textContent+
     ' 두 번의 인식 결과가 달라요. 원본 이미지와 과목별 시간을 반드시 대조해 주세요.');
-  }catch(e){status('이미지 인식 실패: '+(e.message||e)+
+  }catch(e){if(currentVersion===captureVersion)status('이미지 인식 실패: '+(e.message||e)+
    '. 텍스트 직접 입력 또는 과목별 시간 수정을 이용해 주세요.')}
   finally{
-   btn.disabled=false;
    if(ocrWorker)try{await ocrWorker.terminate()}catch(_){}
    if(prepared&&prepared!==file){prepared.width=0;prepared.height=0;}
+   btn.disabled=false;
   }
  };
 
@@ -10825,7 +10828,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  }
  $('yptOCRQualityCheck')?.addEventListener('click',yptRenderOCRQuality);
 
- $('yptImportClear').onclick=()=>{ocrBaseline=null;yptClearNumericSuggestions();parsed={};ocrCorrections=[];ocrWarnings=[];lastParsedText='';textDirty=false;showCorrections();yptShowWarnings();yptResetReview();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
+ $('yptImportClear').onclick=()=>{captureVersion++;ocrBaseline=null;yptClearNumericSuggestions();parsed={};ocrCorrections=[];ocrWarnings=[];lastParsedText='';textDirty=false;showCorrections();yptShowWarnings();yptResetReview();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
  $('yptImportSave').onclick=()=>{
   if(textDirty){status('OCR 텍스트 수정 후 다시 분석하지 않았어요. 먼저 ‘입력한 텍스트 분석’을 눌러 주세요.');return}
   if(ocrCorrections.length&&!$('yptOcrConfirm').checked){status('OCR가 자동 추정한 과목명과 시간을 확인하고 보정 확인에 체크해 줘.');return}
