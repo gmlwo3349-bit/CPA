@@ -1696,3 +1696,31 @@ body.cpa-v128-app .cpa-icon-action svg {
   overflow-wrap:anywhere;
  }
 }
+
+
+/* C2: Review actions stay in normal document flow, above secondary filters. */
+@media(max-width:780px){
+ body.cpa-v128-app #mistakes #reviewCard,
+ body.cpa-v128-app #mistakes #answerPanel{
+  scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))!important;
+ }
+ body.cpa-v128-app #mistakes .v80-review-nav{
+  margin:10px 0 12px;
+ }
+ body.cpa-v128-app #mistakes :is(#revealAnswer,#v80NextReview,#v80RestartReview){
+  min-height:44px!important;
+  white-space:normal;
+ }
+ body.cpa-v128-app #mistakes #reviewAnswerContent{
+  overflow-wrap:anywhere;
+ }
+ body.cpa-v128-app #mistakes #answerPanel .cpa-p1-judge-dock .grid3 button:not(.hidden){
+  min-height:48px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.cpa-v128-app #mistakes #answerPanel.review-reveal{
+  animation:none!important;
+  transition:none!important;
+ }
+}
