@@ -1399,6 +1399,14 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 .ypt-import-warnings{margin:10px 0;padding:10px 12px;border:1px solid #eed6a2;border-radius:10px;background:#fff9ed;font-size:12px;line-height:1.6;color:#80531a}
 @media(max-width:720px){.ypt-import-review-gate{padding:12px}}
  
+/* Optional numeric-only crop reads: candidates never save until explicit review. */
+.ypt-numeric-suggestions{margin:12px 0;padding:13px 14px;border:1px solid #d5e1f2;border-radius:12px;background:#f5f8fc}
+.ypt-numeric-suggestions>strong{display:block;font-size:13px;margin-bottom:6px}
+.ypt-numeric-suggestions>p{margin:4px 0 10px;font-size:12px;line-height:1.55;color:#506681}
+.ypt-numeric-item{display:flex;align-items:center;gap:9px;justify-content:space-between;padding:9px 0;border-top:1px solid #e1e8f2}
+.ypt-numeric-item span{font-size:12px;line-height:1.5}
+.ypt-numeric-item button{min-height:44px;white-space:nowrap;flex:0 0 auto}
+@media(max-width:560px){.ypt-numeric-item{align-items:flex-start;flex-direction:column}.ypt-numeric-item button{width:100%}}
 /* Read-only YPT log integrity audit; does not update study state. */
 .ypt-integrity-check{margin:12px 0;min-width:0}
 #yptIntegrityScan,#yptOCRQualityCheck{min-height:44px;border-radius:11px;margin:0 6px 6px 0}
@@ -3848,6 +3856,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div id="yptOCRQualityReport" class="ypt-integrity-report" role="status" aria-live="polite" hidden></div>
 </div>
 <div class="ypt-import-review-gate"><label for="yptReviewConfirmed"><input type="checkbox" id="yptReviewConfirmed"/> 원본 열품타 화면과 날짜·과목별 시간·총합을 대조했습니다.</label><small>인식 결과가 틀리면 위 숫자를 수정하세요. 기록은 확인 후에만 저장됩니다.</small></div><div id="yptOcrWarnings" class="ypt-import-warnings" role="status" hidden></div>
+<div id="yptNumericSuggestions" class="ypt-numeric-suggestions" aria-live="polite" hidden></div>
 <div class="ypt-import-footer"><div class="ypt-footer-copy"><strong>기록 보호</strong><p>같은 날짜·과목의 수기·타이머 기록은 덮어쓰지 않아요. 이전 캡처 기록만 확인 후 교체할 수 있어요.</p></div><div class="ypt-import-actions ypt-final-actions"><button class="primary" id="yptImportSave" type="button">확인한 시간 일괄 저장</button><button class="secondary" id="yptImportClear" type="button">초기화</button></div></div>
 </section></div>
 </details>
@@ -10221,7 +10230,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   ['상법',['기업법','상법','회사법']],
   ['세법',['세법','세무회계','국세기본법','소득세법','법인세법','부가가치세법']]
  ];
- let parsed={}, objectURL=null, worker=null,ocrCorrections=[],ocrWarnings=[],lastParsedText="",textDirty=false,captureVersion=0,ocrBaseline=null;
+ let parsed={}, objectURL=null, worker=null,ocrCorrections=[],ocrWarnings=[],lastParsedText="",textDirty=false,captureVersion=0,ocrBaseline=null,numericSuggestions=[];
  const source='열품타 캡처';
  const clean=s=>String(s||'').replace(/\s+/g,'').replace(/[·•|]/g,'').toLowerCase();
  function identify(line){const normalized=clean(line);for(const [name,aliases] of alias){if(aliases.some(a=>normalized.includes(clean(a))))return name}return null}
@@ -10425,7 +10434,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  }
  function parse(){
    const lines=$('yptOcrText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), found={}, warnings=[];
-   ocrCorrections=[];yptResetReview();
+   ocrCorrections=[];yptResetReview();yptClearNumericSuggestions();
    for(let i=0;i<lines.length;i++){
     const info=identifyWithOCR(lines[i]);if(!info)continue;
     const name=info.name;
@@ -10440,12 +10449,12 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    parsed={...found};lastParsedText=$('yptOcrText').value;textDirty=false;showCorrections();render();step(3);status(`${Object.keys(found).length}과목을 인식했어. 모든 시간을 검토하고 날짜·총합을 확인해 줘.${warnings.length?' 주의: '+warnings.join(', '):''}`);
  }
  $('yptParseText').onclick=parse;
- $('yptOcrText').addEventListener('input',()=>{if($('yptOcrText').value!==lastParsedText){textDirty=true;yptResetReview();status('인식 텍스트가 수정됐어요. 저장 전에 ‘입력한 텍스트 분석’을 다시 눌러 주세요.')}});
+ $('yptOcrText').addEventListener('input',()=>{if($('yptOcrText').value!==lastParsedText){textDirty=true;yptResetReview();yptClearNumericSuggestions();status('인식 텍스트가 수정됐어요. 저장 전에 ‘입력한 텍스트 분석’을 다시 눌러 주세요.')}});
  $('yptImportDate').value=$('logDate').value||new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
  $('yptImportDate').addEventListener('change',()=>{yptResetReview();summary()});
  $('yptExpectedTotal').addEventListener('input',()=>{yptResetReview();summary()});
  $('yptCaptureFile').addEventListener('change',()=>{
-  captureVersion++;ocrBaseline=null;
+  captureVersion++;ocrBaseline=null;yptClearNumericSuggestions();
   if(objectURL)URL.revokeObjectURL(objectURL);const file=$('yptCaptureFile').files?.[0];
    if(file){parsed={};ocrCorrections=[];ocrWarnings=[];showCorrections();yptShowWarnings();yptResetReview();textDirty=false;lastParsedText='';$('yptOcrText').value='';render();objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');markFile(file);status('캡처를 선택했어요. 시간 인식하기를 누른 뒤 과목별 결과를 확인해 주세요.');}
    else{parsed={};ocrCorrections=[];ocrWarnings=[];showCorrections();yptShowWarnings();yptResetReview();lastParsedText='';textDirty=false;$('yptOcrText').value='';$('yptCapturePreview').classList.add('hidden');markFile(null);render();status('캡처 선택이 해제됐습니다. 이전 이미지에서 추출한 임시 인식값은 초기화했습니다.')}
@@ -10558,6 +10567,126 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   }
  }
 
+
+ function yptStrictNumericMinutes(value){
+  const normalized=normalizeOcrTimeText(value).replace(/\s+/g,'');
+  if(!/^\d{1,2}:\d{2}(?::\d{2})?$/.test(normalized))return null;
+  const minutes=getTime(normalized);
+  return Number.isInteger(minutes)&&minutes>0&&minutes<=1440?minutes:null;
+ }
+ function yptNumericRegions(data,width,height,known,limit=4){
+  const lines=Array.isArray(data?.lines)&&data.lines.length?data.lines:
+   Array.isArray(data?.blocks)?data.blocks.flatMap(b=>
+    (b.paragraphs||[]).flatMap(p=>p.lines||[])):[];
+  const candidates=[],occurrences=new Map();
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<100||height<100)return [];
+  for(const line of lines){
+   const info=identifyWithOCR(line?.text||'');
+   const bb=line?.bbox;
+   if(!info||!bb||![bb.x0,bb.x1,bb.y0,bb.y1].every(Number.isFinite))continue;
+   if(bb.y0<0||bb.y1>height||bb.y1<=bb.y0)continue;
+   const subject=info.name;
+   occurrences.set(subject,(occurrences.get(subject)||0)+1);
+   const nameWord=(Array.isArray(line.words)?line.words:[]).find(word=>
+    identifyWithOCR(word.text||'')?.name===subject&&word.bbox&&
+    Number.isFinite(word.bbox.x1));
+   const labelRight=nameWord?.bbox.x1??bb.x1;
+   const x0=Math.round(Math.min(width*.60,Math.max(width*.28,labelRight+4)));
+   const lineHeight=Math.max(6,bb.y1-bb.y0);
+   candidates.push({subject,center:(bb.y0+bb.y1)/2,
+    y0:bb.y0,y1:bb.y1,h:lineHeight,x0,
+    priority:Number(known?.[subject]||0)>0?1:0});
+  }
+  const unique=candidates.filter(x=>occurrences.get(x.subject)===1);
+  for(const item of unique){
+   const neighbors=unique.filter(other=>other!==item)
+    .map(other=>Math.abs(other.center-item.center));
+   const closest=neighbors.length?Math.min(...neighbors):Infinity;
+   const margin=Math.min(item.h*.45,Number.isFinite(closest)?closest/3:item.h*.45);
+   const y0=Math.max(0,Math.floor(item.y0-margin));
+   const y1=Math.min(height,Math.ceil(item.y1+margin));
+   item.rect={x:item.x0,y:y0,width:Math.floor(width-item.x0),height:y1-y0};
+  }
+  return unique.filter(x=>x.rect.width>=24&&x.rect.height>=10)
+   .sort((a,b)=>a.priority-b.priority||a.y0-b.y0)
+   .slice(0,Math.max(0,Math.min(4,limit)))
+   .map(x=>({subject:x.subject,rect:x.rect}));
+ }
+ function yptNumericCrop(image,rect){
+  const canvas=document.createElement('canvas');
+  const scale=Math.min(3,1600/rect.width,500/rect.height);
+  canvas.width=Math.max(1,Math.round(rect.width*scale));
+  canvas.height=Math.max(1,Math.round(rect.height*scale));
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('시간 영역 이미지 보정에 실패했습니다');
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality='high';
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,rect.x,rect.y,rect.width,rect.height,
+    0,0,canvas.width,canvas.height);
+  return canvas;
+ }
+ async function yptNumericRecheck(ocrWorker,prepared,firstData,version){
+  if(!ocrWorker||!prepared||typeof ocrWorker.setParameters!=='function')return [];
+  const regions=yptNumericRegions(firstData,prepared.width,prepared.height,parsed);
+  if(!regions.length)return [];
+  const candidates=[];
+  // Only these small images are analyzed; the full-page read already completed.
+  await ocrWorker.setParameters({
+   tessedit_char_whitelist:'0123456789:：',
+   tessedit_pageseg_mode:'7'
+  });
+  for(const region of regions){
+   if(version!==captureVersion)break;
+   const crop=yptNumericCrop(prepared,region.rect);
+   try{
+    const result=await ocrWorker.recognize(crop);
+    if(version!==captureVersion)break;
+    const minutes=yptStrictNumericMinutes(result?.data?.text);
+    if(minutes!==null&&Number(parsed[region.subject]||0)!==minutes){
+     candidates.push({subject:region.subject,minutes});
+    }
+   }catch(_){/* Keep the original recognized value and continue with the other rows. */}
+   finally{crop.width=0;crop.height=0}
+  }
+  return candidates;
+ }
+ function yptClearNumericSuggestions(){
+  numericSuggestions=[];
+  const box=$('yptNumericSuggestions');
+  if(box){box.hidden=true;box.replaceChildren()}
+ }
+ function yptShowNumericSuggestions(candidates,version){
+  yptClearNumericSuggestions();
+  if(version!==captureVersion||!candidates?.length)return;
+  const box=$('yptNumericSuggestions');
+  numericSuggestions=candidates.slice();
+  const title=document.createElement('strong');
+  title.textContent='시간 숫자 재인식 후보 '+candidates.length+'건';
+  const note=document.createElement('p');
+  note.textContent='최대 4개 과목의 시간 영역을 추가 인식했습니다. 후보는 정답으로 확정된 값이 아닙니다. 원본 캡처와 비교한 뒤 필요한 항목만 적용하세요.';
+  box.append(title,note);
+  for(const candidate of candidates){
+   const row=document.createElement('div');row.className='ypt-numeric-item';
+   const info=document.createElement('span');
+   info.textContent=candidate.subject+' · 기존 OCR '+Number(parsed[candidate.subject]||0)+
+    '분 / 숫자 재인식 '+candidate.minutes+'분';
+   const button=document.createElement('button');
+   button.type='button';button.className='secondary';
+   button.textContent='후보 적용';
+   button.setAttribute('aria-label',candidate.subject+' '+candidate.minutes+'분 후보를 임시 입력값에 적용');
+   button.addEventListener('click',()=>{
+    if(version!==captureVersion)return;
+    parsed[candidate.subject]=candidate.minutes;
+    yptResetReview();render();yptClearNumericSuggestions();
+    status(candidate.subject+'의 임시 시간을 '+candidate.minutes+
+     '분으로 바꿨습니다. 원본 캡처·총합을 확인하고 저장 전에 확인란을 선택해 주세요.');
+   });
+   row.append(info,button);box.append(row);
+  }
+  box.hidden=false;
+ }
+
  $('yptReadImage').onclick=async()=>{
   const file=$('yptCaptureFile').files?.[0];if(!file){status('먼저 열품타 캡처 이미지를 선택해 줘.');return}
   const btn=$('yptReadImage');btn.disabled=true;
@@ -10594,6 +10723,16 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    if(!chosen.trim())throw new Error('문자를 인식하지 못했어요');
    parse();
    ocrBaseline={version:currentVersion,values:{...parsed}};
+   // Optional numeric-only recheck never changes parsed data without a user click.
+   if(prepared&&ocrWorker&&currentVersion===captureVersion){
+    try{
+     status('시간 숫자 일부를 별도 확인하고 있습니다. 원본 판독값은 유지됩니다.');
+     const numeric=await yptNumericRecheck(ocrWorker,prepared,first?.data,currentVersion);
+     if(currentVersion!==captureVersion)return;
+     yptShowNumericSuggestions(numeric,currentVersion);
+     if(numeric.length)status('시간 숫자 재인식 후보 '+numeric.length+'건이 있습니다. 원본 캡처와 비교해 선택하세요.');
+    }catch(_){/* The original OCR values and review flow remain intact. */}
+   }
    if(disagreement)status($('yptImportStatus').textContent+
     ' 두 번의 인식 결과가 달라요. 원본 이미지와 과목별 시간을 반드시 대조해 주세요.');
   }catch(e){status('이미지 인식 실패: '+(e.message||e)+
@@ -10686,7 +10825,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  }
  $('yptOCRQualityCheck')?.addEventListener('click',yptRenderOCRQuality);
 
- $('yptImportClear').onclick=()=>{ocrBaseline=null;parsed={};ocrCorrections=[];ocrWarnings=[];lastParsedText='';textDirty=false;showCorrections();yptShowWarnings();yptResetReview();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
+ $('yptImportClear').onclick=()=>{ocrBaseline=null;yptClearNumericSuggestions();parsed={};ocrCorrections=[];ocrWarnings=[];lastParsedText='';textDirty=false;showCorrections();yptShowWarnings();yptResetReview();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
  $('yptImportSave').onclick=()=>{
   if(textDirty){status('OCR 텍스트 수정 후 다시 분석하지 않았어요. 먼저 ‘입력한 텍스트 분석’을 눌러 주세요.');return}
   if(ocrCorrections.length&&!$('yptOcrConfirm').checked){status('OCR가 자동 추정한 과목명과 시간을 확인하고 보정 확인에 체크해 줘.');return}
