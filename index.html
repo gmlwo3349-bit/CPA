@@ -4415,6 +4415,10 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 </div>
 </div>
+<div class="v80-review-nav">
+ <button class="secondary" id="v80NextReview" type="button">건너뛰고 다음 문제 →</button>
+ <button class="secondary hidden" id="v80RestartReview" type="button">↻ 이번 목록 다시 시작</button>
+</div>
 <div class="cpa-review-workspace-controls" role="group" aria-label="복습 필터와 도구">
  <div class="cpa-p1-filter-inline">
   <div><label for="reviewSubject">과목 필터</label><select id="reviewSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
@@ -4430,10 +4434,6 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
   <button class="primary cpa-p1-dedup-hidden" id="v72StartReview" type="button" aria-hidden="true" tabindex="-1">▶ 오늘 복습</button>
  </div>
 <p id="cpaV128FocusNote">현재 복습 현황을 기준으로 바로 진행할 수 있습니다.</p>
-</div>
-<div class="v80-review-nav">
- <button class="secondary" id="v80NextReview" type="button">건너뛰고 다음 문제 →</button>
- <button class="secondary hidden" id="v80RestartReview" type="button">↻ 이번 목록 다시 시작</button>
 </div>
 <div class="cpa-p1-card-footer">
 <div class="cpa-v1222-review-utility"><button type="button" id="cpaV1222ToggleNote" class="secondary" aria-pressed="false">☆ FINAL NOTE에 추가</button><span class="muted">복습 일정에는 영향 없음</span></div>
@@ -8102,21 +8102,31 @@ document.getElementById('v80ExtraReview').addEventListener('click',()=>{
  renderReviewCard();
  document.getElementById('reviewCard').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
+// UI-only scroll routing: long mobile answers/questions start at the beginning.
+function cpaMobileReviewScroll(id,{mobileOnly=false}={}){
+ const target=document.getElementById(id);
+ if(!target||target.classList.contains('hidden')||target.hidden)return;
+ const mobile=window.matchMedia('(max-width:780px)').matches;
+ if(mobileOnly&&!mobile)return;
+ const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+ target.scrollIntoView({block:mobile?'start':'nearest',inline:'nearest',behavior});
+}
 document.getElementById('v80NextReview').addEventListener('click',()=>{
  if(activeReviewId!==null)cpaV80Seen.add(String(activeReviewId));
  cpaV1222SaveSession();
  activeReviewId=null;answerRevealed=false;v73ReviewChoice=null;
  document.getElementById('reviewFeedback').hidden=true;
  renderReviewCard();
- document.getElementById('reviewCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+ cpaMobileReviewScroll('reviewCard');
 });
 document.getElementById('v80RestartReview').addEventListener('click',()=>{
  cpaV80ResetReviewSession();document.getElementById('reviewFeedback').hidden=true;renderReviewCard();
 });
 document.getElementById("revealAnswer").addEventListener("click",()=>{
- const panel=document.getElementById("answerPanel");
+ const panel=document.getElementById("answerPanel"),wasHidden=panel.classList.contains('hidden');
  panel.classList.remove("hidden");
  panel.classList.remove("review-reveal");void panel.offsetWidth;panel.classList.add("review-reveal");
+ if(wasHidden)cpaMobileReviewScroll('answerPanel',{mobileOnly:true});
 });
 document.getElementById('v73OXReview').addEventListener('click',e=>{
  const button=e.target.closest('[data-v73-review-ox]');if(!button)return;
@@ -8134,7 +8144,7 @@ document.getElementById('v73OXReview').addEventListener('click',e=>{
  document.getElementById('resultWrong').classList.toggle('hidden',isCorrect);
  document.getElementById('answerPanel').classList.remove('hidden');
  document.getElementById('v73OXReview').classList.add('hidden');
- document.getElementById('answerPanel').scrollIntoView({block:'nearest',behavior:'smooth'});
+ cpaMobileReviewScroll('answerPanel');
 });
 document.getElementById('v77FixOXCurrent').addEventListener('click',()=>{
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);
