@@ -3,12 +3,16 @@ on:
   pull_request:
     paths:
       - 'assets/v127-shadow.js'
+      - 'index.html'
+      - 'tests/ypt-review-shadow-integration.test.cjs'
       - 'tests/ypt-review-shadow-temporal.test.cjs'
       - '.github/workflows/review-shadow.yml'
   push:
     branches: [main]
     paths:
       - 'assets/v127-shadow.js'
+      - 'index.html'
+      - 'tests/ypt-review-shadow-integration.test.cjs'
       - 'tests/ypt-review-shadow-temporal.test.cjs'
       - '.github/workflows/review-shadow.yml'
 permissions:
@@ -22,4 +26,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/ypt-review-shadow-temporal.test.cjs
+      - run: node --test tests/ypt-review-shadow-temporal.test.cjs tests/ypt-review-shadow-integration.test.cjs
