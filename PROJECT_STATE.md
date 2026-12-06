@@ -96,3 +96,5 @@
 - D안 독립 브랜치 `feat/d-evidence-analytics` (기준 `da3c7cb`): 공식 배점·회차·날짜 검증, 동일 회차 510점 실측 합계와 설정 목표 차이, 과목·유형별 시간순 직전값/4회 중앙값 MAE 비교 및 표본 부족 예측 보류, 분석 접이식 UI 구현. 합성 테스트 10건 및 반응형 브라우저 검사 추가. 실제 예측 성과 미검증, 학습/복습/동기화/저장 무변경. PWA 안정화 및 병합 검토 선행. docs/D_EVIDENCE_ANALYTICS_PLAN.md.
 
 - PR #58 main 병합(`8f03280`), main push Node 통과/브라우저 PWA 구버전 교체 검증 실패. D안 #59는 기존 191/191 Node·10/10 화면 검증 확인 후 최신 main과 통합; PWA 테스트 보완 및 전체 CI 성공 전 병합 금지.
+
+- PR #59 main 병합(`c1715ad`), Node 및 Chromium/WebKit/PWA CI 성공(PR 47652560488, main push 47652779370). PR #60 main 병합(`7349930`), Node 200/200(main push 47653227747). v128.9.0 통합 릴리스 후보는 제목/메타·version.json·캐시 이름 및 릴리스 계약/문서만 변경. 기존 데이터·복습·동기화 계산 유지. 신규 PR CI와 실제 Pages/iPhone/운영 계정은 별도 확인. docs/V128_9_0_RELEASE_QA.md.
