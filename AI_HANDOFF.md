@@ -72,3 +72,5 @@
 - B안 PR #49 main 병합(`9207c60`, 전체 159/159 CI). C안 1단계 `fix/mobile-drawer-interference`: 전체 메뉴의 하단 도크 숨김 및 inert/aria-hidden, 키보드 포커스 복구, 메뉴 내부 스크롤 및 최소 터치 높이. 기존 기능·데이터 처리 불변. 모의 DOM/CSS 계약 테스트 5건 추가. 실제 화면 미검증으로 자동 병합 보류. docs/C_MOBILE_UI_PLAN.md.
 
 - C안 1단계 PR #50 main 병합(`6885040`, 전체 164/164 CI). 2단계 `fix/mobile-review-flow`: 해설 및 다음 문항 시작 위치 이동, 건너뛰기 버튼을 필터 앞에 배치, 모바일 터치 높이/줄바꿈/reduced-motion 개선. 실제 복습 처리·저장·일정 불변. 모의 DOM 및 CSS 계약 테스트 6건 추가. 실제 화면 미검증으로 자동 병합 보류.
+
+- C안 2단계 PR #51 main 병합(`42e542a`, 전체 170/170 CI). 3단계 `fix/mobile-home-study-layout`: CSS 전용 홈 주·월·누적 KPI 타이포그래피, 430px 이하 도넛/범례, 열품타 입력/검증/저장 버튼 및 360px 이하 배치 개선. 데이터 집계·OCR·확인 게이트·저장 불변. CSS 및 DOM 계약 테스트 6건 추가. 실제 화면/실기기 미검증으로 자동 병합 보류.
