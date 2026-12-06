@@ -142,3 +142,14 @@ body.cpa-v128-app #dashboard .cpa-viz-detail-link:hover {
  #dashboard .cpa-viz-donut-center strong{font-size:13.5px}
  #dashboard .cpa-viz-legend-row{font-size:11px;gap:5px}
 }
+
+
+/* C3: Preserve full subject labels on narrow home chart cards. */
+@media(max-width:430px){
+ #dashboard .cpa-viz-home-head{flex-wrap:wrap}
+ #dashboard .cpa-viz-home-head>div{min-width:0;flex:1 1 150px}
+ #dashboard .cpa-viz-donut-body{flex-direction:column;align-items:stretch}
+ #dashboard .cpa-viz-donut-wrap{margin-inline:auto}
+ #dashboard .cpa-viz-legend-name{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+ #dashboard .cpa-viz-legend-row{grid-template-columns:8px minmax(0,1fr) auto auto}
+}

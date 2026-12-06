@@ -1724,3 +1724,92 @@ body.cpa-v128-app .cpa-icon-action svg {
   transition:none!important;
  }
 }
+
+
+/* C3: Narrow home KPI and study capture layouts. No data or visibility gates change. */
+@media(max-width:780px){
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric{
+  min-width:0!important;
+  min-height:64px!important;
+  align-content:center;
+  gap:5px;
+  padding:12px 14px!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric small:first-child{
+  font-size:12px!important;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric strong{
+  font-size:clamp(20px,5.5vw,25px)!important;
+  line-height:1.2;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  min-width:0;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric:last-child{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+  gap:8px;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric:last-child strong{
+  font-size:clamp(18px,4.8vw,22px)!important;
+  text-align:end;
+ }
+ body.cpa-v128-app #daily .ypt-import-grid{
+  grid-template-columns:minmax(0,1fr);
+ }
+ body.cpa-v128-app #daily :is(.ypt-import-stage,.ypt-import-results,.ypt-import-fields,.ypt-import-footer,.ypt-integrity-check,.ypt-footer-copy){
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+ }
+ body.cpa-v128-app #daily .ypt-integrity-check{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+ }
+ body.cpa-v128-app #daily .ypt-integrity-check > button{
+  width:100%;
+  min-height:44px;
+  white-space:normal;
+ }
+ body.cpa-v128-app #daily :is(.ypt-import-fields input,.ypt-import-fields textarea,.ypt-import-table input[type=number]){
+  font-size:16px!important;
+  min-height:44px;
+ }
+ body.cpa-v128-app #daily :is(.ypt-source-actions,.ypt-final-actions) > button{
+  min-height:44px;
+  white-space:normal;
+ }
+ body.cpa-v128-app #daily .ypt-import-review-gate label{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+ }
+ body.cpa-v128-app #daily #yptReviewConfirmed{
+  flex:0 0 auto;
+  width:20px;
+  height:20px;
+  margin:3px 0 0;
+ }
+ body.cpa-v128-app #daily #yptFileLabel{
+  overflow-wrap:anywhere;
+  min-width:0;
+  max-width:100%;
+ }
+}
+@media(max-width:360px){
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric{
+  padding:10px 11px!important;
+ }
+ body.cpa-v128-app #daily .ypt-final-actions{
+  grid-template-columns:minmax(0,1fr);
+ }
+ body.cpa-v128-app #daily .ypt-import-steps > span{
+  min-width:0;
+  white-space:normal;
+ }
+}
