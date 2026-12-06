@@ -139,3 +139,52 @@ test('Uninterrupted OCR still populates text and comparison baseline',async()=>{
  assert.deepEqual(h.api.snapshot().ocrBaseline.values,{세법:120});
  assert.equal(h.stats().terminated,1);assert.equal(h.$('yptReadImage').disabled,false);
 });
+
+
+const sessionApi=new Function(code.slice(first,end)+'return {yptQualitySessionRecord,yptQualitySessionSummary}')();
+const add=(samples,key,observed,verified)=>sessionApi.yptQualitySessionRecord(samples,key,compare(observed,verified,subjects));
+test('Session accuracy and absolute error are weighted by reviewed subject count',()=>{
+ const m=new Map();
+ add(m,'2026-12-01',{세법:90},{세법:100});
+ add(m,'2026-12-02',{세법:60,경제학:50,경영학:30},{세법:60,경제학:50,경영학:30});
+ const x=sessionApi.yptQualitySessionSummary(m);
+ assert.deepEqual([x.count,x.reference,x.exact,x.accuracy,x.mae],[2,4,3,75,2.5]);
+});
+test('Repeating a selected date replaces the earlier session sample',()=>{
+ const m=new Map();
+ add(m,'2026-12-01',{세법:60},{세법:90});
+ add(m,'2026-12-01',{세법:90},{세법:90});
+ const x=sessionApi.yptQualitySessionSummary(m);
+ assert.deepEqual([x.count,x.reference,x.exact,x.mae],[1,1,1,0]);
+});
+test('Extra subject counts stay separate from reference error denominator',()=>{
+ const m=new Map();
+ add(m,'2026-12-01',{세법:50,경영학:99},{세법:60,경제학:30});
+ const x=sessionApi.yptQualitySessionSummary(m);
+ assert.deepEqual([x.unexpected,x.missed,x.mismatched,x.mae],[1,1,1,20]);
+});
+test('Empty or cleared session has unavailable accuracy',()=>{
+ const m=new Map();
+ add(m,'2026-12-01',{세법:60},{세법:60});m.clear();
+ const x=sessionApi.yptQualitySessionSummary(m);
+ assert.deepEqual([x.count,x.accuracy,x.mae],[0,null,null]);
+});
+test('Unreviewable samples do not enter session',()=>{
+ const m=new Map();
+ assert.equal(add(m,'invalid',{세법:60},{세법:60}),false);
+ assert.equal(add(m,'2026-12-01',{세법:60},{}),false);
+ assert.equal(m.size,0);
+});
+test('Session retains only per-date summary counts, not raw subject values',()=>{
+ const m=new Map();
+ add(m,'2026-12-01',{세법:60},{세법:75});
+ assert.deepEqual(Object.keys(m.get('2026-12-01')).sort(),['reference','exact','missed','mismatched','unexpected','error'].sort());
+});
+test('Session aggregate UI is accessible and uses in-memory state only',()=>{
+ assert.match(html,/id="yptOCRQualitySessionClear"[^>]*aria-controls="yptOCRQualitySessionReport"/);
+ assert.match(html,/id="yptOCRQualitySessionReport"[^>]*aria-live="polite"/);
+ const section=code.slice(code.indexOf(' const yptQualitySamples='),code.indexOf(" $('yptImportClear').onclick="));
+ assert.ok(section.includes('yptQualitySamples.clear()'));
+ assert.ok(section.includes('yptQualitySessionRecord(yptQualitySamples,date(),result)'));
+ assert.doesNotMatch(section,/localStorage|sessionStorage|state\.logs\s*=|queueCloudSave\(|\bfetch\(/);
+});
