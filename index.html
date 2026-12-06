@@ -1391,6 +1391,14 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 @media(max-width:720px){.ypt-import-grid{grid-template-columns:1fr}.ypt-import-table th,.ypt-import-table td{padding:7px 4px}.ypt-import-table input[type=number]{width:80px}}
 
 
+/* YPT import verification: visible and accessible without hiding conflict details. */
+.ypt-import-review-gate{margin:12px 0;padding:13px 14px;border:1px solid #cbdcf2;background:#f3f7fc;border-radius:12px}
+.ypt-import-review-gate label{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:700;line-height:1.55;cursor:pointer}
+.ypt-import-review-gate input{flex:0 0 20px;width:20px;height:20px;margin:2px 0 0;accent-color:#2f64a1}
+.ypt-import-review-gate small{display:block;padding-left:30px;margin-top:5px;line-height:1.55}
+.ypt-import-warnings{margin:10px 0;padding:10px 12px;border:1px solid #eed6a2;border-radius:10px;background:#fff9ed;font-size:12px;line-height:1.6;color:#80531a}
+@media(max-width:720px){.ypt-import-review-gate{padding:12px}}
+ 
 /* Dedicated layout for study timer push preferences: no flex-item collapse on iPhone. */
 #studyTimer .st-push-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;min-width:0;width:100%;margin:14px 0;padding:16px;border:1px solid #dbe5f3;border-radius:14px;background:#f7faff}
 #studyTimer .st-push-heading{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;min-width:0}
@@ -3826,6 +3834,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <section class="ypt-import-results" aria-labelledby="yptResultTitle"><div class="ypt-result-heading"><span class="ypt-result-step">03</span><div><h3 id="yptResultTitle">과목별 시간 최종 확인</h3><p>인식 오류는 아래 숫자를 직접 수정할 수 있어요. 잘못된 과목은 0분으로 바꿔 주세요.</p></div><span class="ypt-review-flag">저장 전 확인</span></div>
 <div class="ypt-import-table-wrap"><table class="ypt-import-table"><thead><tr><th>과목</th><th>공부시간 (분)</th><th>기존 기록 비교</th></tr></thead><tbody id="yptImportRows"></tbody></table></div>
 <div class="ypt-import-foot" id="yptImportCheck">인식 후 기존 기록과 비교해 중복 여부를 표시합니다.</div>
+<div class="ypt-import-review-gate"><label for="yptReviewConfirmed"><input type="checkbox" id="yptReviewConfirmed"/> 원본 열품타 화면과 날짜·과목별 시간·총합을 대조했습니다.</label><small>인식 결과가 틀리면 위 숫자를 수정하세요. 기록은 확인 후에만 저장됩니다.</small></div><div id="yptOcrWarnings" class="ypt-import-warnings" role="status" hidden></div>
 <div class="ypt-import-footer"><div class="ypt-footer-copy"><strong>기록 보호</strong><p>같은 날짜·과목의 수기·타이머 기록은 덮어쓰지 않아요. 이전 캡처 기록만 확인 후 교체할 수 있어요.</p></div><div class="ypt-import-actions ypt-final-actions"><button class="primary" id="yptImportSave" type="button">확인한 시간 일괄 저장</button><button class="secondary" id="yptImportClear" type="button">초기화</button></div></div>
 </section></div>
 </details>
@@ -10199,7 +10208,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   ['상법',['기업법','상법','회사법']],
   ['세법',['세법','세무회계','국세기본법','소득세법','법인세법','부가가치세법']]
  ];
- let parsed={}, objectURL=null, worker=null,ocrCorrections=[],lastParsedText="",textDirty=false;
+ let parsed={}, objectURL=null, worker=null,ocrCorrections=[],ocrWarnings=[],lastParsedText="",textDirty=false,captureVersion=0;
  const source='열품타 캡처';
  const clean=s=>String(s||'').replace(/\s+/g,'').replace(/[·•|]/g,'').toLowerCase();
  function identify(line){const normalized=clean(line);for(const [name,aliases] of alias){if(aliases.some(a=>normalized.includes(clean(a))))return name}return null}
@@ -10242,7 +10251,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
      if(next===old)return;
      if(Number(parsed[next])>0){status('이미 '+next+'에 시간이 있어요. 중복 방지를 위해 기존 기록을 직접 확인해 주세요.');select.value=old;return}
      if(Number(parsed[old])===minutes)delete parsed[old];
-     parsed[next]=minutes;x.name=next;$('yptOcrConfirm').checked=false;render();
+     parsed[next]=minutes;x.name=next;$('yptOcrConfirm').checked=false;yptResetReview();render();
      status('과목명을 '+next+'(으)로 수정했어요. 전체 시간과 날짜를 확인한 뒤 체크해 주세요.');
     });
     row.append(raw,arrow,select);area.append(row);
@@ -10286,13 +10295,49 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    });
   }
  function date(){return $('yptImportDate').value||$('logDate').value||new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})}
- function existing(n){return (state.logs||[]).filter(x=>x.date===date()&&x.subject===n)}
+
+ function yptCanonicalSubject(name){
+  return ({'일반경영':'경영학','기업법':'상법'})[String(name||'')]||String(name||'');
+ }
+ function yptImportSafety(logs,chosenDate,chosenRows){
+  const existingLogs=Array.isArray(logs)?logs:[];
+  const replacementRecords=new Set();
+  const duplicatedImports=[];
+  const accepted=[];
+  const blocked=[];
+  for(const row of chosenRows){
+   const same=existingLogs.filter(x=>x.date===chosenDate&&
+    yptCanonicalSubject(x.subject)===yptCanonicalSubject(row.name));
+   const imported=same.filter(x=>x.source===source);
+   const other=same.filter(x=>x.source!==source);
+   if(other.length){blocked.push(row.name);continue}
+   if(imported.length>1){duplicatedImports.push(row.name);continue}
+   imported.forEach(x=>replacementRecords.add(x));
+   accepted.push(row);
+  }
+  const retained=existingLogs.filter(x=>x.date===chosenDate&&!replacementRecords.has(x));
+  const existingMinutes=retained.reduce((sum,x)=>sum+(Number(x.minutes)||0),0);
+  const incomingMinutes=accepted.reduce((sum,x)=>sum+x.minutes,0);
+  return {
+   duplicatedImports,blocked,
+   projectedDaily:existingMinutes+incomingMinutes,
+   existingMinutes,incomingMinutes
+  };
+ }
+ function yptResetReview(){const check=$('yptReviewConfirmed');if(check)check.checked=false}
+ function yptShowWarnings(){
+  const box=$('yptOcrWarnings');
+  box.hidden=!ocrWarnings.length;
+  box.textContent=ocrWarnings.length?'인식 주의: '+ocrWarnings.join(' · ')+'. 원본을 확인하고 과목별 숫자를 직접 수정하세요.':'';
+ }
+
+ function existing(n){return (state.logs||[]).filter(x=>x.date===date()&&yptCanonicalSubject(x.subject)===yptCanonicalSubject(n))}
  function classify(n){const arr=existing(n);return {arr,other:arr.filter(x=>x.source!==source),imported:arr.filter(x=>x.source===source)}}
  function render(){
   const table=$('yptImportRows');table.innerHTML='';
   subjectNames.forEach(name=>{
     const tr=document.createElement('tr');tr.className='ypt-subject-row';const td1=document.createElement('td');td1.textContent=name;
-    const td2=document.createElement('td');const input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min='0';input.max='1440';input.step='1';input.dataset.name=name;input.value=parsed[name]??0;input.setAttribute('aria-label',name+' 공부시간 (분)');input.addEventListener('input',()=>{parsed[name]=input.value.trim()===''?0:Number(input.value);summary()});const inputCell=document.createElement('div');inputCell.className='ypt-input-cell';const unit=document.createElement('span');unit.className='ypt-input-unit';unit.textContent='분';inputCell.append(input,unit);td2.append(inputCell);
+    const td2=document.createElement('td');const input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min='0';input.max='1440';input.step='1';input.dataset.name=name;input.value=parsed[name]??0;input.setAttribute('aria-label',name+' 공부시간 (분)');input.addEventListener('input',()=>{parsed[name]=input.value.trim()===''?0:Number(input.value);yptResetReview();summary()});const inputCell=document.createElement('div');inputCell.className='ypt-input-cell';const unit=document.createElement('span');unit.className='ypt-input-unit';unit.textContent='분';inputCell.append(input,unit);td2.append(inputCell);
     const td3=document.createElement('td');td3.className='ypt-flag';td3.dataset.conflict=name;tr.append(td1,td2,td3);table.append(tr);
   });summary();
  }
@@ -10300,12 +10345,14 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   const vals=[...$('yptImportRows').querySelectorAll('input[data-name]')];let total=0,nonzero=0,blocked=0,replace=0;
   for(const input of vals){const name=input.dataset.name,min=Number(input.value),info=classify(name);const flag=$('yptImportRows').querySelector(`[data-conflict="${name}"]`);if(Number.isFinite(min)&&min>0){total+=min;nonzero++;if(info.other.length){blocked++;flag.textContent=`기존 기록 ${info.arr.reduce((a,x)=>a+(+x.minutes||0),0)}분 · 중복 방지로 건너뜀`;}else if(info.imported.length){replace++;flag.textContent=`기존 캡처 ${info.imported.reduce((a,x)=>a+(+x.minutes||0),0)}분 · 교체 가능`;}else{flag.textContent='신규';}}else{flag.textContent=info.arr.length?'기존 기록 있음':'—'} }
   const expected=Number($('yptExpectedTotal').value),given=$('yptExpectedTotal').value!=='';
-  const diff=given?` · 열품타 총시간과 차이 ${total-expected>0?'+':''}${total-expected}분${total!==expected?' (반드시 확인)':''}`:'';
-  $('yptImportCheck').textContent=`선택 날짜 ${date()} · ${nonzero}과목, 총 ${Math.floor(total/60)}시간 ${total%60}분 · 기존 기록 중복 ${blocked}과목 건너뜀 · 기존 캡처 ${replace}과목 교체 대상${diff}`;
+  const diff=given?` · 열품타 총시간과 차이 ${total-expected>0?'+':''}${total-expected}분${total!==expected?' (반드시 확인)':''}`:' · 화면 총시간 미입력(직접 대조 필요)';
+  const safety=yptImportSafety(state.logs||[],date(),vals.map(input=>({name:input.dataset.name,minutes:Number(input.value)})).filter(x=>x.minutes>0));
+  const alertExtra=safety.duplicatedImports.length?` · 기존 캡처 중복 ${safety.duplicatedImports.join(', ')}(자동 교체 불가)`:safety.projectedDaily>1440?' · 가져오기 후 하루 총합 24시간 초과 위험':'';
+  $('yptImportCheck').textContent=`선택 날짜 ${date()} · ${nonzero}과목, 총 ${Math.floor(total/60)}시간 ${total%60}분 · 기존 기록 중복 ${blocked}과목 건너뜀 · 기존 캡처 ${replace}과목 교체 대상${diff}${alertExtra}`;
  }
  function parse(){
    const lines=$('yptOcrText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), found={}, warnings=[];
-   ocrCorrections=[];
+   ocrCorrections=[];yptResetReview();
    for(let i=0;i<lines.length;i++){
     const info=identifyWithOCR(lines[i]);if(!info)continue;
     const name=info.name;
@@ -10315,18 +10362,20 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    if(mins!==null&&mins>0&&mins<=1440){if(found[name]!=null)warnings.push(name+' 중복 인식');else {found[name]=mins;if(info.corrected)ocrCorrections.push({...info,minutes:mins})}}
    else warnings.push(name+' 시간 확인 필요');
   }
+  ocrWarnings=warnings;yptShowWarnings();
   if(!Object.keys(found).length){ocrCorrections=[];showCorrections();parsed={};lastParsedText=$('yptOcrText').value;textDirty=false;render();status('과목별 시간을 자동 추출하지 못했어요. 인식 텍스트를 수정하거나 아래 과목별 시간을 직접 입력해 주세요.');return}
    parsed={...found};lastParsedText=$('yptOcrText').value;textDirty=false;showCorrections();render();step(3);status(`${Object.keys(found).length}과목을 인식했어. 모든 시간을 검토하고 날짜·총합을 확인해 줘.${warnings.length?' 주의: '+warnings.join(', '):''}`);
  }
  $('yptParseText').onclick=parse;
- $('yptOcrText').addEventListener('input',()=>{if($('yptOcrText').value!==lastParsedText){textDirty=true;status('인식 텍스트가 수정됐어요. 저장 전에 ‘입력한 텍스트 분석’을 다시 눌러 주세요.')}});
+ $('yptOcrText').addEventListener('input',()=>{if($('yptOcrText').value!==lastParsedText){textDirty=true;yptResetReview();status('인식 텍스트가 수정됐어요. 저장 전에 ‘입력한 텍스트 분석’을 다시 눌러 주세요.')}});
  $('yptImportDate').value=$('logDate').value||new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
- $('yptImportDate').addEventListener('change',summary);
- $('yptExpectedTotal').addEventListener('input',summary);
+ $('yptImportDate').addEventListener('change',()=>{yptResetReview();summary()});
+ $('yptExpectedTotal').addEventListener('input',()=>{yptResetReview();summary()});
  $('yptCaptureFile').addEventListener('change',()=>{
+  captureVersion++;
   if(objectURL)URL.revokeObjectURL(objectURL);const file=$('yptCaptureFile').files?.[0];
-   if(file){parsed={};ocrCorrections=[];showCorrections();textDirty=false;lastParsedText='';$('yptOcrText').value='';render();objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');markFile(file);status('캡처를 선택했어요. 시간 인식하기를 누른 뒤 과목별 결과를 확인해 주세요.');}
-   else{$('yptCapturePreview').classList.add('hidden');markFile(null)}
+   if(file){parsed={};ocrCorrections=[];ocrWarnings=[];showCorrections();yptShowWarnings();yptResetReview();textDirty=false;lastParsedText='';$('yptOcrText').value='';render();objectURL=URL.createObjectURL(file);$('yptCapturePreview').src=objectURL;$('yptCapturePreview').classList.remove('hidden');markFile(file);status('캡처를 선택했어요. 시간 인식하기를 누른 뒤 과목별 결과를 확인해 주세요.');}
+   else{parsed={};ocrCorrections=[];ocrWarnings=[];showCorrections();yptShowWarnings();yptResetReview();lastParsedText='';textDirty=false;$('yptOcrText').value='';$('yptCapturePreview').classList.add('hidden');markFile(null);render();status('캡처 선택이 해제됐습니다. 이전 이미지에서 추출한 임시 인식값은 초기화했습니다.')}
  });
  let ocrLibraryPromise=null;
  function loadOCR(){
@@ -10439,6 +10488,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  $('yptReadImage').onclick=async()=>{
   const file=$('yptCaptureFile').files?.[0];if(!file){status('먼저 열품타 캡처 이미지를 선택해 줘.');return}
   const btn=$('yptReadImage');btn.disabled=true;
+  const currentVersion=captureVersion;
   let prepared=null,ocrWorker=null;
   try{
    status('한국어 OCR 모델을 준비 중이에요. 처음에는 다운로드가 필요합니다.');await loadOCR();
@@ -10451,11 +10501,14 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    const read=image=>ocrWorker?ocrWorker.recognize(image):
     window.Tesseract.recognize(image,'kor+eng',{logger});
    const first=await read(prepared||file);
+   if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
    let chosen=yptBestText(first),chosenScore=yptCaptureScore(chosen);
    let disagreement=false;
    if(prepared&&(chosenScore<40||Number(first?.data?.confidence)<55)){
     status('일부 과목이 불확실해 원본 이미지로 다시 확인하고 있어요.');
-    const second=await read(file),alternative=yptBestText(second);
+    const second=await read(file);
+    if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
+    const alternative=yptBestText(second);
     const altScore=yptCaptureScore(alternative);
     disagreement=chosenScore>0&&altScore>0&&alternative.trim()!==chosen.trim();
     if(altScore>chosenScore||(altScore===chosenScore&&
@@ -10463,6 +10516,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
      chosen=alternative;chosenScore=altScore;
     }
    }
+   if(currentVersion!==captureVersion){status('새 이미지를 선택했으므로 이전 OCR 결과는 버렸습니다.');return}
    $('yptOcrText').value=chosen;
    if(!chosen.trim())throw new Error('문자를 인식하지 못했어요');
    parse();
@@ -10476,7 +10530,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    if(prepared&&prepared!==file){prepared.width=0;prepared.height=0;}
   }
  };
- $('yptImportClear').onclick=()=>{parsed={};ocrCorrections=[];lastParsedText='';textDirty=false;showCorrections();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
+ $('yptImportClear').onclick=()=>{parsed={};ocrCorrections=[];ocrWarnings=[];lastParsedText='';textDirty=false;showCorrections();yptShowWarnings();yptResetReview();step(1);$('yptOcrText').value='';$('yptExpectedTotal').value='';render();status('입력 내용을 초기화했어. 기존 학습 기록은 변경되지 않았어.');};
  $('yptImportSave').onclick=()=>{
   if(textDirty){status('OCR 텍스트 수정 후 다시 분석하지 않았어요. 먼저 ‘입력한 텍스트 분석’을 눌러 주세요.');return}
   if(ocrCorrections.length&&!$('yptOcrConfirm').checked){status('OCR가 자동 추정한 과목명과 시간을 확인하고 보정 확인에 체크해 줘.');return}
@@ -10488,14 +10542,18 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   const selected=values.filter(x=>x.minutes>0),total=selected.reduce((sum,x)=>sum+x.minutes,0);
   if(!selected.length){status('저장할 과목별 시간을 먼저 입력해 줘.');return}
   if(total>1440){status('하루 총 공부시간이 24시간을 초과해. 숫자를 확인해 줘.');return}
+  if(!$('yptReviewConfirmed').checked){status('원본 열품타 화면과 날짜·과목별 시간·총합을 대조한 뒤 확인란을 선택해 주세요.');return}
   const expected=$('yptExpectedTotal').value;if(expected!==''&&+expected!==total){status('입력한 총시간과 과목별 합계가 달라. 숫자를 확인한 뒤 다시 저장해 줘.');return}
+  const safety=yptImportSafety(state.logs||[],date(),selected);
+  if(safety.duplicatedImports.length){status('기존 캡처 기록이 2건 이상 중복된 과목: '+safety.duplicatedImports.join(', ')+'. 자동 교체하지 않았습니다. 기존 일일 기록을 먼저 확인해 주세요.');return}
+  if(safety.projectedDaily>1440){status('저장 시 하루 누적이 '+safety.projectedDaily+'분이 됩니다(기존 '+safety.existingMinutes+'분 + 신규·교체 '+safety.incomingMinutes+'분). 24시간 초과로 중단했습니다.');return}
   const conflicts=selected.filter(x=>classify(x.name).other.length),replacements=selected.filter(x=>classify(x.name).imported.length&&!classify(x.name).other.length),novel=selected.filter(x=>!classify(x.name).arr.length);
   if(!novel.length&&!replacements.length){status('저장할 새 과목이 없어. 기존 수기/타이머 기록과 중복되는 과목은 보호를 위해 건너뛰어.');return}
   const detail=`${date()} 열품타 가져오기\n신규 ${novel.length}과목, 이전 캡처 수정 ${replacements.length}과목, 기존 기록과 겹쳐 건너뜀 ${conflicts.length}과목.\n확인한 시간만 저장할까요?`;
   if(!confirm(detail))return;
-  const priorLogs=(state.logs||[]).slice();const d=date();for(const x of replacements){state.logs=state.logs.filter(z=>!(z.date===d&&z.subject===x.name&&z.source===source))}
+  const priorLogs=(state.logs||[]).slice();const d=date();for(const x of replacements){state.logs=state.logs.filter(z=>!(z.date===d&&yptCanonicalSubject(z.subject)===yptCanonicalSubject(x.name)&&z.source===source))}
   for(const x of [...novel,...replacements])state.logs.push({id:crypto.randomUUID(),date:d,subject:x.name,minutes:x.minutes,questions:0,correct:null,type:'이론',memo:'열품타 일일 통계 확인 후 캡처/텍스트로 가져옴',source});
-   const saved=save();if(!saved){state.logs=priorLogs;status('기기 저장에 실패했어요. 새로고침하지 말고 입력값을 유지한 채 백업·저장공간을 확인해 주세요.');return}render();step(3);status(`저장 완료: ${novel.length+replacements.length}과목 · 중복 ${conflicts.length}과목 제외. 상단 Supabase 동기화 완료 상태를 확인해 주세요.`);
+   const saved=save();if(!saved){state.logs=priorLogs;status('기기 저장에 실패했어요. 새로고침하지 말고 입력값을 유지한 채 백업·저장공간을 확인해 주세요.');return}yptResetReview();render();step(3);status(`저장 완료: ${novel.length+replacements.length}과목 · 중복 ${conflicts.length}과목 제외. 상단 Supabase 동기화 완료 상태를 확인해 주세요.`);
  };
  window.cpaV125OCRIdentify=identifyWithOCR;
  render();
