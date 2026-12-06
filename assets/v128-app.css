@@ -1662,3 +1662,37 @@ body.cpa-v128-app .cpa-icon-action svg {
   margin:0 auto 6px;
  }
 }
+
+
+/* C1: The full-menu sheet owns the mobile navigation layer while open. */
+@media(max-width:780px){
+ body.cpa-v128-app.cpa-v107-drawer-open .mobile-quick-nav.cpa-v107-mobile-dock{
+  visibility:hidden!important;
+  pointer-events:none!important;
+ }
+ body.cpa-v128-app nav#tabs{
+  box-sizing:border-box!important;
+  max-height:min(74vh,560px)!important;
+  max-height:min(74dvh,560px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+ }
+ body.cpa-v128-app #tabs .cpa-v107-drawer-head{
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--cpa-surface);
+ }
+ body.cpa-v128-app #tabs #cpaV107CloseMenu,
+ body.cpa-v128-app #tabs button[data-tab]{
+  min-height:44px!important;
+ }
+}
+@media(max-width:360px){
+ body.cpa-v128-app #tabs button[data-tab]{
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+ }
+}
