@@ -82,3 +82,5 @@
 - C안 후속 #55 main 병합 및 push 모바일 CI 성공(`312fce3`). 다음 브랜치 `test/pwa-cache-lifecycle`의 `node tests/pwa-browser-smoke.cjs` CI 로그 확인 → 실패 시 원인 분리 → 통과 후 검토/병합. 합성 Chromium 테스트는 실제 iPhone·Pages·Supabase 검증을 대체하지 않는다. 제품 SW 정책은 그대로 유지한다.
 
 - PWA #56 main 병합(`8af49d9`), PR CI의 오프라인 version.json 조회 차단 검사 실패. 다음 브랜치 `test/pwa-install-failure` CI 확인: 로컬 origin transport 차단의 유효성, 앱 셸 실패 시 구버전 보존, 핵심 JS 실패 시 위험 재현 여부를 분리한다. 실제 설치 정책 수정은 이후 별도 검증 PR로 진행. 실기기·실계정 검증 별도.
+
+- PWA #57 병합(`da3c7cb`), `fix/pwa-required-precache`에서 필수 자산 설치 게이트 및 실패 후 재시도 구현. `tests/pwa-browser-smoke.cjs` 결과를 확인하고 정책 변경 검토 후 병합. 현재 앱 표시 버전 유지, 캐시 이름에 설치 정책 리비전 추가. 실제 iPhone/Pages/계정 검증 별도.
