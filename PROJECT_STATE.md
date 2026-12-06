@@ -53,3 +53,5 @@
 - PR #34~#38 병합 확인. main `5581908`의 YPT import safety regression push CI 성공 (run 47633582919). PR #38의 70개 자동화 테스트와 실제 캡처 정확도는 구별한다.
 - 다음 작업 `fix/ypt-stale-ocr-reset`: 초기화·이미지 변경 중 지연 OCR 결과/상태 콜백 폐기, 워커 정리 후 재실행 허용. 합성 비동기 회귀 테스트 5개 추가. 기록 처리 경로 변경이므로 승인 전 병합 금지.
 - 실 iPhone OCR 인식률, Safari/PWA 조작, Supabase PC↔iPhone E2E 미검증. 실제 샘플 확보 후 측정.
+
+- A안 5단계 PR #39 병합 확인(`8f866fa`), 75개 회귀 테스트 및 main push CI 성공(run 47634095335). 6단계 `fix/ypt-ambiguous-row-guard`는 복수 과목/시간 행 배제, 파싱과 후보 점수 기준 일치, 잘못된 시간의 다음 행 차용 방지, 숫자 영역 후보 제한을 적용. 합성 회귀 테스트 9개 추가; 실제 OCR 정확도 미측정 및 승인 전 병합 금지.

@@ -111,3 +111,9 @@ test('Photo replacement and text editing clear stale proposals',()=>{
  assert.match(source,/captureVersion\+\+;ocrBaseline=null;yptClearNumericSuggestions\(\)/);
  assert.match(source,/textDirty=true;yptResetReview\(\);yptClearNumericSuggestions\(\)/);
 });
+
+
+test('A multi-subject OCR line does not produce a numeric crop candidate',()=>{
+ const data=sample([line('세법 경제학',20,120,100,120)]);
+ assert.deepEqual(api.yptNumericRegions(data,400,600,{}),[]);
+});
