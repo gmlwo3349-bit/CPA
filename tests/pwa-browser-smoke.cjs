@@ -6,7 +6,7 @@ const root=process.cwd(),prefix='/CPA/';
 const worker=fs.readFileSync('sw.js','utf8');
 const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js'];
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 const csp="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'";
 const oldName='cpa-pass-tracker-test-old';
@@ -80,7 +80,7 @@ async function run(){
    const snap=await assertComplete(page,'initial install');
    assert.ok(snap.keys.includes('unrelated-test-cache'));
    assert.ok(!snap.urls.includes(prefix+'version.json'));
-   console.log('PASS install: real worker controls scope and precaches app shell and eight UI assets');
+   console.log('PASS install: real worker controls scope and precaches app shell and nine UI assets');
    const before=versionRequests;
    const online=await page.evaluate(async()=>{const a=await fetch('./version.json');const b=await fetch('./version.json');return [(await a.json()).version,(await b.json()).version]});
    assert.deepEqual(online,[version,version]);assert.equal(versionRequests-before,2);
