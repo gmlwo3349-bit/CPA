@@ -19,12 +19,15 @@
   const points=Object.values(components).reduce((sum,x)=>sum+x,0);
   return {points:Math.round(points),gap,wrong,unsure,novelty,strength,components};
  }
- function liveCandidates(){
-  if(typeof state==='undefined'||typeof v82DueQueue!=='function')return [];
-  const due=v82DueQueue().ready,known=new Set(due.map(m=>String(m.id)));
+ function liveSnapshot(){
+  if(typeof state==='undefined'||typeof v82DueQueue!=='function')return {candidates:[],ready:[],supplement:[],baseline:[],remaining:null};
+  const q=v82DueQueue(),due=rows(q.ready),known=new Set(due.map(m=>String(m.id)));
   const extra=typeof v125SupplementQueue==='function'?v125SupplementQueue(known):[];
   const seen=new Set();
-  return due.concat(extra).filter(m=>{const id=String(m?.id||'');if(!id||seen.has(id))return false;seen.add(id);return m.sample!==true&&m.sample!=='예'});
+  const candidates=due.concat(extra).filter(m=>{const id=String(m?.id||'');if(!id||seen.has(id)||m.sample===true||m.sample==='예')return false;seen.add(id);return true});
+  const mandatory=typeof v125Enabled==='function'&&v125Enabled()&&typeof v125DailyStats==='function'&&
+   !(typeof v125ExtraMode!=='undefined'&&v125ExtraMode)&&!(typeof v82ExtraAllowance!=='undefined'&&v82ExtraAllowance>0);
+  return {candidates,ready:due,supplement:extra,baseline:rows(q.queue),remaining:mandatory?v125DailyStats().mandatoryRemaining:null};
  }
  function walkForward(items,onObservation,asOf=day()){
   let high=0,highFail=0,low=0,lowFail=0,medium=0,ambiguousDays=0;
@@ -120,9 +123,58 @@
   table.append(body);scroll.append(table);box.append(scroll);
   const note=document.createElement('p');note.className='cpa-v127-note';note.textContent='후보군과 상위 추천의 분포 차이만 표시합니다. 편중이 반드시 잘못된 것은 아니며 과목별 의무 배정·실제 대기열 변경은 하지 않습니다. 동일 후보의 점수 순위 비교이며 정규/보충 배정 순서를 재현하지 않습니다.';box.append(note);
  }
+ // Preview only: use existing eligibility gates, never construct or save a new schedule.
+ function previewQueue(ready,supplement,remaining,asOf){
+  const budget=Math.max(0,Math.min(200,Math.floor(Number(remaining)||0)));
+  const seen=new Set(),selected=[],todaySeen=m=>rows(m.reviewHistory).some(h=>h&&h.date===asOf);
+  const clean=items=>rows(items).filter(m=>{
+   const id=String(m?.id||'');
+   if(!id||seen.has(id)||m.sample===true||m.sample==='예')return false;
+   seen.add(id);return true;
+  });
+  const due=clean(ready),extra=clean(supplement).filter(m=>!todaySeen(m));
+  const dateKey=m=>valid(m.nextReview)?m.nextReview:'9999-12-31';
+  const idOrder=(a,b)=>String(a.id).localeCompare(String(b.id));
+  const recover=m=>Number(m.lastResult==='오답'||m.memoryPlan?.recovery===true);
+  const lastSeen=m=>{
+   const dates=[m.lastReview,...rows(m.reviewHistory).map(h=>h?.date)].filter(d=>valid(d)&&d<=asOf).sort();
+   return dates.at(-1)||'';
+  };
+  const scores=new Map(due.concat(extra).map(m=>[String(m.id),risk(m,rows(m.reviewHistory),asOf).points]));
+  const score=m=>Number.isFinite(scores.get(String(m.id)))?scores.get(String(m.id)):0;
+  due.sort((a,b)=>recover(b)-recover(a)||score(b)-score(a)||dateKey(a).localeCompare(dateKey(b))||idOrder(a,b));
+  extra.sort((a,b)=>lastSeen(a).localeCompare(lastSeen(b))||score(b)-score(a)||dateKey(a).localeCompare(dateKey(b))||idOrder(a,b));
+  let slots=budget,regular=0,practice=0,alreadyCounted=0;
+  for(const m of due){
+   const counted=todaySeen(m);if(!counted&&slots===0)continue;
+   selected.push({id:String(m.id),subject:subjectKey(m.subject),kind:'regular',counted,score:score(m)});
+   regular++;if(counted)alreadyCounted++;else slots--;
+  }
+  for(const m of extra){
+   if(!slots)break;
+   selected.push({id:String(m.id),subject:subjectKey(m.subject),kind:'supplement',counted:false,score:score(m)});practice++;slots--;
+  }
+  return {budget,selected,regular,supplement:practice,alreadyCounted,newUnique:budget-slots,shortage:slots,eligibleRegular:due.length,eligibleSupplement:extra.length};
+ }
+ function renderQueuePreview(snapshot){
+  const box=$('cpaV127QueuePreview');if(!box)return;box.replaceChildren();
+  const label=document.createElement('p');label.className='cpa-v127-summary';
+  if(snapshot.remaining===null){label.textContent='대안 의무 대기열 비교 · 기본 200문항 모드에서만 표시 (추가 연습 제외)';box.append(label);return;}
+  const q=previewQueue(snapshot.ready,snapshot.supplement,snapshot.remaining,day());
+  const baseline=new Set(snapshot.baseline.map(m=>String(m.id))),overlap=q.selected.filter(x=>baseline.has(x.id)).length;
+  label.textContent='대안 의무 대기열 (미적용) · 남은 목표 '+q.budget+'개 · 정규 '+q.regular+'개 / 보충 '+q.supplement+'개 · 신규 고유 '+q.newUnique+'개 · 이미 집계 '+q.alreadyCounted+'개 · 부족 '+q.shortage+'개 · 기존 대기열과 교집합 '+overlap+'개';box.append(label);
+  const note=document.createElement('p');note.className='cpa-v127-note';note.textContent='정규 우선, 재학습 신호 우선, 보충은 장기 미복습 우선 후 위험점수로 정렬합니다. 기존 적격 후보만 사용하며 실제 대기열·활성 문항·복습일·저장에는 적용하지 않습니다. 기존 대기열의 활성 문항 고정이나 사용자 날짜순 모드와는 순서가 다를 수 있습니다.';box.append(note);
+  if(!q.selected.length)return;
+  const scroll=document.createElement('div');scroll.className='cpa-v127-scroll';
+  const table=document.createElement('table');table.setAttribute('aria-label','대안 의무 대기열 상위 10개');
+  const head=document.createElement('thead'),hr=document.createElement('tr');
+  for(const v of ['순서','과목','구분','위험 점수']){const th=document.createElement('th');th.scope='col';th.textContent=v;hr.append(th);}head.append(hr);table.append(head);
+  const body=document.createElement('tbody');
+  q.selected.slice(0,10).forEach((x,i)=>{const tr=document.createElement('tr');for(const v of [i+1,x.subject,x.kind==='regular'?'정규':'보충',x.score+'점']){const td=document.createElement('td');td.textContent=String(v);tr.append(td);}body.append(tr);});table.append(body);scroll.append(table);box.append(scroll);
+ }
  function render(){
   if(typeof state==='undefined'||!$('cpaV127Results'))return;
-  const candidates=liveCandidates(),base=candidates.slice().sort((a,b)=>(typeof cpaV122Score==='function'?cpaV122Score(b)-cpaV122Score(a):0)||String(a.id).localeCompare(String(b.id)));
+  const snapshot=liveSnapshot(),candidates=snapshot.candidates,base=candidates.slice().sort((a,b)=>(typeof cpaV122Score==='function'?cpaV122Score(b)-cpaV122Score(a):0)||String(a.id).localeCompare(String(b.id)));
   const baselineRank=new Map(base.map((m,i)=>[String(m.id),i+1]));
   const shadow=candidates.map(m=>({m,risk:risk(m,normal(m,day()),day())})).sort((a,b)=>b.risk.points-a.risk.points||(a.m.nextReview||'9999').localeCompare(b.m.nextReview||'9999')||String(a.m.id).localeCompare(String(b.m.id)));
   const n=Math.min(20,candidates.length),first=new Set(base.slice(0,n).map(m=>String(m.id))),overlap=shadow.slice(0,n).filter(x=>first.has(String(x.m.id))).length;
@@ -140,6 +192,7 @@
     :' · AUC 표시 보류 (100회·30문항·정답 및 비정답 각각 20회 이상 필요). 이 기준은 표시용이며 통계적 검정이 아닙니다.');
   }
   renderBalance(subjectBalance(base,shadow.map(x=>x.m),20));
+  renderQueuePreview(snapshot);
   const body=$('cpaV127Rows');if(!body)return;body.replaceChildren();
   for(let i=0;i<Math.min(10,shadow.length);i++){
    const x=shadow[i],tr=document.createElement('tr'),name=String(x.m.subject||'미분류')+' · '+String(x.m.subsubject||x.m.chapter||'단원 미지정');
@@ -151,7 +204,7 @@
   if(!shadow.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='현재 분석 가능한 복습 대상이 없습니다.';tr.append(td);body.append(tr)}
   window.CPA_V127_LAST_DIAGNOSTICS={eligible:candidates.length,overlap,topN:n,historyHigh:past.high,historyLow:past.low};
  }
- window.CPA_V127_SHADOW=Object.freeze({risk,walkForward,baselineProxy,rankAuc,compareHistory,riskExplanation,subjectBalance});
+ window.CPA_V127_SHADOW=Object.freeze({risk,walkForward,baselineProxy,rankAuc,compareHistory,riskExplanation,subjectBalance,previewQueue});
  window.CPA_V127_RENDER=render;
  $('cpaV127Shadow')?.addEventListener('toggle',e=>{if(e.target.open)render()});
  $('cpaV127Refresh')?.addEventListener('click',render);
