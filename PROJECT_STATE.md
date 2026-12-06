@@ -48,3 +48,8 @@
 - v125.0.0 일일 200문제·YPT OCR 릴리스 QA: `docs/v125_review_ocr_release.md`
 - v125.0.1 PC 캡처 UI·SVG 아이콘 패치 QA: `docs/v1251_pc_import_icons_qa.md`
 - OCR 핫픽스는 라이브러리 다운로드 재시도와 시간 범위 검증을 보완합니다.
+
+## 5. A안 데이터 신뢰성 진행 (2026-12-06)
+- PR #34~#38 병합 확인. main `5581908`의 YPT import safety regression push CI 성공 (run 47633582919). PR #38의 70개 자동화 테스트와 실제 캡처 정확도는 구별한다.
+- 다음 작업 `fix/ypt-stale-ocr-reset`: 초기화·이미지 변경 중 지연 OCR 결과/상태 콜백 폐기, 워커 정리 후 재실행 허용. 합성 비동기 회귀 테스트 5개 추가. 기록 처리 경로 변경이므로 승인 전 병합 금지.
+- 실 iPhone OCR 인식률, Safari/PWA 조작, Supabase PC↔iPhone E2E 미검증. 실제 샘플 확보 후 측정.

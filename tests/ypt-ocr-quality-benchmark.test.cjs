@@ -46,7 +46,7 @@ test('Quality score requires snapshot from an OCR image, not typed text',()=>{
  const reader=code.slice(code.indexOf(" $('yptReadImage').onclick="),code.indexOf(" $('yptImportClear').onclick="));
  assert.ok(reader.indexOf('ocrBaseline={version:currentVersion,values:{...parsed}};')>reader.indexOf('parse();'));
  assert.match(code,/captureVersion\+\+;ocrBaseline=null;/);
- assert.match(code,/\$\('yptImportClear'\)\.onclick=\(\)=>\{ocrBaseline=null;/);
+ assert.match(code,/\$\('yptImportClear'\)\.onclick=\(\)=>\{captureVersion\+\+;ocrBaseline=null;/);
 });
 test('Comparison requires explicit original-image review',()=>{
  const render=code.slice(code.indexOf(' function yptRenderOCRQuality()'),code.indexOf(" $('yptOCRQualityCheck')?.addEventListener"));
@@ -70,4 +70,72 @@ test('Comparison UI is accessible and mounted in the review section',()=>{
 test('Manual correction invalidates previously displayed measurement',()=>{
  assert.match(code,/function yptResetReview\(\)[\s\S]*?report\.hidden=true;/);
  assert.match(code,/parsed\[name\]=input\.value\.trim\(\)===''[^;]+;yptResetReview\(\);summary\(\)/);
+});
+
+
+// Exercise the real async handler, with synthetic deferred OCR promises and DOM stubs.
+function deferred(){
+ let resolve,reject;
+ const promise=new Promise((a,b)=>{resolve=a;reject=b});
+ return {promise,resolve,reject};
+}
+function raceHarness({load=async()=>{},recognize=async()=>({data:{text:'세법 02:00'}}),numeric=async()=>[]}={}){
+ const nodes=new Map(),messages=[];
+ const $=id=>{
+  if(!nodes.has(id))nodes.set(id,{value:'',disabled:false,files:[{}],textContent:''});
+  return nodes.get(id);
+ };
+ let workerLogger,reads=0,terminated=0,shows=0;
+ const window={Tesseract:{createWorker:async(_l,_o,opts)=>{
+  workerLogger=opts.logger;
+  return {recognize:async()=>{reads++;return recognize()},terminate:async()=>{terminated++}};
+ }}};
+ const begin=code.indexOf(" $('yptReadImage').onclick=");
+ const finish=code.indexOf(' // Local, temporary quality comparison',begin);
+ const clearStart=code.indexOf(" $('yptImportClear').onclick=");
+ const clearEnd=code.indexOf(" $('yptImportSave').onclick=",clearStart);
+ const handlers=code.slice(begin,finish)+code.slice(clearStart,clearEnd);
+ const api=new Function('$','window','loadOCR','yptNumericRecheck','status','yptShowNumericSuggestions', 
+  'let captureVersion=0,parsed={},ocrBaseline=null,ocrCorrections=[],ocrWarnings=[],lastParsedText="",textDirty=false;'+
+  'const yptPrepareCapture=async()=>({width:400,height:600}),yptBestText=r=>r.data.text,yptCaptureScore=()=>100;'+
+  'const parse=()=>{parsed={세법:120}},yptClearNumericSuggestions=()=>{},showCorrections=()=>{},yptShowWarnings=()=>{},yptResetReview=()=>{},step=()=>{},render=()=>{};'+
+  handlers+'return {replace:()=>{captureVersion++;},snapshot:()=>({captureVersion,parsed,ocrBaseline})};'
+ )($,window,load,numeric,m=>messages.push(m),()=>{shows++});
+ return {$,api,messages,run:()=>$('yptReadImage').onclick(),clear:()=>$('yptImportClear').onclick(),
+  stats:()=>({reads,terminated,shows}),log:()=>workerLogger?.({status:'recognizing',progress:.5})};
+}
+test('Reset during OCR model loading cancels before recognition',async()=>{
+ const gate=deferred(),h=raceHarness({load:()=>gate.promise});
+ const run=h.run();h.clear();const n=h.messages.length;gate.resolve();await run;
+ assert.equal(h.stats().reads,0);assert.equal(h.messages.length,n);
+ assert.deepEqual(h.api.snapshot().parsed,{});
+ assert.equal(h.$('yptReadImage').disabled,false);
+});
+test('Reset during full-page recognition discards late text and progress',async()=>{
+ const gate=deferred(),started=deferred(),h=raceHarness({recognize:()=>{started.resolve();return gate.promise}});
+ const run=h.run();await started.promise;h.clear();const n=h.messages.length;h.log();
+ gate.resolve({data:{text:'세법 02:00',confidence:99}});await run;
+ assert.equal(h.$('yptOcrText').value,'');assert.equal(h.api.snapshot().ocrBaseline,null);
+ assert.deepEqual(h.api.snapshot().parsed,{});assert.equal(h.messages.length,n);
+ assert.equal(h.stats().terminated,1);assert.equal(h.$('yptReadImage').disabled,false);
+});
+test('Reset while numeric OCR is pending suppresses stale suggestions',async()=>{
+ const gate=deferred(),started=deferred(),h=raceHarness({numeric:()=>{started.resolve();return gate.promise}});
+ const run=h.run();await started.promise;h.clear();const n=h.messages.length;
+ gate.resolve([{subject:'세법',minutes:180}]);await run;
+ assert.equal(h.stats().shows,0);assert.equal(h.api.snapshot().ocrBaseline,null);
+ assert.equal(h.messages.length,n);assert.equal(h.stats().terminated,1);
+});
+test('Late failure after screenshot replacement cannot overwrite new status',async()=>{
+ const gate=deferred(),started=deferred(),h=raceHarness({recognize:()=>{started.resolve();return gate.promise}});
+ const run=h.run();await started.promise;h.api.replace();const n=h.messages.length;
+ h.log();gate.reject(new Error('old image failed'));await run;
+ assert.equal(h.messages.length,n);assert.equal(h.stats().terminated,1);
+ assert.equal(h.$('yptReadImage').disabled,false);
+});
+test('Uninterrupted OCR still populates text and comparison baseline',async()=>{
+ const h=raceHarness();await h.run();
+ assert.equal(h.$('yptOcrText').value,'세법 02:00');
+ assert.deepEqual(h.api.snapshot().ocrBaseline.values,{세법:120});
+ assert.equal(h.stats().terminated,1);assert.equal(h.$('yptReadImage').disabled,false);
 });
