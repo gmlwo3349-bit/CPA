@@ -55,7 +55,7 @@ test('Status mirrors share observers and avoid identical text writes',()=>{
 });
 test('Analytics redraws when regular and practice breakdown changes even with equal totals',()=>{
  const frames=[];let writes=0,markup='',stats={mandatoryDone:10,uniqueDone:10,regularDone:4,practiceOnlyDone:6};
- const container={classList:{add(){}},setAttribute(){},querySelector:()=>null};
+ const container={classList:{add(){}},setAttribute(){},append(){},addEventListener(){},querySelector:()=>null};
  Object.defineProperty(container,'innerHTML',{get:()=>markup,set:v=>{markup=v;writes++}});
  const root={classList:{contains:()=>false},insertBefore(){}},core={};
  const window={matchMedia:()=>({matches:true}),addEventListener(){}};
