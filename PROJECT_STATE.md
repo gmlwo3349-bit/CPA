@@ -84,3 +84,6 @@
 
 - C안 5단계 PR #54 main 병합 확인(`299595a`, v128.8.3). PR의 YPT import safety regression 및 Review shadow regression 성공, Mobile browser smoke 실패(run 47648765510, Chromium 첫 케이스 `#tabs` 표시 검사); main push에서는 모바일 워크플로가 실행되지 않았음. 실제 메뉴 결함인지 즉시 검사 타이밍 문제인지 아직 미확정.
 - 후속 `fix/c-browser-smoke-diagnostics`: 표시 상태의 제한 시간 내 대기 및 메뉴 열림/닫힘 상태 검증, 모든 10개 뷰포트·엔진 조합의 개별 실패 수집, 합성 화면 스크린샷 및 DOM/CSS 진단 아티팩트, 관련 main push CI 추가. 앱 코드·학습 기록·OCR·복습·동기화 무변경. CI 전부 성공하기 전 병합 보류. 실제 iPhone/PWA·운영 계정 검증 별도.
+
+- C안 후속 PR #55 main 병합(`312fce3`, PR 및 main push 모바일 브라우저 CI 성공; main run 47649951614). 기존 #54 실패의 원인이 실제 UI 결함이었다고 단정하지 않음.
+- PWA 후속 `test/pwa-cache-lifecycle`: 실제 Chromium Service Worker를 로컬 `/CPA/` 격리 스코프에서 실행하는 테스트 추가. 설치·필수 자산 캐시·version.json 네트워크 강제·합성 쿼리 URL 캐시 오염 방지·503 및 오프라인 앱 셸·온라인 복귀·합성 구버전 워커 교체와 타 캐시 보존을 확인하도록 구성. 제품 코드/캐시 정책/학습 데이터 변경 없음. CI 미확인; iPhone PWA 및 실제 Pages 배포, 운영 계정 검증 별도. `install`의 자산별 실패 허용(예: 일부 CSS/JS 누락 상태에서 활성화 가능)은 남은 설계 위험이며 별도 PR에서 검증/개선 여부 판단.
