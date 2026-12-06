@@ -1,11 +1,11 @@
 # PROJECT_STATE.md — 현행 프로젝트 상태 스냅샷
 
-기준일: 2026-12-05
+기준일: 2026-12-06
 
 ## 1. 운영 기준선 (Production Baseline)
 - **저장소**: `gmlwo3349-bit/CPA` (Public)
 - **배포 환경**: GitHub Pages (`https://gmlwo3349-bit.github.io/CPA/`, 소스 `main /`)
-- **개편 전 기준**: `main` `v128.7.7` (`23c4f43`, PR #31 병합). `v128.7.8`은 모바일 홈 글자와 간격을 조정합니다.
+- **개편 전 기준**: `main` `v128.7.8` (`10c0168`, PR #32 병합). `v128.8.0` (`ui/precision-editorial-v128-8-0`)은 Precision Editorial UI 디자인 정교화(색상·기능·저장·복습·동기화 로직 무변경)를 적용합니다.
 - **일일 200문제 의무 복습 활성화일**: `2026-12-04` (기기 한국 로컬 날짜 기준)
 - **클라우드 동기화 모드**: `existing_legacy_user_data_only` (`recordWiseMigrationEnabled: false`)
 - 다중 탭 핫픽스는 같은 출처의 저장을 Web Locks로 직렬화합니다. Web Locks 미지원 환경의 동시 쓰기와 iOS PWA 권한 전환은 실기기 검증이 필요합니다.
@@ -32,6 +32,7 @@
   - `S1 — 디자인 시스템 토큰 & 복습 화면 재설계` (**PR #14**, `v128.6.0`, MERGED)
 - **진행 중 독립 브랜치**:
 - 열품타 캡처 병합은 서로 다른 기기의 동일 기록만 한 건으로 합치며, 값이 다르면 충돌 확인을 요구합니다.
+  - `ui/precision-editorial-v128-8-0` (`v128.8.0`): Precision Editorial UI 디자인 정교화 (PR 승인 대기).
   - `fix/analytics-restore-home-line-v128-7-2` (`v128.7.2`): 분석 v128.7.0 디자인 복원, 홈 7일 선 그래프 전환. PR 승인 대기.
 
 ## 3. 미해결 사항 (Known Unresolved Issues)

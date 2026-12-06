@@ -169,11 +169,11 @@
 
  window.CPA_V128_FOCUS={enabled:()=>document.body.classList.contains('cpa-v128-focus'),setFocus};
 })();
-/* v128.7.4 — compact line icons. Text labels remain available to assistive tech. */
+/* v128.8.0 — unified 1.75px line icons. Text labels remain available to assistive tech. */
 (() => {
  'use strict';
- const icon = name => {
-  const common='xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+ const icon = (name, size=18) => {
+  const common='xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   const paths={
    check:'<path d="M20 6 9 17l-5-5"/>',
    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -181,7 +181,8 @@
    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
    settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
    sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/>',
-   chart:'<path d="M3 19h18M5 16l5-5 4 3 5-8"/>'
+   chart:'<path d="M3 19h18M5 16l5-5 4 3 5-8"/>',
+   chevronRight:'<path d="m9 18 6-6-6-6"/>'
   };
   return '<svg '+common+'>'+paths[name]+'</svg>';
  };
@@ -191,6 +192,8 @@
    const button=document.querySelector('#cpaV108Launcher button[data-v108-go="'+tab+'"]');
    const holder=button?.querySelector('.cpa-v108-icon');
    if(holder&&!holder.querySelector('svg'))holder.innerHTML=icon(name);
+   const chev=button?.querySelector('.cpa-v108-chevron');
+   if(chev&&!chev.querySelector('svg'))chev.innerHTML=icon('chevronRight',16);
   }
   for(const [selector,name,label] of [
    ['#cpaV102OpenSearch','search','통합 검색'],
@@ -206,7 +209,7 @@
   }
   const detail=document.querySelector('#cpaVizHome .cpa-viz-detail-link');
   if(detail&&!detail.querySelector('svg')){
-   detail.insertAdjacentHTML('afterbegin',icon('chart'));
+   detail.insertAdjacentHTML('afterbegin',icon('chart',16));
    detail.setAttribute('aria-label','통계 자세히');
   }
  }

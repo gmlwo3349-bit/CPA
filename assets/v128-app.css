@@ -906,3 +906,759 @@ body.cpa-v128-app #mistakes #reviewCard .cpa-review-question-meta .mistake-meta 
   margin-bottom:var(--cpa-space-1);
  }
 }
+
+/* ==========================================================================
+   v128.8.0 — Precision Editorial UI Refinement (Prototype A + C Compact Rail)
+   Presentation-only layer: preserves colors, IDs, data, review & sync logic.
+   ========================================================================== */
+body.cpa-v128-app {
+ --cpa-radius-card:12px;
+ --cpa-radius-sub:8px;
+ --cpa-radius-control:8px;
+ --cpa-shadow-card:0 1px 2px rgba(16,37,65,.045);
+ --cpa-shadow-hover:0 4px 12px rgba(16,37,65,.075);
+ --cpa-shadow-elev:0 14px 36px rgba(16,37,65,.15);
+ --cpa-v128-shadow:var(--cpa-shadow-card);
+ --cpa-v128-ring:#315f99;
+ --cpa-font-sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+ font-family:var(--cpa-font-sans)!important;
+ background:var(--cpa-surface-soft);
+ color:var(--cpa-ink);
+ -webkit-font-smoothing:antialiased;
+ -moz-osx-font-smoothing:grayscale;
+}
+body.cpa-v128-app :is(button,input,select,textarea,h1,h2,h3,h4,p,span,small,strong,label,summary,th,td) {
+ font-family:inherit;
+}
+
+/* 1. Noise Reduction: hide decorative uppercase English eyebrows; keep DOM & Korean labels */
+body.cpa-v128-app :is(.brand-eyebrow,.ux-eyebrow,.dash-card-eyebrow,.pro-eyebrow) {
+ display:none!important;
+}
+
+/* 2. Disciplined Typography (4 weights: 400/500/600/700) & Tabular Numerals */
+body.cpa-v128-app :is(h1,h2,h3,.kpi,.metric strong,#dashHours,.cpa-home-goal strong,.cpa-v126-kpi strong,.cpa-viz-ring strong) {
+ font-weight:700!important;
+ letter-spacing:-0.02em;
+}
+body.cpa-v128-app :is(.btn,.primary,button.primary,.dash-review-btn,#tabs button[data-tab].active,.cpa-p3-group-pills button.active) {
+ font-weight:700!important;
+}
+body.cpa-v128-app :is(button.secondary,.cpa-p3-group-pills button,.cpa-v107-group-heading,.cpa-v128-toolbar-title,.cpa-p1-mode-badge,.review-question-label) {
+ font-weight:600!important;
+}
+body.cpa-v128-app :is(#tabs button[data-tab],.review-statement,select,input,textarea) {
+ font-weight:500;
+}
+body.cpa-v128-app :is(.kpi,.metric strong,.timer-clock,.st-clock,.cpa-v126-kpi strong,.cpa-science-kpi strong,.weekly-review-kpis strong,.dash-review-metrics .kpi,.cpa-home-goal strong,.review-question-counter,#mistakeProgressText,#dashHours) {
+ font-variant-numeric:tabular-nums!important;
+}
+
+/* 3. Unified Surface Tokens (12px cards, 8px controls, hairline + 1px shadow) */
+body.cpa-v128-app :is(.panel,.tab>.panel,.tab .panel,.metric,.cpa-v89-panel,#cpaV1241Science,.v76-group,#cpaV126Core,#cpaV127Shadow,#daily .ypt-import-panel,.cpa-review-workspace-controls) {
+ border-radius:var(--cpa-radius-card)!important;
+ border:1px solid var(--cpa-border)!important;
+ box-shadow:var(--cpa-shadow-card)!important;
+ background:var(--cpa-surface);
+}
+body.cpa-v128-app .tab button:not(.day button):not(.cpa-v96-corner):not(.bank-tab):not(.cpa-p1-extra-pill):not(.cpa-p3-group-pills button),
+body.cpa-v128-app .tab input:not([type=checkbox]):not([type=radio]),
+body.cpa-v128-app .tab select,
+body.cpa-v128-app .tab textarea {
+ border-radius:var(--cpa-radius-control)!important;
+}
+body.cpa-v128-app :is(.tab button.primary,#dashboard .dash-review-btn,#reviewActions .review-reveal-button) {
+ background:var(--cpa-navy)!important;
+ border-color:var(--cpa-navy)!important;
+ color:#fff!important;
+ opacity:1!important;
+}
+body.cpa-v128-app :is(.tab button.primary,#dashboard .dash-review-btn,#reviewActions .review-reveal-button):hover:not(:disabled) {
+ background:var(--cpa-navy-mid)!important;
+}
+body.cpa-v128-app :is(.tab button.secondary,.cpa-viz-detail-link) {
+ background:var(--cpa-surface-soft)!important;
+ border:1px solid var(--cpa-border)!important;
+ color:var(--cpa-navy)!important;
+}
+body.cpa-v128-app :is(.tab button.secondary,.cpa-viz-detail-link):hover:not(:disabled) {
+ background:var(--cpa-accent-soft)!important;
+ border-color:var(--cpa-border-strong)!important;
+}
+
+/* 4. Header Polish & Unified Sync Pill (eliminates nested pill-in-pill) */
+body.cpa-v128-app > header {
+ background:#172b49!important;
+ color:#ffffff!important;
+ border-bottom:1px solid rgba(255,255,255,.12)!important;
+ box-shadow:none!important;
+}
+body.cpa-v128-app > header .brand-copy h1 {
+ font-size:18px!important;
+ font-weight:700!important;
+ letter-spacing:-0.025em!important;
+ line-height:1.2!important;
+}
+body.cpa-v128-app > header .brand-copy h1 span {
+ font-weight:500!important;
+ color:var(--cpa-border)!important;
+}
+body.cpa-v128-app > header .brand-copy p {
+ margin:2px 0 0!important;
+ font-size:12px!important;
+ color:var(--cpa-border-strong)!important;
+}
+body.cpa-v128-app header .cpa-v107-status-stack {
+ min-height:36px;
+ padding:5px 11px!important;
+ border-radius:var(--cpa-radius-control)!important;
+ background:rgba(255,255,255,.1)!important;
+ border:1px solid rgba(220,229,240,.24)!important;
+ gap:7px!important;
+}
+body.cpa-v128-app header #syncStatus {
+ background:transparent!important;
+ border:0!important;
+ padding:0!important;
+ margin:0!important;
+ border-radius:0!important;
+ font-size:12px!important;
+ font-weight:600!important;
+ color:#fff!important;
+}
+body.cpa-v128-app header #cpaV79SaveStatus {
+ font-size:11.5px!important;
+ color:var(--cpa-border)!important;
+ font-weight:500!important;
+}
+body.cpa-v128-app header .cpa-v107-utility-menu > summary {
+ min-height:36px!important;
+ padding:0 12px!important;
+ border-radius:var(--cpa-radius-control)!important;
+ background:rgba(255,255,255,.1)!important;
+ border:1px solid rgba(220,229,240,.24)!important;
+ font-size:12px!important;
+ font-weight:600!important;
+}
+
+/* 5. Flattened Page Section Bar across all tabs */
+body.cpa-v128-app main > #uxSectionBar {
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+ padding:0 2px 10px!important;
+ margin:0 0 10px!important;
+ align-items:center!important;
+}
+body.cpa-v128-app main > #uxSectionBar .ux-section-intro strong {
+ font-size:19px!important;
+ font-weight:700!important;
+ letter-spacing:-0.02em!important;
+ color:var(--cpa-navy-deep)!important;
+}
+body.cpa-v128-app main > #uxSectionBar #uxPageDescription {
+ font-size:12.5px!important;
+ color:var(--cpa-ink-muted)!important;
+}
+body.cpa-v128-app main > #uxSectionBar #uxJumpLinks button {
+ min-height:34px!important;
+ padding:0 11px!important;
+ border-radius:var(--cpa-radius-control)!important;
+ font-size:12px!important;
+ font-weight:600!important;
+ border:1px solid var(--cpa-border)!important;
+ background:var(--cpa-surface)!important;
+ color:var(--cpa-ink-body)!important;
+}
+body.cpa-v128-app main > #uxSectionBar #uxJumpLinks button:hover {
+ background:var(--cpa-accent-soft)!important;
+ color:var(--cpa-navy)!important;
+ border-color:var(--cpa-border-strong)!important;
+}
+
+/* 6. Contextual Sub-Tabs (#cpaP3GroupTabs) — Clean Underline Tabs */
+body.cpa-v128-app #cpaP3GroupTabs {
+ background:transparent!important;
+ border:0!important;
+ border-bottom:1px solid var(--cpa-divider)!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ padding:0 0 6px!important;
+ margin:0 0 12px!important;
+ gap:10px!important;
+}
+body.cpa-v128-app .cpa-p3-group-badge {
+ font-size:11.5px!important;
+ font-weight:600!important;
+ color:var(--cpa-ink-muted)!important;
+ padding:0 10px 0 2px!important;
+ border-right:1px solid var(--cpa-border)!important;
+}
+body.cpa-v128-app .cpa-p3-group-pills {
+ gap:4px!important;
+}
+body.cpa-v128-app .cpa-p3-group-pills button {
+ min-height:34px!important;
+ padding:6px 12px!important;
+ border-radius:6px!important;
+ border:0!important;
+ background:transparent!important;
+ color:var(--cpa-ink-muted)!important;
+ font-size:13px!important;
+ font-weight:600!important;
+ position:relative;
+ box-shadow:none!important;
+}
+body.cpa-v128-app .cpa-p3-group-pills button:hover {
+ background:var(--cpa-accent-soft)!important;
+ color:var(--cpa-navy)!important;
+}
+body.cpa-v128-app .cpa-p3-group-pills button.active {
+ background:transparent!important;
+ color:var(--cpa-navy-deep)!important;
+ font-weight:700!important;
+ box-shadow:none!important;
+}
+body.cpa-v128-app .cpa-p3-group-pills button.active::after {
+ content:"";
+ position:absolute;
+ left:10px;
+ right:10px;
+ bottom:-7px;
+ height:2px;
+ border-radius:2px;
+ background:var(--cpa-navy);
+}
+
+/* 7. Desktop & Tablet Flush Compact Sidebar (Prototype C density inside Prototype A) */
+@media(min-width:781px) {
+ body.cpa-v128-app > header {
+  padding:13px 24px!important;
+  min-height:68px!important;
+  display:flex;
+  align-items:center;
+ }
+ body.cpa-v128-app > header .top {
+  width:100%;
+ }
+ body.cpa-v128-app nav#tabs {
+  left:0!important;
+  top:68px!important;
+  bottom:0!important;
+  border:0!important;
+  border-right:1px solid var(--cpa-border)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:var(--cpa-surface)!important;
+ }
+}
+@media(min-width:1151px) {
+ body.cpa-v128-app nav#tabs {
+  width:212px!important;
+  max-width:212px!important;
+  padding:12px 10px!important;
+  gap:2px!important;
+ }
+ body.cpa-v128-app #tabs .cpa-v107-rail-identity {
+  padding:2px 6px 10px!important;
+  margin-bottom:2px!important;
+  border-bottom:1px solid var(--cpa-divider)!important;
+ }
+ body.cpa-v128-app #tabs .cpa-v107-group-heading {
+  padding:9px 10px 3px!important;
+  margin-top:3px!important;
+  border-top:1px solid var(--cpa-divider)!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  color:var(--cpa-ink-muted)!important;
+ }
+ body.cpa-v128-app #tabs .cpa-v107-drawer-head + .cpa-v107-group-heading {
+  border-top:0!important;
+  margin-top:0!important;
+  padding-top:3px!important;
+ }
+ body.cpa-v128-app #tabs button[data-tab] {
+  min-height:36px!important;
+  padding:7px 10px!important;
+  border-radius:var(--cpa-radius-control)!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  gap:9px!important;
+  color:var(--cpa-ink-body)!important;
+ }
+ body.cpa-v128-app #tabs button[data-tab]:hover {
+  background:var(--cpa-surface-soft)!important;
+  color:var(--cpa-navy)!important;
+ }
+ body.cpa-v128-app #tabs button[data-tab].active {
+  background:var(--cpa-accent-soft)!important;
+  color:var(--cpa-navy)!important;
+  border-color:transparent!important;
+  box-shadow:inset 3px 0 0 var(--cpa-navy)!important;
+  font-weight:700!important;
+ }
+ body.cpa-v128-app #tabs .cpa-v107-icon,
+ body.cpa-v128-app #tabs .cpa-v107-icon svg {
+  width:18px!important;
+  height:18px!important;
+  flex:0 0 18px!important;
+ }
+ body.cpa-v128-app main {
+  width:calc(100% - 212px)!important;
+  margin-left:212px!important;
+  max-width:1280px!important;
+  padding:20px clamp(18px,2.5vw,36px) 64px!important;
+ }
+}
+@media(min-width:781px) and (max-width:1150px) {
+ body.cpa-v128-app nav#tabs {
+  width:84px!important;
+  max-width:84px!important;
+  padding:10px 6px!important;
+  gap:2px!important;
+ }
+ body.cpa-v128-app main {
+  width:calc(100% - 84px)!important;
+  margin-left:84px!important;
+  padding:18px 20px 64px!important;
+ }
+ body.cpa-v128-app #tabs button[data-tab] {
+  border-radius:var(--cpa-radius-control)!important;
+  min-height:44px!important;
+  padding:5px 3px!important;
+ }
+}
+
+/* 8. Home Dashboard Hierarchy: Unified Segmented KPI Strip & Clean Cards */
+body.cpa-v128-app main > .cpa-home-metrics:not(.ux-not-dashboard) {
+ background:var(--cpa-surface)!important;
+ border:1px solid var(--cpa-border)!important;
+ border-radius:var(--cpa-radius-card)!important;
+ box-shadow:var(--cpa-shadow-card)!important;
+ gap:0!important;
+ overflow:hidden!important;
+ margin-bottom:14px!important;
+}
+body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal {
+ border:0!important;
+ border-bottom:1px solid var(--cpa-divider)!important;
+ border-radius:0!important;
+ background:var(--cpa-surface-soft)!important;
+ padding:10px 16px!important;
+ box-shadow:none!important;
+}
+body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal strong {
+ font-size:20px!important;
+ font-weight:700!important;
+}
+body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times {
+ gap:0!important;
+}
+body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric {
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+ padding:14px 16px!important;
+}
+body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric + .metric {
+ border-inline-start:1px solid var(--cpa-divider)!important;
+}
+body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric strong {
+ font-size:24px!important;
+ font-weight:700!important;
+ margin:4px 0 2px!important;
+}
+body.cpa-v128-app #dashboard .cpa-home-trends {
+ grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);
+ gap:14px;
+ margin:0 0 14px;
+}
+body.cpa-v128-app #dashboard #dashboardMistakesPanel {
+ background:var(--cpa-surface)!important;
+ border-color:var(--cpa-border)!important;
+ gap:12px!important;
+}
+body.cpa-v128-app #dashboard .dash-review-card .dash-review-metrics {
+ gap:8px!important;
+}
+body.cpa-v128-app #dashboard .dash-review-card .dash-review-metrics > div {
+ border-radius:var(--cpa-radius-sub)!important;
+ border:1px solid var(--cpa-divider)!important;
+ background:var(--cpa-surface-soft)!important;
+ padding:9px 10px!important;
+}
+body.cpa-v128-app #dashboard .dash-review-card .dash-review-metrics .kpi {
+ font-size:19px!important;
+ font-weight:700!important;
+}
+body.cpa-v128-app #dashboard .dash-review-card .bar {
+ height:7px!important;
+ background:#e8eef6!important;
+}
+body.cpa-v128-app #dashboard .dash-review-card .bar span {
+ background:var(--cpa-blue)!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher {
+ padding:12px 16px!important;
+ margin:0 0 14px!important;
+ border-radius:var(--cpa-radius-card)!important;
+ border:1px solid var(--cpa-border)!important;
+ box-shadow:var(--cpa-shadow-card)!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-title {
+ margin-bottom:9px!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-title strong {
+ font-size:15px!important;
+ font-weight:700!important;
+ color:var(--cpa-navy-deep)!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-grid {
+ gap:10px!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher button {
+ border-radius:var(--cpa-radius-sub)!important;
+ min-height:54px!important;
+ padding:10px 14px!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-icon {
+ width:36px!important;
+ height:36px!important;
+ border-radius:var(--cpa-radius-control)!important;
+ background:var(--cpa-surface)!important;
+ border:1px solid var(--cpa-border)!important;
+ color:var(--cpa-navy)!important;
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 36px!important;
+}
+body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-chevron {
+ display:grid!important;
+ place-items:center!important;
+ color:var(--cpa-ink-muted)!important;
+}
+body.cpa-v128-app #dashboard .dash-card-icon {
+ width:34px!important;
+ height:34px!important;
+ border-radius:var(--cpa-radius-control)!important;
+ background:var(--cpa-surface-soft)!important;
+ border:1px solid var(--cpa-divider)!important;
+ color:var(--cpa-navy)!important;
+}
+body.cpa-v128-app #dashboard .dash-study-card,
+body.cpa-v128-app #dashboard .cpa-focus-panel,
+body.cpa-v128-app #dashboard .dash-official-notices {
+ padding:16px 18px!important;
+ margin:0 0 14px!important;
+}
+body.cpa-v128-app #dashboard .dash-study-card #dashHours {
+ font-size:28px!important;
+ font-weight:700!important;
+ line-height:1.15!important;
+}
+body.cpa-v128-app .cpa-chevron-svg {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ transition:transform .16s ease;
+ color:var(--cpa-ink-muted);
+}
+body.cpa-v128-app details[open] > summary .cpa-chevron-svg {
+ transform:rotate(180deg);
+}
+
+/* 9. Review Workspace Precision */
+body.cpa-v128-app #cpaV128Toolbar {
+ padding:11px 16px!important;
+ border-radius:var(--cpa-radius-card) var(--cpa-radius-card) 0 0!important;
+ box-shadow:none!important;
+}
+body.cpa-v128-app #mistakes .cpa-p1-review-bar {
+ padding:10px 16px!important;
+ border-radius:0 0 var(--cpa-radius-card) var(--cpa-radius-card)!important;
+ box-shadow:var(--cpa-shadow-card)!important;
+}
+body.cpa-v128-app #mistakes #reviewCard {
+ padding:20px 22px!important;
+ border-radius:var(--cpa-radius-card)!important;
+ box-shadow:var(--cpa-shadow-card)!important;
+}
+body.cpa-v128-app #mistakes #reviewCard .review-statement,
+body.cpa-v128-app #mistakes .cpa-v124-exam-question {
+ max-width:68ch;
+ font-size:16.5px;
+ line-height:1.78;
+ border-left:3px solid var(--cpa-navy-mid);
+ padding:3px 0 3px 14px;
+}
+body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button {
+ min-height:50px!important;
+ border-radius:var(--cpa-radius-sub)!important;
+ font-size:16px!important;
+ font-weight:700!important;
+}
+body.cpa-v128-app #mistakes .cpa-review-workspace-controls {
+ padding:12px 14px!important;
+ gap:10px!important;
+}
+body.cpa-v128-app .cpa-icon-action,
+body.cpa-v128-app #cpaV102OpenSearch.cpa-icon-action,
+body.cpa-v128-app #cpaP1ExtraQuick.cpa-icon-action {
+ width:40px!important;
+ min-width:40px!important;
+ max-width:40px!important;
+ height:40px!important;
+ min-height:40px!important;
+ flex:0 0 40px!important;
+ border-radius:var(--cpa-radius-control)!important;
+}
+body.cpa-v128-app .cpa-icon-action svg {
+ width:18px!important;
+ height:18px!important;
+}
+
+/* 10. Mobile Navigation & Usability (<= 780px): Edge-to-Edge Frosted Tab Bar + Native Sheet */
+@media(max-width:780px) {
+ body.cpa-v128-app > header {
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px!important;
+ }
+ body.cpa-v128-app > header .brand-copy h1 {
+  font-size:15.5px!important;
+ }
+ body.cpa-v128-app > header .brand-copy p,
+ body.cpa-v128-app > header .brand-subtitle-primary {
+  font-size:11px!important;
+ }
+ body.cpa-v128-app > header .cpa-v107-status-stack {
+  min-height:34px;
+  padding:4px 9px!important;
+ }
+ body.cpa-v128-app > header #syncStatus {
+  font-size:11px!important;
+ }
+ body.cpa-v128-app > header #cpaV107Utility > summary {
+  width:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+ }
+ body.cpa-v128-app main {
+  padding:12px 14px calc(92px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.cpa-v128-app main > #uxSectionBar .ux-section-intro strong {
+  font-size:17px!important;
+ }
+ body.cpa-v128-app .cpa-icon-action,
+ body.cpa-v128-app #cpaV102OpenSearch.cpa-icon-action,
+ body.cpa-v128-app #cpaP1ExtraQuick.cpa-icon-action {
+  width:44px!important;
+  min-width:44px!important;
+  max-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  flex:0 0 44px!important;
+ }
+ body.cpa-v128-app .cpa-icon-action svg {
+  width:19px!important;
+  height:19px!important;
+ }
+
+ /* Mobile Sub-tabs underline */
+ body.cpa-v128-app #cpaP3GroupTabs {
+  padding:0 0 5px!important;
+  margin:0 0 10px!important;
+  gap:4px!important;
+ }
+ body.cpa-v128-app .cpa-p3-group-badge {
+  display:none!important;
+ }
+ body.cpa-v128-app .cpa-p3-group-pills button {
+  flex:1 1 0!important;
+  text-align:center!important;
+  min-height:38px!important;
+  padding:6px 8px!important;
+  font-size:13px!important;
+ }
+ body.cpa-v128-app .cpa-p3-group-pills button.active::after {
+  bottom:-6px;
+ }
+
+ /* Mobile Trends Stack (override desktop 2-col specificity) */
+ body.cpa-v128-app #dashboard .cpa-home-trends {
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+  margin:0 0 12px!important;
+ }
+
+ /* Mobile KPI Unified Card */
+ body.cpa-v128-app main > .cpa-home-metrics:not(.ux-not-dashboard) {
+  gap:0!important;
+  margin-bottom:12px!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal {
+  padding:10px 12px!important;
+  gap:10px!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal strong {
+  font-size:18px!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times {
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric {
+  padding:10px 12px!important;
+  min-height:0!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric:first-child {
+  border-inline-start:0!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric:last-child {
+  border-inline-start:0!important;
+  border-top:1px solid var(--cpa-divider)!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric strong {
+  font-size:18px!important;
+  margin:0!important;
+ }
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric:last-child strong {
+  font-size:16px!important;
+ }
+
+ /* Mobile 2-up horizontal Quick Launcher (overrides legacy 3-col rule) */
+ body.cpa-v128-app #dashboard #cpaV108Launcher {
+  padding:12px 14px!important;
+  margin:0 0 12px!important;
+ }
+ body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+ body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-grid > button {
+  min-height:52px!important;
+  padding:9px 10px!important;
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  text-align:left!important;
+  gap:9px!important;
+ }
+ body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-icon {
+  width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  flex:0 0 32px!important;
+ }
+ body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-icon svg {
+  width:18px!important;
+  height:18px!important;
+ }
+ body.cpa-v128-app #dashboard #cpaV108Launcher .cpa-v108-launcher-grid > button > span:nth-child(2) > strong {
+  font-size:12.5px!important;
+  font-weight:700!important;
+ }
+
+ /* Mobile Review Card */
+ body.cpa-v128-app #mistakes #reviewCard {
+  padding:14px!important;
+ }
+ body.cpa-v128-app #mistakes #reviewCard .review-statement,
+ body.cpa-v128-app #mistakes .cpa-v124-exam-question {
+  font-size:15.5px!important;
+  line-height:1.72!important;
+  padding-left:11px!important;
+ }
+
+ /* Edge-to-Edge Translucent Frosted Bottom Tab Bar (Prototype A) */
+ body.cpa-v128-app .mobile-quick-nav.cpa-v107-mobile-dock {
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  max-width:none!important;
+  border-radius:0!important;
+  border:0!important;
+  border-top:1px solid var(--cpa-border)!important;
+  background:rgba(255,255,255,.92)!important;
+  backdrop-filter:blur(20px)!important;
+  -webkit-backdrop-filter:blur(20px)!important;
+  box-shadow:0 -2px 12px rgba(16,37,65,.05)!important;
+  padding:4px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  gap:2px!important;
+ }
+ body.cpa-v128-app .cpa-v107-mobile-dock .cpa-v1082-dock-indicator {
+  display:none!important;
+ }
+ body.cpa-v128-app .cpa-v107-mobile-dock button,
+ body.cpa-v128-app .mobile-quick-nav button {
+  min-height:50px!important;
+  padding:6px 2px 4px!important;
+  border-radius:var(--cpa-radius-control)!important;
+  gap:3px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--cpa-ink-muted)!important;
+  font-weight:500!important;
+  position:relative;
+ }
+ body.cpa-v128-app .mobile-quick-nav button::after {
+  display:none!important;
+ }
+ html body.cpa-v128-app .cpa-v107-mobile-dock button.active {
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--cpa-navy)!important;
+  font-weight:700!important;
+ }
+ body.cpa-v128-app .cpa-v107-mobile-dock button.active .mq-label {
+  font-weight:700!important;
+ }
+ body.cpa-v128-app .cpa-v107-mobile-dock button.active::before {
+  content:"";
+  position:absolute;
+  top:-4px;
+  left:50%;
+  transform:translateX(-50%);
+  width:24px;
+  height:2.5px;
+  border-radius:99px;
+  background:var(--cpa-navy);
+ }
+ body.cpa-v128-app .cpa-v107-mobile-dock .mq-icon,
+ body.cpa-v128-app .cpa-v107-mobile-dock .mq-icon svg {
+  width:20px!important;
+  height:20px!important;
+ }
+ body.cpa-v128-app .cpa-v107-mobile-dock .mq-label {
+  font-size:11px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+ }
+
+ /* Native Rounded Bottom Sheet for Mobile Full Menu */
+ body.cpa-v128-app nav#tabs {
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  max-width:560px!important;
+  border-radius:20px 20px 0 0!important;
+  border:0!important;
+  border-top:1px solid var(--cpa-border)!important;
+  box-shadow:0 -12px 40px rgba(16,37,65,.2)!important;
+  padding:12px 14px calc(22px + env(safe-area-inset-bottom,0px))!important;
+  z-index:405!important;
+ }
+ body.cpa-v128-app nav#tabs::before {
+  content:"";
+  grid-column:1 / -1;
+  width:36px;
+  height:4px;
+  border-radius:999px;
+  background:var(--cpa-border-strong);
+  margin:0 auto 6px;
+ }
+}

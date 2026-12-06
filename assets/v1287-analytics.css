@@ -6,8 +6,8 @@
 #analytics .cpa-viz-heading p{font-size:13px;line-height:1.5;color:#617188;margin:4px 0 0}
 #analytics .cpa-viz-readonly{white-space:nowrap;border:1px solid #d7e3f1;border-radius:999px;padding:5px 10px;color:#536c87;font-size:11px;font-weight:650}
 #analytics .cpa-viz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#analytics .cpa-viz-panel{border:1px solid #dfe7f1;background:#fff;border-radius:16px;min-width:0;padding:18px;box-shadow:0 4px 16px rgba(17,37,62,.035)}
-#analytics .cpa-viz-panel h3{font-size:15px;line-height:1.4;font-weight:760;color:#203e63;margin:0}
+#analytics .cpa-viz-panel{border:1px solid var(--cpa-border,#dce5f0);background:var(--cpa-surface,#fff);border-radius:var(--cpa-radius-card,12px);min-width:0;padding:18px;box-shadow:var(--cpa-shadow-card,0 1px 2px rgba(16,37,65,.045))}
+#analytics .cpa-viz-panel h3{font-size:15px;line-height:1.4;font-weight:700;color:var(--cpa-navy-deep,#102541);margin:0}
 #analytics .cpa-viz-panel p{font-size:11.5px;color:#697b91;line-height:1.55;margin:12px 0 0}
 #analytics .cpa-viz-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 #analytics .cpa-viz-panel-head strong{font-size:19px;font-variant-numeric:tabular-nums;color:#244a79}
@@ -69,7 +69,7 @@
 
 /* Home chart and its accessible empty state. */
 #dashboard .cpa-viz-home-head{display:flex;align-items:center;justify-content:space-between;gap:var(--cpa-space-2)}
-#dashboard .cpa-viz-home-head h2{font-size:var(--cpa-text-lg);color:var(--cpa-navy);margin:0 0 3px;line-height:1.3;font-weight:720;letter-spacing:-.025em}
+#dashboard .cpa-viz-home-head h2{font-size:var(--cpa-text-lg);color:var(--cpa-navy-deep);margin:0 0 3px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
 #dashboard .cpa-viz-home-head p{font-size:var(--cpa-text-xs);color:var(--cpa-ink-muted);margin:0}
 body.cpa-v128-app #dashboard .cpa-viz-detail-link {
  display:inline-flex;
@@ -95,7 +95,7 @@ body.cpa-v128-app #dashboard .cpa-viz-detail-link:hover {
 #dashboard .cpa-viz-home-plot{position:relative;min-width:0;margin-top:var(--cpa-space-2)}
 #dashboard .cpa-viz-home-svg{display:block;width:100%;height:auto}
 #dashboard .cpa-viz-home-axis line{stroke:var(--cpa-divider)}
-#dashboard .cpa-viz-home-axis text{fill:var(--cpa-ink-muted);font-size:14px;font-variant-numeric:tabular-nums}
+#dashboard .cpa-viz-home-axis text{fill:var(--cpa-ink-muted);font-size:12px;font-variant-numeric:tabular-nums}
 #dashboard .cpa-viz-line-area{fill:var(--cpa-accent-soft)}
 #dashboard .cpa-viz-line-path{fill:none;stroke:#315f99;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #dashboard .cpa-viz-line-dot{fill:var(--cpa-surface);stroke:#315f99;stroke-width:2}
