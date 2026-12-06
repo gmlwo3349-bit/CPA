@@ -66,6 +66,9 @@ async function check(browser,width,height){
   await visible('#cpaDEvidenceResults');
   await page.waitForFunction(()=>document.getElementById('cpaDEvidenceResults')?.textContent.includes('510점'));
   await bounded('#cpaDEvidenceResults');
+  assert.ok(await page.locator('#cpaDEvidenceResults').getByText('회차별 입력 보완',{exact:true}).isVisible());
+  await page.locator('#cpaDEvidenceResults').getByRole('button',{name:'성적 기록 열기',exact:true}).click();
+  await active('scores');await bounded('#v61ExamRound');
   await go('dashboard');await bounded('#totalStudyTime');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-home.png',fullPage:false});
   console.log('PASS '+browser.browserType().name()+' '+width+'x'+height);
