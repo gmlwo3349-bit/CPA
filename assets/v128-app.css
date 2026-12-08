@@ -1813,3 +1813,11 @@ body.cpa-v128-app .cpa-icon-action svg {
   white-space:normal;
  }
 }
+
+/* OX registration only: shared label rhythm and native control box geometry. */
+#mistakeEditor > .cpa-ox-fields > div > label {
+  display:block; margin:9px 0 5px; font-size:13px; line-height:20px;
+}
+#mistakeEditor > .cpa-ox-fields :is(#mistakeSubject,#mistakeSubsubject) {
+  display:block; box-sizing:border-box; width:100%; height:48px; min-height:48px; margin:0;
+}
