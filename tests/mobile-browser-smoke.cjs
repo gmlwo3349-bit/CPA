@@ -48,6 +48,19 @@ async function check(browser,width,height){
   await go('mistakes');await bounded('#reviewCard');
   const navBeforeFilters=await page.evaluate(()=>Boolean(document.querySelector('.v80-review-nav').compareDocumentPosition(document.querySelector('.cpa-review-workspace-controls'))&Node.DOCUMENT_POSITION_FOLLOWING));
   assert.ok(navBeforeFilters);
+  const editor=page.locator('#mistakeEditor');
+  if(!(await editor.evaluate(el=>el.open)))await editor.locator('summary').click();
+  const subject=await bounded('#mistakeSubject'),unit=await bounded('#mistakeSubsubject');
+  const subjectLabel=await box('label[for=mistakeSubject]'),unitLabel=await box('label[for=mistakeSubsubject]');
+  assert.ok(Math.abs(subject.height-unit.height)<=1,'OX control heights differ');
+  assert.ok(subject.height>=43.5&&unit.height>=43.5,'OX touch target');
+  assert.ok(Math.abs((subject.y-subjectLabel.y)-(unit.y-unitLabel.y))<=1,'OX label/control rhythm differs');
+  if(Math.abs(subject.x-unit.x)>1){
+   assert.ok(Math.abs(subject.y-unit.y)<=1,'OX controls must align horizontally');
+   assert.ok(Math.abs(subjectLabel.y-unitLabel.y)<=1,'OX labels must align horizontally');
+  }else assert.ok(unitLabel.y>=subject.y+subject.height-1,'OX stacked controls overlap');
+  await page.locator('#mistakeSubject').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-ox-fields.png',fullPage:false});
   await go('daily');
   const details=page.locator('#yptScreenshotImport');
   if(!(await details.evaluate(el=>el.open)))await details.locator('summary').click();
