@@ -1,20 +1,19 @@
 {
-  "version": "v128.9.1",
-  "releaseDate": "2026-12-06",
+  "version": "v128.9.2",
+  "releaseDate": "2026-12-08",
   "activationDate": "2026-12-04",
-  "summary": "E~H안 운영 품질 개선 후보",
+  "summary": "OX 오답 등록 과목·단원 입력칸 정렬",
   "changes": [
-    "E안: 공개 배포 파일 정합성 점검 도구와 실기기 검증 경계",
-    "F안: 성적 근거 계산 모듈과 표시 계층 분리",
-    "G안: 날짜별 공부 및 복습 집계의 반복 탐색 감소",
-    "H안: 미완성 회차와 누락 과목 안내, 성적 입력 이동"
+    "과목·단원 라벨 여백, 입력 상단 위치 및 높이 통일",
+    "기존 모바일 반응형과 입력·저장 정책 보존",
+    "Chromium·WebKit의 OX 입력칸 정렬 회귀 검증 추가"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "c66925a (v128.9.0)",
-  "sourceBranch": "feat/e-h-operational-quality",
+  "rollbackVersion": "55fba84 (v128.9.1)",
+  "sourceBranch": "fix/ox-editor-field-alignment-v128-9-2",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
