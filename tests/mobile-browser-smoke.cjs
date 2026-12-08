@@ -49,7 +49,7 @@ async function check(browser,width,height){
   const navBeforeFilters=await page.evaluate(()=>Boolean(document.querySelector('.v80-review-nav').compareDocumentPosition(document.querySelector('.cpa-review-workspace-controls'))&Node.DOCUMENT_POSITION_FOLLOWING));
   assert.ok(navBeforeFilters);
   const editor=page.locator('#mistakeEditor');
-  if(!(await editor.evaluate(el=>el.open)))await editor.locator('summary').click();
+  if(!(await editor.evaluate(el=>el.open)))await editor.locator(':scope > summary').click();
   const subject=await bounded('#mistakeSubject'),unit=await bounded('#mistakeSubsubject');
   const subjectLabel=await box('label[for=mistakeSubject]'),unitLabel=await box('label[for=mistakeSubsubject]');
   assert.ok(Math.abs(subject.height-unit.height)<=1,'OX control heights differ');
