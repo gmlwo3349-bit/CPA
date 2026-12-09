@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const source=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 const name=source.match(/const CACHE_NAME = '([^']+)'/)[1];
 const scope='https://example.test/CPA/',old='cpa-pass-tracker-test-prior',other='unrelated-cache';
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js'];
 const abs=x=>new URL(x,scope).href;
 function harness({active=true,fail='',mode='http',existing=false,incomplete=false}={}){
  const buckets=new Map([[old,new Map([[abs('index.html'),{old:true}]])],[other,new Map()]]);
