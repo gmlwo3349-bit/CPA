@@ -1,6 +1,6 @@
 /* CPA PASS TRACKER — network-first app shell, offline fallback, official notice push. */
 'use strict';
-const CACHE_NAME = 'cpa-pass-tracker-network-v129-0-0';
+const CACHE_NAME = 'cpa-pass-tracker-network-v129-1-0';
 const scope = new URL(self.registration.scope);
 const indexURL = new URL('index.html', scope).href;
 const versionURL = new URL('version.json', scope).href;
@@ -22,6 +22,7 @@ const assets = new Set([
   'assets/v1287-analytics.js',
   'assets/v1289-evidence-core.js',
   'assets/camo-v1.js',
+  'assets/camo-review-timing.js',
 ].map(x => new URL(x, scope).href));
 const isHTML = r => r.ok && (r.headers.get('content-type') || '').toLowerCase().includes('text/html');
 async function fresh(request) { return fetch(request, {cache:'no-store'}); }

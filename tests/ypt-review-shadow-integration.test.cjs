@@ -94,3 +94,5 @@ require('./camo-transfer.test.cjs');
 
 // CAMO integrated local aggregate audit regression.
 require('./camo-research-audit.test.cjs');
+
+require('./camo-review-timing.test.cjs');

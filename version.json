@@ -1,27 +1,29 @@
 {
-  "version": "v129.0.0",
+  "version": "v129.1.0",
   "releaseDate": "2026-12-09",
   "activationDate": "2026-12-04",
-  "summary": "CAMO v1: 250문항 목표 및 당일 오답 마감 복습",
+  "summary": "CAMO 복습시간 관찰 수집 (일정 변경 없음)",
   "changes": [
     "2026-12-09 이후 하루 고유 복습 목표 250문항; 이전 날짜 목표 보존",
     "당일 오답 마감 복습: 등록 시각 기반 최소 1시간 지연, 21시 이후, 늦은 등록 및 미완료 문항 다음 날 점검",
     "마감 복습 결과는 별도 저장; 정규 5회독 및 250문항 산정에 합산하지 않음",
-    "FSRS-6 기반 장기 기억 모델 관찰 전용 시간순 비교 검증"
+    "FSRS-6 기반 장기 기억 모델 관찰 전용 시간순 비교 검증",
+    "정규 OX 및 보충 OX의 판단·해설 확인 소요시간을 유효한 저장 이력에 선택적 메타데이터로 보존"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "248c7444 (v128.9.2)",
-  "sourceBranch": "feat/camo-250-closing-review",
+  "rollbackVersion": "68abac8e (v129.0.0)",
+  "sourceBranch": "feat/camo-v2-d-review-timing",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
     "대안 복습 엔진 비활성; 실제 추천 효과·성적 예측 정확도 미검증",
     "로컬 합성 브라우저 검증과 실제 Pages 배포 및 네트워크 우선 런타임 자산 혼합 검증은 별개",
     "250문항 목표 및 21시·1시간 기준은 사용자 선택/초기 운영값이며 논문에서 도출된 최적값 아님",
-    "FSRS-6 참고 모델은 실제 대기열에 미적용; 시험일 최적화, 개인화 학습 및 데이터 기반 성능 검증 미완료"
+    "FSRS-6 참고 모델은 실제 대기열에 미적용; 시험일 최적화, 개인화 학습 및 데이터 기반 성능 검증 미완료",
+    "복습시간은 화면 노출부터 저장까지의 관찰값이며 실제 집중 시간과 동일하지 않음; 마감 복습 및 기존 기록은 미측정, 반복 보충 기록은 최신 시도만 보존"
   ],
   "requiresAfterMain": [
     "Pages 버전·HTML 메타·서비스워커 캐시 정합성 및 배포 확인",

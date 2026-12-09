@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v129.0.0</title>
-<meta content="v129.0.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v129.1.0</title>
+<meta content="v129.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -7882,6 +7882,7 @@ function renderMistakes(){
  if(typeof window.cpaRenderSmartReview==="function")window.cpaRenderSmartReview();
 }
 function renderReviewCard(){
+ try{window.cpaReviewTimingV1?.cancel()}catch(_){/* timing is optional */}
  if(cpaV80SessionDay!==isoToday())cpaV80ResetReviewSession();
  const subject=document.getElementById("reviewSubject").value;
  const filter=document.getElementById("reviewFilter").value;
@@ -7956,6 +7957,7 @@ function renderReviewCard(){
   document.getElementById('resultUnsure').classList.add('hidden');
   document.getElementById('resultWrong').classList.add('hidden');
  }
+ if(useOX&&!pendingOX&&current.sample!==true&&current.sample!=='예')try{window.cpaReviewTimingV1?.prepare(String(current.id))}catch(_){/* optional */}
 }
 function recordReview(result){
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);if(!m||!v73AnswerOf(m))return;
@@ -7965,12 +7967,15 @@ function recordReview(result){
  m.reviewHistory=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
  const entry={date:today,result,schedule:practice?'practice-v80':modern?'v72':'legacy',at:new Date().toISOString()};
  if(v73IsOX(m)&&v73ReviewChoice)entry.oxChoice=v73ReviewChoice;
+ if(entry.oxChoice&&m.sample!==true&&m.sample!=='예')try{const timing=window.cpaReviewTimingV1?.finish(String(m.id),entry.oxChoice);if(timing)entry.camoTimingV1=timing}catch(_){/* optional measurement never blocks save */}
  if(practice){
   // One compact summary per item per day prevents unbounded iPhone storage growth.
   const prior=m.reviewHistory.find(h=>h.date===today&&h.schedule==='practice-v80');
   if(prior){
    prior.attempts=Math.max(1,Number(prior.attempts)||1)+1;
    prior.result=result;prior.at=entry.at;
+   // Compact practice rows describe the latest attempt; never keep stale timing.
+   delete prior.camoTimingV1;if(entry.camoTimingV1)prior.camoTimingV1=entry.camoTimingV1;
    if(entry.oxChoice)prior.oxChoice=entry.oxChoice;
    prior.correctAttempts=(Number(prior.correctAttempts)||0)+(result==='정답'?1:0);
    prior.unsureAttempts=(Number(prior.unsureAttempts)||0)+(result==='헷갈림'?1:0);
@@ -8137,6 +8142,7 @@ document.getElementById('v73OXReview').addEventListener('click',e=>{
  const button=e.target.closest('[data-v73-review-ox]');if(!button)return;
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId),chosen=button.dataset.v73ReviewOx;
  if(!m||!v73IsOX(m)||!v73AnswerOf(m)||!(chosen==='O'||chosen==='X'))return;
+ try{window.cpaReviewTimingV1?.choose(String(m.id),chosen)}catch(_){/* optional */}
  v73ReviewChoice=chosen;
  const isCorrect=chosen===v73AnswerOf(m);
  const info=document.getElementById('v73JudgmentInfo');
@@ -13469,5 +13475,6 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v1289-evidence-core.js" defer></script>
 <script src="./assets/v1287-analytics.js" defer></script>
 <script src="./assets/camo-v1.js" defer></script>
+<script src="./assets/camo-review-timing.js" defer></script>
 </body>
 </html>

@@ -90,6 +90,8 @@ async function check(browser,width,height){
   await closing.scrollIntoViewIfNeeded();
   await page.screenshot({path:'browser-artifacts/'+caseName+'-camo-closing.png',fullPage:false});
   await closing.getByRole('button',{name:'다음 문항',exact:true}).click();
+  // Timing is loaded and uses the same app shell in both engines.
+  assert.equal(await page.evaluate(()=>typeof window.cpaReviewTimingV1?.prepare),'function');
   await go('daily');
   const details=page.locator('#yptScreenshotImport');
   if(!(await details.evaluate(el=>el.open)))await details.locator('summary').click();
