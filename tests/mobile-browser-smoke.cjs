@@ -61,6 +61,26 @@ async function check(browser,width,height){
   }else assert.ok(unitLabel.y>=subject.y+subject.height-1,'OX stacked controls overlap');
   await page.locator('#mistakeSubject').scrollIntoViewIfNeeded();
   await page.screenshot({path:'browser-artifacts/'+caseName+'-ox-fields.png',fullPage:false});
+  // Synthetic closing item, fixed local time and real local save path (no account).
+  await page.clock.setFixedTime(new Date(2026,11,9,21,30));
+  await page.evaluate(()=>{
+   const item={id:'synthetic-camo-closing',subject:'세법',statement:'CAMO synthetic question',actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'CAMO synthetic explanation',createdAt:'2026-12-09',camoRegisteredAt:new Date(2026,11,9,17,0).toISOString(),nextReview:'2026-12-10',reviewHistory:[],reviewCount:0,sample:'아니오'};
+   v72EnablePlan(item,'2026-12-09');state.mistakes.unshift(item);
+  });
+  const closing=page.locator('#camoClosingPanel');
+  if(!(await closing.evaluate(el=>el.open)))await closing.locator(':scope > summary').click();
+  await bounded('#camoClosingBody');
+  await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic question'));
+  assert.ok(!(await page.locator('#camoClosingBody').textContent()).includes('CAMO synthetic explanation'));
+  const before=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {target:v82Target(),stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory)}});
+  assert.equal(before.target,250);
+  await closing.getByRole('button',{name:'O',exact:true}).click();
+  await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic explanation'));
+  const after=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory),closing:m.camoClosing,local:JSON.parse(localStorage.getItem('cpaPassTrackerLocalV1')).mistakes.find(x=>x.id===m.id)?.camoClosing}});
+  assert.deepEqual(after.stats,before.stats);assert.equal(after.next,before.next);assert.equal(after.count,before.count);assert.equal(after.history,before.history);assert.equal(after.closing.first.result,'정답');assert.deepEqual(after.closing,after.local);
+  await closing.scrollIntoViewIfNeeded();
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-camo-closing.png',fullPage:false});
+  await closing.getByRole('button',{name:'다음 문항',exact:true}).click();
   await go('daily');
   const details=page.locator('#yptScreenshotImport');
   if(!(await details.evaluate(el=>el.open)))await details.locator('summary').click();
