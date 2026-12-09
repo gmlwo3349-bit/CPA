@@ -75,14 +75,15 @@ async function check(browser,width,height){
   if(width===390){
    await page.evaluate(()=>{
     const item={id:'synthetic-camo-timing',subject:'세법',subsubject:'synthetic',statement:'Timing synthetic question',actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'Timing synthetic explanation',createdAt:isoToday(),nextReview:isoToday(),reviewHistory:[],reviewCount:0,sample:'아니오'};
-    v72EnablePlan(item,isoToday());state.mistakes.unshift(item);
+    v72EnablePlan(item,isoToday());item.nextReview=isoToday();state.mistakes.unshift(item);
     cpaV80ResetReviewSession();document.getElementById('reviewSubject').value='';document.getElementById('reviewFilter').value='all';
     activeReviewId=item.id;renderReviewCard();
    });
    const statement=page.locator('#reviewCard .review-statement');
    await statement.waitFor({state:'visible'});assert.ok((await statement.textContent()).includes('Timing synthetic question'));
    await statement.scrollIntoViewIfNeeded();await page.waitForTimeout(650);
-   await page.locator('[data-v73-review-ox="O"]').click();
+   assert.equal(await page.locator('#v73OXReview [data-v73-confidence]').count(),4);
+   await page.locator('[data-v73-review-ox="O"][data-v73-confidence="high"]').click();
    await visible('#answerPanel');await page.waitForTimeout(350);
    await page.locator('#resultCorrect').click();
    const saved=await page.evaluate(()=>{
@@ -92,8 +93,24 @@ async function check(browser,width,height){
    });
    assert.deepEqual(saved.history,saved.disk);
    assert.equal(saved.history.length,1);
+   assert.equal(saved.history[0].schedule,'v72');assert.equal(saved.history[0].result,'정답');assert.deepEqual(saved.history[0].camoConfidenceV1,{version:1,level:'high',correct:true});
    const timing=saved.history[0].camoTimingV1;assert.ok(timing,'valid foreground OX measurement missing');
    assert.equal(timing.version,1);assert.ok(timing.decisionMs>=250);assert.ok(timing.totalMs>=500);assert.equal(timing.totalMs,timing.decisionMs+timing.reviewMs);
+   for(const [choice,level,expected,buttonId] of [['O','low','헷갈림','resultUnsure'],['X','high','오답','resultWrong'],['X','low','오답','resultWrong']]){
+    const id='synthetic-confidence-'+choice+'-'+level;
+    await page.evaluate(id=>{
+     const item={id,subject:'세법',statement:'Confidence synthetic '+id,actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'Synthetic explanation',createdAt:isoToday(),nextReview:isoToday(),reviewHistory:[],reviewCount:0,sample:'아니오'};
+     v72EnablePlan(item,isoToday());item.nextReview=isoToday();state.mistakes.unshift(item);cpaV80ResetReviewSession();activeReviewId=id;renderReviewCard();
+    },id);
+    await page.locator('[data-v73-review-ox="'+choice+'"][data-v73-confidence="'+level+'"]').click();
+    await visible('#answerPanel');
+    assert.equal(await page.locator('#answerPanel .grid3 button:visible').count(),1);
+    await page.locator('#'+buttonId).click();
+    const saved=await page.evaluate(id=>{const m=state.mistakes.find(x=>x.id===id),d=JSON.parse(cpaV85DecodeState(localStorage.getItem('cpaPassTrackerLocalV1'))).mistakes.find(x=>x.id===id);return {history:m.reviewHistory,disk:d.reviewHistory,next:m.nextReview,today:isoToday(),count:m.reviewCount}},id);
+    assert.deepEqual(saved.history,saved.disk);assert.equal(saved.history.length,1);assert.equal(saved.count,1);
+    assert.equal(saved.history[0].result,expected);assert.equal(saved.history[0].oxChoice,choice);
+    assert.deepEqual(saved.history[0].camoConfidenceV1,{version:1,level,correct:choice==='O'});
+   }
    await page.evaluate(()=>{document.getElementById('reviewFilter').value='due';cpaV80ResetReviewSession();renderReviewCard()});
   }
   // Synthetic closing item, fixed local time and real local save path (no account).

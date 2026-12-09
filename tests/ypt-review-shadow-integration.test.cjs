@@ -102,3 +102,5 @@ require('./camo-review-cost.test.cjs');
 require('./camo-research-dashboard.test.cjs');
 
 require('./camo-shadow-compare.test.cjs');
+
+require('./camo-confidence.test.cjs');
