@@ -170,3 +170,6 @@ test('CAMO preview caps new unique budget at 250 from Dec 9',()=>{
 require('./camo-calibration.test.cjs');
 
 require('./camo-uncertainty.test.cjs');
+
+// Research-only contrast preview regression.
+require('./camo-contrast.test.cjs');
