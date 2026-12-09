@@ -158,15 +158,16 @@
   const txt=(status?.textContent||'').trim();
   const qTxt=(queueInfo?.textContent||'').trim();
   if(!badge)return;
-  let mode='mandatory',label='오늘 필수 200';
+  const goal=typeof v82Target==='function'?v82Target():250;
+  let mode='mandatory',label='오늘 필수 '+goal;
   if(window.cpaV101Focus&&window.cpaV101Focus.active){
    mode='focus';label='집중 복습 · 일정 무변경';
   }else if(qTxt.includes('자유 추가 복습 중')){
    mode='extra';label='자유 추가 복습';
   }else if(txt.includes('달성')){
-   mode='extra';label='필수 200 달성 · 추가 가능';
+   mode='extra';label='필수 '+goal+' 달성 · 추가 가능';
   }else if(/\+\d+개/.test(qTxt)){
-   mode='extra';label='필수 200 + 선택 추가';
+   mode='extra';label='필수 '+goal+' + 선택 추가';
   }
   if(badge.dataset.mode!==mode)badge.dataset.mode=mode;
   if(badge.textContent!==label)badge.textContent=label;

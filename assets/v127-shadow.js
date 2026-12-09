@@ -125,7 +125,7 @@
  }
  // Preview only: use existing eligibility gates, never construct or save a new schedule.
  function previewQueue(ready,supplement,remaining,asOf){
-  const budget=Math.max(0,Math.min(200,Math.floor(Number(remaining)||0)));
+  const budget=Math.max(0,Math.min(asOf>='2026-12-09'?250:200,Math.floor(Number(remaining)||0)));
   const seen=new Set(),selected=[],todaySeen=m=>rows(m.reviewHistory).some(h=>h&&h.date===asOf);
   const clean=items=>rows(items).filter(m=>{
    const id=String(m?.id||'');
@@ -159,7 +159,7 @@
  function renderQueuePreview(snapshot){
   const box=$('cpaV127QueuePreview');if(!box)return;box.replaceChildren();
   const label=document.createElement('p');label.className='cpa-v127-summary';
-  if(snapshot.remaining===null){label.textContent='대안 의무 대기열 비교 · 기본 200문항 모드에서만 표시 (추가 연습 제외)';box.append(label);return;}
+  if(snapshot.remaining===null){label.textContent='대안 의무 대기열 비교 · 기본 '+(day()>='2026-12-09'?250:200)+'문항 모드에서만 표시 (추가 연습 제외)';box.append(label);return;}
   const q=previewQueue(snapshot.ready,snapshot.supplement,snapshot.remaining,day());
   const baseline=new Set(snapshot.baseline.map(m=>String(m.id))),overlap=q.selected.filter(x=>baseline.has(x.id)).length;
   label.textContent='대안 의무 대기열 (미적용) · 남은 목표 '+q.budget+'개 · 정규 '+q.regular+'개 / 보충 '+q.supplement+'개 · 신규 고유 '+q.newUnique+'개 · 이미 집계 '+q.alreadyCounted+'개 · 부족 '+q.shortage+'개 · 기존 대기열과 교집합 '+overlap+'개';box.append(label);
@@ -180,7 +180,7 @@
   const n=Math.min(20,candidates.length),first=new Set(base.slice(0,n).map(m=>String(m.id))),overlap=shadow.slice(0,n).filter(x=>first.has(String(x.m.id))).length;
   const comparison=compareHistory(rows(state.mistakes)),past=comparison.past;
   const summary=$('cpaV127Summary');
-  if(summary)summary.textContent='현재 대상 '+candidates.length+'문제 · 상위 '+n+'개 추천 교집합 '+overlap+'개 · 오늘 기본 목표 200문제 · 실제 복습 순서/저장 내용 변경 없음';
+  if(summary)summary.textContent='현재 대상 '+candidates.length+'문제 · 상위 '+n+'개 추천 교집합 '+overlap+'개 · 오늘 기본 목표 '+(day()>='2026-12-09'?250:200)+'문제 · 실제 복습 순서/저장 내용 변경 없음';
   const stats=$('cpaV127Backtest');
   if(stats)stats.textContent=past.high>=10&&past.low>=10
    ?'과거 순차 관찰: 높은 점수 그룹 '+past.high+'회 중 비정답 '+(past.highFail/past.high*100).toFixed(1)+'%, 낮은 점수 그룹 '+past.low+'회 중 '+(past.lowFail/past.low*100).toFixed(1)+'%. 같은 날짜 복수 정규 기록과 현재 중요도는 과거 평가에서 제외했습니다. 동일 문항 반복 측정이 포함되어 인과관계나 모델 우수성을 입증하지 않습니다.'

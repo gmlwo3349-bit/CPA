@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const base='https://gmlwo3349-bit.github.io/CPA/';
 const root=path.resolve(__dirname,'..');
-const paths=['version.json','index.html','sw.js','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js'];
+const paths=['version.json','index.html','sw.js','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js'];
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 function compare(expected,received){return paths.map(file=>({file,match:expected.has(file)&&received.has(file)&&digest(expected.get(file))===digest(received.get(file))}))}
 async function check(){
