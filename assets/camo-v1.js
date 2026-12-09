@@ -141,7 +141,11 @@
   if(!panel.open)return;
   const out=[el('p','신규 '+p.registered+'개 · 어제 이월 '+p.carry+'개 · 정답 '+p.correct+' · 헷갈림 '+p.unsure+' · 오답 '+p.wrong+' · 정답 미확인 '+p.blocked,'muted')];
   if(feedback){
-   out.push(el('h3',feedback.result+' · 정답 '+feedback.answer),el('p',feedback.explanation||'해설 없음'),btn('다음 문항',()=>{feedback=null;current=null;refresh()},'primary'));
+   const symbol=feedback.result==='정답'?'✓':feedback.result==='오답'?'×':'?';
+   const verdict=el('h3',symbol+' '+feedback.result+' · 정답 '+feedback.answer,'camo-closing-verdict');
+   verdict.dataset.result=feedback.result;verdict.setAttribute('role','status');
+   if(!feedback.shown){verdict.classList.add('is-playing');feedback.shown=true;}
+   out.push(verdict,el('p',feedback.explanation||'해설 없음'),btn('다음 문항',()=>{feedback=null;current=null;refresh()},'primary'));
    body.replaceChildren(...out);return;
   }
   const list=p.queue.length?p.queue:p.retry,kind=p.queue.length?'first':'retry';

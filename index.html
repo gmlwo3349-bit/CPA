@@ -1579,6 +1579,17 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 @keyframes v74RedPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #fbd1d4}}
 @media(prefers-reduced-motion:reduce){#reviewPractice .v74-ox-effect.is-playing{animation:v74Minimal 1.4s ease-out both}#reviewPractice.v74-ox-correct #reviewCard,#reviewPractice.v74-ox-wrong #reviewCard{animation:none}@keyframes v74Minimal{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}}
 
+/* Closing feedback shares regular OX pulses without touching the regular card. */
+#camoClosingBody .camo-closing-verdict{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid currentColor;font-size:16px;font-weight:800;margin:10px 0}
+#camoClosingBody .camo-closing-verdict[data-result="정답"]{background:#e3f7ec;color:#11643c}
+#camoClosingBody .camo-closing-verdict[data-result="오답"]{background:#fff0f0;color:#9d252d}
+#camoClosingBody .camo-closing-verdict[data-result="헷갈림"]{background:#fff5dc;color:#80550d}
+#camoClosingBody .camo-closing-verdict.is-playing[data-result="정답"]{animation:v74GreenPulse .75s ease-out}
+#camoClosingBody .camo-closing-verdict.is-playing[data-result="오답"]{animation:v74RedPulse .75s ease-out}
+#camoClosingBody .camo-closing-verdict.is-playing[data-result="헷갈림"]{animation:camoClosingAmberPulse .75s ease-out}
+@keyframes camoClosingAmberPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #f2d58d}}
+@media(prefers-reduced-motion:reduce){#camoClosingBody .camo-closing-verdict.is-playing{animation:none!important}}
+
 /* v86—v90: neutral compact UI, preserving the existing color tokens. */
 .cpa-v86-health,.cpa-v89-panel{border:1px solid var(--line);background:var(--card);padding:15px;margin:14px 0;border-radius:10px}
 .cpa-v86-top,.cpa-v86-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cpa-v86-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0}.cpa-v86-kpis>div{border:1px solid var(--line);padding:12px;background:#f8fafc;border-radius:6px;min-width:0}.cpa-v86-kpis small,.cpa-v86-kpis strong{display:block;overflow-wrap:anywhere}.cpa-v86-kpis small{font-size:11px;color:var(--muted);margin-bottom:5px}.cpa-v86-kpis strong{font-size:12px}.cpa-v86-health p{font-size:12px}

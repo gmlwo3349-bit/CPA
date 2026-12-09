@@ -13,8 +13,9 @@ function mount({mobile=true,reduced=false}={}){
   }return els.get(id);
  }
  const panel=el('answerPanel');panel.classList.add('hidden');
- const ctx=vm.createContext({document:{getElementById:el},window:{matchMedia:q=>({matches:q.includes('max-width')?mobile:reduced})},state:{mistakes:[{id:'q',answer:'O'}]},activeReviewId:'q',answerRevealed:false,v73ReviewChoice:null,cpaV80Seen:new Set(),cpaV1222SaveSession(){},renderReviewCard(){},cpaV80ResetReviewSession(){},v73IsOX:()=>true,v73AnswerOf:m=>m.answer,v74PlayOXEffect(){}});
- vm.runInContext(html.slice(start,end),ctx);
+ const ctx=vm.createContext({document:{getElementById:el},window:{matchMedia:q=>({matches:q.includes('max-width')?mobile:reduced})},state:{mistakes:[{id:'q',answer:'O'}]},activeReviewId:'q',answerRevealed:false,v73ReviewChoice:null,v73ReviewConfidence:null,cpaV80Seen:new Set(),cpaV1222SaveSession(){},renderReviewCard(){},cpaV80ResetReviewSession(){},v73IsOX:()=>true,v73AnswerOf:m=>m.answer,v74PlayOXEffect(){}});
+ const confidence=html.slice(html.indexOf('function v73ConfidenceResult('),html.indexOf('const V73_DRAFT_KEY='));
+ vm.runInContext(confidence+'\n'+html.slice(start,end),ctx);
  return {el,ctx,panel};
 }
 test('Reveal moves to beginning of mobile explanation once, without recording a result',()=>{
@@ -25,11 +26,11 @@ test('Reveal moves to beginning of mobile explanation once, without recording a 
 test('Desktop reveal retains original no-scroll behavior',()=>{
  const m=mount({mobile:false});m.el('revealAnswer').events.click();assert.equal(m.panel.classList.contains('hidden'),false);assert.equal(m.panel.calls.length,0);
 });
-test('Correct and incorrect OX preserve judgment visibility rules and scroll to explanation start',()=>{
- for(const chosen of ['O','X']){
-  const m=mount();m.el('v73OXReview').events.click({target:{closest:()=>({dataset:{v73ReviewOx:chosen}})}});
-  assert.equal(m.ctx.v73ReviewChoice,chosen);assert.equal(m.el('resultCorrect').classList.contains('hidden'),chosen==='X');
-  assert.equal(m.el('resultUnsure').classList.contains('hidden'),chosen==='X');assert.equal(m.el('resultWrong').classList.contains('hidden'),chosen==='O');
+test('All four pre-feedback choices expose only their determined result and scroll to explanation',()=>{
+ for(const [chosen,level,result] of [['O','high','resultCorrect'],['O','low','resultUnsure'],['X','high','resultWrong'],['X','low','resultWrong']]){
+  const m=mount();m.el('v73OXReview').events.click({target:{closest:()=>({dataset:{v73ReviewOx:chosen,v73Confidence:level}})}});
+  assert.equal(m.ctx.v73ReviewChoice,chosen);assert.equal(m.ctx.v73ReviewConfidence,level);
+  for(const id of ['resultCorrect','resultUnsure','resultWrong'])assert.equal(m.el(id).classList.contains('hidden'),id!==result);
   assert.equal(m.panel.calls[0].block,'start');
  }
 });
