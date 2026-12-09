@@ -88,3 +88,6 @@ test('No candidate data is persisted or mutated even when preview is empty',()=>
 
 // Research-only unit-proxy knowledge model regression.
 require('./camo-knowledge.test.cjs');
+
+// Research-only transfer assessment regression.
+require('./camo-transfer.test.cjs');
