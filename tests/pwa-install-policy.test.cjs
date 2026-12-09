@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const source=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 const name=source.match(/const CACHE_NAME = '([^']+)'/)[1];
 const scope='https://example.test/CPA/',old='cpa-pass-tracker-test-prior',other='unrelated-cache';
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/camo-review-timing.js'];
 const abs=x=>new URL(x,scope).href;
 function harness({active=true,fail='',mode='http',existing=false,incomplete=false}={}){
  const buckets=new Map([[old,new Map([[abs('index.html'),{old:true}]])],[other,new Map()]]);
@@ -39,7 +39,7 @@ test('complete install caches every required resource before skipWaiting; activa
  assert.equal(h.stats().skipped,1);assert.ok(h.buckets.has(old));
  await h.run('activate');assert.ok(!h.buckets.has(old));assert.ok(h.buckets.has(other));assert.equal(h.stats().claimed,1);
 });
-for(const [mode,fail] of [['http','index.html'],['http','assets/v128-app.js'],['network','assets/v126-core.css'],['mime','assets/v1287-analytics.js'],['put','assets/v128-app.css']]){
+for(const [mode,fail] of [['http','index.html'],['http','assets/v128-app.js'],['http','assets/camo-review-timing.js'],['network','assets/v126-core.css'],['mime','assets/v1287-analytics.js'],['put','assets/v128-app.css']]){
  test('required '+mode+' failure at '+fail+' rejects candidate and keeps old release',async()=>{
   const h=harness({mode,fail});await assert.rejects(h.run('install'));
   assert.equal(h.stats().skipped,0);assert.ok(!h.buckets.has(name));assert.ok(h.buckets.has(old));assert.ok(h.buckets.has(other));
