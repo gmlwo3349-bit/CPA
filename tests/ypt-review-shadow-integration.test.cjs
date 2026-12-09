@@ -91,3 +91,6 @@ require('./camo-knowledge.test.cjs');
 
 // Research-only transfer assessment regression.
 require('./camo-transfer.test.cjs');
+
+// CAMO integrated local aggregate audit regression.
+require('./camo-research-audit.test.cjs');
