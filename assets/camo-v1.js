@@ -107,7 +107,24 @@
   }
   return {n,success,brier:n?brier/n:null,logLoss:n?loss/n:null,baseBrier:n?baseBrier/n:null,baseLogLoss:n?baseLoss/n:null,rows};
  }
- const API=Object.freeze({plan,makeAttempt,evaluate,curve,update,events,localDay,START});
+ // Single extra-review comparison at the configured exam horizon; this is NOT a
+ // multi-day optimum, calibrated probability or real scheduling instruction.
+ function examProjection(items,asOf,examDay){
+  if(!validDay(asOf)||!validDay(examDay)||examDay<asOf)return [];
+  const horizon=diff(asOf,examDay),result=[];
+  for(const m of Array.isArray(items)?items:[]){
+   if(!real(m))continue;
+   let model=null,last=null;
+   for(const e of events(m,asOf)){model=update(model,e.g,last?diff(last,e.day):0);last=e.day}
+   if(!model||!last||last>=asOf)continue; // no same-day approximations
+   const gap=diff(last,asOf),p=curve(gap,model.S);
+   const without=curve(gap+horizon,model.S);
+   const withReview=p*curve(horizon,update(model,3,gap).S)+(1-p)*curve(horizon,update(model,1,gap).S);
+   result.push({id:String(m.id),subject:String(m.subject||''),gap,without,withReview,delta:withReview-without});
+  }
+  return result.sort((a,b)=>b.delta-a.delta||String(a.id).localeCompare(String(b.id)));
+ }
+ const API=Object.freeze({plan,makeAttempt,evaluate,curve,update,events,examProjection,localDay,START});
  if(typeof module!=='undefined'&&module.exports)module.exports=API;
  if(typeof window==='undefined'||typeof document==='undefined')return;
  window.CPA_CAMO=API;
@@ -142,6 +159,17 @@
   }
   const evidence=el('details');evidence.append(el('summary','CAMO 기억 모델 비교 · 관찰 전용'));
   evidence.append(btn('시간순 검증 실행',()=>{const result=evaluate(state.mistakes,localDay(new Date()));const p=el('p',result.n?'검증 '+result.n+'건 · Brier '+result.brier.toFixed(4)+' / 기준 '+result.baseBrier.toFixed(4)+' · Log Loss '+result.logLoss.toFixed(4)+' / 기준 '+result.baseLogLoss.toFixed(4):'유효한 과거 복습 기록 부족');evidence.append(p)}));
+  evidence.append(btn('시험일 기억 개선량 참고',()=>{
+   const today=localDay(new Date()),examDay=document.querySelector('#daysLeft + span time')?.getAttribute('datetime')||document.querySelector('time[datetime="2027-02-28"]')?.getAttribute('datetime');
+   if(!validDay(examDay)){evidence.append(el('p','시험일 확인 불가'));return}
+   const q=typeof v82DueQueue==='function'?v82DueQueue():null;
+   const eligible=q&&Array.isArray(q.queue)?q.queue:[];
+   const ranked=examProjection(eligible,today,examDay).filter(x=>x.delta>0).slice(0,10);
+   const rows=el('div');rows.append(el('p','설정 시험일 '+examDay+' · 현재 대기열 중 정규 기록이 있고 양의 참고 개선량이 있는 문항 최대 10개. 동일 비용 및 추가 복습이 없다는 단순 가정.'));
+   for(const x of ranked){const m=eligible.find(m=>String(m.id)===x.id);rows.append(el('p',x.subject+' · '+String(m?.subsubject||'미분류')+' · '+String(m?.statement||'').slice(0,60)+' · 참고 +'+(x.delta*100).toFixed(1)+'%p'))}
+   if(!ranked.length)rows.append(el('p','비교할 수 있는 문항이 없습니다.'));
+   evidence.append(rows);
+  }));
   evidence.append(el('p','기존 정규 복습의 확실한 정답 여부만 평가합니다. 실제 추천 순서나 다음 복습일은 변경하지 않습니다.','muted'));out.push(evidence);
   body.replaceChildren(...out);
  }
