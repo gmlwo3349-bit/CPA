@@ -173,3 +173,6 @@ require('./camo-uncertainty.test.cjs');
 
 // Research-only contrast preview regression.
 require('./camo-contrast.test.cjs');
+
+// Research-only explanation preview regression.
+require('./camo-explanation.test.cjs');
