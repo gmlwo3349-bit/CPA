@@ -96,3 +96,5 @@ require('./camo-transfer.test.cjs');
 require('./camo-research-audit.test.cjs');
 
 require('./camo-review-timing.test.cjs');
+
+require('./camo-review-cost.test.cjs');
