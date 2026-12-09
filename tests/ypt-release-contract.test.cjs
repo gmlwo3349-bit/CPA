@@ -15,7 +15,7 @@ test('Every inline executable script compiles',()=>{
  assert.ok(count>=30);
 });
 test('Core external scripts compile and follow inline scripts',()=>{
- const scripts=['v126-core.js','v127-shadow.js','v128-app.js','v1289-evidence-core.js','v1287-analytics.js'];
+ const scripts=['v126-core.js','v127-shadow.js','v128-app.js','v1289-evidence-core.js','v1287-analytics.js','camo-v1.js'];
  let previous=-1;
  for(const name of scripts){const at=html.indexOf('./assets/'+name);assert.ok(at>previous&&at>=0);previous=at;assert.doesNotThrow(()=>new Function(read('assets/'+name)));assert.ok(sw.includes("'assets/"+name+"'"));}
  assert.doesNotThrow(()=>new Function(sw));
