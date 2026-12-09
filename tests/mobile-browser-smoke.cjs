@@ -114,10 +114,12 @@ async function check(browser,width,height){
    await page.evaluate(()=>{document.getElementById('reviewFilter').value='due';cpaV80ResetReviewSession();renderReviewCard()});
   }
   // Synthetic closing item, fixed local time and real local save path (no account).
-  await page.clock.setFixedTime(new Date(2026,11,9,21,30));
+  await page.clock.setFixedTime(new Date(2026,11,10,8,30));
   await page.evaluate(()=>{
-   const item={id:'synthetic-camo-closing',subject:'세법',statement:'CAMO synthetic question',actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'CAMO synthetic explanation',createdAt:'2026-12-09',camoRegisteredAt:new Date(2026,11,9,17,0).toISOString(),nextReview:'2026-12-10',reviewHistory:[],reviewCount:0,sample:'아니오'};
-   v72EnablePlan(item,'2026-12-09');state.mistakes.unshift(item);
+   const item={id:'synthetic-camo-closing',subject:'세법',statement:'CAMO synthetic question',actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'CAMO synthetic explanation',createdAt:'2026-12-01',nextReview:'2026-12-11',reviewHistory:[{date:'2026-12-10',result:'오답',schedule:'v72'}],reviewCount:1,sample:'아니오'};
+   v72EnablePlan(item,'2026-12-01');item.nextReview='2026-12-11';
+   state.mistakes.unshift(item);
+   state.mistakes.push({id:'synthetic-closing-new-only',subject:'세법',statement:'New only must not close',actualJudgment:'O',correctAnswer:'O',oxMode:true,createdAt:'2026-12-10',nextReview:'2026-12-11',reviewHistory:[],sample:'아니오'});
   });
   const closing=page.locator('#camoClosingPanel');
   await page.evaluate(()=>{document.getElementById('reviewFilter').value='due';document.getElementById('reviewSubject').value='';cpaV80ResetReviewSession();renderReviewCard()});
@@ -142,7 +144,7 @@ async function check(browser,width,height){
   assert.equal(before.target,250);
   await closing.getByRole('button',{name:'O',exact:true}).click();
   await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic explanation'));
-  const after=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory),closing:m.camoClosing,local:JSON.parse(cpaV85DecodeState(localStorage.getItem('cpaPassTrackerLocalV1'))).mistakes.find(x=>x.id===m.id)?.camoClosing}});
+  const after=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory),closing:m.camoReviewClosingV1?.[isoToday()],local:JSON.parse(cpaV85DecodeState(localStorage.getItem('cpaPassTrackerLocalV1'))).mistakes.find(x=>x.id===m.id)?.camoReviewClosingV1?.[isoToday()]}});
   assert.deepEqual(after.stats,before.stats);assert.equal(after.next,before.next);assert.equal(after.count,before.count);assert.equal(after.history,before.history);assert.equal(after.closing.first.result,'정답');assert.deepEqual(after.closing,after.local);
   const verdict=closing.locator('.camo-closing-verdict');assert.equal(await verdict.getAttribute('data-result'),'정답');assert.match(await verdict.textContent(),/✓ 정답/);assert.equal(await verdict.getAttribute('role'),'status');
   await closing.scrollIntoViewIfNeeded();

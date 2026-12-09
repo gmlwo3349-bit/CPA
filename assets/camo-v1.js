@@ -5,39 +5,35 @@
  */
 (function(){
  'use strict';
- const START='2026-12-09',MIN_DELAY=60*60*1000,RESULTS=['정답','헷갈림','오답'];
+ const START='2026-12-09',CLOSING_START='2026-12-10',RESULTS=['정답','헷갈림','오답'];
  const dayMs=86400000,validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
  const localDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const diff=(a,b)=>(Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/dayMs;
  const real=m=>m&&m.id&&m.sample!==true&&m.sample!=='예';
  const cleanAttempt=a=>a&&validDay(a.day)&&RESULTS.includes(a.result)&&Number.isFinite(Date.parse(a.at))&&['O','X','?'].includes(a.choice);
- const status=m=>{
-  const c=m?.camoClosing;
-  return {first:cleanAttempt(c?.first)?c.first:null,retry:cleanAttempt(c?.retry)?c.retry:null};
+ // Versioned, day-keyed closing records never overwrite the earlier registration-based history.
+ const status=(m,day)=>{
+  const c=m?.camoReviewClosingV1?.[day];
+  return {first:cleanAttempt(c?.first)&&c.first.day===day?c.first:null,retry:cleanAttempt(c?.retry)&&c.retry.day===day?c.retry:null};
  };
  const hash=v=>{let h=2166136261;for(const ch of String(v))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
+ function wrongToday(m,day){
+  return (Array.isArray(m?.reviewHistory)?m.reviewHistory:[]).some(h=>h&&h.date===day&&(
+   (['v72','legacy'].includes(h.schedule)&&h.result==='오답')||
+   (h.schedule==='practice-v80'&&(h.result==='오답'||(Number.isInteger(h.wrongAttempts)&&h.wrongAttempts>0)))
+  ));
+ }
  function plan(items,now,answerOf){
-  const day=localDay(now),out={day,registered:0,eligible:0,waiting:0,blocked:0,completed:0,correct:0,unsure:0,wrong:0,carry:0,queue:[],retry:[],retryWaiting:0};
-  if(day<START)return out;
+  const day=localDay(now),out={day,wrongToday:0,eligible:0,blocked:0,completed:0,correct:0,unsure:0,wrong:0,queue:[],retry:[],retryWaiting:0};
+  if(day<CLOSING_START)return out;
   const candidates=[],retries=[],seen=new Set();
   for(const m of Array.isArray(items)?items:[]){
-   if(!real(m)||seen.has(String(m.id))||!validDay(m.createdAt)||m.createdAt<START)continue;
-   seen.add(String(m.id));
-   const age=diff(m.createdAt,day);if(age<0||age>1)continue;
-   const {first,retry}=status(m);
-   if(age===1&&first&&first.day!==day)continue;
-   if(age===0)out.registered++;else out.carry++;
+   if(!real(m)||seen.has(String(m.id))||!wrongToday(m,day))continue;
+   seen.add(String(m.id));out.wrongToday++;
    const answer=answerOf(m);if(answer!=='O'&&answer!=='X'){out.blocked++;continue}
-   // Records without a reliable time are not assigned a fabricated delay.
-   // Same-day unknown timestamps become available only next day.
-   const at=Date.parse(m.camoRegisteredAt);
-   const timeKnown=Number.isFinite(at)&&localDay(new Date(at))===m.createdAt;
-   const ready=(age===0?now.getHours()>=21&&(timeKnown&&now.getTime()-at>=MIN_DELAY):timeKnown?now.getTime()-at>=MIN_DELAY:true);
-   if(!ready&&!first){out.waiting++;continue}
-   out.eligible++;
+   const {first,retry}=status(m,day);out.eligible++;
    if(!first){candidates.push(m);continue}
    out.completed++;out[first.result==='정답'?'correct':first.result==='오답'?'wrong':'unsure']++;
-   // A second retrieval is optional, separated by at least ten minutes.
    if(first.result!=='정답'&&!retry){
     if(now.getTime()-Date.parse(first.at)>=10*60*1000)retries.push(m);else out.retryWaiting++;
    }
@@ -52,7 +48,7 @@
  }
  function makeAttempt(m,now,choice,answer,kind){
   if(!['O','X','?'].includes(choice)||!['O','X'].includes(answer))return null;
-  const {first,retry}=status(m),p=plan([m],now,()=>answer);
+  const day=localDay(now),{first,retry}=status(m,day),p=plan([m],now,()=>answer);
   if(kind==='first'&&(!p.queue.length||first))return null;
   if(kind==='retry'&&(!p.retry.length||!first||retry))return null;
   if(kind!=='first'&&kind!=='retry')return null;
@@ -128,7 +124,7 @@
  function closingStage({enabled,filter,subject,focus,extra,remaining,queued}={}){
   return enabled===true&&filter==='due'&&!subject&&!focus&&!extra&&remaining===0&&queued===0;
  }
- const API=Object.freeze({plan,makeAttempt,evaluate,curve,update,events,examProjection,localDay,START,closingStage});
+ const API=Object.freeze({plan,makeAttempt,evaluate,curve,update,events,examProjection,localDay,START,CLOSING_START,wrongToday,closingStage});
  if(typeof module!=='undefined'&&module.exports)module.exports=API;
  if(typeof window==='undefined'||typeof document==='undefined')return;
  window.CPA_CAMO=API;
@@ -154,9 +150,10 @@
   if(!active){panel.open=false;return}
   if(entering)panel.open=true;
   const p=snapshot();
-  count.textContent=' · '+p.completed+'/'+p.eligible+' · 대기 '+p.waiting;
+  if(feedback&&feedback.day!==p.day){feedback=null;current=null;}
+  count.textContent=' · '+p.completed+'/'+p.eligible+' · 오늘 오답 '+p.wrongToday;
   if(!panel.open)return;
-  const out=[el('p','신규 '+p.registered+'개 · 어제 이월 '+p.carry+'개 · 정답 '+p.correct+' · 헷갈림 '+p.unsure+' · 오답 '+p.wrong+' · 정답 미확인 '+p.blocked,'muted')];
+  const out=[el('p','오늘 복습 오답 '+p.wrongToday+'개 · 마감 정답 '+p.correct+' · 헷갈림 '+p.unsure+' · 오답 '+p.wrong+' · 정답 미확인 '+p.blocked,'muted')];
   if(feedback){
    const symbol=feedback.result==='정답'?'✓':feedback.result==='오답'?'×':'?';
    const verdict=el('h3',symbol+' '+feedback.result+' · 정답 '+feedback.answer,'camo-closing-verdict');
@@ -169,7 +166,7 @@
   const m=list.find(x=>String(x.id)===current?.id&&kind===current?.kind)||list[0];
   if(!m){
    current=null;
-   out.push(el('p',p.waiting?'21시 이후, 등록 후 최소 1시간이 지난 문항부터 표시됩니다. 늦은 등록 및 시각 미기록은 다음 날 점검합니다.':p.retryWaiting?'재인출은 최초 응답에서 10분 이상 지난 후 가능합니다.':'현재 마감 복습 대기 문항이 없습니다.'));
+   out.push(el('p',p.retryWaiting?'재인출은 최초 응답에서 10분 이상 지난 후 가능합니다.':p.blocked?'정답 미설정 오답이 남아 있습니다.':'오늘의 복습 및 마감 복습 완료.'));
   }else{
    current={id:String(m.id),kind};
    out.push(el('p',(kind==='retry'?'재인출':'첫 인출')+' · 남은 '+list.length+'개 · '+[m.subject,m.subsubject].filter(Boolean).join(' / '),'muted'));
@@ -199,13 +196,14 @@
   const index=state.mistakes.findIndex(m=>String(m.id)===selected.id);if(index<0){current=null;refresh();return}
   const m=state.mistakes[index],answer=v73AnswerOf(m),next=makeAttempt(m,new Date(),choice,answer,selected.kind);
   if(!next){current=null;refresh();return}
-  const original=JSON.parse(JSON.stringify(m));busy=true;m.camoClosing=next;
+  const original=JSON.parse(JSON.stringify(m));busy=true;
+  const day=next.first.day; m.camoReviewClosingV1={...(m.camoReviewClosingV1||{}),[day]:next};
   try{
    if(!save()){
     const i=state.mistakes.findIndex(x=>String(x.id)===selected.id);if(i>=0)state.mistakes[i]=original;
     return;
    }
-   feedback={result:next[selected.kind].result,answer,explanation:[m.why,m.trap,m.explanation].filter(Boolean).join('\n\n')};current=null;
+   feedback={day,result:next[selected.kind].result,answer,explanation:[m.why,m.trap,m.explanation].filter(Boolean).join('\n\n')};current=null;
   }finally{busy=false;refresh()}
  }
  window.cpaClosingSync=refresh;
