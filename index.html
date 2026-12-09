@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v129.1.0</title>
-<meta content="v129.1.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v129.1.1</title>
+<meta content="v129.1.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -1578,6 +1578,27 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 @keyframes v74GreenPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #c4efd5}}
 @keyframes v74RedPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #fbd1d4}}
 @media(prefers-reduced-motion:reduce){#reviewPractice .v74-ox-effect.is-playing{animation:v74Minimal 1.4s ease-out both}#reviewPractice.v74-ox-correct #reviewCard,#reviewPractice.v74-ox-wrong #reviewCard{animation:none}@keyframes v74Minimal{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}}
+
+/* Closing is a second stage of the same review workspace, not a new queue. */
+#camoClosingPanel[hidden]{display:none!important}
+#reviewPractice.camo-closing-active #reviewCard,
+#reviewPractice.camo-closing-active #reviewActions,
+#reviewPractice.camo-closing-active #reviewFeedback,
+#reviewPractice.camo-closing-active .v80-review-nav,
+#reviewPractice.camo-closing-active .cpa-p1-card-footer{display:none!important}
+#reviewPractice #camoClosingPanel{margin:10px 0;padding:12px;box-shadow:none}
+#camoClosingBody .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#camoClosingBody .actions button{min-height:44px;min-width:0}
+/* Closing feedback shares regular OX pulses without touching the regular card. */
+#camoClosingBody .camo-closing-verdict{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid currentColor;font-size:16px;font-weight:800;margin:10px 0}
+#camoClosingBody .camo-closing-verdict[data-result="정답"]{background:#e3f7ec;color:#11643c}
+#camoClosingBody .camo-closing-verdict[data-result="오답"]{background:#fff0f0;color:#9d252d}
+#camoClosingBody .camo-closing-verdict[data-result="헷갈림"]{background:#fff5dc;color:#80550d}
+#camoClosingBody .camo-closing-verdict.is-playing[data-result="정답"]{animation:v74GreenPulse .75s ease-out}
+#camoClosingBody .camo-closing-verdict.is-playing[data-result="오답"]{animation:v74RedPulse .75s ease-out}
+#camoClosingBody .camo-closing-verdict.is-playing[data-result="헷갈림"]{animation:camoClosingAmberPulse .75s ease-out}
+@keyframes camoClosingAmberPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #f2d58d}}
+@media(prefers-reduced-motion:reduce){#camoClosingBody .camo-closing-verdict.is-playing{animation:none!important}}
 
 /* v86—v90: neutral compact UI, preserving the existing color tokens. */
 .cpa-v86-health,.cpa-v89-panel{border:1px solid var(--line);background:var(--card);padding:15px;margin:14px 0;border-radius:10px}
@@ -4395,8 +4416,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="hidden" id="reviewActions">
 <div class="cpa-p1-action-dock">
  <div aria-label="OX 판단 후 정답 보기" class="hidden" id="v73OXReview">
- <strong>먼저 O / X를 판단해 보세요.</strong><p class="muted" style="margin:5px 0;font-size:12px">답을 누른 후 정답과 해설이 표시되고, 복습 결과를 기록할 수 있습니다.</p>
- <div class="v73-ox-answers"><button data-v73-review-ox="O" type="button">O · 옳음</button><button data-v73-review-ox="X" type="button">X · 틀림</button></div>
+ <strong>O / X와 확신도를 함께 선택하세요.</strong><p class="muted" style="margin:5px 0;font-size:12px">정답 공개 전 판단을 기록합니다. 해설 확인 후 다음 문제로 진행하세요.</p>
+ <div class="v73-ox-answers" role="group" aria-label="정답 공개 전 OX 및 확신도"><button data-v73-review-ox="O" data-v73-confidence="high" type="button">O · 확신</button><button data-v73-review-ox="X" data-v73-confidence="high" type="button">X · 확신</button><button data-v73-review-ox="O" data-v73-confidence="low" type="button">O · 헷갈림</button><button data-v73-review-ox="X" data-v73-confidence="low" type="button">X · 헷갈림</button></div>
  </div>
  <button class="primary review-reveal-button" id="revealAnswer">정답 · 해설 확인하기</button>
  <button class="secondary hidden" id="v77FixOXCurrent" type="button">OX 정답 설정 · 복습 시작</button>
@@ -4406,7 +4427,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div aria-live="polite" class="hidden" id="v73JudgmentInfo"></div>
 <div id="reviewAnswerContent"></div>
 <div class="cpa-p1-judge-dock">
- <label class="review-result-label">이번 문제의 복습 결과를 선택하세요</label>
+ <label class="review-result-label" id="v73ReviewResultLabel">이번 문제의 복습 결과를 선택하세요</label>
  <div class="grid3">
  <button class="primary" id="resultCorrect">정답</button>
  <button id="resultUnsure">헷갈림</button>
@@ -4415,6 +4436,11 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 </div>
 </div>
+<details class="panel" hidden id="camoClosingPanel">
+<summary><strong>당일 오답 마감 복습</strong> <span id="camoClosingCount" aria-live="polite"></span></summary>
+<p class="muted">오늘의 필수 복습 완료 · 오늘 등록한 문항을 학습 종료 전 다시 인출합니다. 정규 250문항과 5회독에 합산하지 않습니다.</p>
+<div id="camoClosingBody"></div>
+</details>
 <div class="v80-review-nav">
  <button class="secondary" id="v80NextReview" type="button">건너뛰고 다음 문제 →</button>
  <button class="secondary hidden" id="v80RestartReview" type="button">↻ 이번 목록 다시 시작</button>
@@ -4525,11 +4551,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
   </div>
  </div>
 </details>
-<details class="panel" id="camoClosingPanel">
-<summary><strong>당일 오답 마감 복습</strong> <span id="camoClosingCount" aria-live="polite"></span></summary>
-<p class="muted">오늘 등록한 문항을 학습 종료 전 다시 인출합니다. 정규 250문항과 5회독에 합산하지 않습니다.</p>
-<div id="camoClosingBody"></div>
-</details>
+
 <details class="panel mistake-editor" id="mistakeEditor">
 <summary class="mistake-editor-summary"><span><span class="review-section-label">STEP 02 · REGISTER</span><strong>OX 오답 등록</strong><small>문장 → O/X → 필수 해설 → 저장 · 모든 오답 5회독 자동 적용</small></span><span aria-hidden="true" class="editor-chevron">⌄</span></summary>
 <div class="v73-flow"><strong>문장 · O/X · 해설만 입력하면 저장할 수 있어요.</strong><small>과목과 단원은 다음 등록에도 유지됩니다. 오답 원인·교재·메모는 아래 선택 입력에서 추가할 수 있어요.</small></div>
@@ -7911,10 +7933,12 @@ function renderReviewCard(){
     ? '<div class="v80-review-empty"><strong>오늘의 복습 완료</strong><p>추가 복습 가능 · 미완료 문항은 그대로 유지됩니다.</p></div>'
     : '<div class="v80-review-empty"><strong>조건에 맞는 문제가 없습니다.</strong><p>과목이나 복습 상태를 변경해 보세요.</p></div>';
   cpaV80SetReviewNav(false,allSeen);
-  actions.classList.add("hidden");document.getElementById('v73OXReview')?.classList.add('hidden');document.getElementById('v77FixOXCurrent')?.classList.add('hidden');document.getElementById('v72EnableCurrentReview')?.classList.add('hidden');return;
+  actions.classList.add("hidden");document.getElementById('v73OXReview')?.classList.add('hidden');document.getElementById('v77FixOXCurrent')?.classList.add('hidden');document.getElementById('v72EnableCurrentReview')?.classList.add('hidden');window.cpaClosingSync?.();return;
  }
  cpaV80SetReviewNav(true,false);
- activeReviewId=current.id;answerRevealed=false;answer.classList.add("hidden");v73ReviewChoice=null;
+ activeReviewId=current.id;answerRevealed=false;answer.classList.add("hidden");v73ReviewChoice=null;v73ReviewConfidence=null;
+ document.getElementById("v73ReviewResultLabel").textContent="이번 문제의 복습 결과를 선택하세요";
+ for(const [id,label] of [["resultCorrect","정답"],["resultUnsure","헷갈림"],["resultWrong","오답"]])document.getElementById(id).textContent=label;
  document.getElementById('reviewPractice')?.classList.remove('v74-ox-correct','v74-ox-wrong');
  const useOX=v73IsOX(current);
  const pendingOX=useOX&&!v73AnswerOf(current);
@@ -7957,16 +7981,18 @@ function renderReviewCard(){
   document.getElementById('resultUnsure').classList.add('hidden');
   document.getElementById('resultWrong').classList.add('hidden');
  }
+ window.cpaClosingSync?.();
  if(useOX&&!pendingOX&&current.sample!==true&&current.sample!=='예')try{window.cpaReviewTimingV1?.prepare(String(current.id))}catch(_){/* optional */}
 }
 function recordReview(result){
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);if(!m||!v73AnswerOf(m))return;
- const original=JSON.parse(JSON.stringify(m)),previousChoice=v73ReviewChoice;
+ if(v73IsOX(m)&&v73ConfidenceResult(v73ReviewChoice,v73ReviewConfidence,v73AnswerOf(m))!==result)return;
+ const original=JSON.parse(JSON.stringify(m)),previousChoice=v73ReviewChoice,previousConfidence=v73ReviewConfidence;
  const previousActive=activeReviewId,today=isoToday(),modern=v72Active(m);
  const practice=cpaV80PracticeToday(m,today)||!!window.cpaV101Focus?.active||(v125Enabled()&&!v72Due(m,today));
  m.reviewHistory=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
  const entry={date:today,result,schedule:practice?'practice-v80':modern?'v72':'legacy',at:new Date().toISOString()};
- if(v73IsOX(m)&&v73ReviewChoice)entry.oxChoice=v73ReviewChoice;
+ if(v73IsOX(m)&&v73ReviewChoice){entry.oxChoice=v73ReviewChoice;entry.camoConfidenceV1={version:1,level:v73ReviewConfidence,correct:v73ReviewChoice===v73AnswerOf(m)};}
  if(entry.oxChoice&&m.sample!==true&&m.sample!=='예')try{const timing=window.cpaReviewTimingV1?.finish(String(m.id),entry.oxChoice);if(timing)entry.camoTimingV1=timing}catch(_){/* optional measurement never blocks save */}
  if(practice){
   // One compact summary per item per day prevents unbounded iPhone storage growth.
@@ -7977,6 +8003,7 @@ function recordReview(result){
    // Compact practice rows describe the latest attempt; never keep stale timing.
    delete prior.camoTimingV1;if(entry.camoTimingV1)prior.camoTimingV1=entry.camoTimingV1;
    if(entry.oxChoice)prior.oxChoice=entry.oxChoice;
+   delete prior.camoConfidenceV1;if(entry.camoConfidenceV1)prior.camoConfidenceV1=entry.camoConfidenceV1;
    prior.correctAttempts=(Number(prior.correctAttempts)||0)+(result==='정답'?1:0);
    prior.unsureAttempts=(Number(prior.unsureAttempts)||0)+(result==='헷갈림'?1:0);
    prior.wrongAttempts=(Number(prior.wrongAttempts)||0)+(result==='오답'?1:0);
@@ -8010,12 +8037,12 @@ function recordReview(result){
   }
  }
  // Put the finished item behind us BEFORE save() rerenders the active review tab.
- cpaV80Seen.add(String(m.id));activeReviewId=null;v73ReviewChoice=null;
+ cpaV80Seen.add(String(m.id));activeReviewId=null;v73ReviewChoice=null;v73ReviewConfidence=null;
  if(!save()){
   // save() normalizes the array even on failure, so restore by id in current state.
   const index=(state.mistakes||[]).findIndex(x=>x.id===previousActive);
   if(index>=0)state.mistakes[index]=original;
-  cpaV80Seen.delete(String(previousActive));activeReviewId=previousActive;v73ReviewChoice=previousChoice;
+  cpaV80Seen.delete(String(previousActive));activeReviewId=previousActive;v73ReviewChoice=previousChoice;v73ReviewConfidence=previousConfidence;
   return;
  }
  cpaV1222SaveSession();
@@ -8124,7 +8151,7 @@ function cpaMobileReviewScroll(id,{mobileOnly=false}={}){
 document.getElementById('v80NextReview').addEventListener('click',()=>{
  if(activeReviewId!==null)cpaV80Seen.add(String(activeReviewId));
  cpaV1222SaveSession();
- activeReviewId=null;answerRevealed=false;v73ReviewChoice=null;
+ activeReviewId=null;answerRevealed=false;v73ReviewChoice=null;v73ReviewConfidence=null;
  document.getElementById('reviewFeedback').hidden=true;
  renderReviewCard();
  cpaMobileReviewScroll('reviewCard');
@@ -8140,19 +8167,21 @@ document.getElementById("revealAnswer").addEventListener("click",()=>{
 });
 document.getElementById('v73OXReview').addEventListener('click',e=>{
  const button=e.target.closest('[data-v73-review-ox]');if(!button)return;
- const m=(state.mistakes||[]).find(x=>x.id===activeReviewId),chosen=button.dataset.v73ReviewOx;
- if(!m||!v73IsOX(m)||!v73AnswerOf(m)||!(chosen==='O'||chosen==='X'))return;
+ const m=(state.mistakes||[]).find(x=>x.id===activeReviewId),chosen=button.dataset.v73ReviewOx,confidence=button.dataset.v73Confidence;
+ if(!m||!v73IsOX(m)||v73ReviewChoice!==null||document.getElementById('v73OXReview').classList.contains('hidden'))return;
+ const result=v73ConfidenceResult(chosen,confidence,v73AnswerOf(m));if(!result)return;
  try{window.cpaReviewTimingV1?.choose(String(m.id),chosen)}catch(_){/* optional */}
- v73ReviewChoice=chosen;
+ v73ReviewChoice=chosen;v73ReviewConfidence=confidence;
  const isCorrect=chosen===v73AnswerOf(m);
  const info=document.getElementById('v73JudgmentInfo');
  info.classList.remove('hidden');
- info.textContent=(isCorrect?'✓ 정답':'× 오답')+' · 내 판단 '+chosen+' / 정답 '+v73AnswerOf(m)+(isCorrect?' · 확신이 없었다면 헷갈림으로 기록하세요.':' · 해설을 확인한 뒤 오답으로 기록하세요.');
+ info.textContent=(isCorrect?'✓ 정답':'× 오답')+' · 내 판단 '+chosen+' ('+(confidence==='high'?'확신':'헷갈림')+') / 정답 '+v73AnswerOf(m)+' · 기록 예정: '+result;
  info.dataset.correct=String(isCorrect);
  v74PlayOXEffect(isCorrect);
- document.getElementById('resultCorrect').classList.toggle('hidden',!isCorrect);
- document.getElementById('resultUnsure').classList.toggle('hidden',!isCorrect);
- document.getElementById('resultWrong').classList.toggle('hidden',isCorrect);
+ document.getElementById('v73ReviewResultLabel').textContent='해설 확인 후 복습 결과를 저장하세요.';
+ for(const [id,label] of [['resultCorrect','정답'],['resultUnsure','헷갈림'],['resultWrong','오답']]){
+  const b=document.getElementById(id);b.classList.toggle('hidden',label!==result);b.textContent='다음 문항 · '+label+' 기록';
+ }
  document.getElementById('answerPanel').classList.remove('hidden');
  document.getElementById('v73OXReview').classList.add('hidden');
  cpaMobileReviewScroll('answerPanel');
@@ -8168,7 +8197,11 @@ document.getElementById("mistakeListSubject").addEventListener("change",()=>{cpa
 let cpaV102ArchiveInputTimer=0;document.getElementById("mistakeSearch").addEventListener("input",()=>{clearTimeout(cpaV102ArchiveInputTimer);cpaV102ArchiveInputTimer=setTimeout(()=>{cpaV49MistakeLimit=30;renderMistakeList()},170)});
 document.getElementById("cpaV49MoreMistakes")?.addEventListener("click",()=>{cpaV49MistakeLimit+=30;renderMistakeList()});
 let editingMistakeId=null;
-let v73InputMode='ox',v73ReviewChoice=null;
+let v73InputMode='ox',v73ReviewChoice=null,v73ReviewConfidence=null;
+function v73ConfidenceResult(choice,confidence,answer){
+ if(!['O','X'].includes(choice)||!['O','X'].includes(answer)||!['high','low'].includes(confidence))return null;
+ return choice!==answer?'오답':confidence==='low'?'헷갈림':'정답';
+}
 const V73_DRAFT_KEY='CPA_PASS_TRACKER_V73_OX_DRAFT_V1';
 function v73AnswerOf(m){
  if(!m||m.oxMode===false)return '';
@@ -12281,7 +12314,7 @@ document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlK
 const tag=e.target?.tagName||'',editable=e.target?.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(tag);if(editable)return;
 if(!document.getElementById('mistakes')||document.getElementById('mistakes').classList.contains('hidden'))return;
 const key=e.key.toLowerCase();let button=null;
-if(key==='o'||key==='x'){const box=$('v73OXReview');if(box&&!box.classList.contains('hidden'))button=box.querySelector('[data-v73-review-ox="'+key.toUpperCase()+'"]');}
+if(key==='o'||key==='x'){const box=$('v73OXReview');if(box&&!box.classList.contains('hidden'))button=box.querySelector('[data-v73-review-ox="'+key.toUpperCase()+'"][data-v73-confidence="'+(e.shiftKey?'low':'high')+'"]');}
 else if(key==='n')button=$('v80NextReview')?.classList.contains('hidden')?null:$('v80NextReview');
 else if(['1','2','3'].includes(key)){const panel=$('answerPanel');if(panel&&!panel.classList.contains('hidden'))button=$({'1':'resultCorrect','2':'resultUnsure','3':'resultWrong'}[key]);}
 if(button&&!button.disabled&&!button.classList.contains('hidden')){e.preventDefault();button.click()}

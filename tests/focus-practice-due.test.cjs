@@ -9,6 +9,7 @@ const take = (start, end) => html.slice(html.indexOf(start), html.indexOf(end, h
 const source = [
   take('const V72_OFFSETS=', 'function v72ProgressLabel('),
   take('const REVIEW_INTERVALS=', 'function v82SpreadExisting('),
+  take('function v73ConfidenceResult(', 'const V73_DRAFT_KEY='),
   take('function recordReview(', 'function showReviewFeedback(')
 ].join('\n');
 const day = '2026-12-04';
@@ -17,10 +18,10 @@ function fixture(mistakes,today=day) {
   const state = {mistakes};
   const window = {cpaV101Focus: {active: false}};
   const context = vm.createContext({state, window, doc: {}, document: {getElementById: () => null},
-    dateISO: () => today, v73IsOX: () => true, v73AnswerOf: () => 'O', v73ReviewChoice: null,
+    dateISO: () => today, v73IsOX: () => true, v73AnswerOf: () => 'O', v73ReviewChoice: null, v73ReviewConfidence: null,
     sessionStorage: {getItem: () => null, setItem() {}}, save: () => true, showReviewFeedback() {}
   });
-  return vm.runInContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;recordReview(result);}})', context);
+  return vm.runInContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;v73ReviewChoice="O";v73ReviewConfidence="high";recordReview(result);}})', context);
 }
 
 test('focused practice does not remove a due review or count a second unique item at the 200 limit', () => {
@@ -29,9 +30,9 @@ test('focused practice does not remove a due review or count a second unique ite
   const reviewed = Array.from({length: 199}, (_, i) => ({id: String(i), reviewHistory: [{date: day, schedule: 'practice-v80'}]}));
   const state = {mistakes: [due, other, ...reviewed]};
   const window = {cpaV101Focus: {active: true}};
-  const api = vm.runInNewContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;recordReview(result);}})',
+  const api = vm.runInNewContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;v73ReviewChoice="O";v73ReviewConfidence="high";recordReview(result);}})',
     {state, window, document: {getElementById: () => null}, dateISO: () => day, v73IsOX: () => true, v73AnswerOf: () => 'O',
-      v73ReviewChoice: null, sessionStorage: {getItem: () => null, setItem() {}}, save: () => true, showReviewFeedback() {}});
+      v73ReviewChoice: null, v73ReviewConfidence: null, sessionStorage: {getItem: () => null, setItem() {}}, save: () => true, showReviewFeedback() {}});
   api.record('due', '정답');
   window.cpaV101Focus.active = false;
   assert.equal(due.nextReview, day);
