@@ -9,16 +9,20 @@ const attempt=(m,now,choice,kind='first')=>api.makeAttempt(m,now,choice,m.actual
 const store=(m,a,d=day)=>{m.camoReviewClosingV1={...(m.camoReviewClosingV1||{}),[d]:a}};
 test('today actual wrongs enter closing immediately regardless of registration date or hour',()=>{
  const m=wrong('a'),newOnly=q('new'),correct=q('correct',time(10,7),{reviewHistory:[{date:day,result:'정답',schedule:'v72'}]}),unsure=q('unsure',time(10,7),{reviewHistory:[{date:day,result:'헷갈림',schedule:'v72'}]});
- assert.deepEqual(plan([m,newOnly,correct,unsure],time(10,8)).queue.map(x=>x.id),['a']);
+ assert.deepEqual(plan([m,newOnly,correct,unsure],time(10,8)).queue.map(x=>x.id).sort(),['a','unsure']);
  assert.equal(plan([m],time(11,8)).queue.length,0);
 });
 test('wrong practice attempts survive a later correct compact row; legacy wrongs included, duplicate IDs deduped',()=>{
  const p=q('p',time(1,7),{reviewHistory:[{date:day,result:'정답',schedule:'practice-v80',wrongAttempts:1}]}),l=q('l',time(1,7),{reviewHistory:[{date:day,result:'오답',schedule:'legacy'}]}),old=wrong('old',{reviewHistory:[{date:'2026-12-09',result:'오답',schedule:'v72'}]});
  assert.deepEqual(plan([p,p,l,old],time(10,9)).queue.map(x=>x.id).sort(),['l','p']);
 });
+test('uncertain practice count survives later correct and weak outcomes dedupe across schedules',()=>{
+ const p=q('p',time(1,7),{reviewHistory:[{date:day,result:'정답',schedule:'practice-v80',unsureAttempts:1}]}),both=wrong('both',{reviewHistory:[{date:day,result:'오답',schedule:'v72'},{date:day,result:'헷갈림',schedule:'practice-v80',unsureAttempts:1}]}),old=wrong('old',{reviewHistory:[{date:'2026-12-09',result:'헷갈림',schedule:'v72'}]});
+ const r=plan([p,both,old],time(10,8));assert.equal(r.weakToday,2);assert.deepEqual(r.queue.map(x=>x.id).sort(),['both','p']);
+});
 test('sample and unverified questions excluded; old registration closing never blocks new daily round',()=>{
  const a=wrong('a',{camoClosing:{first:{day:'2026-12-10',at:time(10,7).toISOString(),result:'정답',choice:'O'}}}),sample=wrong('sample',{sample:true}),blocked=wrong('no-answer',{actualJudgment:''});
- const p=plan([a,sample,blocked],time(10,8));assert.equal(p.queue.length,1);assert.equal(p.blocked,1);assert.equal(p.wrongToday,2);
+ const p=plan([a,sample,blocked],time(10,8));assert.equal(p.queue.length,1);assert.equal(p.blocked,1);assert.equal(p.weakToday,2);
 });
 test('first grades OX, unsure distinct, no mutation and no attempt for correct-only item',()=>{
  const m=wrong('a'),before=JSON.stringify(m);

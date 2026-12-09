@@ -17,19 +17,19 @@
   return {first:cleanAttempt(c?.first)&&c.first.day===day?c.first:null,retry:cleanAttempt(c?.retry)&&c.retry.day===day?c.retry:null};
  };
  const hash=v=>{let h=2166136261;for(const ch of String(v))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
- function wrongToday(m,day){
+ function weakToday(m,day){
   return (Array.isArray(m?.reviewHistory)?m.reviewHistory:[]).some(h=>h&&h.date===day&&(
-   (['v72','legacy'].includes(h.schedule)&&h.result==='오답')||
-   (h.schedule==='practice-v80'&&(h.result==='오답'||(Number.isInteger(h.wrongAttempts)&&h.wrongAttempts>0)))
+   (['v72','legacy'].includes(h.schedule)&&['오답','헷갈림'].includes(h.result))||
+   (h.schedule==='practice-v80'&&(['오답','헷갈림'].includes(h.result)||(Number.isInteger(h.wrongAttempts)&&h.wrongAttempts>0)||(Number.isInteger(h.unsureAttempts)&&h.unsureAttempts>0)))
   ));
  }
  function plan(items,now,answerOf){
-  const day=localDay(now),out={day,wrongToday:0,eligible:0,blocked:0,completed:0,correct:0,unsure:0,wrong:0,queue:[],retry:[],retryWaiting:0};
+  const day=localDay(now),out={day,weakToday:0,eligible:0,blocked:0,completed:0,correct:0,unsure:0,wrong:0,queue:[],retry:[],retryWaiting:0};
   if(day<CLOSING_START)return out;
   const candidates=[],retries=[],seen=new Set();
   for(const m of Array.isArray(items)?items:[]){
-   if(!real(m)||seen.has(String(m.id))||!wrongToday(m,day))continue;
-   seen.add(String(m.id));out.wrongToday++;
+   if(!real(m)||seen.has(String(m.id))||!weakToday(m,day))continue;
+   seen.add(String(m.id));out.weakToday++;
    const answer=answerOf(m);if(answer!=='O'&&answer!=='X'){out.blocked++;continue}
    const {first,retry}=status(m,day);out.eligible++;
    if(!first){candidates.push(m);continue}
@@ -124,7 +124,7 @@
  function closingStage({enabled,filter,subject,focus,extra,remaining,queued}={}){
   return enabled===true&&filter==='due'&&!subject&&!focus&&!extra&&remaining===0&&queued===0;
  }
- const API=Object.freeze({plan,makeAttempt,evaluate,curve,update,events,examProjection,localDay,START,CLOSING_START,wrongToday,closingStage});
+ const API=Object.freeze({plan,makeAttempt,evaluate,curve,update,events,examProjection,localDay,START,CLOSING_START,weakToday,closingStage});
  if(typeof module!=='undefined'&&module.exports)module.exports=API;
  if(typeof window==='undefined'||typeof document==='undefined')return;
  window.CPA_CAMO=API;
@@ -151,9 +151,9 @@
   if(entering)panel.open=true;
   const p=snapshot();
   if(feedback&&feedback.day!==p.day){feedback=null;current=null;}
-  count.textContent=' · '+p.completed+'/'+p.eligible+' · 오늘 오답 '+p.wrongToday;
+  count.textContent=' · '+p.completed+'/'+p.eligible+' · 오늘 오답·헷갈림 '+p.weakToday;
   if(!panel.open)return;
-  const out=[el('p','오늘 복습 오답 '+p.wrongToday+'개 · 마감 정답 '+p.correct+' · 헷갈림 '+p.unsure+' · 오답 '+p.wrong+' · 정답 미확인 '+p.blocked,'muted')];
+  const out=[el('p','오늘 복습 오답·헷갈림 '+p.weakToday+'개 · 마감 정답 '+p.correct+' · 헷갈림 '+p.unsure+' · 오답 '+p.wrong+' · 정답 미확인 '+p.blocked,'muted')];
   if(feedback){
    const symbol=feedback.result==='정답'?'✓':feedback.result==='오답'?'×':'?';
    const verdict=el('h3',symbol+' '+feedback.result+' · 정답 '+feedback.answer,'camo-closing-verdict');
@@ -166,7 +166,7 @@
   const m=list.find(x=>String(x.id)===current?.id&&kind===current?.kind)||list[0];
   if(!m){
    current=null;
-   out.push(el('p',p.retryWaiting?'재인출은 최초 응답에서 10분 이상 지난 후 가능합니다.':p.blocked?'정답 미설정 오답이 남아 있습니다.':'오늘의 복습 및 마감 복습 완료.'));
+   out.push(el('p',p.retryWaiting?'재인출은 최초 응답에서 10분 이상 지난 후 가능합니다.':p.blocked?'정답 미설정 문항이 남아 있습니다.':'오늘의 복습 및 마감 복습 완료.'));
   }else{
    current={id:String(m.id),kind};
    out.push(el('p',(kind==='retry'?'재인출':'첫 인출')+' · 남은 '+list.length+'개 · '+[m.subject,m.subsubject].filter(Boolean).join(' / '),'muted'));
