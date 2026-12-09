@@ -161,3 +161,7 @@ test('Empty preview reports shortfall and never manufactures candidates',()=>{
  const x=api.previewQueue([],[],200,today);
  assert.equal(x.selected.length,0);assert.equal(x.shortage,200);assert.equal(x.newUnique,0);
 });
+
+test('CAMO preview caps new unique budget at 250 from Dec 9',()=>{
+ const due=Array.from({length:260},(_,i)=>question('camo-'+i));const x=api.previewQueue(due,[],999,'2026-12-09');assert.equal(x.budget,250);assert.equal(x.selected.length,250);assert.equal(x.newUnique,250);
+});
