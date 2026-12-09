@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v128.9.2</title>
-<meta content="v128.9.2" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v129.0.0</title>
+<meta content="v129.0.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4369,7 +4369,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div id="cpaV128Toolbar" role="region" aria-label="복습 빠른 조작">
  <div class="cpa-v128-toolbar-title">
   <span>오늘의 복습</span>
-  <span class="cpa-p1-mode-badge" id="cpaP1ModeBadge" data-mode="mandatory">오늘 필수 200</span>
+  <span class="cpa-p1-mode-badge" id="cpaP1ModeBadge" data-mode="mandatory">오늘 필수 250</span>
  </div>
 
 </div>
@@ -4454,12 +4454,12 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
    <button type="button" class="secondary" id="cpaV128OpenAnalytics">통계·분석 보기</button>
   </div>
   <div class="cpa-p1-tools-group cpa-review-settings" id="cpaReviewSettingsGroup">
-   <div class="cpa-p1-tools-group-head"><strong>일일 복습량 · 추가 복습 · 우선순위</strong><span>필수 200문제와 추가 복습은 별도로 집계됩니다</span></div>
+   <div class="cpa-p1-tools-group-head"><strong>일일 복습량 · 추가 복습 · 우선순위</strong><span>필수 250문제와 추가 복습은 별도로 집계됩니다</span></div>
    <div class="v82-review-controls" aria-label="일일 복습량 관리">
     <div class="v82-review-goal">
      <label for="v82DailyTarget" id="v125DailyLabel">하루 기본 복습량</label>
      <div class="cpa-goal-control">
-      <div class="cpa-goal-field"><input id="v82DailyTarget" type="number" inputmode="numeric" min="50" max="500" step="25" value="200" aria-label="하루 목표 복습 문제 수"/><span class="cpa-goal-unit">문제</span></div>
+      <div class="cpa-goal-field"><input id="v82DailyTarget" type="number" inputmode="numeric" min="50" max="500" step="25" value="250" aria-label="하루 목표 복습 문제 수"/><span class="cpa-goal-unit">문제</span></div>
       <button class="secondary" id="v82SaveTarget" type="button">적용</button>
      </div>
     </div>
@@ -4472,7 +4472,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
      <details class="cpa-v87-panel" id="cpaV87Forecast"><summary><strong>향후 30일 복습량 미리보기</strong><span>과부하 날짜·분산 필요량</span></summary><div class="cpa-v87-body"><div class="cpa-v87-meta" id="cpaV87Summary" aria-live="polite">복습 일정을 분석합니다.</div><div id="cpaV87Bars" class="cpa-v87-bars"></div><details class="cpa-v87-details"><summary>30일 날짜별 예상 분량 펼치기</summary><div id="cpaV87Table" class="cpa-v87-table"></div></details><p class="muted cpa-v87-footnote">수치는 현재 예정일 기준으로 계산합니다. 미완료 이월 문제는 오늘에 포함하며, 과부하는 숨기지 않습니다. ‘예정일 분산’을 누를 때만 기존 일정이 변경됩니다.</p></div></details>
     </div>
     <div class="cpa-review-status-block">
-     <p class="muted v82-review-meta" id="v82QueueInfo" aria-live="polite">기본 목표 200문제 · 복습 기한과 난이도를 고려해 분산합니다.</p>
+     <p class="muted v82-review-meta" id="v82QueueInfo" aria-live="polite">기본 목표 250문제 · 복습 기한과 난이도를 고려해 분산합니다.</p>
      <div class="v80-review-tools"><span class="v80-review-note" id="v80ReviewHint">5회독 진도는 하루 한 번만 인정 · 추가 복습은 횟수 제한 없음</span></div>
     </div>
    </div>
@@ -4524,6 +4524,11 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
    </details>
   </div>
  </div>
+</details>
+<details class="panel" id="camoClosingPanel">
+<summary><strong>당일 오답 마감 복습</strong> <span id="camoClosingCount" aria-live="polite"></span></summary>
+<p class="muted">오늘 등록한 문항을 학습 종료 전 다시 인출합니다. 정규 250문항과 5회독에 합산하지 않습니다.</p>
+<div id="camoClosingBody"></div>
 </details>
 <details class="panel mistake-editor" id="mistakeEditor">
 <summary class="mistake-editor-summary"><span><span class="review-section-label">STEP 02 · REGISTER</span><strong>OX 오답 등록</strong><small>문장 → O/X → 필수 해설 → 저장 · 모든 오답 5회독 자동 적용</small></span><span aria-hidden="true" class="editor-chevron">⌄</span></summary>
@@ -6023,7 +6028,7 @@ function aiSubmitCurrent(){
    page:"",number:String(activeAiIndex+1),choice:"①~⑤",statement:q.question+"\n"+q.choices.map((c,i)=>`${i+1}. ${c}`).join("\n"),
    myAnswer:String(activeAiChoice),correctAnswer:String(q.answer),why:"AI 문제 풀이에서 오답 선택",trap:"",
    explanation:q.explanation+(q.choiceExplanations.length?"\n선지별 해설:\n"+q.choiceExplanations.map((x,i)=>`${i+1}. ${x}`).join("\n"):""),
-   importance:"중",memo:"AI 생성 문제 — 출처·정답 검증 필요",status:"복습 필요",createdAt:dateISO(),nextReview:addDaysISO(dateISO(),1),
+   importance:"중",memo:"AI 생성 문제 — 출처·정답 검증 필요",status:"복습 필요",createdAt:dateISO(),camoRegisteredAt:new Date().toISOString(),nextReview:addDaysISO(dateISO(),1),
    lastReview:"",lastResult:"",reviewCount:0,intervalStage:0,reviewHistory:[],sample:"아니오"};
   v78ConvertAIWrong(mistake,origin);
   state.mistakes.unshift(mistake);
@@ -6239,7 +6244,7 @@ function renderDashboardMistakeSummary(){
  document.getElementById("dashMistakeTotal").textContent=items.length+"개";
  document.getElementById("dashMistakeBar").style.width=pct+"%";
  document.getElementById("dashMistakeProgress").textContent=v125
-  ?`의무 복습 ${stats.mandatoryDone}/200개${stats.uniqueDone>=200?' · 달성 ✓'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):` (${pct}%)`} · 고유 ${stats.uniqueDone}개 (정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone})${stats.repeatAttempts?' · 반복 '+stats.repeatAttempts+'회 제외':''} · 남은 대기 ${due.length}개${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}`
+  ?`의무 복습 ${stats.mandatoryDone}/${stats.target}개${stats.uniqueDone>=stats.target?' · 달성 ✓'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):` (${pct}%)`} · 고유 ${stats.uniqueDone}개 (정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone})${stats.repeatAttempts?' · 반복 '+stats.repeatAttempts+'회 제외':''} · 남은 대기 ${due.length}개${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}`
   :`오늘 기본 목표 ${target}개 · 완료 ${done}개 · 달성 ${pct}%`;
  const subjects=["세법","경영학","재무관리","재무회계","경제학","정부회계","원가관리회계","감사","기업법"];
  document.getElementById("dashMistakeSubjects").innerHTML=subjects.map(s=>{
@@ -7635,7 +7640,7 @@ let v82ExtraAllowance=0,v82AllowanceDay=isoToday();
 const CPA_V125_START='2026-12-04';
 let v125ExtraMode=false,v125AllowRepeat=false;
 function v125Enabled(){return isoToday()>=CPA_V125_START}
-function v82Target(){if(v125Enabled())return 200;const n=Number(state.reviewDailyTarget);return Number.isInteger(n)&&n>=50&&n<=500?n:200}
+function v82Target(day=isoToday()){if(day>='2026-12-09')return 250;if(day>=CPA_V125_START)return 200;const n=Number(state.reviewDailyTarget);return Number.isInteger(n)&&n>=50&&n<=500?n:200}
 function v125Seen(m,day=isoToday()){return (m.reviewHistory||[]).some(h=>h&&h.date===day)}
 function v125Done(day=isoToday()){
  return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true&&v125Seen(m,day)).length;
@@ -7660,10 +7665,10 @@ function v125DailyStats(day=isoToday()){
    repeatAttempts+=Math.max(0,pracAttempts-1);
   }
  }
- const target=v82Target();
- const mandatoryDone=Math.min(uniqueDone,200);
- const mandatoryRemaining=Math.max(0,200-uniqueDone);
- const extraUniqueDone=Math.max(0,uniqueDone-200);
+ const target=v82Target(day);
+ const mandatoryDone=Math.min(uniqueDone,target);
+ const mandatoryRemaining=Math.max(0,target-uniqueDone);
+ const extraUniqueDone=Math.max(0,uniqueDone-target);
  return {uniqueDone,regularDone,practiceOnlyDone,repeatAttempts,target,mandatoryDone,mandatoryRemaining,extraUniqueDone};
 }
 function v125LastSeen(m){
@@ -7844,13 +7849,13 @@ function v82RefreshControls(){
  const q=v82DueQueue(),stats=v125DailyStats(),v125=v125Enabled(),done=v125?stats.uniqueDone:stats.regularDone,regularInQueue=Math.max(0,q.queue.length-q.supplementCount);
  const info=document.getElementById('v82QueueInfo');
  if(info)info.textContent=v125
-  ?`의무 복습 ${stats.mandatoryDone}/200개${stats.uniqueDone>=200?' · 오늘 목표 달성!'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):''} · 고유 ${stats.uniqueDone}개 (정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone})${stats.repeatAttempts?' · 반복 '+stats.repeatAttempts+'회 제외':''} · 남은 의무 ${stats.mandatoryRemaining}개 · 현재 대기 ${q.queue.length}개 (정규 ${regularInQueue}, 보충 ${q.supplementCount})${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}${q.queue.length===0&&stats.uniqueDone<200?' · 오늘 복습 가능한 문제가 부족합니다':''}`
+  ?`의무 복습 ${stats.mandatoryDone}/${stats.target}개${stats.uniqueDone>=stats.target?' · 오늘 목표 달성!'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):''} · 고유 ${stats.uniqueDone}개 (정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone})${stats.repeatAttempts?' · 반복 '+stats.repeatAttempts+'회 제외':''} · 남은 의무 ${stats.mandatoryRemaining}개 · 현재 대기 ${q.queue.length}개 (정규 ${regularInQueue}, 보충 ${q.supplementCount})${v125ExtraMode?' · 자유 추가 복습 중':v82ExtraAllowance?' · +'+v82ExtraAllowance+'개 선택':''}${q.queue.length===0&&stats.uniqueDone<stats.target?' · 오늘 복습 가능한 문제가 부족합니다':''}`
   :`오늘 ${done}/${stats.target}문제${v82ExtraAllowance?' · 추가 '+v82ExtraAllowance+'개 허용':''} · 기본 대기 ${q.queue.length}개 · 전체 기한 도래 ${q.ready.length}개${q.blocked?' · OX 정답 확인 '+q.blocked+'개':''}${q.ready.length>q.queue.length?' · 초과 '+(q.ready.length-q.queue.length)+'개는 이월 대기':''}`;
  const more=document.getElementById('v82MoreReview');if(more)more.disabled=v125?!v125SupplementQueue(new Set()).length&&!q.ready.length:!q.ready.length&&done===0;
  if(v125){
   const label=document.getElementById('v125DailyLabel');if(label)label.textContent='하루 의무 복습';
-  const btn=document.getElementById('v82SaveTarget');if(btn){btn.disabled=true;btn.title='2026-12-04부터 의무 복습은 하루 200문제로 고정됩니다.'}
-  el.disabled=true;el.value='200';
+  const btn=document.getElementById('v82SaveTarget');if(btn){btn.disabled=true;btn.title='하루 의무 복습은 '+stats.target+'문제로 고정됩니다.'}
+  el.disabled=true;el.value=String(stats.target);
   if(more)more.textContent='+50문제 선택 추가';
   const extra=document.getElementById('v80ExtraReview');if(extra)extra.textContent='↻ 자유 추가 복습';
  }
@@ -7868,7 +7873,7 @@ function renderMistakes(){
  const pct=Math.min(100,Math.round(done/Math.max(1,target)*100));
  document.getElementById("mistakeProgressBar").style.width=pct+"%";
  document.getElementById("mistakeProgressText").textContent=v125
-  ?`의무 복습 ${stats.mandatoryDone}/200개${stats.uniqueDone>=200?' · 달성 ✓'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):''} · 정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone}`
+  ?`의무 복습 ${stats.mandatoryDone}/${stats.target}개${stats.uniqueDone>=stats.target?' · 달성 ✓'+(stats.extraUniqueDone?' · 추가 +'+stats.extraUniqueDone+'개':''):''} · 정규 ${stats.regularDone} · 보충·추가 ${stats.practiceOnlyDone}`
   :`오늘 복습 ${done}/${target}개 · 기본 목표 ${pct}% 달성`;
  v82RefreshControls();
  renderReviewCard();
@@ -8090,7 +8095,7 @@ document.getElementById('v80ExtraReview').addEventListener('click',()=>{
  if(v125Enabled()){
   const unseen=v125SupplementQueue(new Set());
   if(!unseen.length&&!v82DueQueue().ready.length){
-   if(!confirm('오늘의 복습 가능한 문제를 모두 확인했어요. 이미 복습한 문제도 다시 연습할까요?\n다시 푸는 기록은 의무 200문제와 정규 5회독 횟수에 추가되지 않습니다.'))return;
+   if(!confirm('오늘의 복습 가능한 문제를 모두 확인했어요. 이미 복습한 문제도 다시 연습할까요?\n다시 푸는 기록은 의무 복습량과 정규 5회독 횟수에 추가되지 않습니다.'))return;
    v125AllowRepeat=true;
   }else v125AllowRepeat=false;
   v125ExtraMode=true;document.getElementById('reviewFilter').value='due';
@@ -8404,7 +8409,7 @@ document.getElementById('addMistake').addEventListener('click',()=>{
  }
  const m={id:'M-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),...values,
   oxMode:v73InputMode==='ox',
-  status:'복습 필요',createdAt:isoToday(),nextReview:addDaysISO(isoToday(),1),
+  status:'복습 필요',createdAt:isoToday(),camoRegisteredAt:new Date().toISOString(),nextReview:addDaysISO(isoToday(),1),
   lastReview:'',lastResult:'',reviewCount:0,intervalStage:0,reviewHistory:[],sample:'아니오'};
  if(v73InputMode==='ox'){
   m.actualJudgment=ox;m.correctAnswer=ox;
@@ -13463,5 +13468,6 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v128-app.js" defer></script>
 <script src="./assets/v1289-evidence-core.js" defer></script>
 <script src="./assets/v1287-analytics.js" defer></script>
+<script src="./assets/camo-v1.js" defer></script>
 </body>
 </html>
