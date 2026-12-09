@@ -85,3 +85,6 @@ test('No candidate data is persisted or mutated even when preview is empty',()=>
  m.window.CPA_V127_RENDER();assert.match(textOf(m.get('cpaV127QueuePreview')),/부족 200개/);
  assert.equal(m.queue(),m.before);assert.equal(JSON.stringify(m.state),before);
 });
+
+// Research-only unit-proxy knowledge model regression.
+require('./camo-knowledge.test.cjs');
