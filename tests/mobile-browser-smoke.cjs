@@ -137,6 +137,10 @@ async function check(browser,width,height){
    await page.waitForFunction(()=>document.getElementById('camoResearchResults')?.textContent.includes('오늘 과목별 복습 분포'));
    await bounded('#camoResearchDashboard');
    assert.ok((await camo.textContent()).includes('시험일 기억 개선 참고'));
+   const shadowBefore=await page.evaluate(()=>JSON.stringify(state.mistakes));
+   await camo.getByRole('button',{name:'Shadow 비교 실행',exact:true}).click();
+   assert.ok(!(await page.locator('#camoShadowResults').textContent()).includes('실행할 수 없습니다'));
+   assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),shadowBefore);
    await camo.locator('summary').click();
   }
   await bounded('#cpaDEvidence');

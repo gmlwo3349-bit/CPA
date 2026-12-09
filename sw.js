@@ -28,6 +28,8 @@ const assets = new Set([
   'assets/camo-knowledge.js',
   'assets/camo-review-cost.js',
   'assets/camo-research-dashboard.js',
+  'assets/camo-exam-optimization.js',
+  'assets/camo-shadow-compare.js',
 ].map(x => new URL(x, scope).href));
 const isHTML = r => r.ok && (r.headers.get('content-type') || '').toLowerCase().includes('text/html');
 async function fresh(request) { return fetch(request, {cache:'no-store'}); }
