@@ -76,7 +76,7 @@ async function check(browser,width,height){
   assert.equal(before.target,250);
   await closing.getByRole('button',{name:'O',exact:true}).click();
   await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic explanation'));
-  const after=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory),closing:m.camoClosing,local:JSON.parse(localStorage.getItem('cpaPassTrackerLocalV1')).mistakes.find(x=>x.id===m.id)?.camoClosing}});
+  const after=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory),closing:m.camoClosing,local:JSON.parse(cpaV85DecodeState(localStorage.getItem('cpaPassTrackerLocalV1'))).mistakes.find(x=>x.id===m.id)?.camoClosing}});
   assert.deepEqual(after.stats,before.stats);assert.equal(after.next,before.next);assert.equal(after.count,before.count);assert.equal(after.history,before.history);assert.equal(after.closing.first.result,'정답');assert.deepEqual(after.closing,after.local);
   await closing.scrollIntoViewIfNeeded();
   await page.screenshot({path:'browser-artifacts/'+caseName+'-camo-closing.png',fullPage:false});
