@@ -1579,6 +1579,16 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 @keyframes v74RedPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 4px #fbd1d4}}
 @media(prefers-reduced-motion:reduce){#reviewPractice .v74-ox-effect.is-playing{animation:v74Minimal 1.4s ease-out both}#reviewPractice.v74-ox-correct #reviewCard,#reviewPractice.v74-ox-wrong #reviewCard{animation:none}@keyframes v74Minimal{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}}
 
+/* Closing is a second stage of the same review workspace, not a new queue. */
+#camoClosingPanel[hidden]{display:none!important}
+#reviewPractice.camo-closing-active #reviewCard,
+#reviewPractice.camo-closing-active #reviewActions,
+#reviewPractice.camo-closing-active #reviewFeedback,
+#reviewPractice.camo-closing-active .v80-review-nav,
+#reviewPractice.camo-closing-active .cpa-p1-card-footer{display:none!important}
+#reviewPractice #camoClosingPanel{margin:10px 0;padding:12px;box-shadow:none}
+#camoClosingBody .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#camoClosingBody .actions button{min-height:44px;min-width:0}
 /* Closing feedback shares regular OX pulses without touching the regular card. */
 #camoClosingBody .camo-closing-verdict{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid currentColor;font-size:16px;font-weight:800;margin:10px 0}
 #camoClosingBody .camo-closing-verdict[data-result="정답"]{background:#e3f7ec;color:#11643c}
@@ -4426,6 +4436,11 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 </div>
 </div>
+<details class="panel" hidden id="camoClosingPanel">
+<summary><strong>당일 오답 마감 복습</strong> <span id="camoClosingCount" aria-live="polite"></span></summary>
+<p class="muted">오늘의 필수 복습 완료 · 오늘 등록한 문항을 학습 종료 전 다시 인출합니다. 정규 250문항과 5회독에 합산하지 않습니다.</p>
+<div id="camoClosingBody"></div>
+</details>
 <div class="v80-review-nav">
  <button class="secondary" id="v80NextReview" type="button">건너뛰고 다음 문제 →</button>
  <button class="secondary hidden" id="v80RestartReview" type="button">↻ 이번 목록 다시 시작</button>
@@ -4536,11 +4551,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
   </div>
  </div>
 </details>
-<details class="panel" id="camoClosingPanel">
-<summary><strong>당일 오답 마감 복습</strong> <span id="camoClosingCount" aria-live="polite"></span></summary>
-<p class="muted">오늘 등록한 문항을 학습 종료 전 다시 인출합니다. 정규 250문항과 5회독에 합산하지 않습니다.</p>
-<div id="camoClosingBody"></div>
-</details>
+
 <details class="panel mistake-editor" id="mistakeEditor">
 <summary class="mistake-editor-summary"><span><span class="review-section-label">STEP 02 · REGISTER</span><strong>OX 오답 등록</strong><small>문장 → O/X → 필수 해설 → 저장 · 모든 오답 5회독 자동 적용</small></span><span aria-hidden="true" class="editor-chevron">⌄</span></summary>
 <div class="v73-flow"><strong>문장 · O/X · 해설만 입력하면 저장할 수 있어요.</strong><small>과목과 단원은 다음 등록에도 유지됩니다. 오답 원인·교재·메모는 아래 선택 입력에서 추가할 수 있어요.</small></div>
@@ -7922,7 +7933,7 @@ function renderReviewCard(){
     ? '<div class="v80-review-empty"><strong>오늘의 복습 완료</strong><p>추가 복습 가능 · 미완료 문항은 그대로 유지됩니다.</p></div>'
     : '<div class="v80-review-empty"><strong>조건에 맞는 문제가 없습니다.</strong><p>과목이나 복습 상태를 변경해 보세요.</p></div>';
   cpaV80SetReviewNav(false,allSeen);
-  actions.classList.add("hidden");document.getElementById('v73OXReview')?.classList.add('hidden');document.getElementById('v77FixOXCurrent')?.classList.add('hidden');document.getElementById('v72EnableCurrentReview')?.classList.add('hidden');return;
+  actions.classList.add("hidden");document.getElementById('v73OXReview')?.classList.add('hidden');document.getElementById('v77FixOXCurrent')?.classList.add('hidden');document.getElementById('v72EnableCurrentReview')?.classList.add('hidden');window.cpaClosingSync?.();return;
  }
  cpaV80SetReviewNav(true,false);
  activeReviewId=current.id;answerRevealed=false;answer.classList.add("hidden");v73ReviewChoice=null;v73ReviewConfidence=null;
@@ -7970,6 +7981,7 @@ function renderReviewCard(){
   document.getElementById('resultUnsure').classList.add('hidden');
   document.getElementById('resultWrong').classList.add('hidden');
  }
+ window.cpaClosingSync?.();
  if(useOX&&!pendingOX&&current.sample!==true&&current.sample!=='예')try{window.cpaReviewTimingV1?.prepare(String(current.id))}catch(_){/* optional */}
 }
 function recordReview(result){

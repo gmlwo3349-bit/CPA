@@ -120,7 +120,21 @@ async function check(browser,width,height){
    v72EnablePlan(item,'2026-12-09');state.mistakes.unshift(item);
   });
   const closing=page.locator('#camoClosingPanel');
-  if(!(await closing.evaluate(el=>el.open)))await closing.locator(':scope > summary').click();
+  await page.evaluate(()=>{document.getElementById('reviewFilter').value='due';document.getElementById('reviewSubject').value='';cpaV80ResetReviewSession();renderReviewCard()});
+  assert.equal(await closing.isVisible(),false,'closing must not interrupt unfinished daily reviews');
+  // Synthetic completed daily quota, not real user records. Future dates prevent due re-entry.
+  await page.evaluate(()=>{
+   const day=isoToday(),remaining=v125DailyStats().mandatoryRemaining;
+   for(let i=0;i<remaining;i++)state.mistakes.push({id:'synthetic-camo-quota-'+i,subject:'세법',statement:'Synthetic completed quota',actualJudgment:'O',correctAnswer:'O',oxMode:true,createdAt:'2026-12-01',nextReview:'2026-12-15',reviewHistory:[{date:day,result:'정답',schedule:'practice-v80'}],sample:'아니오'});
+   cpaV80ResetReviewSession();renderReviewCard();
+  });
+  await visible('#camoClosingPanel');assert.equal(await closing.evaluate(el=>el.open),true);
+  assert.equal(await page.locator('#reviewCard').isVisible(),false);
+  assert.equal(await page.evaluate(()=>document.getElementById('reviewPractice').contains(document.getElementById('camoClosingPanel'))),true);
+  await page.evaluate(()=>{document.getElementById('reviewFilter').value='all';renderReviewCard()});
+  assert.equal(await closing.isVisible(),false);
+  await page.evaluate(()=>{document.getElementById('reviewFilter').value='due';renderReviewCard()});
+  await visible('#camoClosingPanel');
   await bounded('#camoClosingBody');
   await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic question'));
   assert.ok(!(await page.locator('#camoClosingBody').textContent()).includes('CAMO synthetic explanation'));
