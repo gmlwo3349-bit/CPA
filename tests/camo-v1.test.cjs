@@ -87,3 +87,9 @@ test('250 quota counts unique regular and supplemental IDs only; repeated attemp
  const items=Array.from({length:251},(_,i)=>q('q'+i,time(9,17),{reviewHistory:[{date:day,schedule:'practice-v80',attempts:3}]}));
  const x=quota(items).stats();assert.equal(x.target,250);assert.equal(x.uniqueDone,251);assert.equal(x.mandatoryDone,250);assert.equal(x.extraUniqueDone,1);assert.equal(x.repeatAttempts,502);
 });
+
+test('exam projection compares equal future no-review assumptions, excludes same-day observations and leaves inputs unchanged',()=>{
+ const m=q('model',time(9,17),{reviewHistory:[{date:'2026-12-01',result:'정답'},{date:'2026-12-05',result:'정답'}]});
+ const today=q('today',time(9,17),{reviewHistory:[{date:day,result:'정답'}]});
+ const before=JSON.stringify([m,today]),x=api.examProjection([m,today],day,'2027-02-28');assert.equal(x.length,1);assert.equal(x[0].id,'model');assert.ok(x[0].without>=0&&x[0].withReview<=1);assert.equal(x[0].delta,x[0].withReview-x[0].without);assert.deepEqual(api.examProjection([m],day,'2026-12-08'),[]);assert.equal(JSON.stringify([m,today]),before);
+});
