@@ -165,3 +165,6 @@ test('Empty preview reports shortfall and never manufactures candidates',()=>{
 test('CAMO preview caps new unique budget at 250 from Dec 9',()=>{
  const due=Array.from({length:260},(_,i)=>question('camo-'+i));const x=api.previewQueue(due,[],999,'2026-12-09');assert.equal(x.budget,250);assert.equal(x.selected.length,250);assert.equal(x.newUnique,250);
 });
+
+// Keep the research-only calibration tests within the existing review CI entry point.
+require('./camo-calibration.test.cjs');

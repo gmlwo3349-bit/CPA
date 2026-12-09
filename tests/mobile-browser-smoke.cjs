@@ -50,8 +50,17 @@ async function check(browser,width,height){
   assert.ok(navBeforeFilters);
   const editor=page.locator('#mistakeEditor');
   if(!(await editor.evaluate(el=>el.open)))await editor.locator(':scope > summary').click();
-  const subject=await bounded('#mistakeSubject'),unit=await bounded('#mistakeSubsubject');
-  const subjectLabel=await box('label[for=mistakeSubject]'),unitLabel=await box('label[for=mistakeSubsubject]');
+  // Measure all four boxes in the same layout frame after fonts settle.
+  // Independent Playwright calls can otherwise mix coordinates across reflows.
+  for(const selector of ['#mistakeSubject','#mistakeSubsubject','label[for=mistakeSubject]','label[for=mistakeSubsubject]'])await visible(selector);
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))});
+  const [subject,unit,subjectLabel,unitLabel]=await page.evaluate(()=>{
+   return ['#mistakeSubject','#mistakeSubsubject','label[for=mistakeSubject]','label[for=mistakeSubsubject]'].map(selector=>{
+    const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};
+   });
+  });
+  for(const r of [subject,unit])assert.ok(r.x>=-1&&r.x+r.width<=width+1,'OX horizontal bounds '+JSON.stringify(r));
+  console.log('OX geometry '+caseName+' '+JSON.stringify({subject,unit,subjectLabel,unitLabel}));
   assert.ok(Math.abs(subject.height-unit.height)<=1,'OX control heights differ');
   assert.ok(subject.height>=43.5&&unit.height>=43.5,'OX touch target');
   assert.ok(Math.abs((subject.y-subjectLabel.y)-(unit.y-unitLabel.y))<=1,'OX label/control rhythm differs');
