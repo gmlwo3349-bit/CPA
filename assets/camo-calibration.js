@@ -1,3 +1,4 @@
+(function(){
 /* CAMO v1.1 research: temporal, intercept-only probability calibration. No live scheduling or storage. */
 'use strict';
 const calibrationCore=function calibrationCore(){
@@ -64,4 +65,8 @@ const calibrationCore=function calibrationCore(){
  }
  return Object.freeze({config:cfg,evaluate,collect});
 };
-module.exports=calibrationCore();
+const api=calibrationCore();
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else if(typeof window!=='undefined')window.CPA_CAMO_Calibration=api;
+
+})();

@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v129.0.0</title>
-<meta content="v129.0.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v129.1.0</title>
+<meta content="v129.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4057,7 +4057,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><span class="v76-eyebrow">CPA PASS TRACKER · INSIGHTS</span><h1>통계·분석</h1><p>기록은 그대로, 분석은 한곳에서. 공부시간·성적·오답·문제풀이 데이터를 목적별로 확인합니다.</p></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><details id="cpaV126Core" open aria-label="v126 동일 집계 기준">
 <summary><span><strong>통합 학습 지표 · 동일 집계 기준</strong><small>열품타 일별 기록 우선 · 중복 제거 · 정규 복습만 평가</small></span><span aria-hidden="true">⌄</span></summary>
 <div class="cpa-v126-body"><div class="cpa-v126-kpis" id="cpaV126Kpis" aria-live="polite"></div>
-<p class="cpa-v126-note">날짜별 열품타 기록을 우선 적용하며 같은 날짜의 공부 기록과 중복 합산하지 않습니다. 날짜 미입력은 0시간 학습으로 단정하지 않고 월간 잔여 시간을 임의로 배분하지 않습니다.</p></div></details><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><details id="cpaV1241Science" aria-label="학습과학 분석 및 검증형 예측">
+<p class="cpa-v126-note">날짜별 열품타 기록을 우선 적용하며 같은 날짜의 공부 기록과 중복 합산하지 않습니다. 날짜 미입력은 0시간 학습으로 단정하지 않고 월간 잔여 시간을 임의로 배분하지 않습니다.</p></div></details><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><style>.camo-research-panel{margin-block:12px}.camo-research-panel summary{cursor:pointer}.camo-research-block{margin-block:16px;min-width:0}.camo-research-block h3{font-size:1rem;margin-bottom:6px}.camo-research-block p{font-size:.85rem;overflow-wrap:anywhere}.camo-research-table{max-width:100%;overflow-x:auto}.camo-research-table table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:0}.camo-research-table th,.camo-research-table td{padding:8px 6px;text-align:left;overflow-wrap:anywhere;white-space:normal}.camo-research-table td{text-align:right;font-variant-numeric:tabular-nums}</style><details class="panel camo-research-panel" id="camoResearchDashboard"><summary><strong>CAMO · 기억·복습 연구 분석</strong></summary><p class="muted">읽기 전용 · 실제 복습 일정 및 데이터는 변경하지 않습니다.</p><button type="button" class="secondary" id="camoResearchRefresh">CAMO 분석 실행</button><div id="camoResearchResults" aria-live="polite">분석 실행 버튼을 누르면 현재 기기의 복습 기록을 계산합니다.</div><hr/><h3>CAMO Shadow · 보충 복습 비교</h3><button type="button" class="secondary" id="camoShadowRun">Shadow 비교 실행</button><div id="camoShadowResults" aria-live="polite">기존 일정은 유지하며 비교 결과만 표시합니다.</div></details><details id="cpaV1241Science" aria-label="학습과학 분석 및 검증형 예측">
 <summary><span><strong>학습과학 · 성적·복습·시간 통합 분석</strong><small>인출 연습 · 분산 학습 · 기록의 시계열 추세 · 실제 예측오차 검증</small></span><span aria-hidden="true">⌄</span></summary>
 <div class="cpa-science-content">
  <div class="cpa-science-actions"><button type="button" class="secondary" id="cpaV1241ScienceRefresh">↻ 데이터 다시 분석</button><span id="cpaV1241ScienceAsOf" class="cpa-science-meta"></span></div>
@@ -7882,6 +7882,7 @@ function renderMistakes(){
  if(typeof window.cpaRenderSmartReview==="function")window.cpaRenderSmartReview();
 }
 function renderReviewCard(){
+ try{window.cpaReviewTimingV1?.cancel()}catch(_){/* timing is optional */}
  if(cpaV80SessionDay!==isoToday())cpaV80ResetReviewSession();
  const subject=document.getElementById("reviewSubject").value;
  const filter=document.getElementById("reviewFilter").value;
@@ -7956,6 +7957,7 @@ function renderReviewCard(){
   document.getElementById('resultUnsure').classList.add('hidden');
   document.getElementById('resultWrong').classList.add('hidden');
  }
+ if(useOX&&!pendingOX&&current.sample!==true&&current.sample!=='예')try{window.cpaReviewTimingV1?.prepare(String(current.id))}catch(_){/* optional */}
 }
 function recordReview(result){
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);if(!m||!v73AnswerOf(m))return;
@@ -7965,12 +7967,15 @@ function recordReview(result){
  m.reviewHistory=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
  const entry={date:today,result,schedule:practice?'practice-v80':modern?'v72':'legacy',at:new Date().toISOString()};
  if(v73IsOX(m)&&v73ReviewChoice)entry.oxChoice=v73ReviewChoice;
+ if(entry.oxChoice&&m.sample!==true&&m.sample!=='예')try{const timing=window.cpaReviewTimingV1?.finish(String(m.id),entry.oxChoice);if(timing)entry.camoTimingV1=timing}catch(_){/* optional measurement never blocks save */}
  if(practice){
   // One compact summary per item per day prevents unbounded iPhone storage growth.
   const prior=m.reviewHistory.find(h=>h.date===today&&h.schedule==='practice-v80');
   if(prior){
    prior.attempts=Math.max(1,Number(prior.attempts)||1)+1;
    prior.result=result;prior.at=entry.at;
+   // Compact practice rows describe the latest attempt; never keep stale timing.
+   delete prior.camoTimingV1;if(entry.camoTimingV1)prior.camoTimingV1=entry.camoTimingV1;
    if(entry.oxChoice)prior.oxChoice=entry.oxChoice;
    prior.correctAttempts=(Number(prior.correctAttempts)||0)+(result==='정답'?1:0);
    prior.unsureAttempts=(Number(prior.unsureAttempts)||0)+(result==='헷갈림'?1:0);
@@ -8137,6 +8142,7 @@ document.getElementById('v73OXReview').addEventListener('click',e=>{
  const button=e.target.closest('[data-v73-review-ox]');if(!button)return;
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId),chosen=button.dataset.v73ReviewOx;
  if(!m||!v73IsOX(m)||!v73AnswerOf(m)||!(chosen==='O'||chosen==='X'))return;
+ try{window.cpaReviewTimingV1?.choose(String(m.id),chosen)}catch(_){/* optional */}
  v73ReviewChoice=chosen;
  const isCorrect=chosen===v73AnswerOf(m);
  const info=document.getElementById('v73JudgmentInfo');
@@ -13469,5 +13475,13 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v1289-evidence-core.js" defer></script>
 <script src="./assets/v1287-analytics.js" defer></script>
 <script src="./assets/camo-v1.js" defer></script>
+<script src="./assets/camo-review-timing.js" defer></script>
+<script src="./assets/camo-calibration.js" defer></script>
+<script src="./assets/camo-uncertainty.js" defer></script>
+<script src="./assets/camo-knowledge.js" defer></script>
+<script src="./assets/camo-review-cost.js" defer></script>
+<script src="./assets/camo-research-dashboard.js" defer></script>
+<script src="./assets/camo-exam-optimization.js" defer></script>
+<script src="./assets/camo-shadow-compare.js" defer></script>
 </body>
 </html>

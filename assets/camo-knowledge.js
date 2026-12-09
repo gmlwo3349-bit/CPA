@@ -1,3 +1,4 @@
+(function(){
 /* CAMO v1.3: daily-batched BKT and fixed-coefficient PFA references. Research only. */
 'use strict';
 const core=function core(){
@@ -59,4 +60,8 @@ const core=function core(){
  }
  return Object.freeze({params,collect,evaluate});
 };
-module.exports=core();
+const api=core();
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else if(typeof window!=='undefined')window.CPA_CAMO_Knowledge=api;
+
+})();

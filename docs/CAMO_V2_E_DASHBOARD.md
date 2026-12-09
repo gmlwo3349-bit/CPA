@@ -1,0 +1,2 @@
+# CAMO v2.0-E
+Read-only local aggregate dashboard on analytics tab; manual computation only. Existing model modules reused with isolated browser exports and Node contracts retained. Separate matched cohorts, no cross-cohort ranking. Cost uses prior-day regular measurements; daily subject counts use distinct items and exclude closing. Exam projection assumes one extra review and no subsequent reviews, not an exam score forecast. No live optimization policy, new persistence or network. Browser/PWA and actual device sync verification required. Same pending v129.1.0 candidate.

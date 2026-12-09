@@ -70,6 +70,32 @@ async function check(browser,width,height){
   }else assert.ok(unitLabel.y>=subject.y+subject.height-1,'OX stacked controls overlap');
   await page.locator('#mistakeSubject').scrollIntoViewIfNeeded();
   await page.screenshot({path:'browser-artifacts/'+caseName+'-ox-fields.png',fullPage:false});
+  // Exercise the actual regular OX path on one viewport per browser.
+  // Use real clocks; this precedes the fixed-clock closing fixture below.
+  if(width===390){
+   await page.evaluate(()=>{
+    const item={id:'synthetic-camo-timing',subject:'세법',subsubject:'synthetic',statement:'Timing synthetic question',actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'Timing synthetic explanation',createdAt:isoToday(),nextReview:isoToday(),reviewHistory:[],reviewCount:0,sample:'아니오'};
+    v72EnablePlan(item,isoToday());state.mistakes.unshift(item);
+    cpaV80ResetReviewSession();document.getElementById('reviewSubject').value='';document.getElementById('reviewFilter').value='all';
+    activeReviewId=item.id;renderReviewCard();
+   });
+   const statement=page.locator('#reviewCard .review-statement');
+   await statement.waitFor({state:'visible'});assert.ok((await statement.textContent()).includes('Timing synthetic question'));
+   await statement.scrollIntoViewIfNeeded();await page.waitForTimeout(650);
+   await page.locator('[data-v73-review-ox="O"]').click();
+   await visible('#answerPanel');await page.waitForTimeout(350);
+   await page.locator('#resultCorrect').click();
+   const saved=await page.evaluate(()=>{
+    const item=state.mistakes.find(x=>x.id==='synthetic-camo-timing');
+    const disk=JSON.parse(cpaV85DecodeState(localStorage.getItem('cpaPassTrackerLocalV1'))).mistakes.find(x=>x.id===item.id);
+    return {history:item.reviewHistory,disk:disk.reviewHistory};
+   });
+   assert.deepEqual(saved.history,saved.disk);
+   assert.equal(saved.history.length,1);
+   const timing=saved.history[0].camoTimingV1;assert.ok(timing,'valid foreground OX measurement missing');
+   assert.equal(timing.version,1);assert.ok(timing.decisionMs>=250);assert.ok(timing.totalMs>=500);assert.equal(timing.totalMs,timing.decisionMs+timing.reviewMs);
+   await page.evaluate(()=>{document.getElementById('reviewFilter').value='due';cpaV80ResetReviewSession();renderReviewCard()});
+  }
   // Synthetic closing item, fixed local time and real local save path (no account).
   await page.clock.setFixedTime(new Date(2026,11,9,21,30));
   await page.evaluate(()=>{
@@ -90,6 +116,8 @@ async function check(browser,width,height){
   await closing.scrollIntoViewIfNeeded();
   await page.screenshot({path:'browser-artifacts/'+caseName+'-camo-closing.png',fullPage:false});
   await closing.getByRole('button',{name:'다음 문항',exact:true}).click();
+  // Timing is loaded and uses the same app shell in both engines.
+  assert.equal(await page.evaluate(()=>typeof window.cpaReviewTimingV1?.prepare),'function');
   await go('daily');
   const details=page.locator('#yptScreenshotImport');
   if(!(await details.evaluate(el=>el.open)))await details.locator('summary').click();
@@ -102,6 +130,19 @@ async function check(browser,width,height){
   if(width<=360)assert.ok(clear.y>=save.y+save.height-1,'save/reset stack');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-daily.png',fullPage:false});
   await go('analytics');
+  if(width===390){
+   const camo=page.locator('#camoResearchDashboard');
+   if(!(await camo.evaluate(el=>el.open)))await camo.locator('summary').click();
+   await camo.getByRole('button',{name:'CAMO 분석 실행',exact:true}).click();
+   await page.waitForFunction(()=>document.getElementById('camoResearchResults')?.textContent.includes('오늘 과목별 복습 분포'));
+   await bounded('#camoResearchDashboard');
+   assert.ok((await camo.textContent()).includes('시험일 기억 개선 참고'));
+   const shadowBefore=await page.evaluate(()=>JSON.stringify(state.mistakes));
+   await camo.getByRole('button',{name:'Shadow 비교 실행',exact:true}).click();
+   assert.ok(!(await page.locator('#camoShadowResults').textContent()).includes('실행할 수 없습니다'));
+   assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),shadowBefore);
+   await camo.locator('summary').click();
+  }
   await bounded('#cpaDEvidence');
   const evidence=page.locator('#cpaDEvidence');
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator('summary').click();

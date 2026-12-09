@@ -1,3 +1,4 @@
+(function(){
 /* CAMO v1.2: descriptive uncertainty transitions, not confidence calibration. Research only. */
 'use strict';
 const core=function core(){
@@ -40,4 +41,8 @@ const core=function core(){
  }
  return Object.freeze({collect,summarize});
 };
-module.exports=core();
+const api=core();
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else if(typeof window!=='undefined')window.CPA_CAMO_Uncertainty=api;
+
+})();
