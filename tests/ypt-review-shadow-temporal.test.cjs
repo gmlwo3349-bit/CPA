@@ -176,3 +176,6 @@ require('./camo-contrast.test.cjs');
 
 // Research-only explanation preview regression.
 require('./camo-explanation.test.cjs');
+
+// Research-only exam optimization preview regression.
+require('./camo-exam-optimization.test.cjs');
