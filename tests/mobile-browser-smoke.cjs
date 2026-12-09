@@ -130,6 +130,15 @@ async function check(browser,width,height){
   if(width<=360)assert.ok(clear.y>=save.y+save.height-1,'save/reset stack');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-daily.png',fullPage:false});
   await go('analytics');
+  if(width===390){
+   const camo=page.locator('#camoResearchDashboard');
+   if(!(await camo.evaluate(el=>el.open)))await camo.locator('summary').click();
+   await camo.getByRole('button',{name:'CAMO 분석 실행',exact:true}).click();
+   await page.waitForFunction(()=>document.getElementById('camoResearchResults')?.textContent.includes('오늘 과목별 복습 분포'));
+   await bounded('#camoResearchDashboard');
+   assert.ok((await camo.textContent()).includes('시험일 기억 개선 참고'));
+   await camo.locator('summary').click();
+  }
   await bounded('#cpaDEvidence');
   const evidence=page.locator('#cpaDEvidence');
   if(!(await evidence.evaluate(el=>el.open)))await evidence.locator('summary').click();

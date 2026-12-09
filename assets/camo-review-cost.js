@@ -1,3 +1,4 @@
+(function(){
 /* CAMO v2.0-D2: robust prior-day review cost estimates; research only. */
 'use strict';
 const core=function core(){
@@ -60,4 +61,8 @@ const core=function core(){
  }
  return Object.freeze({cfg,collect,fit});
 };
-module.exports=core();
+const api=core();
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else if(typeof window!=='undefined')window.CPA_CAMO_ReviewCost=api;
+
+})();

@@ -23,6 +23,11 @@ const assets = new Set([
   'assets/v1289-evidence-core.js',
   'assets/camo-v1.js',
   'assets/camo-review-timing.js',
+  'assets/camo-calibration.js',
+  'assets/camo-uncertainty.js',
+  'assets/camo-knowledge.js',
+  'assets/camo-review-cost.js',
+  'assets/camo-research-dashboard.js',
 ].map(x => new URL(x, scope).href));
 const isHTML = r => r.ok && (r.headers.get('content-type') || '').toLowerCase().includes('text/html');
 async function fresh(request) { return fetch(request, {cache:'no-store'}); }
