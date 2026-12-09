@@ -1,24 +1,27 @@
 {
-  "version": "v128.9.2",
-  "releaseDate": "2026-12-08",
+  "version": "v129.0.0",
+  "releaseDate": "2026-12-09",
   "activationDate": "2026-12-04",
-  "summary": "OX 오답 등록 과목·단원 입력칸 정렬",
+  "summary": "CAMO v1: 250문항 목표 및 당일 오답 마감 복습",
   "changes": [
-    "과목·단원 라벨 여백, 입력 상단 위치 및 높이 통일",
-    "기존 모바일 반응형과 입력·저장 정책 보존",
-    "Chromium·WebKit의 OX 입력칸 정렬 회귀 검증 추가"
+    "2026-12-09 이후 하루 고유 복습 목표 250문항; 이전 날짜 목표 보존",
+    "당일 오답 마감 복습: 등록 시각 기반 최소 1시간 지연, 21시 이후, 늦은 등록 및 미완료 문항 다음 날 점검",
+    "마감 복습 결과는 별도 저장; 정규 5회독 및 250문항 산정에 합산하지 않음",
+    "FSRS-6 기반 장기 기억 모델 관찰 전용 시간순 비교 검증"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "55fba84 (v128.9.1)",
-  "sourceBranch": "fix/ox-editor-field-alignment-v128-9-2",
+  "rollbackVersion": "248c7444 (v128.9.2)",
+  "sourceBranch": "feat/camo-250-closing-review",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
     "대안 복습 엔진 비활성; 실제 추천 효과·성적 예측 정확도 미검증",
-    "로컬 합성 브라우저 검증과 실제 Pages 배포 및 네트워크 우선 런타임 자산 혼합 검증은 별개"
+    "로컬 합성 브라우저 검증과 실제 Pages 배포 및 네트워크 우선 런타임 자산 혼합 검증은 별개",
+    "250문항 목표 및 21시·1시간 기준은 사용자 선택/초기 운영값이며 논문에서 도출된 최적값 아님",
+    "FSRS-6 참고 모델은 실제 대기열에 미적용; 시험일 최적화, 개인화 학습 및 데이터 기반 성능 검증 미완료"
   ],
   "requiresAfterMain": [
     "Pages 버전·HTML 메타·서비스워커 캐시 정합성 및 배포 확인",
