@@ -168,3 +168,5 @@ test('CAMO preview caps new unique budget at 250 from Dec 9',()=>{
 
 // Keep the research-only calibration tests within the existing review CI entry point.
 require('./camo-calibration.test.cjs');
+
+require('./camo-uncertainty.test.cjs');
