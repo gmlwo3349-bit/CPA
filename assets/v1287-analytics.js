@@ -16,7 +16,8 @@
   container.className='cpa-viz-overview';
   container.id='cpaVizOverview';
   container.setAttribute('aria-label','핵심 학습 데이터 시각화');
-  root.insertBefore(container,$('cpaV126Core'));
+  const scoreAnchor=$('cpa130AnalyticsScore');
+  root.insertBefore(container,scoreAnchor||$('cpaV126Core'));
 
   const SUBJECT_COLORS=['#18385e','#244db5','#315f99','#17867c','#9a5b13','#5b6e84'];
   const SUBJECT_ALIAS={'일반경영':'경영학','경제원론':'경제학','상법':'기업법','세법개론':'세법','고급회계':'재무회계'};
@@ -143,7 +144,18 @@
     const group=$('v76StudyGroup');if(group)group.open=true;
   });
 
-  let lastKey='', activeSelection=null;
+  let lastKey='', activeSelection=null,scoreKey='';
+  function renderScoreOverview(s){
+    const target=$('cpa130AnalyticsScoreBody');if(!target)return;
+    const evidence=window.CPA_D_EVIDENCE?.analyze(s,dayAt(0));
+    if(!evidence){target.textContent='성적 검증 자료를 불러오지 못했습니다.';return;}
+    const sessions=evidence.sessions.slice(0,5),goal=evidence.target;
+    const signature=JSON.stringify([sessions,goal,evidence.missingRound,evidence.coverage.length]);if(signature===scoreKey)return;scoreKey=signature;
+    const fmt=n=>Number.isFinite(n)?Number(n.toFixed(1)).toString():'—';
+    const pct=n=>Math.min(100,Math.max(0,n/510*100)).toFixed(3)+'%';
+    const rows=sessions.map(x=>'<div class="cpa130-score-row"><div class="cpa130-score-row-head"><span>'+escapeHTML(x.date+' · '+x.kind+' · '+x.round)+'</span><strong>'+fmt(x.total)+'/510점</strong></div><div class="cpa130-score-track" aria-hidden="true"><div class="cpa130-score-fill" style="width:'+pct(x.total)+'"></div>'+(goal===null?'':'<span class="cpa130-score-target" style="left:'+pct(goal)+'"></span>')+'</div><p class="cpa130-score-gap">'+(goal===null?'목표 미설정':'목표 대비 '+(x.total-goal>=0?'+':'')+fmt(x.total-goal)+'점')+'</p></div>').join('');
+    target.innerHTML='<p class="cpa130-score-gap">'+(goal===null?'목표 점수 미설정':'목표 '+fmt(goal)+' / 510점 · 세로선')+'</p>'+(rows?'<div class="cpa130-score-rows">'+rows+'</div>':'<p class="cpa-viz-empty">동일 날짜·시험 유형·회차의 공식 5과목 최초 성적이 필요합니다.</p>')+'<p class="cpa130-score-gap">최근 최대 5개 완전 회차 · 시험 난이도 차이는 보정하지 않습니다.</p>';
+  }
   // One bounded date index per render; preserve manual total precedence and explicit zero.
   function studyData(s){
     const dates=Array.from({length:14},(_,i)=>dayAt(13-i)),wanted=new Set(dates);
@@ -170,6 +182,7 @@
     const study=studyData(s);
     renderPreview(s,study);
     if(root.classList.contains('hidden'))return;
+    renderScoreOverview(s);
     const subject=subjectData(s),accuracy=accuracyData(s);
     const stats=typeof v125DailyStats==='function' ? v125DailyStats(dayAt(0)) : null;
     const done=stats?stats.mandatoryDone:0,unique=stats?stats.uniqueDone:0;
@@ -236,7 +249,7 @@
  if(!root||!anchor)return;
  const panel=document.createElement('details');panel.id='cpaDEvidence';panel.className='panel';panel.setAttribute('aria-label','성적 근거 및 예측 검증');
  const summary=document.createElement('summary');summary.textContent='성적 근거 및 예측 검증 · D안';
- const results=document.createElement('div');results.id='cpaDEvidenceResults';panel.append(summary,results);root.insertBefore(panel,anchor);
+ const results=document.createElement('div');results.id='cpaDEvidenceResults';panel.append(summary,results);const advanced=root.querySelector('#cpa130AdvancedAnalysis .cpa130-advanced-body');if(advanced)advanced.append(panel);else root.insertBefore(panel,anchor);
  let lastKey='';
  const fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
  function render(){

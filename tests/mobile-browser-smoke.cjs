@@ -225,6 +225,24 @@ async function check(browser,width,height){
   if(width<=360)assert.ok(clear.y>=save.y+save.height-1,'save/reset stack');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-daily.png',fullPage:false});
   await go('analytics');
+  // v130.5: default summary with focused categories and research behind one disclosure.
+  await visible('#cpaVizOverview');await visible('#cpa130AnalyticsScore');
+  assert.equal(await page.locator('#cpa130AdvancedAnalysis').evaluate(el=>el.open),false);
+  assert.equal(await page.locator('#analytics > #cpa130AdvancedAnalysis').count(),1);
+  assert.equal(await page.locator('#analytics #camoResearchDashboard').count(),1);
+  assert.equal(await page.locator('#analytics #cpaDEvidence').count(),1);
+  assert.equal(await page.locator('#v76StudyGroup').evaluate(el=>el.open),false);
+  for(const [mode,id] of [['scores','v76ScoresGroup'],['study','v76StudyGroup'],['review','v76ReviewGroup'],['practice','v76PracticeGroup']]){
+   await page.locator('#cpaV110AnalyticsNav button[data-mode="'+mode+'"]').click();await visible('#'+id);
+   assert.equal(await page.locator('#'+id).evaluate(el=>el.open),true);
+   assert.equal(await page.locator('#cpaVizOverview').isVisible(),false);
+  }
+  await page.locator('#cpaV110AnalyticsNav button[data-mode="all"]').click();await visible('#cpaVizOverview');
+  await page.waitForFunction(()=>document.getElementById('cpa130AnalyticsScoreBody')?.textContent.includes('510점'));
+  await bounded('#cpa130AnalyticsScore');
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-analysis-v130.png',fullPage:false});
+  await page.locator('#cpaV110AnalyticsNav button[data-mode="advanced"]').click();await visible('#camoResearchDashboard');
+  assert.equal(await page.locator('#cpa130AdvancedAnalysis').evaluate(el=>el.open),true);
   if(width===390){
    const camo=page.locator('#camoResearchDashboard');
    if(!(await camo.evaluate(el=>el.open)))await camo.locator('summary').click();
