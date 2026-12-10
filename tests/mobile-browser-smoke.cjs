@@ -63,15 +63,15 @@ async function check(browser,width,height){
    assert.equal(await page.locator('#cpaV107More').getAttribute('aria-expanded'),'false');
   }
   // v130.2: preserve ten legacy routes but expose six primary destinations plus settings.
-  assert.equal(await page.locator('#tabs button[data-tab]').count(),10);
-  assert.equal(await page.locator('#tabs button[data-cpa130-secondary]').count(),3);
+  assert.equal(await page.locator('#tabs button[data-tab]').count(),11);
+  assert.equal(await page.locator('#tabs button[data-cpa130-secondary]').count(),4);
   if(width<=780){await page.locator('#cpaV107More').click();await visible('#tabs');}
   await page.waitForFunction(()=>[...document.querySelectorAll('#tabs button[data-tab]')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility==='visible').length===7);
   assert.equal(await page.locator('#tabs button[data-tab]:visible').count(),7);
   await page.locator('#tabs button[data-tab="daily"]').click();await active('daily');
   await visible('#cpaP3GroupTabs');
-  assert.equal(await page.locator('#cpaP3GroupTabs button[data-p3-tab]').count(),3);
-  for(const tab of ['timer','yptTotal','daily']){
+  assert.equal(await page.locator('#cpaP3GroupTabs button[data-p3-tab]').count(),4);
+  for(const tab of ['timer','yptTotal','bookCatalog','daily']){
    await page.locator('#cpaP3GroupTabs button[data-p3-tab="'+tab+'"]').click();await active(tab);
    assert.equal(await page.locator('#cpaP3GroupTabs button[data-p3-tab="'+tab+'"]').getAttribute('aria-current'),'page');
    if(tab!=='daily')assert.equal(await page.locator('#tabs button[data-tab="daily"]').getAttribute('aria-current'),'location');
@@ -250,6 +250,13 @@ async function check(browser,width,height){
   // Book-card regression: long and short descriptions, with and without round history.
   if(width<=780)await page.locator('#cpaV107More').click();
   await page.locator('#tabs button[data-tab="books"]').click();await active('books');
+  assert.equal(await page.locator('#books #booksTable').count(),0);
+  assert.equal(await page.locator('#books #v76BackupGroup').count(),1);
+  await go('daily');
+  await page.locator('#cpaP3GroupTabs button[data-p3-tab="bookCatalog"]').click();await active('bookCatalog');
+  assert.equal(await page.locator('#bookCatalog #booksTable').count(),1);
+  assert.equal(await page.locator('#bookCatalog #bookEditor').count(),1);
+  await bounded('#bookSubject');await bounded('#bookTitle');
   const originalBooks=await page.evaluate(()=>JSON.stringify(state.books));
   try{
    await page.evaluate(()=>{
@@ -294,6 +301,15 @@ async function check(browser,width,height){
    await page.screenshot({path:'browser-artifacts/'+caseName+'-book-cards.png',fullPage:false});
   }finally{
    await page.evaluate(raw=>{state.books=JSON.parse(raw);renderBooks()},originalBooks);
+  }
+  await page.evaluate(()=>window.cpaV62OpenDestination('books:bookEditor'));await active('bookCatalog');await visible('#bookEditor');
+  await page.locator('#cpaP3GroupTabs button[data-p3-tab="yptTotal"]').click();await active('yptTotal');
+  await bounded('#cumulativeWeekTab');await bounded('#cumulativeMonthTab');
+  for(const id of ['yptTotalDate','yptImportText']){
+   const target=page.locator('#'+id),panel=target.locator('xpath=ancestor::details[1]');
+   assert.equal(await panel.evaluate(el=>el.open),false);
+   await panel.locator('summary').click();await bounded('#'+id);
+   await panel.locator('summary').click();
   }
   await go('dashboard');await bounded('#totalStudyTime');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-home.png',fullPage:false});
