@@ -55,6 +55,8 @@ body.cpa-v128-app{
  --cpa-shell-rail-size:212px;
  --cpa-shell-dock-size:50px;
  --cpa-shell-active-border:#cde0f5;
+ --cpa-study-gap:var(--cpa-space-4);
+ --cpa-study-inset:clamp(12px,2vw,20px);
 }
 
 /* Global typography, focus & unified component primitives */
@@ -120,8 +122,6 @@ body.cpa-v128-app #dashboard .dash-review-metrics .kpi{font-size:21px;margin-top
 body.cpa-v128-app #dashboard .dash-review-metrics .kpi.good{color:var(--cpa-ok)}
 body.cpa-v128-app #dashboard .dash-study-summary .kpi{color:var(--cpa-navy-deep);font-weight:820}
 body.cpa-v128-app #dashboard .cpa-focus-panel{margin:0 0 14px;padding:18px 20px}
-body.cpa-v128-app #dashboard .cpa-v63-forecast{margin:0 0 14px;border:1px solid var(--cpa-border);border-radius:14px;background:var(--cpa-surface);padding:4px 14px}
-body.cpa-v128-app #dashboard .cpa-v63-forecast>summary{padding:10px 2px;font-size:13px;font-weight:720;color:var(--cpa-navy);cursor:pointer}
 body.cpa-v128-app #dashboard .dash-official-notices{background:#fbfcfe;border-color:#e2eaf3}
 body.cpa-v128-app #dashboard .metric{min-height:92px}
 
@@ -1230,6 +1230,97 @@ body.cpa-v128-app #tabs button[data-tab]:is(.active,.cpa130-primary-current) {
  body.cpa-v128-app main {
   width:calc(100% - var(--cpa-shell-rail-size))!important;
   margin-left:var(--cpa-shell-rail-size)!important;
+ }
+}
+
+/* Study workspace surfaces */
+body.cpa-v128-app #dashboard .cpa-study-snapshot {
+ display:grid;
+ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+ gap:var(--cpa-study-gap);
+ margin-block:var(--cpa-study-gap);
+}
+body.cpa-v128-app #dashboard .cpa-study-snapshot > .panel {
+ min-width:0;
+ margin:0!important;
+ padding:var(--cpa-study-inset)!important;
+}
+body.cpa-v128-app #dashboard #dashboardMistakesPanel {
+ border-top:3px solid var(--cpa-navy)!important;
+}
+body.cpa-v128-app #dashboard :is(#dashHours,#cpa130ScoreTotal,#cpa130ReviewCount) {
+ font-size:clamp(22px,3vw,32px);
+ line-height:1.2;
+ font-variant-numeric:tabular-nums;
+}
+body.cpa-v128-app #dashboard #cpaFocusPanel {
+ background:var(--cpa-surface)!important;
+ border-radius:var(--cpa-radius-card)!important;
+}
+body.cpa-v128-app #dashboard #cpaVizHome .cpa-viz-home-plot {
+ min-width:0;
+ min-block-size:144px;
+}
+body.cpa-v128-app :is(#daily,#yptTotal) > .pro-page-hero {
+ border-radius:var(--cpa-radius-card)!important;
+ padding:var(--cpa-study-inset)!important;
+ margin-block-end:var(--cpa-study-gap)!important;
+}
+body.cpa-v128-app :is(#daily,#timer,#yptTotal,#bookCatalog) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea) {
+ min-width:0;
+ max-width:100%;
+ border-radius:var(--cpa-radius-control)!important;
+}
+body.cpa-v128-app :is(#daily,#timer,#yptTotal,#bookCatalog) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select) {
+ min-height:var(--cpa-ctl-primary);
+}
+body.cpa-v128-app :is(#daily,#timer) :is(.timer-display,.st-clock) {
+ border-radius:var(--cpa-radius-card)!important;
+}
+body.cpa-v128-app :is(#ptClock,#stClock) {
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+body.cpa-v128-app #timer .cpa-v103-nav button {
+ min-height:var(--cpa-ctl-touch);
+ border-radius:var(--cpa-radius-control)!important;
+}
+body.cpa-v128-app #yptTotal .cumulative-kpis > div {
+ border-radius:var(--cpa-radius-sub);
+ background:var(--cpa-surface-soft);
+ border-color:var(--cpa-border);
+}
+body.cpa-v128-app #yptTotal .cumulative-bars {
+ gap:var(--cpa-space-1);
+ border-radius:var(--cpa-radius-sub);
+}
+body.cpa-v128-app #yptTotal :is(.cumulative-bar-value,.cumulative-bar-label) {
+ color:var(--cpa-ink-body);
+ font-variant-numeric:tabular-nums;
+}
+body.cpa-v128-app #bookCatalog :is(.cpa-book-panel,.cpa-book-item) {
+ border-radius:var(--cpa-radius-card)!important;
+}
+body.cpa-v128-app #bookCatalog .cpa-book-panel {
+ padding:var(--cpa-study-inset)!important;
+}
+body.cpa-v128-app #bookCatalog:not(.hidden) {
+ display:grid;
+ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+ align-items:start;
+ gap:var(--cpa-study-gap);
+}
+body.cpa-v128-app #bookCatalog > .cpa-book-panel {
+ min-width:0;
+ margin:0!important;
+}
+body.cpa-v128-app #bookEditor .grid2 {
+ grid-template-columns:minmax(0,1fr);
+}
+@media(max-width:900px) {
+ body.cpa-v128-app #dashboard .cpa-study-snapshot,
+ body.cpa-v128-app #bookCatalog:not(.hidden) {
+  grid-template-columns:minmax(0,1fr);
  }
 }
 

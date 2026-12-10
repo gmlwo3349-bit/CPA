@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.2.0</title>
-<meta content="v200.2.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.3.0</title>
+<meta content="v200.3.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -2026,8 +2026,8 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
 .cpa-fc-rows{display:grid;gap:10px}.cpa-fc-row{border:1px solid #e0e8f1;border-radius:13px;padding:14px;background:#fff;min-width:0}
 .cpa-fc-row-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cpa-fc-row-top strong{color:#1a3a5d;font-size:14px}.cpa-fc-row-top span{font-size:12px;font-weight:800;color:#245a89}.cpa-fc-status{font-size:12px;color:#697c94;margin:8px 0;line-height:1.6}
 .cpa-fc-meter{height:9px;background:#e6edf5;border-radius:30px;overflow:hidden;margin:12px 0 7px}.cpa-fc-meter>span{display:block;height:100%;background:#527cac;max-width:100%}.cpa-fc-detail{margin-top:12px;padding-top:10px;border-top:1px solid #e6edf5}.cpa-fc-detail summary{cursor:pointer;font-size:12px;color:#315c8b;font-weight:750;padding:4px 0;list-style:revert;line-height:1.5}.cpa-fc-detail p,.cpa-fc-detail li{font-size:12px;line-height:1.7;color:#536b86;overflow-wrap:anywhere}.cpa-fc-detail p{margin:8px 0}.cpa-fc-detail ul{margin:8px 0 0;padding-left:18px}
-.cpa-fc-footer{font-size:11px;line-height:1.7;color:#75859a;margin:12px 0 0}.cpa-fc-dash{margin:16px 0 18px}.cpa-fc-dash .cpa-fc-head h2{font-size:17px}.cpa-fc-dash #cpaFcDashSummary{font-size:12px;line-height:1.7;color:#48607d}.cpa-fc-risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cpa-fc-risk>div{background:#f5f8fc;border-radius:11px;padding:13px}.cpa-fc-risk strong{display:block;font-size:20px;color:#1b406c}.cpa-fc-risk small{display:block;font-size:11px;margin-bottom:8px;color:#667f99}
-@media(max-width:720px){.cpa-fc-panel{padding:14px;margin:14px 0}.cpa-fc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cpa-fc-kpi{padding:12px}.cpa-fc-rows{gap:9px}.cpa-fc-row{padding:12px}.cpa-fc-risk{grid-template-columns:1fr}}
+.cpa-fc-footer{font-size:11px;line-height:1.7;color:#75859a;margin:12px 0 0}
+@media(max-width:720px){.cpa-fc-panel{padding:14px;margin:14px 0}.cpa-fc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cpa-fc-kpi{padding:12px}.cpa-fc-rows{gap:9px}.cpa-fc-row{padding:12px}}
 </style>
 <style id="cpaMobileV14">
 /* CPA PASS TRACKER v14: mobile-only presentation layer. No data or JS changes. */
@@ -2073,8 +2073,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
   #dashboard .dash-section-note { white-space:normal;text-align:right;max-width:42%; }
   #dashboard .weekly-review-controls { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
   #dashboard .weekly-review-controls button { min-width:0;min-height:44px;white-space:normal; }
-  #dashboard .cpa-fc-dash .cpa-fc-head { display:block; }
-  #dashboard .cpa-fc-dash .cpa-fc-head button { width:100%;margin-top:12px;min-height:44px; }
   #dashboard .dash-official-actions { display:flex;flex-wrap:wrap;gap:7px; }
   #dashboard .dash-official-actions button { min-height:42px;flex:1 1 130px; }
   /* Analytics + forecast are the first two cards on the scores page. */
@@ -2173,7 +2171,6 @@ nav#tabs button{flex:0 0 auto;min-height:39px;line-height:1.35;transition:backgr
   .pro-page-hero p,.dash-hero-copy>p,.dash-card-heading p,#scores .cpa-a6-top p,#scores .cpa-fc-head p,#dashboard .cpa-fc-head p{display:none!important}
   /* Show numbers/trends; explanations remain in existing drilldown panels. */
   .cpa-fc-kpi em{display:none!important}
-  .cpa-fc-risk>div>small:last-child{display:none!important}
   #dashboard .dash-section-note{display:none!important}
   #bookCatalog .cpa-book-heading .muted{display:none!important}
   #daily #studyTimer .st-top p{display:none!important}
@@ -2434,9 +2431,8 @@ main{max-width:1160px}
 #dashboard .cpa-v63-allocation>summary{padding:13px 15px;cursor:pointer;font-size:13px;font-weight:730;color:#244767}
 #dashboard .cpa-v63-allocation[open]{padding:0 14px 13px}
 #dashboard .cpa-v63-allocation[open]>summary{margin:0 -14px 6px}
-#dashboard .cpa-v63-forecast,#mistakes .cpa-v63-review-more{border:1px solid #e0e7ef;background:white;border-radius:12px;margin:0 0 15px;overflow:hidden}
-#dashboard .cpa-v63-forecast>summary,#mistakes .cpa-v63-review-more>summary{padding:14px 16px;cursor:pointer;color:#435c77;font-size:13px;font-weight:680;list-style:revert}
-#dashboard .cpa-v63-forecast .panel{margin:0;border:0;box-shadow:none}
+#mistakes .cpa-v63-review-more{border:1px solid #e0e7ef;background:white;border-radius:12px;margin:0 0 15px;overflow:hidden}
+#mistakes .cpa-v63-review-more>summary{padding:14px 16px;cursor:pointer;color:#435c77;font-size:13px;font-weight:680;list-style:revert}
 #mistakes .cpa-v63-review-more>.panel{border:0;margin:0;box-shadow:none}
 #mistakes .cpa-v63-review-more>.panel+.panel{border-top:1px solid #edf1f6}
 #dashboard .dash-section-title{margin-top:18px;margin-bottom:8px}
@@ -2876,7 +2872,6 @@ header .actions button:focus-visible,#cpaV102Dialog button:focus-visible {
 /* Secondary panels and linked analysis controls. */
 #dashboard .cpa-v62-shortcuts button,
 #dashboard .cpa-v62-release-grid button,
-#dashboard .cpa-v63-forecast,
 #analytics .cpa-v89-panel,
 #mistakes #v73OXReview,
 #mistakeEditor .v73-details,
@@ -3661,9 +3656,6 @@ body.cpa-v128-app #dashboard #dashboardMistakesPanel{order:-1;gap:12px!important
 #dashboard .cpa130-ring span{position:relative;color:var(--cpa-navy-deep,#203652);font-size:18px;font-weight:750}
 #dashboard .dash-review-details{margin-top:0!important;padding-top:0!important}
 #dashboard .cpa130-subheading{font-size:12px;margin:12px 0 6px}
-#dashboard .cpa130-home-advanced{border:1px solid #dfe6ef;border-radius:8px;margin:0 0 14px;padding:12px 14px;background:#fff}
-#dashboard .cpa130-home-advanced>summary{cursor:pointer;font-weight:650;font-size:13px;min-height:28px;line-height:28px}
-#dashboard .cpa130-home-advanced[open]>summary{margin-bottom:12px}
 #dashboard .cpa130-score-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px!important}
 #dashboard .cpa130-score-card h2{font-size:14px;margin:0 0 6px}
 #dashboard #cpa130ScoreTotal{font-size:24px;font-weight:750;color:var(--cpa-navy-deep,#203652)}
@@ -3877,8 +3869,21 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="cpa-viz-home-plot"></div>
 </section>
 </div>
+<section aria-label="오늘의 학습 우선순위" class="panel cpa-focus-panel" id="cpaFocusPanel">
+<div class="cpa-focus-heading"><div><h2>오늘의 학습 전략</h2><p>우선순위와 권장시간을 한 곳에서 확인합니다. 실제 공부시간은 변경하지 않습니다.</p></div><button class="secondary" id="cpaFocusToAnalytics" onclick="document.querySelector('#tabs button[data-tab=scores]').click()" type="button">분석 자세히</button></div>
+<div aria-live="polite" class="cpa-focus-items" id="cpaFocusItems"><p class="muted">기록을 분석하고 있습니다.</p></div>
+<p class="cpa-focus-footnote">추천은 우선 점검 순서이며 점수 상승이나 합격을 예측하지 않습니다.</p>
+<details class="cpa-v36-panel cpa-v63-allocation" id="cpaV36PlanPanel">
+<summary>과목별 권장시간 · 하루 계획 <span class="cpa-chevron-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p class="cpa-v36-lead">기존 주간 목표를 기본으로 복습 지연·최근 실전 성적·학습 공백을 반영합니다. 계획은 실제 공부시간에 합산되지 않습니다.</p>
+<div class="cpa-v36-controls"><label>하루 목표 시간 (시간)<input aria-label="하루 목표 공부시간" id="cpaV36Budget" max="16" min="6" step="0.5" type="number" value="13"/></label><button class="secondary" id="cpaV36SaveBudget" type="button">목표 시간 저장</button><span aria-live="polite" class="muted" id="cpaV36BudgetStatus"></span></div>
+<div class="muted" id="cpaV36Summary"></div><div aria-live="polite" id="cpaV36Rows"></div>
+<p class="cpa-v36-explain">30분 단위의 참고 배분안입니다. 개인별 속도·실전 성적 난이도는 보정하지 않으며, 실제 시간을 변경하거나 과목별 기록을 생성하지 않습니다. 근거가 부족한 경우 주간 목표 비중을 우선 사용합니다.</p>
+</details>
+</section>
+<div class="cpa-study-snapshot">
 <div class="panel dash-study-card">
-<div class="dash-card-heading"><div><span class="dash-card-eyebrow">TODAY'S STUDY</span><h2>오늘 공부 현황</h2></div><span aria-hidden="true" class="dash-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+<div class="dash-card-heading"><div><h2>오늘 공부 현황</h2></div><span aria-hidden="true" class="dash-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
 <div class="dash-study-summary">
 <div class="kpi" id="dashHours">0.0h</div>
 <div class="muted" id="dashDate"></div>
@@ -3893,23 +3898,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </details>
 </div>
 <section class="panel cpa130-score-card" aria-labelledby="cpa130ScoreTitle"><div><h2 id="cpa130ScoreTitle">최근 실전 성적</h2><strong id="cpa130ScoreTotal">—</strong><p id="cpa130ScoreContext" class="muted">동일 회차 기록 확인 중</p></div><button class="secondary" type="button" onclick="document.querySelector('#tabs button[data-tab=scores]').click()">성적 기록</button></section>
-<details id="cpa130HomeAdvanced" class="cpa130-home-advanced"><summary>추가 학습 분석 · 참고 정보</summary>
-<section aria-label="오늘의 학습 우선순위" class="panel cpa-focus-panel" id="cpaFocusPanel">
-<div class="cpa-focus-heading"><div><span class="dash-card-eyebrow">NEXT BEST ACTION</span><h2>오늘의 학습 전략</h2><p>우선순위와 권장시간을 한 곳에서 확인합니다. 실제 공부시간은 변경하지 않습니다.</p></div><button class="secondary" id="cpaFocusToAnalytics" onclick="document.querySelector('#tabs button[data-tab=scores]').click()" type="button">분석 자세히</button></div>
-<div aria-live="polite" class="cpa-focus-items" id="cpaFocusItems"><p class="muted">기록을 분석하고 있습니다.</p></div>
-<p class="cpa-focus-footnote">추천은 우선 점검 순서이며 점수 상승이나 합격을 예측하지 않습니다.</p>
-<details class="cpa-v36-panel cpa-v63-allocation" id="cpaV36PlanPanel">
-<summary>과목별 권장시간 · 하루 계획 <span class="cpa-chevron-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-<p class="cpa-v36-lead">기존 주간 목표를 기본으로 복습 지연·최근 실전 성적·학습 공백을 반영합니다. 계획은 실제 공부시간에 합산되지 않습니다.</p>
-<div class="cpa-v36-controls"><label>하루 목표 시간 (시간)<input aria-label="하루 목표 공부시간" id="cpaV36Budget" max="16" min="6" step="0.5" type="number" value="13"/></label><button class="secondary" id="cpaV36SaveBudget" type="button">목표 시간 저장</button><span aria-live="polite" class="muted" id="cpaV36BudgetStatus"></span></div>
-<div class="muted" id="cpaV36Summary"></div><div aria-live="polite" id="cpaV36Rows"></div>
-<p class="cpa-v36-explain">30분 단위의 참고 배분안입니다. 개인별 속도·실전 성적 난이도는 보정하지 않으며, 실제 시간을 변경하거나 과목별 기록을 생성하지 않습니다. 근거가 부족한 경우 주간 목표 비중을 우선 사용합니다.</p>
-</details>
-</section>
-<details class="cpa-v63-forecast" id="cpaV63ForecastFold"><summary>학습 전망 · 위험 신호 상세 보기</summary>
-<section aria-label="학습 전망 요약" class="panel cpa-fc-panel cpa-fc-dash" id="cpaFcDashPanel"><div class="cpa-fc-head"><div><span class="dash-card-eyebrow">CONSERVATIVE FORECAST</span><h2>학습 전망 · 위험 신호</h2><p>오답과 공부시간으로 확인되는 정보만 보여줍니다. 점수 추정은 표본 조건 충족 시에만 표시합니다.</p></div><button class="secondary" id="cpaFcDashOpen" type="button">계산 근거 보기</button></div><div aria-live="polite" id="cpaFcDashSummary">학습 기록을 확인하고 있습니다.</div></section>
-</details>
-</details>
+</div>
 <section aria-labelledby="dashOfficialNoticesTitle" class="panel dash-official-notices" id="dashOfficialNotices">
 <div class="dash-official-head">
 <div><span class="dash-card-eyebrow">CPA OFFICIAL UPDATES</span><h2 id="dashOfficialNoticesTitle">CPA 시험 최신 공고 <span class="dash-official-count" hidden="" id="dashOfficialUnread"></span></h2><p class="muted" id="dashOfficialSubtitle">금융위원회·금융감독원 공식 공고를 확인합니다.</p></div>
@@ -3929,8 +3918,8 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </section>
 <section class="tab hidden" id="daily">
 <div aria-label="일일 학습 기록 페이지 소개" class="pro-page-hero">
-<div class="pro-page-hero-copy"><span class="pro-eyebrow">DAILY OPERATIONS</span><h2>일일 학습 기록</h2><p>학습한 과목과 문제풀이 결과를 정확하게 기록하고, 날짜별 이력을 관리합니다.</p></div>
-<span class="pro-page-tag">오늘의 학습 활동</span>
+<div class="pro-page-hero-copy"><h2>일일 학습 기록</h2><p>공부시간과 문제풀이 결과를 기록하세요.</p></div>
+
 </div>
 <div aria-label="과목별 공부시간 측정" id="studyTimer">
 <div class="panel st-panel">
@@ -3994,25 +3983,25 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </details>
 <div class="panel"><h2>일일 공부 기록 입력</h2>
 <div class="grid2">
-<div><label>날짜</label><input id="logDate" type="date"/></div>
-<div><label>과목</label><select id="logSubject"></select></div>
-<div><label>순공부 시간 (분)</label><input id="logMinutes" min="1" placeholder="예: 120" type="number"/></div>
-<div><label>문제 풀이 수</label><input id="logQuestions" min="0" placeholder="예: 40" type="number"/></div>
-<div><label>정답 수</label><input id="logCorrect" min="0" placeholder="예: 32" type="number"/></div>
-<div><label>학습 유형</label><select id="logType"><option>강의</option><option>이론</option><option>문제풀이</option><option>오답복습</option><option>모의고사</option><option>암기</option></select></div>
+<div><label for="logDate">날짜</label><input id="logDate" type="date"/></div>
+<div><label for="logSubject">과목</label><select id="logSubject"></select></div>
+<div><label for="logMinutes">순공부 시간 (분)</label><input id="logMinutes" min="1" placeholder="예: 120" type="number"/></div>
+<div><label for="logQuestions">문제 풀이 수</label><input id="logQuestions" min="0" placeholder="예: 40" type="number"/></div>
+<div><label for="logCorrect">정답 수</label><input id="logCorrect" min="0" placeholder="예: 32" type="number"/></div>
+<div><label for="logType">학습 유형</label><select id="logType"><option>강의</option><option>이론</option><option>문제풀이</option><option>오답복습</option><option>모의고사</option><option>암기</option></select></div>
 </div>
-<label>오늘 배운 내용 / 오답 원인 / 다음 복습할 내용</label><textarea id="logMemo" placeholder="예: 국세기본법 납세의무 성립 시기 선지 혼동"></textarea>
+<label for="logMemo">학습 메모 · 다음 복습할 내용</label><textarea id="logMemo" placeholder="예: 국세기본법 납세의무 성립 시기 선지 혼동"></textarea>
 <div class="actions"><button class="primary" id="addLog">기록 저장</button><button class="secondary" id="clearLog">입력 초기화</button></div>
 </div>
 <div class="panel"><h2>공부 기록 내역</h2><div id="logsTable"></div></div>
 </section>
 <section class="tab hidden" id="yptTotal">
 <div class="v76-subnav"><span>과목별 공부시간 비중과 기간별 성적·오답 상관 지표는 통계·분석 탭에서 확인하세요.</span><button class="secondary" data-v76-switch="analytics" type="button">통합 분석 열기</button></div><div aria-label="누적 공부시간 페이지 소개" class="pro-page-hero">
-<div class="pro-page-hero-copy"><span class="pro-eyebrow">STUDY HOURS ANALYTICS</span><h2>누적 공부시간</h2><p>주간·월간 공부시간을 비교하고, 날짜별 기록을 한곳에서 확인합니다.</p></div>
-<span class="pro-page-tag">주간 · 월간</span>
+<div class="pro-page-hero-copy"><h2>누적 공부시간</h2><p>주간·월간 공부시간과 날짜별 기록</p></div>
+
 </div>
 <div aria-labelledby="cumulativeOverviewTitle" class="panel cumulative-overview">
-<div class="cumulative-header"><div><h2 id="cumulativeOverviewTitle">주간 · 월간 공부시간</h2><p class="muted">기록을 주 또는 월 단위로 확인하세요. 모든 시간은 기존 누적 공부시간 기록을 사용합니다.</p></div><div aria-label="조회 단위" class="cumulative-toggle" role="group"><button aria-pressed="true" class="active" id="cumulativeWeekTab" type="button">주간</button><button aria-pressed="false" id="cumulativeMonthTab" type="button">월간</button></div></div>
+<div class="cumulative-header"><div><h2 id="cumulativeOverviewTitle">주간 · 월간 공부시간</h2><p class="muted">기간을 선택해 공부시간을 비교하세요.</p></div><div aria-label="조회 단위" class="cumulative-toggle" role="group"><button aria-pressed="true" class="active" id="cumulativeWeekTab" type="button">주간</button><button aria-pressed="false" id="cumulativeMonthTab" type="button">월간</button></div></div>
 <div class="cumulative-toolbar"><button aria-label="이전 기간" class="secondary" id="cumulativePrev" type="button">← 이전</button><strong id="cumulativeRange">기간 선택</strong><button aria-label="다음 기간" class="secondary" id="cumulativeNext" type="button">다음 →</button><button class="secondary" id="cumulativeToday" type="button">현재 기간</button></div>
 <div class="cumulative-kpis"><div><small>선택 기간 공부시간</small><strong id="cumulativePeriodHours">—</strong></div><div><small id="cumulativeAvgLabel">일평균 (기록 기준)</small><strong id="cumulativeAverageHours">—</strong></div><div><small id="cumulativeDaysLabel">기록된 날짜</small><strong id="cumulativeDays">—</strong></div></div>
 <div aria-live="polite" class="cumulative-bars" id="cumulativeBars"></div>
@@ -4024,7 +4013,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 
 <details class="cpa130-study-detail"><summary>집계 기준</summary><p class="muted">정확한 날짜별 공부시간이 있는 날은 해당 시간을 우선 사용하고, 같은 날의 과목별 기록은 중복 합산하지 않습니다. 과거 주간 기록의 월별 환산값은 추정치입니다.</p></details>
 <div class="grid2">
-<div><label>기준 월</label><input id="yptMonth" type="month"/></div>
+<div><label for="yptMonth">기준 월</label><input id="yptMonth" type="month"/></div>
 <div><label>월간 누적 공부시간</label><div class="kpi" id="yptMonthTotal">-</div><p class="muted" id="yptMonthDetail"></p></div>
 </div>
 <div id="yptMonthlyTable"></div>
@@ -4038,13 +4027,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <details class="panel cpa130-study-detail"><summary>전체 시간 직접 입력 (선택)</summary>
 <p class="muted">일일 공부 기록을 입력하지 않은 날짜의 날짜별 공부시간을 보충할 때만 사용하세요. 일일 공부 기록이 있는 날짜는 자동 합산되므로 별도 입력할 필요가 없습니다.</p>
 <div class="grid3">
-<div><label>날짜 (2026-11-07부터)</label><input id="yptTotalDate" min="2026-11-07" type="date"/></div>
-<div><label>시간</label><input id="yptTotalHours" max="24" min="0" placeholder="예: 8" type="number"/></div>
-<div><label>분</label><input id="yptTotalMinutes" max="59" min="0" placeholder="예: 23" type="number"/></div>
+<div><label for="yptTotalDate">날짜 (2026-11-07부터)</label><input id="yptTotalDate" min="2026-11-07" type="date"/></div>
+<div><label for="yptTotalHours">시간</label><input id="yptTotalHours" max="24" min="0" placeholder="예: 8" type="number"/></div>
+<div><label for="yptTotalMinutes">분</label><input id="yptTotalMinutes" max="59" min="0" placeholder="예: 23" type="number"/></div>
 </div>
 <div class="grid2">
-<div><label>초</label><input id="yptTotalSeconds" max="59" min="0" placeholder="예: 57" type="number"/></div>
-<div><label>메모 (선택)</label><input id="yptTotalMemo" placeholder="예: 날짜별 공부시간"/></div>
+<div><label for="yptTotalSeconds">초</label><input id="yptTotalSeconds" max="59" min="0" placeholder="예: 57" type="number"/></div>
+<div><label for="yptTotalMemo">메모 (선택)</label><input id="yptTotalMemo" placeholder="예: 날짜별 공부시간"/></div>
 </div>
 <div class="actions"><button class="primary" id="saveYptTotal">전체 시간 저장</button><button class="secondary" id="clearYptTotal">입력 초기화</button></div>
 <p class="muted" id="yptTotalPreview">입력 시간: 0시간 0분 0초</p>
@@ -4067,7 +4056,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 </section>
 <section aria-label="교재 및 회독 관리" class="tab hidden" id="bookCatalog">
-<div class="panel cpa-book-panel cpa-book-catalog"><div class="cpa-book-heading"><div><h2>내 교재 · 회독 목록</h2><p class="muted">수정할 교재의 ‘편집’을 누르거나 ‘새 교재 추가’를 선택하세요. 기존 공부시간·성적·오답은 그대로 유지됩니다.</p></div><button class="secondary" id="newBook" type="button">+ 새 교재 추가</button></div><div id="booksTable"></div></div><div class="panel cpa-book-panel" id="bookEditor"><h2 id="bookEditorHeading">새 교재 등록</h2>
+<div class="panel cpa-book-panel cpa-book-catalog"><div class="cpa-book-heading"><div><h2>내 교재 · 회독 목록</h2><p class="muted">과목별 교재와 회독 진도를 관리합니다.</p></div><button class="secondary" id="newBook" type="button">+ 새 교재 추가</button></div><div id="booksTable"></div></div><div class="panel cpa-book-panel" id="bookEditor"><h2 id="bookEditorHeading">새 교재 등록</h2>
 <div class="grid2"><div><label for="bookSubject">과목</label><select id="bookSubject"></select></div><div><label for="bookTitle">교재명</label><input id="bookTitle" maxlength="160" placeholder="예: 객관식 재무관리"/></div></div>
 <div class="grid2"><div><label for="bookRound">회독 상태</label><input id="bookRound" maxlength="100" placeholder="예: 3회독 진행 중"/></div><div><label for="bookProgress">진도 · 메모</label><textarea id="bookProgress" maxlength="600" placeholder="예: 5장까지 완료 · 오답 재점검" rows="2"></textarea></div></div>
 <div class="actions"><button class="primary" id="saveBook" type="button">교재 정보 저장</button><button class="secondary" id="cancelBookEdit" type="button">취소 · 새 교재 입력</button><button class="danger hidden" id="deleteBook" type="button">선택한 교재 삭제</button></div><p aria-live="polite" class="muted" id="bookSaveMessage" role="status">새 교재를 등록하거나 목록에서 기존 교재를 선택하세요.</p>
@@ -4262,6 +4251,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <details class="cpa-v20-fold"><summary>예측이 가능한 조건 · 계산상의 한계</summary><p class="cpa-v20-note">과목별 최근 120일의 동일 유형 점수 5회 이상, 최근 기록 45일 이내를 요구합니다. 실전 난이도 보정이 없으므로 잠정 참고치입니다. 공부시간·회독만으로 점수 보너스를 주지 않습니다.</p></details>
 <div aria-live="polite" class="cpa-fc-kpis" id="cpaFcKpis"><p class="muted">분석을 준비하고 있습니다.</p></div>
 <div aria-live="polite" class="cpa-fc-rows" id="cpaFcScoreRows"></div>
+<p class="cpa-fc-footer" id="cpaFcAggregate"></p>
 <p class="cpa-fc-footer">점수 전망은 28일 뒤 동일 유형의 연습에서 기대할 수 있는 <b>검증 전 참고 시나리오</b>이며 공식 CPA 합격 확률이나 통계적으로 보장된 예측구간이 아닙니다. 과목별 전망을 무리하게 합산해 실제 1회 시험 총점으로 표시하지 않습니다.</p>
 </section><div class="cpa-fc-panel" id="cpaFcExtras"></div></details></div></details><details class="v76-group" id="v76ReviewGroup"><summary class="v76-group-head"><span class="v76-step">03</span><span class="v76-group-label"><strong>오답 · 취약 단원</strong><small>복습 우선순위, 오답 원인과 재오답 단원</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><div class="panel smart-review-panel" id="smartReviewPanel">
 <div class="resilience-head"><div><span class="dash-section-kicker">SMART REVIEW</span><h2>오늘의 우선 복습 추천</h2><p class="muted">복습 예정일 · 최근 결과 · 중요도 기준으로 추천합니다. 추천 순위는 합격 확률이 아닙니다.</p></div><span class="safety-chip" id="smartReviewCount">—</span></div>
@@ -5681,6 +5671,12 @@ document.getElementById("clearYptTotal").onclick=()=>{
 };
 window.deleteYptTotal=id=>{state.yptDaily=(state.yptDaily||[]).filter(x=>x.id!==id);save()};
 function chartEmpty(message){return `<div class="chart-empty">${message}</div>`}
+const studyMarkupByElement=new WeakMap();
+function setStudyMarkup(element,markup){
+ if(studyMarkupByElement.get(element)===markup)return;
+ element.innerHTML=markup;
+ studyMarkupByElement.set(element,markup);
+}
 function renderStudyTrendChart(){
  const recordedMonths=yptRecordedMonths();
  const currentMonth=new Date().toISOString().slice(0,7);
@@ -5688,31 +5684,31 @@ function renderStudyTrendChart(){
  const allMonths=[];
  let cursor=new Date(2026,0,1),end=new Date(Number(lastMonth.slice(0,4)),Number(lastMonth.slice(5,7))-1,1);
  while(cursor<=end){allMonths.push(`${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,"0")}`);cursor.setMonth(cursor.getMonth()+1);}
- if(!allMonths.length){document.getElementById("studyTrendChart").innerHTML=chartEmpty("2026년 1월부터의 공부시간 기록이 표시됩니다.");return;}
+ if(!allMonths.length){setStudyMarkup(document.getElementById("studyTrendChart"),chartEmpty("2026년 1월부터의 공부시간 기록이 표시됩니다."));return;}
  const vals=allMonths.map(m=>yptMonthSum(m)/3600),max=Math.max(1,...vals),L=42,R=12,T=10,B=30,H=170,plot=H-T-B,step=58,W=Math.max(620,L+R+step*allMonths.length),bw=Math.min(34,step*.58);
  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2026년 1월부터 전체 월별 공부시간 막대그래프">`;
  for(let i=0;i<=4;i++){let y=T+plot*i/4,v=max*(1-i/4);svg+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e7ebf2"/><text x="${L-7}" y="${y+4}" text-anchor="end" font-size="10" fill="#687386">${v.toFixed(0)}h</text>`;}
  vals.forEach((v,i)=>{let h=v/max*plot,x=L+i*step+(step-bw)/2,y=T+plot-h;svg+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="#3157c8"><title>${allMonths[i]}: ${v.toFixed(1)}시간</title></rect><text x="${x+bw/2}" y="${H-15}" text-anchor="middle" font-size="10" fill="#687386">${allMonths[i].slice(5)}월</text>`;});
- svg+='</svg>';document.getElementById("studyTrendChart").innerHTML=svg;
+ svg+='</svg>';setStudyMarkup(document.getElementById("studyTrendChart"),svg);
 }
 function renderSubjectHoursChart(){
  const vals=subjects.map(subject=>({subject,h:state.logs.filter(x=>x.subject===subject).reduce((a,x)=>a+Number(x.minutes||0),0)/60})).filter(x=>x.h>0).sort((a,b)=>b.h-a.h);
- if(!vals.length){document.getElementById("subjectHoursChart").innerHTML=chartEmpty("일일 기록에 과목별 공부시간을 입력하면 표시됩니다.");return;}
+ if(!vals.length){setStudyMarkup(document.getElementById("subjectHoursChart"),chartEmpty("일일 기록에 과목별 공부시간을 입력하면 표시됩니다."));return;}
  const max=Math.max(1,...vals.map(x=>x.h)),W=520,row=31,H=Math.max(120,vals.length*row+18),label=105,barW=300;
  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="과목별 누적 공부시간 막대그래프">`;
  vals.forEach((x,i)=>{let y=8+i*row,w=x.h/max*barW;svg+=`<text x="${label-8}" y="${y+16}" text-anchor="end" font-size="11" fill="#344054">${esc(x.subject)}</text><rect x="${label}" y="${y+3}" width="${barW}" height="14" rx="7" fill="#edf0f5"/><rect x="${label}" y="${y+3}" width="${w}" height="14" rx="7" fill="#16845b"><title>${x.h.toFixed(1)}시간</title></rect><text x="${label+barW+8}" y="${y+16}" font-size="11" fill="#687386">${x.h.toFixed(1)}h</text>`;});
- svg+='</svg>';document.getElementById("subjectHoursChart").innerHTML=svg;
+ svg+='</svg>';setStudyMarkup(document.getElementById("subjectHoursChart"),svg);
 }
 function renderScoreTrendChart(){
  const records=state.scores.filter(x=>examSubjects.includes(x.subject)&&Number(x.max)>0).sort((a,b)=>a.date.localeCompare(b.date));
- if(!records.length){document.getElementById("scoreTrendChart").innerHTML=chartEmpty("공식 과목 성적을 입력하면 회차별 점수 추이가 표시됩니다.");return;}
+ if(!records.length){setStudyMarkup(document.getElementById("scoreTrendChart"),chartEmpty("공식 과목 성적을 입력하면 회차별 점수 추이가 표시됩니다."));return;}
  const colors={"경영학":"#3157c8","경제원론":"#16845b","기업법":"#a86608","세법개론":"#9b59b6","회계학":"#d04b55"};
  const W=560,H=230,L=38,R=12,T=18,B=42,plot=H-T-B,bySubject={};records.forEach(x=>(bySubject[x.subject]??=[]).push(x));
  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="과목별 성적 추이 그래프">`;
  [0,25,50,75,100].forEach(v=>{let y=T+plot*(1-v/100);svg+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e7ebf2"/><text x="${L-7}" y="${y+4}" text-anchor="end" font-size="10" fill="#687386">${v}%</text>`;});
  const maxCount=Math.max(2,...Object.values(bySubject).map(a=>a.length));
  Object.entries(bySubject).forEach(([subject,arr])=>{const pts=arr.map((x,i)=>({x:L+(arr.length===1?(W-L-R)/2:i*(W-L-R)/(arr.length-1)),y:T+plot*(1-Math.max(0,Math.min(100,Number(x.score)/Number(x.max)*100))/100),xdata:x}));svg+=`<polyline fill="none" stroke="${colors[subject]}" stroke-width="2.5" points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}"/>`;pts.forEach(p=>{svg+=`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${colors[subject]}"><title>${subject} · ${p.xdata.date}: ${p.xdata.score}/${p.xdata.max}점</title></circle>`;});});
- svg+='</svg>';const legend=Object.keys(bySubject).map(s=>`<span><i class="chart-dot" style="background:${colors[s]}"></i>${s}</span>`).join('');document.getElementById("scoreTrendChart").innerHTML=svg+`<div class="chart-legend">${legend}</div>`;
+ svg+='</svg>';const legend=Object.keys(bySubject).map(s=>`<span><i class="chart-dot" style="background:${colors[s]}"></i>${s}</span>`).join('');setStudyMarkup(document.getElementById("scoreTrendChart"),svg+`<div class="chart-legend">${legend}</div>`);
 }
 function renderCharts(){renderStudyTrendChart();renderSubjectHoursChart();renderScoreTrendChart();}
 
@@ -6447,7 +6443,7 @@ function renderDashboard(){
 }
 function renderLogs(){
  const el=document.getElementById("logsTable");
- if(!state.logs.length){el.innerHTML='<p class="muted">아직 기록이 없습니다.</p>';return}
+ if(!state.logs.length){setStudyMarkup(el,'<p class="muted">아직 기록이 없습니다.</p>');return}
  const logs=[...state.logs].reverse();
  const rows=logs.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.subject)}<br><span class="tag">${esc(x.type)}${x.source?" · "+esc(x.source):""}</span></td><td>${x.minutes}분</td><td>${x.questions||"-"} / ${x.correct??"-"}</td><td>${esc(x.memo)}</td><td><button class="danger" onclick="deleteLog('${x.id}')">삭제</button></td></tr>`).join("");
  const cards=logs.map(x=>{
@@ -6458,12 +6454,12 @@ function renderLogs(){
      ${memo?`<details class="daily-log-memo"><summary><span>${esc(memo)}</span><b>더보기</b></summary><p>${esc(memo)}</p></details>`:""}
    </article>`;
  }).join("");
- el.innerHTML=`<table class="daily-log-desktop"><thead><tr><th>날짜</th><th>과목 / 유형</th><th>시간</th><th>문제·정답</th><th>메모</th><th></th></tr></thead><tbody>${rows}</tbody></table><div class="daily-log-mobile" aria-label="공부 기록 내역">${cards}</div>`;
+ setStudyMarkup(el,`<table class="daily-log-desktop"><thead><tr><th>날짜</th><th>과목 / 유형</th><th>시간</th><th>문제·정답</th><th>메모</th><th></th></tr></thead><tbody>${rows}</tbody></table><div class="daily-log-mobile" aria-label="공부 기록 내역">${cards}</div>`);
 }
 function renderBooks(){
  const el=document.getElementById("booksTable");if(!el)return;
- if(!state.books.length){el.innerHTML='<p class="muted">등록된 교재가 없습니다. 새 교재를 추가해 주세요.</p>';return}
- el.innerHTML=`<div class="cpa-book-list">${state.books.map((b,i)=>`<article class="cpa-book-item"><div class="cpa-book-detail"><span class="cpa-book-subject">${esc(b.subject)}</span><strong>${esc(b.book||"교재명 미입력")}</strong><span class="cpa-book-round">${esc(b.round||"회독 미입력")}</span>${b.progress?`<span class="cpa-book-progress">${esc(b.progress)}</span>`:''}${Array.isArray(b.roundHistory)&&b.roundHistory.length?`<small class="cpa-v20-round-history">완료 기록 ${b.roundHistory.length}회 · 최근 ${esc(b.roundHistory.at(-1).date||'날짜 없음')}</small>`:''}</div><div class="cpa-v20-book-actions"><button type="button" class="cpa-v20-round-btn" data-round-index="${i}" aria-label="${esc(b.book||b.subject)} 회독 완료 기록">회독 완료</button><button type="button" class="secondary cpa-book-edit" data-book-index="${i}" aria-label="${esc(b.book||b.subject)} 편집">편집</button></div></article>`).join("")}</div>`;
+ if(!state.books.length){setStudyMarkup(el,'<p class="muted">등록된 교재가 없습니다. 새 교재를 추가해 주세요.</p>');return}
+ setStudyMarkup(el,`<div class="cpa-book-list">${state.books.map((b,i)=>`<article class="cpa-book-item"><div class="cpa-book-detail"><span class="cpa-book-subject">${esc(b.subject)}</span><strong>${esc(b.book||"교재명 미입력")}</strong><span class="cpa-book-round">${esc(b.round||"회독 미입력")}</span>${b.progress?`<span class="cpa-book-progress">${esc(b.progress)}</span>`:''}${Array.isArray(b.roundHistory)&&b.roundHistory.length?`<small class="cpa-v20-round-history">완료 기록 ${b.roundHistory.length}회 · 최근 ${esc(b.roundHistory.at(-1).date||'날짜 없음')}</small>`:''}</div><div class="cpa-v20-book-actions"><button type="button" class="cpa-v20-round-btn" data-round-index="${i}" aria-label="${esc(b.book||b.subject)} 회독 완료 기록">회독 완료</button><button type="button" class="secondary cpa-book-edit" data-book-index="${i}" aria-label="${esc(b.book||b.subject)} 편집">편집</button></div></article>`).join("")}</div>`);
 }
 function renderScores(){
  if(typeof window.renderScoreStatistics==="function")window.renderScoreStatistics();
@@ -11404,7 +11400,7 @@ try{update()}catch(e){console.warn('analytics init:',e)}
   return {overdue,next14,ignored,done,credited,projected};
  }
  function render(){
-  if(typeof state==='undefined'||!$('cpaFcKpis'))return;
+  if(typeof state==='undefined'||!$('cpaFcKpis')||$('analytics').classList.contains('hidden'))return;
   const p=names.map(predict),t=timeStats(),r=reviewStats(),ok=p.filter(x=>x.ok);
   const totalTarget=names.reduce((acc,sub)=>acc+Number(state.examTargets?.[sub]??0),0);
   const complete=ok.length===5;
@@ -11423,13 +11419,11 @@ try{update()}catch(e){console.warn('analytics init:',e)}
    return `<article class="cpa-fc-row"><div class="cpa-fc-row-top"><strong>${e(x.sub)} · ${e(x.data.kind||'종류 미지정')}</strong><span>보수적 ${scoreFmt(x.lower)} / 기준 ${scoreFmt(x.center)}점</span></div><p class="cpa-fc-status">28일 뒤 참고 시나리오 · 상단 ${scoreFmt(x.upper)}점 · 최근 ${x.n}회 · 최신 ${e(latest.date)} · /${maximum[x.sub]}점</p><div class="cpa-fc-meter" role="img" aria-label="보수적 점수 ${scoreFmt(x.lower)} / ${maximum[x.sub]}점"><span style="width:${Math.max(0,Math.min(100,x.lower/maximum[x.sub]*100)).toFixed(1)}%"></span></div><details class="cpa-fc-detail"><summary>계산 근거 · 사용 기록 · 보수적 조정 펼치기</summary><ul><li>대상: 최근 120일의 ${e(x.data.kind)} ${x.n}회. 다른 종류·오래된 자료·범위 밖 기록 ${x.data.excluded}회 제외.</li><li>최근 5개 원점수: ${history}.</li><li>가중치(오래된 순): 1 / 1.2 / 1.4 / 1.6 / 1.8 → 가중평균 ${scoreFmt(v.weighted)}점.</li><li>최근 5회 표준편차 ${scoreFmt(v.sd)}점. 기준 전망은 가중평균에서 max(0.5, 표준편차×0.35)를 차감.</li><li>최근 2회 평균과 이전 2회 평균 차이 ${scoreFmt(v.delta)}점. 하락이면 차이×0.25만큼 추가 감점, 상승이면 점수 가산하지 않음.</li><li>과거 순차 검증 ${errorCount}회 ${errorCount>=2?'· 평균 절대오차 '+mae+'점 · 평균 과대예측 보정 '+scoreFmt(x.bias)+'점':'· 검증 표본 부족으로 과대예측 보정 0점'}.</li><li>기준 ${scoreFmt(x.center)}점에서 max(2, 표준편차×0.8)를 추가 차감한 보수적 값 ${scoreFmt(x.lower)}점. 상단은 기준 + 동일 폭으로 표시.</li><li>비포함: 공부시간·회독 수·오답 개수에 따른 임의 점수 가산. 시험 난이도·동일 시험지 편차 보정 자료 없음.</li></ul></details></article>`;
   }).join('');
   const summary=complete?`다섯 과목 각각의 참고 전망 합계: 보수적 ${scoreFmt(low)}점 · 기준 ${scoreFmt(center)}점 / 목표 ${scoreFmt(totalTarget)}점. <b>서로 다른 날짜의 연습 예측을 합한 참고값이므로 실제 시험 총점 전망으로 해석하면 안 됩니다.</b>`:`점수 전망 가능 과목 ${ok.length}/5. 모든 과목에 비교 가능한 성적이 모이기 전에는 총점 예측을 표시하지 않습니다.`;
-  const root=$('cpaFcDashSummary');if(root)root.innerHTML=`<div class="cpa-fc-risk"><div><small>향후 14일 복습 잔량 참고</small><strong>${r.projected}개</strong><small>현재 밀린 ${r.overdue}개 + 예정 ${r.next14}개 − 최근 14일 처리 ${r.done}회의 50%인 ${r.credited}회만 차감. 신규 오답 발생은 제외.</small></div><div><small>향후 14일 공부시간 참고</small><strong>${scoreFmt(t.expected14/60)}h</strong><small>최근 28일 기록 ${t.days}일 · ${scoreFmt(t.minutes/60)}h. 미입력 날짜는 0시간으로 취급하므로 실제 공부시간과 다를 수 있음.</small></div></div><p class="cpa-fc-footer">${summary}</p>`;
-  const extra=$('cpaFcExtras');if(extra)extra.innerHTML=`<details class="cpa-fc-detail"><summary>복습·공부시간 전망 계산식과 제외 데이터 보기</summary><ul><li>복습: 현재 미완료 중 오늘까지 ${r.overdue}개 + 향후 14일 예정 ${r.next14}개 − 최근 14일 실제 복습 횟수 ${r.done}회 = max(0, ${r.projected}개). 최근 처리량을 절반만 인정해 보수적으로 계산합니다. 미래 오답 발생과 복습 일정 변경은 반영하지 않습니다.</li><li>날짜 오류 등으로 제외한 복습 ${r.ignored}개. 처리 횟수는 중복 문제의 반복 복습도 포함합니다.</li><li>공부시간: 최근 28일 유효 과목별 일일 기록 ${scoreFmt(t.minutes/60)}시간 ÷ 28 × 14 = ${scoreFmt(t.expected14/60)}시간. 날짜 미기록은 0으로 취급되며 월별 총량만 기록된 구간은 포함하지 않습니다.</li><li>모든 지표는 현재 저장된 기록만 읽어 계산하며 성적·교재·오답 데이터는 수정하지 않습니다.</li></ul></details>`;
+  $('cpaFcAggregate').innerHTML=summary;
+  const extra=$('cpaFcExtras');if(extra)extra.innerHTML=`<details class="cpa-fc-detail"><summary>복습·공부시간 전망 계산식과 제외 데이터 보기</summary><ul><li>복습: 현재 미완료 중 오늘까지 ${r.overdue}개 + 향후 14일 예정 ${r.next14}개 − 최근 14일 실제 복습 횟수 ${r.done}회 = max(0, ${r.projected}개). 최근 처리량을 절반만 인정해 보수적으로 계산합니다. 미래 오답 발생과 복습 일정 변경은 반영하지 않습니다.</li><li>날짜 오류 등으로 제외한 복습 ${r.ignored}개. 처리 횟수는 중복 문제의 반복 복습도 포함합니다.</li><li>공부시간: 최근 28일 중 기록 ${t.days}일, 유효 과목별 일일 기록 ${scoreFmt(t.minutes/60)}시간 ÷ 28 × 14 = ${scoreFmt(t.expected14/60)}시간. 날짜 미기록은 0으로 취급되며 월별 총량만 기록된 구간은 포함하지 않습니다.</li><li>모든 지표는 현재 저장된 기록만 읽어 계산하며 성적·교재·오답 데이터는 수정하지 않습니다.</li></ul></details>`;
  }
- $('cpaFcDashOpen')?.addEventListener('click',()=>{document.querySelector('#tabs button[data-tab="analytics"]')?.click();setTimeout(()=>{$('v76ScoresGroup').open=true;$('v76ScoreDetail').open=true;$('cpaForecastPanel')?.scrollIntoView({behavior:'smooth',block:'start'});$('cpaForecastPanel')?.querySelector('details')?.setAttribute('open','')},30)});
  const orig=typeof renderAll==='function'?renderAll:null;
  if(orig){renderAll=function(...a){const res=orig.apply(this,a);try{render()}catch(err){console.warn('forecast display:',err)}return res};}
- document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='scores'||b.dataset.tab==='dashboard')try{render()}catch(err){console.warn('forecast render:',err)}}));
  try{render()}catch(err){console.warn('forecast init:',err)}
 })();
 </script>

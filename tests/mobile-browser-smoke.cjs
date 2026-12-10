@@ -32,16 +32,17 @@ async function check(browser,width,height){
    const stats=v125DailyStats(),review=document.getElementById('dashboardMistakesPanel'),chart=document.getElementById('cpaVizHome');
    return {target:stats.target,done:stats.mandatoryDone,text:document.getElementById('cpa130ReviewCount').textContent,pct:document.getElementById('cpa130ReviewPct').textContent,
     reviewFirst:!!(review.compareDocumentPosition(chart)&Node.DOCUMENT_POSITION_FOLLOWING),
-    details:review.querySelector('details').open,advanced:document.getElementById('cpa130HomeAdvanced').open,notices:!!document.getElementById('dashOfficialNotices')};
+    details:review.querySelector('details').open,notices:!!document.getElementById('dashOfficialNotices')};
   });
   assert.equal(homeState.text,homeState.done+' / '+homeState.target);
   assert.equal(homeState.pct,Math.min(100,Math.round(homeState.done/Math.max(1,homeState.target)*100))+'%');
-  assert.ok(homeState.reviewFirst&&homeState.notices);assert.equal(homeState.details,false);assert.equal(homeState.advanced,false);
+  assert.ok(homeState.reviewFirst&&homeState.notices);assert.equal(homeState.details,false);
   await page.locator('#dashboardMistakesPanel .dash-review-details > summary').click();
   await visible('#dashMistakeProgress');
   await page.locator('#dashboardMistakesPanel .dash-review-details > summary').click();
-  await page.locator('#cpa130HomeAdvanced > summary').click();await visible('#cpaFocusPanel');
-  await page.locator('#cpa130HomeAdvanced > summary').click();
+  await visible('#cpaFocusPanel');
+  assert.equal(await page.locator('#dashboard #cpa130HomeAdvanced').count(),0);
+  assert.equal((await page.locator('#cpaFcAggregate').textContent()).trim(),'');
   await page.screenshot({path:'browser-artifacts/'+caseName+'-home-v130.png',fullPage:false});
   if(width<=780){
    await page.locator('#cpaV107More').click();
@@ -77,6 +78,7 @@ async function check(browser,width,height){
    if(tab!=='daily')assert.equal(await page.locator('#tabs button[data-tab="daily"]').getAttribute('aria-current'),'location');
   }
   await go('analytics');await visible('#cpaP3GroupTabs');
+  await page.waitForFunction(()=>document.getElementById('cpaFcAggregate').textContent.trim()!=='');
   await page.locator('#cpaP3GroupTabs button[data-p3-tab="scores"]').click();await active('scores');
   assert.equal(await page.locator('#tabs button[data-tab="analytics"]').getAttribute('aria-current'),'location');
   await page.locator('#cpaP3GroupTabs button[data-p3-tab="analytics"]').click();await active('analytics');
@@ -252,7 +254,10 @@ async function check(browser,width,height){
   const details=page.locator('#yptScreenshotImport');
   const yptSummary=details.locator(':scope > summary');
   await visible('#yptScreenshotImport > summary');
-  if(!(await details.evaluate(el=>el.open)))await yptSummary.click();
+  if(!(await details.evaluate(el=>el.open))){
+   await yptSummary.evaluate(element=>element.scrollIntoView({block:'center',behavior:'instant'}));
+   await yptSummary.click();
+  }
   await page.waitForFunction(()=>document.getElementById('yptScreenshotImport').open===true,null,{timeout:5000});
   assert.equal(await details.evaluate(el=>el.open),true,'YPT disclosure must open after actual navigation and click');
   await bounded('#yptImportDate');const read=await bounded('#yptReadImage');

@@ -51,6 +51,8 @@ jobs:
         run: node tests/v200-browser.cjs
       - name: Check all v200 navigation paths
         run: node tests/v200-browser.cjs --shell
+      - name: Check study rendering and record integrity
+        run: node tests/v200-browser.cjs --study
       - name: Audit all accessible form geometry
         if: ${{ always() }}
         timeout-minutes: 7
