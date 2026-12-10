@@ -373,13 +373,18 @@ async function check(browser,width,height){
    await page.evaluate(raw=>{state.books=JSON.parse(raw);renderBooks()},originalBooks);
   }
   await page.evaluate(()=>window.cpaV62OpenDestination('books:bookEditor'));await active('bookCatalog');await visible('#bookEditor');
-  await page.locator('#cpaP3GroupTabs button[data-p3-tab="yptTotal"]').click();await active('yptTotal');
+  const cumulativeTab=page.locator('#cpaP3GroupTabs button[data-p3-tab="yptTotal"]');
+  await cumulativeTab.evaluate(button=>button.scrollIntoView({block:'center'}));
+  await cumulativeTab.click();await active('yptTotal');
   await bounded('#cumulativeWeekTab');await bounded('#cumulativeMonthTab');
   for(const id of ['yptTotalDate','yptImportText']){
    const target=page.locator('#'+id),panel=target.locator('xpath=ancestor::details[1]');
    assert.equal(await panel.evaluate(el=>el.open),false);
-   await panel.locator('summary').click();await bounded('#'+id);
-   await panel.locator('summary').click();
+   const summary=panel.locator('summary');
+   await summary.evaluate(element=>element.scrollIntoView({block:'center'}));
+   await summary.click();await bounded('#'+id);
+   await summary.evaluate(element=>element.scrollIntoView({block:'center'}));
+   await summary.click();
   }
   await go('dashboard');await bounded('#totalStudyTime');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-home.png',fullPage:false});

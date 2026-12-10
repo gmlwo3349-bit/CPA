@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v130.7.1</title>
-<meta content="v130.7.1" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.1.0</title>
+<meta content="v200.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3634,7 +3634,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
   flex:0 0 40px;white-space:nowrap!important;
   line-height:1!important;
 }
-.cpa-icon-action svg{display:block!important;width:18px;height:18px;flex:none;pointer-events:none}
+.cpa-icon-action svg{display:block!important;width:var(--cpa-icon-size,18px);height:var(--cpa-icon-size,18px);flex:none;pointer-events:none}
 .cpa-icon-action:focus-visible{outline:2px solid #4a80ba!important;outline-offset:3px!important}
 .cpa-v128-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 </style>
@@ -3684,7 +3684,6 @@ body.cpa-v128-app #tabs button[data-cpa130-secondary]{display:none!important}
 body.cpa-v128-app #tabs .cpa-v107-group-heading{display:none!important}
 body.cpa-v128-app #tabs button[data-tab="books"]{margin-top:14px!important}
 body.cpa-v128-app #tabs button[data-tab].cpa130-primary-current{background:var(--cpa-accent-soft,#eaf1f9)!important;color:var(--cpa-navy,#203652)!important;border-color:#cde0f5!important;box-shadow:inset 3px 0 0 var(--cpa-navy,#203652)!important;font-weight:780!important}
-body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;border-radius:6px!important}
 @media(max-width:780px){body.cpa-v128-app #tabs button[data-tab="books"]{grid-column:1/-1;margin-top:8px!important}body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{flex:1 0 auto}}
 </style>
 <style id="cpa130ReviewBankStyle">
@@ -3693,7 +3692,7 @@ body.cpa-v128-app #mistakes .cpa-review-workspace-controls{display:flex;flex-dir
 #mistakes .cpa130-review-filters>summary,#mistakes .cpa130-note-tools>summary,#aiQuestions .cpa130-bank-help>summary{cursor:pointer;font-weight:650;font-size:12px;min-height:26px;line-height:26px}
 #mistakes .cpa130-review-filters[open]>.cpa-p1-filter-inline{margin-top:8px}
 body.cpa-v128-app #mistakes .cpa-review-workspace-controls .cpa-v128-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
-body.cpa-v128-app #mistakes .cpa-review-workspace-controls .cpa-v128-actions > button.cpa-icon-action{box-sizing:border-box!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;margin:0!important;overflow:hidden}
+body.cpa-v128-app #mistakes .cpa-review-workspace-controls .cpa-v128-actions > button.cpa-icon-action{box-sizing:border-box!important;width:var(--cpa-ctl-touch)!important;min-width:var(--cpa-ctl-touch)!important;max-width:var(--cpa-ctl-touch)!important;height:var(--cpa-ctl-touch)!important;min-height:var(--cpa-ctl-touch)!important;max-height:var(--cpa-ctl-touch)!important;flex:0 0 var(--cpa-ctl-touch)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:var(--cpa-radius-control)!important}
 #mistakes #mistakeArchiveDisclosure .cpa130-note-tools{margin-top:16px!important;margin-bottom:0!important}
 #mistakes .cpa-v128-actions svg{flex:0 0 auto}
 #mistakes #mistakeImportance,#mistakes #mistakeMemo,#mistakes #mistakeListSubject,#mistakes #mistakeSearch{box-sizing:border-box!important;height:46px!important;min-height:46px!important;max-height:none!important;width:100%;margin:0!important}
@@ -3746,7 +3745,7 @@ body.cpa-v128-app #books #cpaV110SettingsNav button{min-width:0;min-height:44px!
 <style id="cpa130FinalQualityStyle">
 /* Keep targeted, single-line controls consistent without changing textareas or native checkboxes. */
 body.cpa-v128-app #aiQuestions :is(#aiSubject,#aiTopic,#aiType,#aiSource),body.cpa-v128-app #timer :is(#ptSubject,#ptBaseCount,#ptBaseMinutes,#ptActualCount){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important}
-body.cpa-v128-app #analytics #cpaV110AnalyticsNav button,body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px!important}
+body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ctl-touch)!important}
 </style>
 </head>
 <body>

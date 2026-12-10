@@ -21,15 +21,15 @@ body.cpa-v128-app{
  --cpa-ok-bg:#ecfdf3;
  --cpa-warn:#9a5b13;
  --cpa-warn-bg:#fff9eb;
- --cpa-p1-navy:#18385e;
+ --cpa-p1-navy:var(--cpa-navy);
  --cpa-p1-navy-soft:#eef4fc;
- --cpa-p1-border:#dce5f0;
+ --cpa-p1-border:var(--cpa-border);
  --cpa-p1-danger:#b42318;
  --cpa-p1-danger-bg:#fef3f2;
  --cpa-p1-danger-border:#fecdca;
- --cpa-radius-card:16px;
- --cpa-radius-sub:12px;
- --cpa-radius-control:10px;
+ --cpa-radius-card:8px;
+ --cpa-radius-sub:6px;
+ --cpa-radius-control:4px;
  --cpa-shadow-card:0 7px 24px rgba(16,37,65,.055);
  --cpa-shadow-hover:0 10px 28px rgba(16,37,65,.085);
  --cpa-v128-shadow:var(--cpa-shadow-card);
@@ -49,6 +49,8 @@ body.cpa-v128-app{
  --cpa-ctl-desktop:40px;
  --cpa-ctl-touch:44px;
  --cpa-ctl-primary:48px;
+ --cpa-icon-size:18px;
+ --cpa-weight-label:600;
 }
 
 /* Global typography, focus & unified component primitives */
@@ -64,7 +66,7 @@ body.cpa-v128-app #tabs .cpa-v107-group-heading{padding:9px 10px 4px;margin-top:
 body.cpa-v128-app #tabs .cpa-v107-drawer-head + .cpa-v107-group-heading{border-top:0;margin-top:0;padding-top:4px}
 body.cpa-v128-app #tabs button[data-tab]{min-height:39px!important;padding:8px 11px!important;border-radius:10px!important;font-size:13px!important;gap:10px!important}
 body.cpa-v128-app #tabs button[data-tab].active{background:var(--cpa-accent-soft)!important;color:var(--cpa-navy)!important;border-color:#cde0f5!important;box-shadow:inset 3px 0 0 var(--cpa-navy)!important;font-weight:780!important}
-body.cpa-v128-app #cpaP3GroupTabs{display:flex;align-items:center;gap:8px;padding:5px 7px;margin:0 0 11px;border:1px solid var(--cpa-border);border-radius:13px;background:var(--cpa-surface);box-shadow:var(--cpa-shadow-card);min-width:0}
+body.cpa-v128-app #cpaP3GroupTabs{display:flex;align-items:center;min-width:0}
 body.cpa-v128-app #cpaP3GroupTabs[hidden],body.cpa-v128-focus #cpaP3GroupTabs{display:none!important}
 body.cpa-v128-app .cpa-p3-group-badge{font-size:11px;font-weight:800;color:var(--cpa-ink-muted);padding:0 8px 0 5px;border-right:1px solid var(--cpa-border);white-space:nowrap;flex:0 0 auto}
 body.cpa-v128-app .cpa-p3-group-pills{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -358,7 +360,6 @@ body.cpa-v128-focus #mistakes{padding-bottom:24px}
  body.cpa-v128-app #tabs .cpa-v107-drawer-head + .cpa-v107-group-heading{border-top:0;margin-top:0;padding-top:4px}
  body.cpa-v128-app #tabs button[data-tab]{min-height:43px!important;padding:9px 11px!important;font-size:13.5px!important;gap:9px!important;border:1px solid #edf2f8!important;background:var(--cpa-surface-soft)!important}
  body.cpa-v128-app #tabs button[data-tab].active{background:var(--cpa-accent-soft)!important;border-color:#c5daf1!important;box-shadow:inset 3px 0 0 var(--cpa-navy)!important}
- body.cpa-v128-app #cpaP3GroupTabs{padding:4px 5px;gap:6px;margin:0 0 8px;border-radius:12px}
  body.cpa-v128-app .cpa-p3-group-pills button{flex:1 1 0;min-width:0;min-height:34px;padding:6px 8px;font-size:12.5px;text-align:center}
  body.cpa-v128-app .mobile-quick-nav.cpa-v107-mobile-dock{border-color:#d8e3f0!important;border-radius:18px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 10px 30px rgba(16,37,65,.16)!important}
  body.cpa-v128-app .cpa-v107-mobile-dock button.active{color:var(--cpa-navy)!important}
@@ -596,9 +597,6 @@ body.cpa-v128-app #dashboard .cpa-v108-icon svg{display:block!important;visibili
 
 /* Study trends layout and shared focus, control, and card treatments. */
 body.cpa-v128-app {
- --cpa-radius-card:12px;
- --cpa-radius-sub:8px;
- --cpa-radius-control:8px;
  --cpa-v128-ring:#315f99;
 }
 .cpa-screen-reader-text {
@@ -912,9 +910,6 @@ body.cpa-v128-app #mistakes #reviewCard .cpa-review-question-meta .mistake-meta 
    Presentation-only layer: preserves colors, IDs, data, review & sync logic.
    ========================================================================== */
 body.cpa-v128-app {
- --cpa-radius-card:12px;
- --cpa-radius-sub:8px;
- --cpa-radius-control:8px;
  --cpa-shadow-card:0 1px 2px rgba(16,37,65,.045);
  --cpa-shadow-hover:0 4px 12px rgba(16,37,65,.075);
  --cpa-shadow-elev:0 14px 36px rgba(16,37,65,.15);
@@ -1086,7 +1081,7 @@ body.cpa-v128-app #cpaP3GroupTabs {
  box-shadow:none!important;
  padding:0 0 6px!important;
  margin:0 0 12px!important;
- gap:10px!important;
+ gap:var(--cpa-space-2)!important;
 }
 body.cpa-v128-app .cpa-p3-group-badge {
  font-size:11.5px!important;
@@ -1096,17 +1091,17 @@ body.cpa-v128-app .cpa-p3-group-badge {
  border-right:1px solid var(--cpa-border)!important;
 }
 body.cpa-v128-app .cpa-p3-group-pills {
- gap:4px!important;
+ gap:var(--cpa-space-1)!important;
 }
 body.cpa-v128-app .cpa-p3-group-pills button {
- min-height:34px!important;
- padding:6px 12px!important;
- border-radius:6px!important;
+ min-height:var(--cpa-ctl-touch)!important;
+ padding:6px var(--cpa-space-3)!important;
+ border-radius:var(--cpa-radius-control)!important;
  border:0!important;
  background:transparent!important;
  color:var(--cpa-ink-muted)!important;
- font-size:13px!important;
- font-weight:600!important;
+ font-size:var(--cpa-text-sm)!important;
+ font-weight:var(--cpa-weight-label)!important;
  position:relative;
  box-shadow:none!important;
 }
@@ -1479,9 +1474,7 @@ body.cpa-v128-app .cpa-icon-action svg {
  body.cpa-v128-app .cpa-p3-group-pills button {
   flex:1 1 0!important;
   text-align:center!important;
-  min-height:38px!important;
-  padding:6px 8px!important;
-  font-size:13px!important;
+  padding:6px var(--cpa-space-2)!important;
  }
  body.cpa-v128-app .cpa-p3-group-pills button.active::after {
   bottom:-6px;
