@@ -13116,14 +13116,19 @@ activate('subject');
  const positions=Object.create(null);const positionsKey='cpaV111TabPositions';
  try{Object.assign(positions,JSON.parse(sessionStorage.getItem(positionsKey)||'{}'))}catch(_){}
  const getActive=()=>tabs.querySelector('button[data-tab].active')?.dataset.tab||'dashboard';
- let active=getActive(),lastY=window.scrollY||0,scrollRaf=0;
+ let active=getActive(),lastY=window.scrollY||0,scrollRaf=0,restoreTimer=0;
+ function cancelRestore(){if(restoreTimer){clearTimeout(restoreTimer);restoreTimer=0;}}
+ // Never move the viewport under a user's next pointer, keyboard or wheel interaction.
+ for(const type of ['pointerdown','keydown','wheel'])document.addEventListener(type,cancelRestore,{capture:true,passive:true});
  window.addEventListener('scroll',()=>{if(scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;lastY=window.scrollY;positions[active]=lastY})},{passive:true});
  document.addEventListener('click',e=>{
-  // Only user-initiated navigation. Quick links that deliberately scroll to a section keep their normal behavior.
-  const b=e.target.closest('#tabs button[data-tab],.cpa-v107-mobile-dock button[data-tab]');if(!b)return;
+  const b=e.target.closest('#tabs button[data-tab],.cpa-v107-mobile-dock button[data-tab]');if(!b){cancelRestore();return;}
   const next=b.dataset.tab;if(!next||next===active)return;
+  cancelRestore();
   positions[active]=lastY;
-  setTimeout(()=>{active=getActive();if(active!==next)return;const saved=Math.max(0,Number(positions[next])||0);window.scrollTo({top:saved,behavior:'instant'});lastY=window.scrollY;},110);
+  const saved=Math.max(0,Number(positions[next])||0);
+  queueMicrotask(()=>{active=getActive();lastY=window.scrollY;});
+  restoreTimer=setTimeout(()=>{restoreTimer=0;active=getActive();if(active!==next)return;window.scrollTo({top:saved,behavior:'instant'});lastY=window.scrollY;},110);
   try{sessionStorage.setItem(positionsKey,JSON.stringify(positions))}catch(_){}
  },true);
  window.addEventListener('pagehide',()=>{positions[active]=window.scrollY;try{sessionStorage.setItem(positionsKey,JSON.stringify(positions))}catch(_){}},{passive:true});
