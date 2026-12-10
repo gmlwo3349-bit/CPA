@@ -26,6 +26,23 @@ async function check(browser,width,height){
   assert.equal(await page.locator('meta[name=cpa-tracker-version]').getAttribute('content'),version);
   await active('dashboard');
   for(const id of ['weekStudyHours','monthStudyHours','totalStudyTime'])await bounded('#'+id);
+  // v130.1 home: review-first hierarchy, live quota and secondary detail.
+  await bounded('#dashboardMistakesPanel');await bounded('#cpa130ReviewRing');await bounded('#cpa130ScoreTitle');
+  const homeState=await page.evaluate(()=>{
+   const stats=v125DailyStats(),review=document.getElementById('dashboardMistakesPanel'),chart=document.getElementById('cpaVizHome');
+   return {target:stats.target,done:stats.mandatoryDone,text:document.getElementById('cpa130ReviewCount').textContent,pct:document.getElementById('cpa130ReviewPct').textContent,
+    reviewFirst:!!(review.compareDocumentPosition(chart)&Node.DOCUMENT_POSITION_FOLLOWING),
+    details:review.querySelector('details').open,advanced:document.getElementById('cpa130HomeAdvanced').open,notices:!!document.getElementById('dashOfficialNotices')};
+  });
+  assert.equal(homeState.text,homeState.done+' / '+homeState.target);
+  assert.equal(homeState.pct,Math.min(100,Math.round(homeState.done/Math.max(1,homeState.target)*100))+'%');
+  assert.ok(homeState.reviewFirst&&homeState.notices);assert.equal(homeState.details,false);assert.equal(homeState.advanced,false);
+  await page.locator('#dashboardMistakesPanel .dash-review-details > summary').click();
+  await visible('#dashMistakeProgress');
+  await page.locator('#dashboardMistakesPanel .dash-review-details > summary').click();
+  await page.locator('#cpa130HomeAdvanced > summary').click();await visible('#cpaFocusPanel');
+  await page.locator('#cpa130HomeAdvanced > summary').click();
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-home-v130.png',fullPage:false});
   if(width<=780){
    await page.locator('#cpaV107More').click();
    await page.waitForFunction(()=>document.body.classList.contains('cpa-v107-drawer-open')&&document.getElementById('cpaV107More').getAttribute('aria-expanded')==='true',null,{timeout:5000});
