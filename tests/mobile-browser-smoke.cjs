@@ -231,7 +231,11 @@ async function check(browser,width,height){
   assert.equal(await page.evaluate(()=>typeof window.cpaReviewTimingV1?.prepare),'function');
   await go('daily');
   const details=page.locator('#yptScreenshotImport');
-  if(!(await details.evaluate(el=>el.open)))await details.locator('summary').click();
+  const yptSummary=details.locator(':scope > summary');
+  await visible('#yptScreenshotImport > summary');
+  if(!(await details.evaluate(el=>el.open)))await yptSummary.click();
+  await page.waitForFunction(()=>document.getElementById('yptScreenshotImport').open===true,null,{timeout:5000});
+  assert.equal(await details.evaluate(el=>el.open),true,'YPT disclosure must open after actual navigation and click');
   await bounded('#yptImportDate');const read=await bounded('#yptReadImage');
   if(width<=780){
    assert.ok(read.height>=43.5);
