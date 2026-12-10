@@ -4295,13 +4295,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav{margin:0 0 12px;display:flex;f
 <p class="v61-note">별도 타이머 결과 저장소를 조회합니다. 과목별로 최소 3회·20문제 기록이 있어야 상대적 속도 판단을 표시합니다. 점수나 공부시간에 합산하지 않습니다.</p>
 <div class="cpa-v61-kpis" id="v61TimerEfficiencyKpis"></div><div class="cpa-v61-tablewrap" id="v61TimerEfficiencyTable"></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RefreshTimer" type="button">분석 갱신</button></div>
-</details><div class="v76-bank-link"><div><strong>문제은행 풀이 통계</strong><p>기출·AI 문제은행의 문제별 통계는 문제은행 화면의 기존 분석을 사용합니다.</p></div><button class="secondary" id="v76OpenBankStats" type="button">문제은행 분석 열기</button></div></div></details></section><!-- /scores: includes analysis -->
-<section class="tab hidden" id="planning">
-<div class="panel"><h2>주간 공부 계획</h2><p class="muted">초기 배분안입니다. 성적 데이터가 쌓이면 분석 탭을 참고해 직접 조정하세요.</p><div id="planTable"></div></div>
-<div class="panel"><h2>주간 목표 수정</h2><div class="grid2"><div><label>과목</label><select id="planSubject"></select></div><div><label>주간 목표 시간</label><input id="planHours" min="0" step=".5" type="number"/></div></div><div class="actions"><button class="primary" id="savePlan">목표 저장</button></div></div>
-<div class="panel"><h2>권장 운영 원칙</h2><ul class="muted"><li>상법: 이론 정독 → 해당 챕터 문제풀이 → 오답 선지 수정</li><li>세법: 이론 선지·국세기본법 반복, 계산 문제 유지</li><li>경제학: 시간제한 문제풀이와 풀이 시간 기록</li><li>재무회계·재무관리: 강점 유지, 취약 유형 중심</li><li>원가관리회계: 1회독 마무리 후 2회독 진입</li><li>경영학: 강의 완강 후 당일 회상과 객관식 적용</li></ul></div>
-
-<details class="panel cpa130-advanced-analysis" id="cpa130AdvancedAnalysis"><summary><strong>고급 분석 · 연구 및 검증</strong><span>CAMO · Shadow · 집계 근거</span></summary><div class="cpa130-advanced-body"><details id="cpaV126Core" aria-label="동일 집계 기준 상세">
+</details><div class="v76-bank-link"><div><strong>문제은행 풀이 통계</strong><p>기출·AI 문제은행의 문제별 통계는 문제은행 화면의 기존 분석을 사용합니다.</p></div><button class="secondary" id="v76OpenBankStats" type="button">문제은행 분석 열기</button></div></div></details><details class="panel cpa130-advanced-analysis" id="cpa130AdvancedAnalysis"><summary><strong>고급 분석 · 연구 및 검증</strong><span>CAMO · Shadow · 집계 근거</span></summary><div class="cpa130-advanced-body"><details id="cpaV126Core" aria-label="동일 집계 기준 상세">
 <summary><span><strong>통합 학습 지표 · 동일 집계 기준</strong><small>열품타 일별 기록 우선 · 중복 제거 · 정규 복습만 평가</small></span><span aria-hidden="true">⌄</span></summary>
 <div class="cpa-v126-body"><div class="cpa-v126-kpis" id="cpaV126Kpis" aria-live="polite"></div>
 <p class="cpa-v126-note">날짜별 열품타 기록을 우선 적용하며 같은 날짜의 공부 기록과 중복 합산하지 않습니다. 날짜 미입력은 0시간 학습으로 단정하지 않고 월간 잔여 시간을 임의로 배분하지 않습니다.</p></div></details><style>.camo-research-panel{margin-block:12px}.camo-research-panel summary{cursor:pointer}.camo-research-block{margin-block:16px;min-width:0}.camo-research-block h3{font-size:1rem;margin-bottom:6px}.camo-research-block p{font-size:.85rem;overflow-wrap:anywhere}.camo-research-table{max-width:100%;overflow-x:auto}.camo-research-table table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:0}.camo-research-table th,.camo-research-table td{padding:8px 6px;text-align:left;overflow-wrap:anywhere;white-space:normal}.camo-research-table td{text-align:right;font-variant-numeric:tabular-nums}</style><details class="panel camo-research-panel" id="camoResearchDashboard"><summary><strong>CAMO · 기억·복습 연구 분석</strong></summary><p class="muted">읽기 전용 · 실제 복습 일정 및 데이터는 변경하지 않습니다.</p><button type="button" class="secondary" id="camoResearchRefresh">CAMO 분석 실행</button><div id="camoResearchResults" aria-live="polite">분석 실행 버튼을 누르면 현재 기기의 복습 기록을 계산합니다.</div><hr/><h3>CAMO Shadow · 보충 복습 비교</h3><button type="button" class="secondary" id="camoShadowRun">Shadow 비교 실행</button><div id="camoShadowResults" aria-live="polite">기존 일정은 유지하며 비교 결과만 표시합니다.</div></details><details id="cpaV1241Science" aria-label="학습과학 분석 및 검증형 예측">
@@ -4312,6 +4306,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav{margin:0 0 12px;display:flex;f
  <p class="cpa-science-note">분석과 예측은 참고 지표이며 CPA 합격 가능성이나 개인의 기억력을 임상적으로 진단하지 않습니다. 복습 정답률은 선택된 문제의 난도에 영향을 받고, 공부시간은 성적의 직접적인 원인 지표가 아닙니다. 추가로 저장하는 정보는 없습니다.</p>
  <p class="cpa-science-note">연구 근거: <a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/" target="_blank" rel="noopener noreferrer">Dunlosky et al. (2013)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/16719566/" target="_blank" rel="noopener noreferrer">Cepeda et al. (2006)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20951630/" target="_blank" rel="noopener noreferrer">Roediger &amp; Butler (2011)</a></p>
 </div></details></div></details>
+</section><!-- /scores: includes analysis -->
+<section class="tab hidden" id="planning">
+<div class="panel"><h2>주간 공부 계획</h2><p class="muted">초기 배분안입니다. 성적 데이터가 쌓이면 분석 탭을 참고해 직접 조정하세요.</p><div id="planTable"></div></div>
+<div class="panel"><h2>주간 목표 수정</h2><div class="grid2"><div><label>과목</label><select id="planSubject"></select></div><div><label>주간 목표 시간</label><input id="planHours" min="0" step=".5" type="number"/></div></div><div class="actions"><button class="primary" id="savePlan">목표 저장</button></div></div>
+<div class="panel"><h2>권장 운영 원칙</h2><ul class="muted"><li>상법: 이론 정독 → 해당 챕터 문제풀이 → 오답 선지 수정</li><li>세법: 이론 선지·국세기본법 반복, 계산 문제 유지</li><li>경제학: 시간제한 문제풀이와 풀이 시간 기록</li><li>재무회계·재무관리: 강점 유지, 취약 유형 중심</li><li>원가관리회계: 1회독 마무리 후 2회독 진입</li><li>경영학: 강의 완강 후 당일 회상과 객관식 적용</li></ul></div>
+
+
 </section>
 <section class="tab hidden" id="timer">
 <div class="cpa-v103-nav" role="tablist" aria-label="타이머 화면 선택">
