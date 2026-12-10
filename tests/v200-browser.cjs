@@ -1,11 +1,12 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 
 const base = 'http://127.0.0.1:8765';
 const output = process.env.CPA_CAPTURE_DIR;
 const baseline = process.env.CPA_BASELINE === '1';
+const shellOnly = process.argv.includes('--shell');
 const median = values => values.sort((a, b) => a - b)[Math.floor(values.length / 2)].toFixed(1);
 
 async function check(browser, width) {
@@ -86,12 +87,108 @@ async function check(browser, width) {
  }
 }
 
+async function checkShell(browser, width, height) {
+ const mobile = width <= 780;
+ const context = await browser.newContext({
+  viewport: { width, height }, hasTouch: mobile, serviceWorkers: 'block', reducedMotion: 'reduce'
+ });
+ await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+ const page = await context.newPage();
+ const errors = [];
+ page.on('pageerror', error => errors.push(error.message));
+ const nav = page.locator('#tabs');
+ const dock = page.locator('.cpa-v107-mobile-dock');
+ const more = page.locator('#cpaV107More');
+ const bounded = async (locator, name) => {
+  const box = await locator.boundingBox();
+  assert.ok(box && box.x >= -1 && box.x + box.width <= width + 1, name + ' horizontal bounds');
+  return box;
+ };
+ const route = async (tab, parent) => {
+  await page.locator('#' + tab).waitFor({ state: 'visible', timeout: 5000 });
+  assert.equal(await nav.locator('[data-tab="' + tab + '"]').getAttribute('aria-current'), 'page', tab);
+  if (parent) {
+   assert.equal(await nav.locator('[data-tab="' + parent + '"]').getAttribute('aria-current'), 'location', parent);
+   assert.equal(await page.locator('[data-p3-tab="' + tab + '"]').getAttribute('aria-current'), 'page', tab);
+  }
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, tab + ' document overflow');
+ };
+ const openDrawer = async () => {
+  await more.click();
+  await nav.waitFor({ state: 'visible' });
+  await dock.waitFor({ state: 'hidden' });
+  assert.equal(await more.getAttribute('aria-expanded'), 'true');
+  assert.equal(await dock.evaluate(element => element.inert), true);
+  const box = await bounded(nav, 'drawer');
+  assert.ok(box.y >= -1 && box.y + box.height <= height + 1, 'drawer vertical bounds ' + JSON.stringify(box));
+  const close = await bounded(page.locator('#cpaV107CloseMenu'), 'close menu');
+  assert.ok(close.height >= 43.5 && close.width >= 43.5, 'close touch target');
+ };
+ try {
+  await page.goto(base + '/index.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('body.cpa-v128-app');
+  await route('dashboard');
+  const header = await bounded(page.locator('body > header'), 'header');
+  const utility = page.locator('#cpaV107Utility > summary');
+  await bounded(utility, 'header utility');
+  await utility.click();
+  await bounded(page.locator('#cpaV107Utility .cpa-v107-utility-popover'), 'utility popover');
+  await utility.click();
+  if (mobile) {
+   const controls = await dock.locator('button').all();
+   let right = 0;
+   for (const control of controls) {
+    const box = await bounded(control, 'dock control');
+    assert.ok(box.x >= right - 1 && box.width >= 43.5 && box.height >= 43.5, 'dock targets overlap or are too small');
+    right = box.x + box.width;
+   }
+   await openDrawer();
+   await page.keyboard.press('Escape');
+   await nav.waitFor({ state: 'hidden' });
+   assert.equal(await more.evaluate(element => document.activeElement === element), true, 'drawer focus restoration');
+  } else {
+   const rail = await bounded(nav, 'sidebar');
+   const main = await bounded(page.locator('main'), 'main');
+   assert.ok(rail.y >= header.y + header.height - 1 && rail.x + rail.width <= main.x + 1,
+    'sidebar overlaps header or main ' + JSON.stringify({ header, rail, main }));
+  }
+  for (const tab of ['daily', 'mistakes', 'analytics', 'aiQuestions', 'calendar', 'books', 'dashboard']) {
+   const dockLink = dock.locator('[data-mobile-tab="' + tab + '"]');
+   const useDock = mobile && await dockLink.count() > 0;
+   if (mobile && !useDock) await openDrawer();
+   await (useDock ? dockLink : nav.locator('[data-tab="' + tab + '"]')).click();
+   await route(tab);
+   if (mobile) {
+    await nav.waitFor({ state: 'hidden' });
+    assert.equal(await (useDock ? dockLink : more).getAttribute('aria-current'), 'page', 'dock current route');
+   }
+   const secondary = { daily: ['timer', 'yptTotal', 'bookCatalog'], analytics: ['scores'] }[tab] || [];
+   for (const child of secondary) {
+    await page.locator('#cpaP3GroupTabs [data-p3-tab="' + child + '"]').click();
+    await route(child, tab);
+   }
+  }
+  assert.deepEqual(errors, []);
+  console.log('PASS shell ' + browser.browserType().name() + ' ' + width + 'px (11 routes)');
+ } finally {
+  await context.close();
+ }
+}
+
 (async () => {
  if (output) fs.mkdirSync(output, { recursive: true });
- const browser = await chromium.launch();
- try {
-  for (const width of [390, 1440]) await check(browser, width);
- } finally {
-  await browser.close();
+ for (const engine of shellOnly ? [chromium, webkit] : [chromium]) {
+  const browser = await engine.launch();
+  try {
+   if (shellOnly) {
+    for (const [width, height] of [[320, 640], [390, 844], [430, 932], [1024, 768], [1440, 900]]) {
+     await checkShell(browser, width, height);
+    }
+   } else {
+    for (const width of [390, 1440]) await check(browser, width);
+   }
+  } finally {
+   await browser.close();
+  }
  }
 })().catch(error => { console.error(error); process.exitCode = 1; });

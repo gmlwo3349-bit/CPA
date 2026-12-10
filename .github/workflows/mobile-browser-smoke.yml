@@ -49,6 +49,8 @@ jobs:
         env:
           CPA_CAPTURE_DIR: browser-artifacts/v200
         run: node tests/v200-browser.cjs
+      - name: Check all v200 navigation paths
+        run: node tests/v200-browser.cjs --shell
       - name: Audit all accessible form geometry
         if: ${{ always() }}
         timeout-minutes: 7

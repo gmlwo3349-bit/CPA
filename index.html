@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.1.0</title>
-<meta content="v200.1.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.2.0</title>
+<meta content="v200.2.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -2999,7 +2999,7 @@ html[data-cpa-motion="off"] nav#tabs button {transition:none!important;}
 </style>
 <style id="cpa-v107-adaptive-layout">
 /* v107 responsive redesign: visual/navigation only; data and Supabase paths untouched. */
-:root{--v107-rail:238px;--v107-navy:#172b49;--v107-line:#e1e8f0;--v107-radius:16px;--v107-soft:#f7f9fc}
+:root{--v107-rail:238px;--v107-line:#e1e8f0}
 body{background:#f4f7fa}
 header{position:relative;z-index:81;background:#172b49!important;box-shadow:none!important;border-bottom:1px solid #2c4260!important;padding:18px 28px!important}
 header .top{max-width:none!important;gap:18px}
@@ -3134,7 +3134,6 @@ main>.metrics .metric{border:1px solid #e1e8f0!important;border-radius:16px!impo
  main{padding-left:9px!important;padding-right:9px!important}
  .cpa-v107-mobile-dock{left:6px!important;right:6px!important;padding:5px!important}
 }
-@media(prefers-reduced-motion:reduce){#tabs,#cpaV107Scrim,.cpa-v107-mobile-dock button{transition:none!important}}
 </style>
 <style id="cpa-v108-workspace-style">
 /* v108 — compact but accessible workspace. Existing brand colors and roundness retained. */
@@ -3247,17 +3246,12 @@ body .tab:not(.hidden){animation:cpaV1082PageIn var(--cpa-v1082-page) var(--cpa-
 @keyframes cpaV1082HeadingIn{from{opacity:.55;transform:translate3d(0,4px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 /* Side navigation: subtle horizontal press feedback, never shifts layout boxes. */
 @media (min-width:781px){
- #tabs button[data-tab]{transition:background-color var(--cpa-v1082-control) ease,color var(--cpa-v1082-control) ease,border-color var(--cpa-v1082-control) ease,box-shadow var(--cpa-v1082-control) ease,transform var(--cpa-v1082-control) var(--cpa-v1082-ease)!important}
- #tabs button[data-tab]:not(:disabled):hover{transform:translate3d(2px,0,0)!important}
- #tabs button[data-tab].active{transform:translate3d(2px,0,0)!important}
- #tabs button[data-tab]:not(:disabled):active{transform:translate3d(1px,0,0) scale(.992)!important}
- #tabs button[data-tab] .cpa-v107-icon{transition:transform var(--cpa-v1082-control) var(--cpa-v1082-ease),color var(--cpa-v1082-control) ease}
- #tabs button[data-tab].active .cpa-v107-icon{transform:scale(1.055)}
+ #tabs button[data-tab]{transition:background-color var(--cpa-v1082-control) ease,color var(--cpa-v1082-control) ease,border-color var(--cpa-v1082-control) ease!important}
 }
 /* Phone drawer: slightly longer, cohesive entrance. Scrim follows at the same pace. */
 @media(max-width:780px){
- #tabs{transform:translate3d(0,16px,0) scale(.993);transition:transform var(--cpa-v1082-overlay) var(--cpa-v1082-ease),opacity var(--cpa-v1082-overlay) ease,visibility var(--cpa-v1082-overlay)!important}
- body.cpa-v107-drawer-open #tabs{transform:translate3d(0,0,0) scale(1)}
+ #tabs{transform:translateY(var(--cpa-space-3,12px));transition:transform var(--cpa-v1082-overlay) var(--cpa-v1082-ease),opacity var(--cpa-v1082-overlay) ease,visibility var(--cpa-v1082-overlay)!important}
+ body.cpa-v107-drawer-open #tabs{transform:translateY(0)}
  #cpaV107Scrim{transition:opacity var(--cpa-v1082-overlay) ease,visibility var(--cpa-v1082-overlay)!important}
  /* Single sliding selection surface. Fallback original active style stays if JS is unavailable. */
  html.cpa-v1082-motion-ready .cpa-v107-mobile-dock button{position:relative!important;z-index:1!important;transition:color var(--cpa-v1082-control) ease,transform var(--cpa-v1082-control) var(--cpa-v1082-ease)!important}
@@ -3282,8 +3276,10 @@ body .tab:not(.hidden){animation:cpaV1082PageIn var(--cpa-v1082-page) var(--cpa-
 }
 @media(prefers-reduced-motion:reduce){
  body .tab:not(.hidden),#uxSectionBar .ux-section-intro.cpa-v1082-heading-enter,#cpaV107Utility[open] .cpa-v107-utility-popover,#cpaV102Dialog[open],#cpaV102Dialog[open]::backdrop{animation:none!important}
+ #tabs,#tabs button[data-tab],#cpaV107Scrim,html.cpa-v1082-motion-ready .cpa-v107-mobile-dock :is(button,.mq-icon){transition:none!important}
  .cpa-v107-mobile-dock .cpa-v1082-dock-indicator{will-change:auto;transition:none!important}
 }
+html[data-cpa-motion="off"] :is(#tabs,#cpaV107Scrim,.cpa-v107-mobile-dock button,.cpa-v107-mobile-dock .mq-icon){transition:none!important}
 html[data-cpa-motion="off"] body .tab:not(.hidden),html[data-cpa-motion="off"] #uxSectionBar .ux-section-intro.cpa-v1082-heading-enter,html[data-cpa-motion="off"] #cpaV107Utility[open] .cpa-v107-utility-popover,html[data-cpa-motion="off"] #cpaV102Dialog[open],html[data-cpa-motion="off"] #cpaV102Dialog[open]::backdrop{animation:none!important}
 html[data-cpa-motion="off"] .cpa-v107-mobile-dock .cpa-v1082-dock-indicator{will-change:auto;transition:none!important}
 </style>
@@ -3683,7 +3679,6 @@ body.cpa-v128-app #dashboard .cpa-home-trends>.panel,body.cpa-v128-app #dashboar
 body.cpa-v128-app #tabs button[data-cpa130-secondary]{display:none!important}
 body.cpa-v128-app #tabs .cpa-v107-group-heading{display:none!important}
 body.cpa-v128-app #tabs button[data-tab="books"]{margin-top:14px!important}
-body.cpa-v128-app #tabs button[data-tab].cpa130-primary-current{background:var(--cpa-accent-soft,#eaf1f9)!important;color:var(--cpa-navy,#203652)!important;border-color:#cde0f5!important;box-shadow:inset 3px 0 0 var(--cpa-navy,#203652)!important;font-weight:780!important}
 @media(max-width:780px){body.cpa-v128-app #tabs button[data-tab="books"]{grid-column:1/-1;margin-top:8px!important}body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{flex:1 0 auto}}
 </style>
 <style id="cpa130ReviewBankStyle">
