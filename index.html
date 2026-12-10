@@ -13070,7 +13070,7 @@ activate('subject');
    if(parent.id==='analytics')parent.dataset.cpa130AnalysisMode=mode;
    for(const [id,tag] of items){const el=document.getElementById(id);if(!el)continue;el.classList.toggle('cpa-v110-hidden',mode!=='all'&&mode!==tag);}
    if(where.classList.contains('v76-navigation'))where.classList.toggle('cpa-v110-hidden',mode!=='all');
-   const target=items.find(([id,tag])=>tag===mode&&document.getElementById(id));if(mode!=='all'&&target){const element=document.getElementById(target[0]);if(element.matches('details'))element.open=true;}
+   if(mode!=='all')for(const [id,tag] of items){const element=document.getElementById(id);if(tag===mode&&element?.matches('details'))element.open=true;}
    try{sessionStorage.setItem(storageKey+'Choice',mode)}catch(_){}
   }
   nav.addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)show(b.dataset.mode)});
