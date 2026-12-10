@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v130.1.0</title>
-<meta content="v130.1.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v130.2.0</title>
+<meta content="v130.2.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3678,6 +3678,15 @@ body.cpa-v128-app #dashboard .cpa-home-trends>.panel,body.cpa-v128-app #dashboar
 @media(max-width:900px){body.cpa-v128-app #dashboard .cpa-home-trends{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:350px){#dashboard .cpa130-ring{flex-basis:72px;width:72px;height:72px}#dashboard .cpa130-ring span{font-size:16px}}
 </style>
+<style id="cpa130NavigationStyle">
+/* Preserve real route buttons for legacy links and handlers; only hide their top-level affordance. */
+body.cpa-v128-app #tabs button[data-cpa130-secondary]{display:none!important}
+body.cpa-v128-app #tabs .cpa-v107-group-heading{display:none!important}
+body.cpa-v128-app #tabs button[data-tab="books"]{margin-top:14px!important}
+body.cpa-v128-app #tabs button[data-tab].cpa130-primary-current{background:var(--cpa-accent-soft,#eaf1f9)!important;color:var(--cpa-navy,#203652)!important;border-color:#cde0f5!important;box-shadow:inset 3px 0 0 var(--cpa-navy,#203652)!important;font-weight:780!important}
+body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;border-radius:6px!important}
+@media(max-width:780px){body.cpa-v128-app #tabs button[data-tab="books"]{grid-column:1/-1;margin-top:8px!important}body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{flex:1 0 auto}}
+</style>
 </head>
 <body>
 <header>
@@ -3749,18 +3758,18 @@ body.cpa-v128-app #dashboard .cpa-home-trends>.panel,body.cpa-v128-app #dashboar
 <div class="cpa-v107-group-heading" data-nav-group="home">홈</div>
 <button type="button" data-tab="dashboard" data-nav-group="home" class="active" aria-current="page"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M9 21v-7h6v7"/></svg></span><span class="cpa-v107-nav-label">홈</span></button>
 <div class="cpa-v107-group-heading" data-nav-group="review">복습·문제</div>
-<button type="button" data-tab="mistakes" data-nav-group="review"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></span><span class="cpa-v107-nav-label">오답·복습</span></button>
-<button type="button" data-tab="aiQuestions" data-nav-group="review"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6q4-2 8 1v14q-4-3-8-1zM12 7q4-3 8-1v14q-4-2-8 1z"/></svg></span><span class="cpa-v107-nav-label">문제은행</span></button>
-<div class="cpa-v107-group-heading" data-nav-group="study">공부·타이머</div>
-<button type="button" data-tab="daily" data-nav-group="study"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="cpa-v107-nav-label">공부 기록</span></button>
-<button type="button" data-tab="timer" data-nav-group="study"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="9"/><path d="M12 13V8m0 5 4 3M9 2h6"/></svg></span><span class="cpa-v107-nav-label">타이머</span></button>
-<div class="cpa-v107-group-heading" data-nav-group="analytics">성적·분석</div>
-<button type="button" data-tab="analytics" data-nav-group="analytics"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="cpa-v107-nav-label">통계·분석</span></button>
-<button type="button" data-tab="scores" data-nav-group="analytics"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13h4v7M10 20V8h4v12M16 20V4h4v16M3 20h18"/></svg></span><span class="cpa-v107-nav-label">성적</span></button>
-<button type="button" data-tab="yptTotal" data-nav-group="analytics"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="cpa-v107-nav-label">누적시간</span></button>
+<button type="button" data-tab="mistakes" data-nav-group="review"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></span><span class="cpa-v107-nav-label">복습</span></button>
+<button type="button" data-tab="aiQuestions" data-nav-group="bank"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6q4-2 8 1v14q-4-3-8-1zM12 7q4-3 8-1v14q-4-2-8 1z"/></svg></span><span class="cpa-v107-nav-label">문제은행</span></button>
+<div class="cpa-v107-group-heading" data-nav-group="study">학습 기록</div>
+<button type="button" data-tab="daily" data-nav-group="study"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="cpa-v107-nav-label">학습 기록</span></button>
+<button type="button" data-tab="timer" data-nav-group="study" data-cpa130-secondary="true"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="9"/><path d="M12 13V8m0 5 4 3M9 2h6"/></svg></span><span class="cpa-v107-nav-label">타이머</span></button>
+<div class="cpa-v107-group-heading" data-nav-group="analytics">분석</div>
+<button type="button" data-tab="analytics" data-nav-group="analytics"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="cpa-v107-nav-label">분석</span></button>
+<button type="button" data-tab="scores" data-nav-group="analytics" data-cpa130-secondary="true"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13h4v7M10 20V8h4v12M16 20V4h4v16M3 20h18"/></svg></span><span class="cpa-v107-nav-label">성적</span></button>
+<button type="button" data-tab="yptTotal" data-nav-group="study" data-cpa130-secondary="true"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="cpa-v107-nav-label">누적시간</span></button>
 <div class="cpa-v107-group-heading" data-nav-group="manage">일정·설정</div>
-<button type="button" data-tab="calendar" data-nav-group="manage"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 18h3"/></svg></span><span class="cpa-v107-nav-label">캘린더</span></button>
-<button type="button" data-tab="books" data-nav-group="manage"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span class="cpa-v107-nav-label">설정</span></button>
+<button type="button" data-tab="calendar" data-nav-group="calendar"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 18h3"/></svg></span><span class="cpa-v107-nav-label">캘린더</span></button>
+<button type="button" data-tab="books" data-nav-group="settings"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span class="cpa-v107-nav-label">설정</span></button>
 </nav>
 <nav aria-label="현재 그룹 하위 메뉴" class="cpa-p3-group-tabs" hidden="" id="cpaP3GroupTabs"></nav>
 <div aria-label="현재 메뉴의 빠른 이동" class="ux-section-bar" id="uxSectionBar">
@@ -9715,9 +9724,9 @@ if ("serviceWorker" in navigator) {
 </script>
 <div aria-label="핵심 모바일 메뉴" class="mobile-quick-nav cpa-v107-mobile-dock" role="navigation">
 <button type="button" data-mobile-tab="dashboard" data-nav-group="home" aria-label="홈"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M9 21v-7h6v7"/></svg></span><span class="mq-label">홈</span></button>
-<button type="button" data-mobile-tab="mistakes" data-nav-group="review" aria-label="복습·문제"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></span><span class="mq-label">복습</span></button>
-<button type="button" data-mobile-tab="daily" data-nav-group="study" aria-label="공부·타이머"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="mq-label">공부</span></button>
-<button type="button" data-mobile-tab="analytics" data-nav-group="analytics" aria-label="성적·분석"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="mq-label">분석</span></button>
+<button type="button" data-mobile-tab="mistakes" data-nav-group="review" aria-label="복습"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></span><span class="mq-label">복습</span></button>
+<button type="button" data-mobile-tab="daily" data-nav-group="study" aria-label="학습 기록"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="mq-label">공부</span></button>
+<button type="button" data-mobile-tab="analytics" data-nav-group="analytics" aria-label="분석"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="mq-label">분석</span></button>
 <button type="button" id="cpaV107More" data-nav-group="manage" aria-controls="tabs" aria-expanded="false" aria-label="일정·설정 및 전체 메뉴 보기"><span class="mq-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="19" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg></span><span class="mq-label">전체</span></button>
 </div>
 <script>
@@ -12806,7 +12815,9 @@ activate('subject');
   const activeGroup=groupOf(current);
   const drawerOpen=document.body.classList.contains('cpa-v107-drawer-open');
   for(const btn of nav.querySelectorAll('button[data-tab]')){
-   if(btn.dataset.tab===current)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+   const primary=btn.dataset.cpa130Secondary!=='true'&&btn.dataset.navGroup===activeGroup;
+   btn.classList.toggle('cpa130-primary-current',primary&&btn.dataset.tab!==current);
+   if(btn.dataset.tab===current)btn.setAttribute('aria-current','page');else if(primary)btn.setAttribute('aria-current','location');else btn.removeAttribute('aria-current');
   }
   let matchedDock=false;
   for(const button of dock.querySelectorAll('button[data-mobile-tab]')){
@@ -12830,7 +12841,7 @@ activate('subject');
   if(utility?.open)utility.open=false;
   document.body.classList.add('cpa-v107-drawer-open');
   more.setAttribute('aria-expanded','true');refresh();
-  const active=nav.querySelector('button.active[data-tab]')||nav.querySelector('button[data-tab]');
+  const active=nav.querySelector('button.cpa130-primary-current[data-tab]')||nav.querySelector('button.active[data-tab]:not([data-cpa130-secondary])')||nav.querySelector('button[data-tab]');
   (active||close).focus({preventScroll:true});
   dock.setAttribute('inert','');dock.setAttribute('aria-hidden','true');
   if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
