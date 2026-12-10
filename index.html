@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v129.1.3</title>
-<meta content="v129.1.3" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v130.1.0</title>
+<meta content="v130.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3654,6 +3654,30 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 @media(max-width:900px){#books #booksTable .cpa-book-list{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}}
 @media(max-width:600px){#books #booksTable .cpa-book-item{padding:12px;gap:12px}}
 </style>
+<style id="cpa130HomeStyle">
+body.cpa-v128-app #dashboard .cpa-home-trends{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:stretch}
+body.cpa-v128-app #dashboard #dashboardMistakesPanel{order:-1;gap:12px!important}
+#dashboard .cpa130-review-main{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;padding:4px 0}
+#dashboard #cpa130ReviewCount{font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cpa-navy-deep,#203652)}
+#dashboard #cpa130ReviewRemaining{font-size:12px;color:#52677e;margin:6px 0 0}
+#dashboard .cpa130-ring{--review-pct:0%;flex:0 0 88px;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--cpa-navy,#355575) var(--review-pct),#e6edf4 0);display:grid;place-items:center;position:relative}
+#dashboard .cpa130-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+#dashboard .cpa130-ring span{position:relative;color:var(--cpa-navy-deep,#203652);font-size:18px;font-weight:750}
+#dashboard .dash-review-details{margin-top:0!important;padding-top:0!important}
+#dashboard .cpa130-subheading{font-size:12px;margin:12px 0 6px}
+#dashboard .cpa130-home-advanced{border:1px solid #dfe6ef;border-radius:8px;margin:0 0 14px;padding:12px 14px;background:#fff}
+#dashboard .cpa130-home-advanced>summary{cursor:pointer;font-weight:650;font-size:13px;min-height:28px;line-height:28px}
+#dashboard .cpa130-home-advanced[open]>summary{margin-bottom:12px}
+#dashboard .cpa130-score-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px!important}
+#dashboard .cpa130-score-card h2{font-size:14px;margin:0 0 6px}
+#dashboard #cpa130ScoreTotal{font-size:24px;font-weight:750;color:var(--cpa-navy-deep,#203652)}
+#dashboard #cpa130ScoreContext{margin:4px 0 0;font-size:12px;overflow-wrap:anywhere}
+#dashboard .cpa130-score-card>div{min-width:0}
+#dashboard .cpa130-score-card>button{flex-shrink:0;min-height:44px}
+body.cpa-v128-app #dashboard .cpa-home-trends>.panel,body.cpa-v128-app #dashboard #cpaV108Launcher,body.cpa-v128-app #dashboard .dash-study-card,body.cpa-v128-app #dashboard .cpa130-score-card{border-radius:8px!important}
+@media(max-width:900px){body.cpa-v128-app #dashboard .cpa-home-trends{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){#dashboard .cpa130-ring{flex-basis:72px;width:72px;height:72px}#dashboard .cpa130-ring span{font-size:16px}}
+</style>
 </head>
 <body>
 <header>
@@ -3767,13 +3791,11 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div class="cpai-kpi"><span class="cpai-label">이번 달 누적 공부시간</span><strong id="cpaiMonth">—</strong><small>월간 저장 합계 포함</small></div>
 </div>
 <div class="cpa-home-trends">
-<section class="panel cpa-viz-home" id="cpaVizHome" aria-labelledby="cpaVizHomeTitle">
-<div class="cpa-viz-home-head"><div><h2 id="cpaVizHomeTitle">최근 7일 학습 추이</h2><p>일별 공부시간 (h)</p></div><button type="button" class="secondary cpa-viz-detail-link">통계 자세히</button></div>
-<div class="cpa-viz-home-plot"></div>
-</section>
 <div class="panel dash-review-card" id="dashboardMistakesPanel">
-<div class="dash-card-heading"><div><span class="dash-card-eyebrow">REVIEW QUEUE</span><h2>오늘의 오답 복습</h2></div></div>
-<button class="primary dash-review-btn" onclick="document.querySelector('#tabs button[data-tab=mistakes]').click()" type="button">복습 시작</button>
+<div class="dash-card-heading"><h2>오늘의 복습</h2></div>
+<div class="cpa130-review-main"><div><strong id="cpa130ReviewCount">—</strong><p id="cpa130ReviewRemaining">복습 기록 확인 중</p></div><div class="cpa130-ring" id="cpa130ReviewRing" aria-hidden="true"><span id="cpa130ReviewPct">—</span></div></div>
+<button class="primary dash-review-btn" onclick="document.querySelector('#tabs button[data-tab=mistakes]').click()" type="button">오늘의 복습 이어하기</button>
+<details class="dash-review-details"><summary>복습 상세</summary>
 <div class="grid3 dash-review-metrics">
 <div><div class="muted">오늘 복습 예정</div><div class="kpi" id="dashMistakeDue">0개</div></div>
 <div><div class="muted">오늘 복습 완료</div><div class="kpi good" id="dashMistakeDone">0개</div></div>
@@ -3781,11 +3803,14 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 <div class="bar"><span id="dashMistakeBar" style="width:0%"></span></div>
 <div class="muted" id="dashMistakeProgress">오늘 복습 진행률 0%</div>
-<details class="dash-review-details">
-<summary>과목별 오답 현황 <span class="cpa-chevron-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<h3 class="cpa130-subheading">과목별 오답 현황</h3>
 <div class="dash-review-subjects" id="dashMistakeSubjects"></div>
 </details>
 </div>
+<section class="panel cpa-viz-home" id="cpaVizHome" aria-labelledby="cpaVizHomeTitle">
+<div class="cpa-viz-home-head"><div><h2 id="cpaVizHomeTitle">최근 7일 학습 추이</h2><p>일별 공부시간 (h)</p></div><button type="button" class="secondary cpa-viz-detail-link">통계 자세히</button></div>
+<div class="cpa-viz-home-plot"></div>
+</section>
 </div>
 <div class="panel dash-study-card">
 <div class="dash-card-heading"><div><span class="dash-card-eyebrow">TODAY'S STUDY</span><h2>오늘 공부 현황</h2></div><span aria-hidden="true" class="dash-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
@@ -3802,6 +3827,8 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 <div id="dashSubject"></div>
 </details>
 </div>
+<section class="panel cpa130-score-card" aria-labelledby="cpa130ScoreTitle"><div><h2 id="cpa130ScoreTitle">최근 실전 성적</h2><strong id="cpa130ScoreTotal">—</strong><p id="cpa130ScoreContext" class="muted">동일 회차 기록 확인 중</p></div><button class="secondary" type="button" onclick="document.querySelector('#tabs button[data-tab=scores]').click()">성적 기록</button></section>
+<details id="cpa130HomeAdvanced" class="cpa130-home-advanced"><summary>추가 학습 분석 · 참고 정보</summary>
 <section aria-label="오늘의 학습 우선순위" class="panel cpa-focus-panel" id="cpaFocusPanel">
 <div class="cpa-focus-heading"><div><span class="dash-card-eyebrow">NEXT BEST ACTION</span><h2>오늘의 학습 전략</h2><p>우선순위와 권장시간을 한 곳에서 확인합니다. 실제 공부시간은 변경하지 않습니다.</p></div><button class="secondary" id="cpaFocusToAnalytics" onclick="document.querySelector('#tabs button[data-tab=scores]').click()" type="button">분석 자세히</button></div>
 <div aria-live="polite" class="cpa-focus-items" id="cpaFocusItems"><p class="muted">기록을 분석하고 있습니다.</p></div>
@@ -3816,6 +3843,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </section>
 <details class="cpa-v63-forecast" id="cpaV63ForecastFold"><summary>학습 전망 · 위험 신호 상세 보기</summary>
 <section aria-label="학습 전망 요약" class="panel cpa-fc-panel cpa-fc-dash" id="cpaFcDashPanel"><div class="cpa-fc-head"><div><span class="dash-card-eyebrow">CONSERVATIVE FORECAST</span><h2>학습 전망 · 위험 신호</h2><p>오답과 공부시간으로 확인되는 정보만 보여줍니다. 점수 추정은 표본 조건 충족 시에만 표시합니다.</p></div><button class="secondary" id="cpaFcDashOpen" type="button">계산 근거 보기</button></div><div aria-live="polite" id="cpaFcDashSummary">학습 기록을 확인하고 있습니다.</div></section>
+</details>
 </details>
 <section aria-labelledby="dashOfficialNoticesTitle" class="panel dash-official-notices" id="dashOfficialNotices">
 <div class="dash-official-head">
@@ -6277,6 +6305,11 @@ function renderDashboardMistakeSummary(){
  const stats=v125DailyStats(today),v125=v125Enabled();
  const done=v125?stats.uniqueDone:stats.regularDone,target=stats.target;
  const pct=Math.min(100,Math.round(done/Math.max(1,target)*100));
+ const mandatory=v125?stats.mandatoryDone:Math.min(done,target);
+ document.getElementById("cpa130ReviewCount").textContent=mandatory+" / "+target;
+ document.getElementById("cpa130ReviewRemaining").textContent=mandatory>=target?"필수 복습 목표 달성":"남은 필수 복습 "+Math.max(0,target-mandatory)+"문항";
+ document.getElementById("cpa130ReviewPct").textContent=pct+"%";
+ document.getElementById("cpa130ReviewRing").style.setProperty("--review-pct",pct+"%");
  document.getElementById("dashMistakeDue").textContent=due.length+"개";
  document.getElementById("dashMistakeDone").textContent=done+"개";
  document.getElementById("dashMistakeTotal").textContent=items.length+"개";
@@ -9113,7 +9146,7 @@ if ("serviceWorker" in navigator) {
   if(!section)return;
   // v62 curated shortcuts: fast access to real, existing elements (no duplicate screens).
   const curated={
-   dashboard:[["오늘 공부","dashHours"],["복습","dashboardMistakesPanel"],["주간 브리핑","v61WeeklyBriefPanel"],["성적 추이","recentScores"]],
+   dashboard:[["복습","dashboardMistakesPanel"],["학습 추이","cpaVizHome"],["성적","cpa130ScoreTitle"]],
    daily:[["오늘 타이머","studyTimer"],["일일 기록 입력","logDate"],["기록 목록","logsTable"]],
    yptTotal:[["날짜별 공부시간","yptTotalDaily"],["월별 공부시간","yptMonthlyTable"]],
    scores:[["성적 입력","scoreEntryPanel"],["성적 기록","scoreHistoryPanel"],["목표 점수","analysis"]],
