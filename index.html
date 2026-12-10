@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v130.6.0</title>
-<meta content="v130.6.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v130.7.0</title>
+<meta content="v130.7.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3706,7 +3706,7 @@ body.cpa-v128-app #aiQuestions .bank-workspace-header{padding:12px 16px!importan
 #bookCatalog .cpa-book-panel{max-width:none;width:100%;box-sizing:border-box}
 #yptTotal .cpa130-study-detail>summary{cursor:pointer;font-weight:700;font-size:14px;line-height:1.5;padding:7px 0}
 #yptTotal .cpa130-study-detail[open]>summary{margin-bottom:10px}
-#daily :is(#logDate,#logSubject,#logCorrect,#logType),#timer :is(#ptSubject,#ptBaseCount),#bookCatalog :is(#bookSubject,#bookTitle){box-sizing:border-box!important;height:48px!important;min-height:48px!important;margin:0!important;width:100%}
+#daily :is(#logDate,#logSubject,#logCorrect,#logType),#timer :is(#ptSubject,#ptBaseCount,#ptBaseMinutes,#ptActualCount),#bookCatalog :is(#bookSubject,#bookTitle){box-sizing:border-box!important;height:48px!important;min-height:48px!important;margin:0!important;width:100%}
 @media(max-width:780px){body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] .cpa-p3-group-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] .cpa-p3-group-pills button{width:100%;white-space:normal}}
 </style>
 <style id="cpa130AnalysisStyle">
@@ -3742,6 +3742,11 @@ body.cpa-v128-app #books #cpaV110SettingsNav button{min-width:0;min-height:44px!
 #calendar .cpa130-calendar-data[open]>summary{margin-bottom:8px}
 #calendar .cpa130-calendar-data .cal-import-label{min-height:44px;box-sizing:border-box}
 @media(max-width:430px){body.cpa-v128-app #books #cpaV110SettingsNav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="cpa130FinalQualityStyle">
+/* Keep targeted, single-line controls consistent without changing textareas or native checkboxes. */
+body.cpa-v128-app #aiQuestions :is(#aiSubject,#aiTopic,#aiType,#aiSource),body.cpa-v128-app #timer :is(#ptSubject,#ptBaseCount,#ptBaseMinutes,#ptActualCount){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important}
+body.cpa-v128-app #analytics #cpaV110AnalyticsNav button,body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px!important}
 </style>
 </head>
 <body>
@@ -4811,14 +4816,14 @@ body.cpa-v128-app #books #cpaV110SettingsNav button{min-width:0;min-height:44px!
 <p class="muted">API 키 없이 ChatGPT를 이용하는 방식입니다. 설정을 입력해 프롬프트를 복사한 뒤 ChatGPT에 붙여넣고, 생성된 JSON을 아래에 가져오세요.</p>
 <div class="notice">이 기능은 ChatGPT에 문제 생성을 요청하는 프롬프트를 만들어 줍니다. 앱 자체에서 AI를 직접 호출하지는 않습니다. 생성 문제는 반드시 교재·법령·공식 기준으로 검증하세요.</div>
 <div class="grid2">
-<div><label>과목</label><select id="aiSubject">
+<div><label for="aiSubject">과목</label><select id="aiSubject">
 <option>세법</option><option>재무관리</option><option>재무회계</option><option>원가관리회계</option><option>경제학</option><option>경영학</option><option>정부회계</option><option>기업법</option><option>감사</option>
 </select></div>
-<div><label>단원 / 세부 주제</label><input id="aiTopic" placeholder="예: 법인세 - 익금 / 자본예산 - 순현재가치"/></div>
+<div><label for="aiTopic">단원 / 세부 주제</label><input id="aiTopic" placeholder="예: 법인세 - 익금 / 자본예산 - 순현재가치"/></div>
 <div><label>난이도</label><select id="aiDifficulty"><option>중</option><option selected="">상</option><option>최상</option></select></div>
 <div><label>문제 수</label><select id="aiCount"><option>3</option><option selected="">5</option><option>10</option></select></div>
-<div><label>문제 유형</label><select id="aiType"><option>함정 선지형</option><option>개념형</option><option>계산형</option><option>사례형</option><option>혼합형</option></select></div>
-<div><label>출제 기준 / 참고 자료 (선택)</label><input id="aiSource" placeholder="예: 2026년 적용 세법, 업로드한 교재 3장"/></div>
+<div><label for="aiType">문제 유형</label><select id="aiType"><option>함정 선지형</option><option>개념형</option><option>계산형</option><option>사례형</option><option>혼합형</option></select></div>
+<div><label for="aiSource">출제 기준 / 참고 자료 (선택)</label><input id="aiSource" placeholder="예: 2026년 적용 세법, 업로드한 교재 3장"/></div>
 </div>
 <div class="actions" style="margin-top:12px;flex-wrap:wrap">
 <button class="primary" id="aiBuildPrompt" type="button">문제 생성 프롬프트 만들기</button>
