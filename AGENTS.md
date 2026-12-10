@@ -1,45 +1,9 @@
-# AGENTS.md — CPA PASS TRACKER AI 운영 규칙
+# CPA PASS TRACKER development rules
 
-본 문서는 `gmlwo3349-bit/CPA` 저장소에서 작업하는 모든 AI 에이전트(Codex, Antigravity 등)의 공통 최상위 규칙입니다.
-
-## 1. 컨텍스트 탐색 순서 및 토큰 최적화 기준
-1. **필수 선독 순서**: `AGENTS.md` → `PROJECT_STATE.md` → `AI_HANDOFF.md`
-2. **조건부 참조**: 작업 범위에 해당하는 문서만 읽습니다.
-   - 구조·데이터 경계 변경/감사 시: `ARCHITECTURE.md`
-   - 보안·동기화·백업 관련 시: `SECURITY.md`
-   - 우선순위·로드맵 검토 시: `MASTER_PLAN.md`
-   - 과거 릴리스 이력 확인 시: `CHANGELOG.md` 및 `docs/v1241~v1251*`
-3. **대용량 파일 전체 읽기 금지**: `index.html`(약 1.4MB, 12,865줄)은 통째로 로드하지 않습니다. `rg`로 대상 ID·심볼을 찾고 필요한 줄 범위만 조회합니다.
-4. **신규 모듈 우선 확인**: v126 이후 기능은 `assets/v126-core.*`, `assets/v127-shadow.*`, `assets/v128-app.*`에 분리되어 있으므로 관련 작업 시 `assets/`를 먼저 확인합니다.
-5. **중복 탐색·반복 검증 금지**: 직전 세션 또는 동일 작업에서 이미 검증된 사항(브랜치·권한·파일 상태)은 변경 근거가 없는 한 재조회하지 않습니다.
-6. **타 프로젝트 수정 금지**: 작업 범위는 `gmlwo3349-bit/CPA` 저장소 내부로 제한합니다.
-
-## 2. 절대 보존 원칙 (Non-Negotiable Invariants)
-1. **학습 데이터 무손실**: 사용자 학습 기록을 초기화·삭제·임의 마이그레이션·자동 덮어쓰기하지 않습니다.
-2. **로컬 저장 호환성**: `localStorage` 키 `cpaPassTrackerLocalV1`, v85 압축 포맷, 문항 ID, 알 수 없는 확장 필드, JSON 백업/복원 경로를 보존합니다.
-3. **Supabase 레거시 동기화 유지**: 운영 `public.user_data` payload 방식과 충돌 감지·사용자 명시 승인 절차를 유지합니다. `recordWiseMigrationEnabled`는 비활성(`false`)이며 별도 명시 승인 및 독립 마이그레이션 테스트 없이 활성화하지 않습니다.
-4. **5회독 및 일일 200문제 분리**:
-   - 정규 5회독 일정(`nextReview`, `reviewCount`, `reviewHistory`, `memoryPlan`)을 보존합니다.
-   - 2026-12-04 활성화된 일일 200문제 고유 복습 목표와 추가 연습(`practice-v80`)·보충·당일 재연습의 분리 규칙을 깨뜨리지 않습니다.
-   - 우선순위 정렬, FINAL NOTE 선택, 시험 직전 점검, `v126`/`v127`/`v128` UI·분석 모듈은 읽기 전용/UI 전용 경계를 유지하며 복습 일정을 암묵 변경하지 않습니다.
-5. **UI·모바일 호환성**: 한국어 레이블, 기존 DOM ID 계약, 모바일(iPhone PWA) 레이아웃 및 터치 사용성을 명시적 요청 없이 훼손하지 않습니다.
-6. **외부 스크립트 로드 순서**: `assets/v126-core.js`, `assets/v127-shadow.js`, `assets/v128-app.js`는 `index.html`의 모든 인라인 `<script>` 뒤(문서 말미)에 유지합니다(`46d397a` 기준).
-7. **비밀정보·실데이터 차단**: 실제 사용자 백업 JSON, Supabase 시크릿/`service_role` 키, 인증 토큰, 개인정보를 커밋하거나 로그에 출력하지 않습니다(상세: `SECURITY.md`).
-
-## 3. 작업·브랜치·승인 게이트
-- **승인 없는 수정·커밋·병합 금지**: 사용자 명시 승인 전에는 코드/문서를 변경하거나 커밋·푸시·병합하지 않습니다.
-- **`main` 직접 푸시 및 자동 병합 금지**: 모든 변경은 최신 `main` 기준 격리 브랜치에서 작업하고 PR로 제출한 뒤 사용자 승인을 대기합니다.
-- **구버전 PR 직접 병합 금지**: `v124.0.0` 기준 열린 PR(#1, #2)은 참고 자료로만 활용하며 현행 `main`(`v128.0.0`)에 그대로 병합하지 않습니다.
-- **버전 변경 시 정합성 점검**: 의도적 버전 변경 시 `index.html` 메타데이터, `version.json`, `sw.js` 캐시 목록을 함께 검토합니다.
-
-## 4. 검증 및 보고 기준
-- **테스트 데이터**: 자동화·수동 검증은 합성(synthetic) 픽스처만 사용합니다.
-- **미검증 항목 명시**: 오프라인/모의 테스트 결과를 실제 Supabase 로그인·RLS·PC↔iPhone 동기화·iOS PWA 검증 통과로 표기하지 않습니다.
-- **세션 종료 업데이트**: 의미 있는 변경 PR에는 `PROJECT_STATE.md`, `AI_HANDOFF.md`, 필요 시 `CHANGELOG.md`를 최신 상태로 반영합니다.
-- **간결한 보고**: 작업 보고는 **변경점 · 검증 결과 · PR · 미해결 사항** 중심으로 사실만 기록합니다.
-
-## 5. MCP 선택적 사용 규칙 (Token-Minimized Selective MCP Usage)
-1. **Context7**: 외부 라이브러리·SDK 최신 API/시그니처 확인이 필요할 때만 `resolve-library-id` → 핵심 쿼리 1회로 제한해 사용합니다. 바닐라 JS/CSS나 이미 확인된 로컬 코드에는 호출하지 않습니다.
-2. **Firecrawl**: 공개 외부 웹 페이지·공식 공고·배포 엔드포인트 본문 추출이 필요할 때만 최소 호출합니다. 비밀정보·인증 세션·로컬 저장소 파일 조회에는 사용하지 않습니다.
-3. **Playwright**: 다중 뷰포트(`320–1440px`) 반응형·오버플로·터치 영역·Service Worker·합성 픽스처 기반 UI/E2E 및 스크린샷 검증에 우선 사용합니다.
-4. **Chrome DevTools**: Playwright로 확인하기 어려운 심층 DOM/계산 스타일·네트워크·콘솔·접근성·성능(Lighthouse) 진단에 한해 선택 사용하며, 동일 검증을 Playwright와 중복 실행하지 않습니다.
+- Work only in `gmlwo3349-bit/CPA`. Read this file, then `PROJECT_STATE.md` and `AI_HANDOFF.md`. Consult `ARCHITECTURE.md`, `SECURITY.md`, `MASTER_PLAN.md`, or release history as scope requires. Use targeted `rg` searches and bounded reads of `index.html`. Check `assets/` first for modular features and reuse verified context.
+- Obtain explicit approval for edits, commits, pushes, and merges within their requested scope. Work on an isolated branch from current `main`. Submit changes through a PR and await merge approval. Never push directly to `main`, auto-merge, or directly merge legacy PRs #1 and #2.
+- Preserve all learning records, question IDs, unknown fields, `cpaPassTrackerLocalV1`, v85 encoding, and backup, restore, and recovery paths. Never reset, delete, migrate, or overwrite user data as part of frontend work. Preserve Supabase `public.user_data` payload sync, conflict detection, and explicit user confirmation. Keep `recordWiseMigrationEnabled` false unless separately approved and independently migration-tested.
+- Preserve five-pass scheduling and historical target rules (200 from 2026-12-04, 250 from 2026-12-09). Preserve regular, supplementary, additional, same-day, and CAMO closing-review boundaries and their existing accounting. Keep FINAL NOTE selection, exam checks, and CAMO and Shadow research within their existing read-only boundaries.
+- Preserve the existing palette, Korean labels, DOM contracts, touch workflows, and offline behavior. Keep the v126/v127/v128 entry scripts after inline scripts in their existing order. Review HTML metadata, `version.json`, and the `sw.js` cache namespace and manifest together for releases.
+- Use synthetic fixtures only. Keep real backups, personal information, tokens, and Supabase secrets out of logs and commits. Prefer Playwright for responsive and offline checks, and DevTools for measurements that need it. Use Context7 only for external API documentation and Firecrawl only for public external content. Report real iPhone PWA and live Supabase verification separately from browser and mocked tests.
+- Update `PROJECT_STATE.md` and `AI_HANDOFF.md` for meaningful implementation PRs and `CHANGELOG.md` when warranted. Report changes, evidence, PR, and open items concisely. Follow [the v200 plan](docs/V200_PLAN.md) for modernization work.
