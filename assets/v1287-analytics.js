@@ -61,6 +61,16 @@
   let previewKey='';
   function renderPreview(s,study){
     if(!plot||home.classList.contains('hidden'))return;
+    const score=$('cpa130ScoreTotal'),context=$('cpa130ScoreContext');
+    if(score&&context){
+      const evidence=window.CPA_D_EVIDENCE?.analyze(s,dayAt(0));
+      const latest=evidence?.sessions?.[0];
+      const sameDay=latest?evidence.sessions.filter(x=>x.date===latest.date):[];
+      const total=latest&&sameDay.length===1?latest.total+' / 510점':'—';
+      const label=latest?(sameDay.length===1?latest.date+' · '+latest.kind+' · '+latest.round:'최근 날짜에 여러 회차 · 분석에서 확인'):'완전한 동일 회차 기록 없음';
+      if(score.textContent!==total)score.textContent=total;
+      if(context.textContent!==label)context.textContent=label;
+    }
     const dual=computeHomeDualData(s,study);
     const key=JSON.stringify({days:dual.days,subjects:dual.subjectItems});
     if(previewKey===key)return;
