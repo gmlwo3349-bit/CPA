@@ -87,6 +87,8 @@ async function check(browser,width,height){
   assert.equal(errors.length,0,JSON.stringify(errors));
   assert.equal(new Set(results.map(x=>x.tab)).size,tabs.length,'all top-level tabs must be visited');
   assert.ok(fields>0,'no visible fields measured');
+  // Final v130 gate: do not merely report remaining geometry issues.
+  assert.equal(findings.length,0,JSON.stringify(findings));
  }finally{await ctx.close()}
 }
 (async()=>{
