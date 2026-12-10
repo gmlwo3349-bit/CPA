@@ -62,6 +62,30 @@ async function check(browser,width,height){
    assert.equal(await dock.getAttribute('aria-hidden'),null);
    assert.equal(await page.locator('#cpaV107More').getAttribute('aria-expanded'),'false');
   }
+  // v130.2: preserve ten legacy routes but expose six primary destinations plus settings.
+  assert.equal(await page.locator('#tabs button[data-tab]').count(),10);
+  assert.equal(await page.locator('#tabs button[data-cpa130-secondary]').count(),3);
+  if(width<=780){await page.locator('#cpaV107More').click();await visible('#tabs');}
+  await page.waitForFunction(()=>[...document.querySelectorAll('#tabs button[data-tab]')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility==='visible').length===7);
+  assert.equal(await page.locator('#tabs button[data-tab]:visible').count(),7);
+  await page.locator('#tabs button[data-tab="daily"]').click();await active('daily');
+  await visible('#cpaP3GroupTabs');
+  assert.equal(await page.locator('#cpaP3GroupTabs button[data-p3-tab]').count(),3);
+  for(const tab of ['timer','yptTotal','daily']){
+   await page.locator('#cpaP3GroupTabs button[data-p3-tab="'+tab+'"]').click();await active(tab);
+   assert.equal(await page.locator('#cpaP3GroupTabs button[data-p3-tab="'+tab+'"]').getAttribute('aria-current'),'page');
+   if(tab!=='daily')assert.equal(await page.locator('#tabs button[data-tab="daily"]').getAttribute('aria-current'),'location');
+  }
+  await go('analytics');await visible('#cpaP3GroupTabs');
+  await page.locator('#cpaP3GroupTabs button[data-p3-tab="scores"]').click();await active('scores');
+  assert.equal(await page.locator('#tabs button[data-tab="analytics"]').getAttribute('aria-current'),'location');
+  await page.locator('#cpaP3GroupTabs button[data-p3-tab="analytics"]').click();await active('analytics');
+  if(width<=780)await page.locator('#cpaV107More').click();
+  await page.locator('#tabs button[data-tab="aiQuestions"]').click();await active('aiQuestions');
+  assert.equal(await page.locator('#cpaP3GroupTabs').isVisible(),false);
+  if(width<=780)await page.locator('#cpaV107More').click();
+  await page.locator('#tabs button[data-tab="calendar"]').click();await active('calendar');
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-navigation-v130.png',fullPage:false});
   await go('mistakes');await bounded('#reviewCard');
   const navBeforeFilters=await page.evaluate(()=>Boolean(document.querySelector('.v80-review-nav').compareDocumentPosition(document.querySelector('.cpa-review-workspace-controls'))&Node.DOCUMENT_POSITION_FOLLOWING));
   assert.ok(navBeforeFilters);

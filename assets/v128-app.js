@@ -51,7 +51,8 @@
    for(const b of p3Nav.querySelectorAll('button[data-tab][data-nav-group]')){
     const g=b.dataset.navGroup;
     if(!groups[g])groups[g]=[];
-    groups[g].push({tab:b.dataset.tab,label:(b.querySelector('.cpa-v107-nav-label')?.textContent||b.textContent).trim()});
+    const labels={daily:'일일 기록',yptTotal:'누적시간',timer:'타이머',analytics:'통합 분석',scores:'성적 기록'};
+    groups[g].push({tab:b.dataset.tab,label:labels[b.dataset.tab]||(b.querySelector('.cpa-v107-nav-label')?.textContent||b.textContent).trim()});
    }
    return {titles,groups};
   };
