@@ -65,7 +65,8 @@ async function check(browser,width,height){
   // v130.2: preserve ten legacy routes but expose six primary destinations plus settings.
   assert.equal(await page.locator('#tabs button[data-tab]').count(),10);
   assert.equal(await page.locator('#tabs button[data-cpa130-secondary]').count(),3);
-  if(width<=780)await page.locator('#cpaV107More').click();
+  if(width<=780){await page.locator('#cpaV107More').click();await visible('#tabs');}
+  await page.waitForFunction(()=>[...document.querySelectorAll('#tabs button[data-tab]')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility==='visible').length===7);
   assert.equal(await page.locator('#tabs button[data-tab]:visible').count(),7);
   await page.locator('#tabs button[data-tab="daily"]').click();await active('daily');
   await visible('#cpaP3GroupTabs');
