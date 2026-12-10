@@ -117,9 +117,28 @@ async function check(browser,width,height){
   assert.equal(await filters.evaluate(el=>el.open),false);
   await filters.locator('summary').click();await bounded('#reviewSubject');await bounded('#reviewFilter');
   await filters.locator('summary').click();
-  for(const id of ['v72QuickAdd','cpaV123OpenArchive','cpaP1ToolsToggle'])await bounded('#'+id);
+  // User-reported desktop overlap: check actual button content, dimensions and neighboring boxes.
+  const reviewActionIds=['cpaV128Focus','cpaP1ToolsToggle','v72QuickAdd','cpaV123OpenArchive','cpaP1ExtraQuick'];
+  const reviewActionBoxes=[];
+  for(const id of reviewActionIds){
+   const button=page.locator('#'+id),r=await bounded('#'+id);
+   assert.ok(Math.abs(r.width-44)<=1&&Math.abs(r.height-44)<=1,'review action square '+id);
+   assert.equal((await button.innerText()).trim(),'','review action must be icon only '+id);
+   assert.ok(await button.getAttribute('aria-label'),'accessible review action '+id);
+   assert.ok(await button.getAttribute('title'),'review action tooltip '+id);
+   const svg=await button.locator('svg').boundingBox();
+   assert.ok(svg&&Math.abs(svg.x+svg.width/2-r.x-r.width/2)<=1&&Math.abs(svg.y+svg.height/2-r.y-r.height/2)<=1,'centered review icon '+id);
+   for(const p of reviewActionBoxes)assert.ok(r.x>=p.x+p.width-1||p.x>=r.x+r.width-1||r.y>=p.y+p.height-1||p.y>=r.y+r.height-1,'review actions overlap '+id);
+   reviewActionBoxes.push(r);
+  }
   await page.locator('#cpaV123OpenArchive').click();await bounded('#mistakeSearch');
   assert.equal(await page.locator('.cpa130-note-tools').evaluate(el=>el.open),false);
+  const noteGap=await page.evaluate(()=>{
+   const note=document.querySelector('#mistakeArchiveDisclosure .cpa130-note-tools');
+   const prev=note.previousElementSibling;
+   return note.getBoundingClientRect().top-prev.getBoundingClientRect().bottom;
+  });
+  assert.ok(noteGap>=(width<=430?11:15),'FINAL NOTE top gap: '+noteGap);
   await page.locator('.cpa130-note-tools > summary').click();await visible('#v122NoteAll');
   await page.locator('.cpa130-note-tools > summary').click();
   await page.screenshot({path:'browser-artifacts/'+caseName+'-review-v130.png',fullPage:false});
