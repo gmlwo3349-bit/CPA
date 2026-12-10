@@ -228,6 +228,9 @@ async function check(browser,width,height){
   // v130.5: default summary with focused categories and research behind one disclosure.
   await visible('#cpaVizOverview');await visible('#cpa130AnalyticsScore');
   assert.equal(await page.locator('#cpa130AdvancedAnalysis').evaluate(el=>el.open),false);
+  assert.equal(await page.locator('#analytics > #cpa130AdvancedAnalysis').count(),1);
+  assert.equal(await page.locator('#analytics #camoResearchDashboard').count(),1);
+  assert.equal(await page.locator('#analytics #cpaDEvidence').count(),1);
   assert.equal(await page.locator('#v76StudyGroup').evaluate(el=>el.open),false);
   for(const [mode,id] of [['scores','v76ScoresGroup'],['study','v76StudyGroup'],['review','v76ReviewGroup'],['practice','v76PracticeGroup']]){
    await page.locator('#cpaV110AnalyticsNav button[data-mode="'+mode+'"]').click();await visible('#'+id);
