@@ -83,10 +83,30 @@ async function check(browser,width,height){
   if(width<=780)await page.locator('#cpaV107More').click();
   await page.locator('#tabs button[data-tab="aiQuestions"]').click();await active('aiQuestions');
   assert.equal(await page.locator('#cpaP3GroupTabs').isVisible(),false);
+  // v130.3: every bank mode remains reachable, including the narrowest viewport.
+  for(const id of ['bankTabSolve','bankTabGenerate','bankTabManage','bankTabAnalytics']){
+   const bounds=await bounded('#'+id);assert.ok(bounds.height>=43.5);
+   await page.locator('#'+id).click();
+   assert.equal(await page.locator('#'+id).getAttribute('aria-selected'),'true');
+  }
+  await page.locator('#bankTabSolve').click();
+  assert.equal(await page.locator('#aiQuestions .cpa130-bank-help').evaluate(el=>el.open),false);
+  await bounded('#pastBankStart');
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-bank-v130.png',fullPage:false});
   if(width<=780)await page.locator('#cpaV107More').click();
   await page.locator('#tabs button[data-tab="calendar"]').click();await active('calendar');
   await page.screenshot({path:'browser-artifacts/'+caseName+'-navigation-v130.png',fullPage:false});
   await go('mistakes');await bounded('#reviewCard');
+  const filters=page.locator('#mistakes .cpa130-review-filters');
+  assert.equal(await filters.evaluate(el=>el.open),false);
+  await filters.locator('summary').click();await bounded('#reviewSubject');await bounded('#reviewFilter');
+  await filters.locator('summary').click();
+  for(const id of ['v72QuickAdd','cpaV123OpenArchive','cpaP1ToolsToggle'])await bounded('#'+id);
+  await page.locator('#cpaV123OpenArchive').click();await bounded('#mistakeSearch');
+  assert.equal(await page.locator('.cpa130-note-tools').evaluate(el=>el.open),false);
+  await page.locator('.cpa130-note-tools > summary').click();await visible('#v122NoteAll');
+  await page.locator('.cpa130-note-tools > summary').click();
+  await page.screenshot({path:'browser-artifacts/'+caseName+'-review-v130.png',fullPage:false});
   const navBeforeFilters=await page.evaluate(()=>Boolean(document.querySelector('.v80-review-nav').compareDocumentPosition(document.querySelector('.cpa-review-workspace-controls'))&Node.DOCUMENT_POSITION_FOLLOWING));
   assert.ok(navBeforeFilters);
   const editor=page.locator('#mistakeEditor');

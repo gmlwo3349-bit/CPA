@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v130.2.0</title>
-<meta content="v130.2.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v130.3.0</title>
+<meta content="v130.3.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3687,6 +3687,21 @@ body.cpa-v128-app #tabs button[data-tab].cpa130-primary-current{background:var(-
 body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;border-radius:6px!important}
 @media(max-width:780px){body.cpa-v128-app #tabs button[data-tab="books"]{grid-column:1/-1;margin-top:8px!important}body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{flex:1 0 auto}}
 </style>
+<style id="cpa130ReviewBankStyle">
+body.cpa-v128-app #mistakes .cpa-review-workspace-controls{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#mistakes .cpa130-review-filters,#mistakes .cpa130-note-tools,#aiQuestions .cpa130-bank-help{border:1px solid var(--cpa-border,#dce5ef);border-radius:6px;padding:8px 10px;min-width:0}
+#mistakes .cpa130-review-filters>summary,#mistakes .cpa130-note-tools>summary,#aiQuestions .cpa130-bank-help>summary{cursor:pointer;font-weight:650;font-size:12px;min-height:26px;line-height:26px}
+#mistakes .cpa130-review-filters[open]>.cpa-p1-filter-inline{margin-top:8px}
+body.cpa-v128-app #mistakes .cpa-review-workspace-controls .cpa-v128-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+body.cpa-v128-app #mistakes .cpa-v128-actions :is(#v72QuickAdd,#cpaV123OpenArchive,#cpaP1ToolsToggle){width:auto!important;flex:1 1 auto;min-width:0!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;padding:7px 9px!important}
+#mistakes .cpa130-action-label{font-size:12px;font-weight:650;white-space:nowrap}
+#mistakes .cpa-v128-actions svg{flex:0 0 auto}
+#mistakes #mistakeImportance,#mistakes #mistakeMemo,#mistakes #mistakeListSubject,#mistakes #mistakeSearch{box-sizing:border-box!important;height:46px!important;min-height:46px!important;max-height:none!important;width:100%;margin:0!important}
+body.cpa-v128-app #aiQuestions .bank-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;min-width:0;overflow:visible!important}
+body.cpa-v128-app #aiQuestions .bank-tabs .bank-tab{width:100%;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;min-height:44px!important;padding:7px 5px!important;border-radius:6px!important;line-height:1.25}
+body.cpa-v128-app #aiQuestions .bank-workspace-header{padding:12px 16px!important;min-height:0}
+@media(max-width:430px){body.cpa-v128-app #aiQuestions .bank-tabs{grid-template-columns:repeat(2,minmax(0,1fr));position:static!important}body.cpa-v128-app #mistakes .cpa-v128-actions :is(#v72QuickAdd,#cpaV123OpenArchive,#cpaP1ToolsToggle){flex:1 0 30%;padding:6px 3px!important}#mistakes .cpa130-action-label{font-size:11px}}
+</style>
 </head>
 <body>
 <header>
@@ -4499,15 +4514,15 @@ body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;bor
  <button class="secondary hidden" id="v80RestartReview" type="button">↻ 이번 목록 다시 시작</button>
 </div>
 <div class="cpa-review-workspace-controls" role="group" aria-label="복습 필터와 도구">
- <div class="cpa-p1-filter-inline">
+ <details class="cpa130-review-filters"><summary>과목·복습 상태 필터</summary><div class="cpa-p1-filter-inline">
   <div><label for="reviewSubject">과목 필터</label><select id="reviewSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
   <div><label for="reviewFilter">복습 상태</label><select id="reviewFilter"><option value="due">복습 예정</option><option value="all">전체 문제</option><option value="done">오늘 완료</option></select></div>
- </div>
+ </div></details>
  <div class="cpa-v128-actions" aria-label="가장 자주 사용하는 오답 작업">
   <button type="button" class="secondary cpa-icon-action" id="cpaV128Focus" aria-pressed="false" aria-label="집중 모드" title="집중 모드"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-  <button type="button" class="secondary cpa-icon-action" id="cpaP1ToolsToggle" aria-expanded="false" aria-controls="cpaP1ToolsDrawer" aria-label="옵션·도구" title="옵션·도구"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/></svg></button>
-  <button class="secondary cpa-icon-action" id="v72QuickAdd" type="button" aria-label="오답 등록" title="오답 등록"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v5a2 2 0 0 0 2 2h5M12 12v6m-3-3h6"/></svg></button>
-  <button class="secondary cpa-icon-action" type="button" id="cpaV123OpenArchive" aria-label="목록·FINAL" title="목록·FINAL"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M9 6h12M9 12h12M9 18h12M3.5 6l1.4 1.4L7 5M3.5 12l1.4 1.4L7 11M3.5 18l1.4 1.4L7 17"/></svg></button>
+  <button type="button" class="secondary cpa-icon-action" id="cpaP1ToolsToggle" aria-expanded="false" aria-controls="cpaP1ToolsDrawer" aria-label="옵션·도구" title="옵션·도구"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none"/></svg><span class="cpa130-action-label">복습 도구</span></button>
+  <button class="secondary cpa-icon-action" id="v72QuickAdd" type="button" aria-label="오답 등록" title="오답 등록"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v5a2 2 0 0 0 2 2h5M12 12v6m-3-3h6"/></svg><span class="cpa130-action-label">오답 등록</span></button>
+  <button class="secondary cpa-icon-action" type="button" id="cpaV123OpenArchive" aria-label="목록·FINAL" title="목록·FINAL"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M9 6h12M9 12h12M9 18h12M3.5 6l1.4 1.4L7 5M3.5 12l1.4 1.4L7 11M3.5 18l1.4 1.4L7 17"/></svg><span class="cpa130-action-label">오답노트</span></button>
     <button type="button" class="secondary cpa-p1-extra-pill cpa-icon-action" id="cpaP1ExtraQuick" aria-label="추가 복습" title="추가 복습"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
   <button type="button" class="secondary cpa-p1-dedup-hidden" id="cpaV128QuickAdd" aria-hidden="true" tabindex="-1">오답 등록</button>
   <button class="primary cpa-p1-dedup-hidden" id="v72StartReview" type="button" aria-hidden="true" tabindex="-1">▶ 오늘 복습</button>
@@ -4526,7 +4541,7 @@ body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;bor
 </div>
 </div>
 <details class="panel cpa-p1-tools-drawer" id="cpaP1ToolsDrawer" aria-label="복습 옵션 및 보조 도구">
- <summary><span><strong>복습 옵션 · 보조 도구</strong><small>추가 복습(+50/자유) · 우선순위 · 30일 미리보기 · 시험 직전 점검/집중 · 실험 비교</small></span><span aria-hidden="true">⌄</span></summary>
+ <summary><span><strong>복습 옵션 · 보조 도구</strong><small>추가 복습 · 일정 · 고급 옵션</small></span><span aria-hidden="true">⌄</span></summary>
  <div class="cpa-p1-tools-body">
   <div class="cpa-p1-tools-meta">
    <span id="cpaV123QuickSummary" aria-live="polite">오늘 복습과 등록을 한곳에서</span>
@@ -4606,7 +4621,7 @@ body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;bor
 </details>
 
 <details class="panel mistake-editor" id="mistakeEditor">
-<summary class="mistake-editor-summary"><span><span class="review-section-label">STEP 02 · REGISTER</span><strong>OX 오답 등록</strong><small>문장 → O/X → 필수 해설 → 저장 · 모든 오답 5회독 자동 적용</small></span><span aria-hidden="true" class="editor-chevron">⌄</span></summary>
+<summary class="mistake-editor-summary"><span><strong>오답 등록</strong><small>문장 · O/X · 해설</small></span><span aria-hidden="true" class="editor-chevron">⌄</span></summary>
 <div class="v73-flow"><strong>문장 · O/X · 해설만 입력하면 저장할 수 있어요.</strong><small>과목과 단원은 다음 등록에도 유지됩니다. 오답 원인·교재·메모는 아래 선택 입력에서 추가할 수 있어요.</small></div>
 <div aria-label="오답 입력 방식" class="v73-mode-switch hidden" hidden>
 <button aria-pressed="true" class="is-active" id="v73ModeOX" type="button">OX 빠른 등록</button>
@@ -4686,15 +4701,15 @@ body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;bor
 <p class="v73-info">기존 오답도 모두 OX 형식으로 복습합니다. 저장된 O/X 판단값이 없는 과거 문제는 정답을 먼저 지정해야 하며, 객관식 정답 번호를 O/X로 자동 추측하지 않습니다. 기존 해설·정답 번호·복습 이력은 보존합니다.</p>
 </details><div class="panel review-archive-panel" id="mistakeArchive">
 <details class="cpa-section-disclosure" id="mistakeArchiveDisclosure">
-<summary class="review-panel-heading cpa-disclosure-summary"><div><span class="review-section-label">STEP 03 · ARCHIVE</span><h2>전체 오답 목록</h2></div><span aria-hidden="true" class="cpa-disclosure-indicator">⌄</span></summary>
+<summary class="review-panel-heading cpa-disclosure-summary"><div><h2>오답노트</h2></div><span aria-hidden="true" class="cpa-disclosure-indicator">⌄</span></summary>
 <div class="cpa-disclosure-body">
 <div class="grid2">
 <div><label>과목</label><select id="mistakeListSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
 <div><label>검색</label><input id="mistakeSearch" placeholder="교재, 단원, 문제번호, 내용 검색"/></div>
 </div>
-<div class="cpa-v122-note-toolbar"><div><strong>FINAL NOTE 선별</strong><small>전체/검색결과 선택 가능 · PDF로 인쇄 가능</small></div>
+<details class="cpa130-note-tools"><summary>FINAL NOTE · 선택 및 내보내기</summary><div class="cpa-v122-note-toolbar"><div><strong>FINAL NOTE 선별</strong><small>전체/검색결과 선택 가능 · PDF로 인쇄 가능</small></div>
  <div class="actions"><button type="button" class="secondary" id="v122NoteAll">전체 선택</button><button type="button" class="secondary" id="v122NoteFiltered">현재 검색 결과 선택</button><button type="button" class="secondary" id="v122NoteClear">전체 해제</button><button type="button" class="secondary" id="v122NotePrint">선택 항목 인쇄 / PDF</button><button type="button" class="secondary" id="v122NoteJSON">선택 JSON 백업</button></div>
- <span id="v122NoteCount" class="muted" role="status" aria-live="polite"></span></div>
+ <span id="v122NoteCount" class="muted" role="status" aria-live="polite"></span></div></details>
 <div id="mistakeList" style="margin-top:12px"></div><div class="actions"><button class="secondary hidden" id="cpaV49MoreMistakes" type="button">오답 30개 더 보기</button></div>
 <div class="cpa-v72-listbar"><span class="muted" style="font-size:12px">등록된 모든 오답에 30일 5회독과 장기 유지 복습이 자동 적용됩니다. 이전 복습 이력은 보존합니다.</span></div>
 </div>
@@ -4716,21 +4731,19 @@ body.cpa-v128-app #cpaP3GroupTabs .cpa-p3-group-pills button{min-height:44px;bor
 </details></div></details></section>
 <section class="tab hidden" id="aiQuestions">
 <div class="bank-workspace-header">
-<div><span class="bank-eyebrow">QUESTION WORKSPACE</span><h2>AI · 기출 문제은행</h2><p>문제풀이, 문제 생성, 저장된 세트와 풀이 현황을 한곳에서 관리합니다.</p></div>
-<span class="bank-header-mark">CPA FIRST STAGE</span>
+<div><h2>문제은행</h2></div>
 </div>
 <div aria-label="문제은행 작업 메뉴" class="bank-tabs" role="tablist">
 <button aria-controls="bankSolve" aria-selected="true" class="bank-tab active" data-bank-tab="solve" id="bankTabSolve" role="tab" type="button">문제풀이</button>
-<button aria-controls="bankGenerate" aria-selected="false" class="bank-tab" data-bank-tab="generate" id="bankTabGenerate" role="tab" type="button">AI 생성·가져오기</button>
+<button aria-controls="bankGenerate" aria-selected="false" class="bank-tab" data-bank-tab="generate" id="bankTabGenerate" role="tab" type="button">AI 생성·등록</button>
 <button aria-controls="bankManage" aria-selected="false" class="bank-tab" data-bank-tab="manage" id="bankTabManage" role="tab" type="button">세트 관리</button>
-<button aria-controls="bankAnalytics" aria-selected="false" class="bank-tab" data-bank-tab="analytics" id="bankTabAnalytics" role="tab" type="button">학습 분석</button>
+<button aria-controls="bankAnalytics" aria-selected="false" class="bank-tab" data-bank-tab="analytics" id="bankTabAnalytics" role="tab" type="button">풀이 분석</button>
 </div>
 <div aria-labelledby="bankTabSolve" class="bank-view" data-bank-view="solve" id="bankSolve" role="tabpanel">
-<div class="bank-view-heading"><strong>문제풀이</strong><span>기출 이론문제 또는 저장된 AI 문제를 선택해 풀어보세요.</span></div>
+
 <div class="panel">
 <h2>기출 이론문제은행 · 2021~2026 회계학</h2>
-<p class="muted">등록된 회계학 이론문제를 무작위로 출제합니다. 정답·해설은 답안 제출 후 공개됩니다. 한 번 푼 문제도 다음 랜덤 출제에 다시 포함되므로 반복해서 풀 수 있습니다.</p>
-<div class="notice">매번 전체 문제은행에서 새롭게 무작위로 뽑습니다. 이전 풀이 여부와 관계없이 다시 출제되며, 한 세트 안에서는 같은 문제가 중복되지 않습니다. 문제를 풀다가 정답·선지에 오류나 의문이 있으면 해당 문항에서 의견을 남길 수 있습니다.</div>
+<details class="cpa130-bank-help"><summary>출제 방식 및 이용 안내</summary><p class="muted">전체 등록 문제에서 무작위 출제합니다. 이전 풀이 여부와 무관하게 다시 출제되며, 한 세트 안에서는 중복되지 않습니다. 정답·해설은 제출 후 공개합니다. 오류나 의문이 있으면 해당 문항에서 의견을 남길 수 있습니다.</p></details>
 <div class="actions" style="margin-top:10px;flex-wrap:wrap">
 <button class="primary" id="pastBankStart" type="button">랜덤 이론문제 10개 풀기</button>
 <button class="secondary" id="pastBankStartAll" type="button">전체 문제 무작위로 풀기</button>
