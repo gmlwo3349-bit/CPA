@@ -186,6 +186,54 @@ async function check(browser,width,height){
   assert.ok(await page.locator('#cpaDEvidenceResults').getByText('회차별 입력 보완',{exact:true}).isVisible());
   await page.locator('#cpaDEvidenceResults').getByRole('button',{name:'성적 기록 열기',exact:true}).click();
   await active('scores');await bounded('#v61ExamRound');
+  // Book-card regression: long and short descriptions, with and without round history.
+  if(width<=780)await page.locator('#cpaV107More').click();
+  await page.locator('#tabs button[data-tab="books"]').click();await active('books');
+  const originalBooks=await page.evaluate(()=>JSON.stringify(state.books));
+  try{
+   await page.evaluate(()=>{
+    state.books=[
+     {subject:'경영학',book:'Short book',round:'1회독 중',progress:'짧은 메모'},
+     {subject:'경제학',book:'Long book title with multiple words and a long Korean title 객관식 경제학',round:'3회독 진행 중',progress:'긴 메모 '.repeat(24),roundHistory:[{date:'2026-12-01',round:2}]},
+     {subject:'재무관리',book:'Third book',round:'4회독 중',progress:'취약 유형 복습'},
+     {subject:'세법',book:'Fourth book',round:'5회독 완료',roundHistory:[{date:'2026-12-02',round:5}]}
+    ];renderBooks();
+   });
+   await visible('#booksTable .cpa-book-item:nth-child(1)');
+   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))});
+   const geometry=await page.evaluate(()=>{
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right}};
+    return [...document.querySelectorAll('#booksTable .cpa-book-item')].map(el=>{
+     const [a,b]=el.querySelectorAll('.cpa-v20-book-actions button'),round=el.querySelector('.cpa-book-round'),progress=el.querySelector('.cpa-book-progress');
+     return {card:rect(el),badge:rect(el.querySelector('.cpa-book-subject')),a:rect(a),b:rect(b),roundFont:getComputedStyle(round).fontSize,roundWeight:getComputedStyle(round).fontWeight,progressFont:progress?getComputedStyle(progress).fontSize:null,history:!!el.querySelector('.cpa-v20-round-history'),indices:[a.dataset.roundIndex,b.dataset.bookIndex]};
+    });
+   });
+   assert.equal(geometry.length,4);
+   for(const [i,g] of geometry.entries()){
+    assert.ok(g.card.x>=-1&&g.card.right<=width+1,'book horizontal bounds');
+    assert.ok(Math.abs(g.a.y-g.b.y)<=1,'book actions must stay in one row');
+    assert.ok(Math.abs(g.a.w-g.b.w)<=1&&Math.abs(g.a.h-g.b.h)<=1,'book buttons equal');
+    assert.ok(g.a.h>=43.5&&g.b.h>=43.5,'book touch targets');
+    assert.ok(g.a.x>=g.card.x&&g.b.right<=g.card.right+1&&g.a.bottom<=g.card.bottom+1,'book actions within card');
+    assert.ok(Math.abs((g.card.bottom-g.a.bottom)-(geometry[0].card.bottom-geometry[0].a.bottom))<=1,'book actions bottom alignment');
+    assert.equal(g.roundFont,geometry[0].roundFont);assert.equal(g.roundWeight,geometry[0].roundWeight);
+    assert.deepEqual(g.indices,[String(i),String(i)]);
+   }
+   assert.equal(geometry[0].progressFont,geometry[1].progressFont);
+   assert.equal(geometry[0].history,false);assert.equal(geometry[1].history,true);
+   if(width>900){
+    for(const g of geometry)assert.ok(Math.abs(g.card.h-geometry[0].card.h)<=1,'desktop cards equal height');
+    for(const [a,b] of [[geometry[0],geometry[1]],[geometry[2],geometry[3]]]){
+     assert.ok(Math.abs(a.card.y-b.card.y)<=1&&Math.abs(a.badge.y-b.badge.y)<=1&&Math.abs(a.a.y-b.a.y)<=1,'desktop row alignment');
+    }
+   }else{
+    for(let i=1;i<geometry.length;i++)assert.ok(geometry[i].card.y>=geometry[i-1].card.bottom-1,'single column cards must not overlap');
+   }
+   await page.locator('#booksTable .cpa-book-item').first().scrollIntoViewIfNeeded();
+   await page.screenshot({path:'browser-artifacts/'+caseName+'-book-cards.png',fullPage:false});
+  }finally{
+   await page.evaluate(raw=>{state.books=JSON.parse(raw);renderBooks()},originalBooks);
+  }
   await go('dashboard');await bounded('#totalStudyTime');
   await page.screenshot({path:'browser-artifacts/'+browser.browserType().name()+'-'+width+'-home.png',fullPage:false});
   console.log('PASS '+browser.browserType().name()+' '+width+'x'+height);

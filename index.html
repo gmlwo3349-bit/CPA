@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v129.1.2</title>
-<meta content="v129.1.2" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v129.1.3</title>
+<meta content="v129.1.3" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3638,6 +3638,22 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 .cpa-icon-action:focus-visible{outline:2px solid #4a80ba!important;outline-offset:3px!important}
 .cpa-v128-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 </style>
+<style id="cpaBookLayoutV12913">
+/* Scoped catalog component: stable action row, explicit type roles, no data changes. */
+#books .cpa-book-catalog{max-width:none;width:100%;box-sizing:border-box}
+#books #booksTable .cpa-book-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch}
+#books #booksTable .cpa-book-item{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:stretch;gap:14px;min-width:0;padding:16px;border-radius:8px;background:#fff}
+#books #booksTable .cpa-book-detail{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere}
+#books #booksTable .cpa-book-subject{max-width:100%;width:auto;border-radius:4px;font-size:11px;line-height:1.35}
+#books #booksTable .cpa-book-detail>strong{font-size:15px;line-height:1.45;font-weight:750;color:#1b3659}
+#books #booksTable .cpa-book-detail>.cpa-book-round{font-size:13px;line-height:1.5;font-weight:700;color:#355171}
+#books #booksTable .cpa-book-detail>.cpa-book-progress{font-size:12px;line-height:1.65;font-weight:400;color:#52677e;white-space:pre-wrap}
+#books #booksTable .cpa-v20-round-history{font-size:11px;line-height:1.5;color:#627993}
+#books #booksTable .cpa-v20-book-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;align-self:end;align-items:stretch;padding-top:10px;border-top:1px solid #e2eaf4}
+#books #booksTable .cpa-v20-book-actions>button{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;height:44px;min-height:44px;box-sizing:border-box;padding:8px 6px;white-space:nowrap;font-size:12px;line-height:1.2;font-weight:750;border-radius:6px!important}
+@media(max-width:900px){#books #booksTable .cpa-book-list{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}}
+@media(max-width:600px){#books #booksTable .cpa-book-item{padding:12px;gap:12px}}
+</style>
 </head>
 <body>
 <header>
@@ -3960,7 +3976,7 @@ html[data-cpa109-density="relaxed"]{--cpa109-gap:20px;--cpa109-pad:22px;--cpa109
 </div>
 </section>
 <section aria-label="기본설정 · 교재 및 회독 관리" class="tab hidden cpa-settings-shell" id="books">
-<div aria-label="기본설정 페이지 소개" class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">STUDY SETTINGS</span><h2>설정 · 교재 관리</h2><p>교재·회독 입력과 데이터 백업, 알림, 화면 설정만 관리합니다.</p></div></div><section class="cpa-v86-health" id="cpaV86Health" aria-label="저장소 안전 점검"><div class="cpa-v86-top"><strong>기기 저장 · 데이터 보호 진단</strong><button class="secondary" id="cpaV86Inspect" type="button">저장소 확인</button></div><div class="cpa-v86-kpis" id="cpaV86Status" aria-live="polite">점검 버튼을 누르면 저장소 용량과 클라우드 반영 상태를 확인합니다.</div><p class="muted">기록 원본은 현재 브라우저 저장소를 사용합니다. 저장소 확인은 데이터를 삭제하거나 덮어쓰지 않습니다. 다른 기기와의 충돌은 기존 보호 절차를 유지합니다.</p><p id="cpaV86CheckpointState" class="muted">자동 안전사본: 최초 저장 전</p><div class="cpa-v86-actions"><button class="secondary" type="button" id="cpaV86Export">전체 학습 기록 JSON 백업</button><button class="secondary" type="button" id="cpaV86ServerCheck">서버 재확인</button><button class="secondary" type="button" id="cpaV86DownloadCheckpoint">자동 안전사본 받기</button></div></section><div class="panel cpa-book-panel"><div class="cpa-book-heading"><div><h2>내 교재 · 회독 목록</h2><p class="muted">수정할 교재의 ‘편집’을 누르거나 ‘새 교재 추가’를 선택하세요. 기존 공부시간·성적·오답은 그대로 유지됩니다.</p></div><button class="secondary" id="newBook" type="button">+ 새 교재 추가</button></div><div id="booksTable"></div></div><div class="panel cpa-book-panel" id="bookEditor"><h2 id="bookEditorHeading">새 교재 등록</h2>
+<div aria-label="기본설정 페이지 소개" class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">STUDY SETTINGS</span><h2>설정 · 교재 관리</h2><p>교재·회독 입력과 데이터 백업, 알림, 화면 설정만 관리합니다.</p></div></div><section class="cpa-v86-health" id="cpaV86Health" aria-label="저장소 안전 점검"><div class="cpa-v86-top"><strong>기기 저장 · 데이터 보호 진단</strong><button class="secondary" id="cpaV86Inspect" type="button">저장소 확인</button></div><div class="cpa-v86-kpis" id="cpaV86Status" aria-live="polite">점검 버튼을 누르면 저장소 용량과 클라우드 반영 상태를 확인합니다.</div><p class="muted">기록 원본은 현재 브라우저 저장소를 사용합니다. 저장소 확인은 데이터를 삭제하거나 덮어쓰지 않습니다. 다른 기기와의 충돌은 기존 보호 절차를 유지합니다.</p><p id="cpaV86CheckpointState" class="muted">자동 안전사본: 최초 저장 전</p><div class="cpa-v86-actions"><button class="secondary" type="button" id="cpaV86Export">전체 학습 기록 JSON 백업</button><button class="secondary" type="button" id="cpaV86ServerCheck">서버 재확인</button><button class="secondary" type="button" id="cpaV86DownloadCheckpoint">자동 안전사본 받기</button></div></section><div class="panel cpa-book-panel cpa-book-catalog"><div class="cpa-book-heading"><div><h2>내 교재 · 회독 목록</h2><p class="muted">수정할 교재의 ‘편집’을 누르거나 ‘새 교재 추가’를 선택하세요. 기존 공부시간·성적·오답은 그대로 유지됩니다.</p></div><button class="secondary" id="newBook" type="button">+ 새 교재 추가</button></div><div id="booksTable"></div></div><div class="panel cpa-book-panel" id="bookEditor"><h2 id="bookEditorHeading">새 교재 등록</h2>
 <div class="grid2"><div><label for="bookSubject">과목</label><select id="bookSubject"></select></div><div><label for="bookTitle">교재명</label><input id="bookTitle" maxlength="160" placeholder="예: 객관식 재무관리"/></div></div>
 <div class="grid2"><div><label for="bookRound">회독 상태</label><input id="bookRound" maxlength="100" placeholder="예: 3회독 진행 중"/></div><div><label for="bookProgress">진도 · 메모</label><textarea id="bookProgress" maxlength="600" placeholder="예: 5장까지 완료 · 오답 재점검" rows="2"></textarea></div></div>
 <div class="actions"><button class="primary" id="saveBook" type="button">교재 정보 저장</button><button class="secondary" id="cancelBookEdit" type="button">취소 · 새 교재 입력</button><button class="danger hidden" id="deleteBook" type="button">선택한 교재 삭제</button></div><p aria-live="polite" class="muted" id="bookSaveMessage" role="status">새 교재를 등록하거나 목록에서 기존 교재를 선택하세요.</p>
@@ -6347,7 +6363,7 @@ function renderLogs(){
 function renderBooks(){
  const el=document.getElementById("booksTable");if(!el)return;
  if(!state.books.length){el.innerHTML='<p class="muted">등록된 교재가 없습니다. 새 교재를 추가해 주세요.</p>';return}
- el.innerHTML=`<div class="cpa-book-list">${state.books.map((b,i)=>`<article class="cpa-book-item"><div class="cpa-book-detail"><span class="cpa-book-subject">${esc(b.subject)}</span><strong>${esc(b.book||"교재명 미입력")}</strong><span>${esc(b.round||"회독 미입력")}${b.progress?' · '+esc(b.progress):''}</span>${Array.isArray(b.roundHistory)&&b.roundHistory.length?`<small class="cpa-v20-round-history">완료 기록 ${b.roundHistory.length}회 · 최근 ${esc(b.roundHistory.at(-1).date||'날짜 없음')}</small>`:''}</div><div class="cpa-v20-book-actions"><button type="button" class="cpa-v20-round-btn" data-round-index="${i}" aria-label="${esc(b.book||b.subject)} 회독 완료 기록">회독 완료</button><button type="button" class="secondary cpa-book-edit" data-book-index="${i}" aria-label="${esc(b.book||b.subject)} 편집">편집</button></div></article>`).join("")}</div>`;
+ el.innerHTML=`<div class="cpa-book-list">${state.books.map((b,i)=>`<article class="cpa-book-item"><div class="cpa-book-detail"><span class="cpa-book-subject">${esc(b.subject)}</span><strong>${esc(b.book||"교재명 미입력")}</strong><span class="cpa-book-round">${esc(b.round||"회독 미입력")}</span>${b.progress?`<span class="cpa-book-progress">${esc(b.progress)}</span>`:''}${Array.isArray(b.roundHistory)&&b.roundHistory.length?`<small class="cpa-v20-round-history">완료 기록 ${b.roundHistory.length}회 · 최근 ${esc(b.roundHistory.at(-1).date||'날짜 없음')}</small>`:''}</div><div class="cpa-v20-book-actions"><button type="button" class="cpa-v20-round-btn" data-round-index="${i}" aria-label="${esc(b.book||b.subject)} 회독 완료 기록">회독 완료</button><button type="button" class="secondary cpa-book-edit" data-book-index="${i}" aria-label="${esc(b.book||b.subject)} 편집">편집</button></div></article>`).join("")}</div>`;
 }
 function renderScores(){
  if(typeof window.renderScoreStatistics==="function")window.renderScoreStatistics();
