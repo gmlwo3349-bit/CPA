@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v130.5.0</title>
-<meta content="v130.5.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v130.6.0</title>
+<meta content="v130.6.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3730,6 +3730,19 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav{margin:0 0 12px;display:flex;f
 #scores .cpa130-score-detail>summary{cursor:pointer;font-weight:700}
 @media(max-width:780px){body.cpa-v128-app #analytics #cpaV110AnalyticsNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#analytics #cpaV110AnalyticsNav button{min-width:0;padding:7px 4px!important;white-space:normal}}
 </style>
+<style id="cpa130SettingsCalendarStyle">
+#books #cpaV110SettingsNav .cpa-v110-nav-label{display:none}
+body.cpa-v128-app #books #cpaV110SettingsNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;background:none;border:0;margin:0 0 12px}
+body.cpa-v128-app #books #cpaV110SettingsNav button{min-width:0;min-height:44px!important;border-radius:6px!important;white-space:normal;padding:7px 4px!important}
+#books #v76BackupGroup #cpaV86Health{margin:0 0 12px}
+#calendar #calendarEventForm .cal-form-grid{align-items:start}
+#calendar #calendarEventForm .cal-form-grid>label{min-width:0;align-content:start;align-items:start}
+#calendar #calendarEventForm :is(#calEventCategory,#calEventDate,#calEventStart,#calEventEnd,#calEventTitle){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important}
+#calendar .cpa130-calendar-data>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:13px}
+#calendar .cpa130-calendar-data[open]>summary{margin-bottom:8px}
+#calendar .cpa130-calendar-data .cal-import-label{min-height:44px;box-sizing:border-box}
+@media(max-width:430px){body.cpa-v128-app #books #cpaV110SettingsNav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <header>
@@ -4062,7 +4075,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav{margin:0 0 12px;display:flex;f
 </div>
 </section>
 <section aria-label="앱 설정" class="tab hidden cpa-settings-shell" id="books">
-<div aria-label="기본설정 페이지 소개" class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">STUDY SETTINGS</span><h2>설정</h2><p>데이터 백업, 알림, 화면 설정을 관리합니다.</p></div></div><section class="cpa-v86-health" id="cpaV86Health" aria-label="저장소 안전 점검"><div class="cpa-v86-top"><strong>기기 저장 · 데이터 보호 진단</strong><button class="secondary" id="cpaV86Inspect" type="button">저장소 확인</button></div><div class="cpa-v86-kpis" id="cpaV86Status" aria-live="polite">점검 버튼을 누르면 저장소 용량과 클라우드 반영 상태를 확인합니다.</div><p class="muted">기록 원본은 현재 브라우저 저장소를 사용합니다. 저장소 확인은 데이터를 삭제하거나 덮어쓰지 않습니다. 다른 기기와의 충돌은 기존 보호 절차를 유지합니다.</p><p id="cpaV86CheckpointState" class="muted">자동 안전사본: 최초 저장 전</p><div class="cpa-v86-actions"><button class="secondary" type="button" id="cpaV86Export">전체 학습 기록 JSON 백업</button><button class="secondary" type="button" id="cpaV86ServerCheck">서버 재확인</button><button class="secondary" type="button" id="cpaV86DownloadCheckpoint">자동 안전사본 받기</button></div></section>
+<div aria-label="기본설정 페이지 소개" class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">STUDY SETTINGS</span><h2>설정</h2><p>데이터 백업, 알림, 화면 설정을 관리합니다.</p></div></div>
 
 
 
@@ -4072,7 +4085,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav{margin:0 0 12px;display:flex;f
 
 
 
-<details class="v76-group" id="v76BackupGroup"><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>데이터 백업 · 동기화</strong><small>JSON 백업, Supabase 자동 백업과 기록 오류 진단</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><details aria-label="데이터 백업 및 복구" class="panel resilience-panel" id="resiliencePanel"><summary style="font-weight:750;cursor:pointer;padding:4px 0">데이터 안전 관리 · 백업 및 복구 센터</summary>
+<details class="v76-group" id="v76BackupGroup"><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>데이터 안전 · 백업</strong><small>기기 저장, 백업·복구, 클라우드 동기화</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><section class="cpa-v86-health" id="cpaV86Health" aria-label="저장소 안전 점검"><div class="cpa-v86-top"><strong>기기 저장 · 데이터 보호 진단</strong><button class="secondary" id="cpaV86Inspect" type="button">저장소 확인</button></div><div class="cpa-v86-kpis" id="cpaV86Status" aria-live="polite">점검 버튼을 누르면 저장소 용량과 클라우드 반영 상태를 확인합니다.</div><p class="muted">기록 원본은 현재 브라우저 저장소를 사용합니다. 저장소 확인은 데이터를 삭제하거나 덮어쓰지 않습니다. 다른 기기와의 충돌은 기존 보호 절차를 유지합니다.</p><p id="cpaV86CheckpointState" class="muted">자동 안전사본: 최초 저장 전</p><div class="cpa-v86-actions"><button class="secondary" type="button" id="cpaV86Export">전체 학습 기록 JSON 백업</button><button class="secondary" type="button" id="cpaV86ServerCheck">서버 재확인</button><button class="secondary" type="button" id="cpaV86DownloadCheckpoint">자동 안전사본 받기</button></div></section><details aria-label="데이터 백업 및 복구" class="panel resilience-panel" id="resiliencePanel"><summary style="font-weight:750;cursor:pointer;padding:4px 0">데이터 안전 관리 · 백업 및 복구 센터</summary>
 <div class="resilience-head"><div><span class="dash-section-kicker">DATA SAFETY</span><h2>데이터 백업 · 복구 센터</h2><p class="muted">학습 기록과 개인 캘린더 등을 함께 백업합니다. 자동 복구 지점은 <b>현재 브라우저에 최대 3개</b> 저장되며, 기기 삭제·브라우저 데이터 삭제에 대비해 전체 JSON 파일을 별도로 보관하세요.</p></div><span class="safety-chip" id="resilienceState">상태 확인 중</span></div>
 <div class="resilience-buttons"><button class="primary" id="fullBackupBtn" type="button">전체 JSON 백업</button><label class="secondary" for="fullRestoreFile">전체 백업 복원</label><input accept=".json,application/json" hidden="" id="fullRestoreFile" type="file"/><button class="secondary" id="recoveryPointBtn" type="button">복구 지점 만들기</button></div>
 <div class="safety-meta" id="resilienceDetails" role="status">복구 지점 확인 중</div>
@@ -4431,15 +4444,15 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav{margin:0 0 12px;display:flex;f
 <section class="tab hidden integrated-calendar" id="calendar">
 <div class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">INTEGRATED PLANNER</span><h2>통합 캘린더</h2><p>학습 계획 · 개인 일정 · 오답 복습 · 실제 학습 기록을 한눈에 확인합니다.</p></div><span class="pro-page-tag">2027 CPA 1차</span></div>
 <div class="panel calendar-main-panel">
-<div class="calendar-toolbar cal-month-header"><div class="cal-month-heading"><span class="cal-overline">MONTHLY PLANNER</span><h2>월간 일정</h2><p class="muted">날짜를 선택해 학습·개인 일정과 기록을 확인하세요.</p></div><div class="actions cal-month-navigation"><button aria-label="이전 달" class="secondary cal-nav-arrow" id="prevMonth" type="button">‹</button><b aria-live="polite" id="monthLabel"></b><button aria-label="다음 달" class="secondary cal-nav-arrow" id="nextMonth" type="button">›</button><button class="secondary cal-today-button" id="calendarToday" type="button">오늘</button></div></div>
+<div class="calendar-toolbar cal-month-header"><div class="cal-month-heading"><h2>월간 일정</h2></div><div class="actions cal-month-navigation"><button aria-label="이전 달" class="secondary cal-nav-arrow" id="prevMonth" type="button">‹</button><b aria-live="polite" id="monthLabel"></b><button aria-label="다음 달" class="secondary cal-nav-arrow" id="nextMonth" type="button">›</button><button class="secondary cal-today-button" id="calendarToday" type="button">오늘</button></div></div>
 <div aria-label="캘린더 표시 필터" class="calendar-filter-row"><label><input checked="" id="calFilterStudy" type="checkbox"/> 학습 계획</label><label><input checked="" id="calFilterPersonal" type="checkbox"/> 개인 일정</label><label><input checked="" id="calFilterReview" type="checkbox"/> 오답 복습</label><label><input checked="" id="calFilterLogs" type="checkbox"/> 공부 기록</label></div>
 <div class="daygrid" id="calendarGrid" style="margin-top:12px"></div>
 <div aria-label="일정 종류 색상 안내" class="calendar-legend"><span><i class="cal-dot cal-study"></i> 학습 계획</span><span><i class="cal-dot cal-personal"></i> 개인 일정</span><span><i class="cal-dot cal-review"></i> 오답 복습</span><span><i class="cal-dot cal-record"></i> 공부 기록</span><span><i class="cal-dot cal-official"></i> CPA 공식 일정</span></div>
 </div>
 <div class="calendar-detail-grid">
-<div class="panel calendar-study-panel"><div class="cal-detail-heading"><span class="cal-overline">STUDY LOG &amp; REVIEW</span><h2 id="calendarDetailTitle">날짜별 학습 기록</h2></div><details class="cal-study-disclosure" id="calStudyDisclosure" open=""><summary><span>학습 기록 · 오답 복습 내용</span><span class="cal-disclosure-action">접기 / 펼치기</span></summary><div aria-label="선택 날짜의 학습 기록 및 복습 목록 스크롤" class="cal-study-scroll" tabindex="0"><div class="muted" id="calendarDayDetails">날짜를 선택하면 해당 날짜의 학습 기록을 표시합니다.</div><div aria-live="polite" class="calendar-review-items" id="calendarDueReviews"></div></div></details></div>
-<div class="panel calendar-agenda"><div class="calendar-toolbar cal-agenda-heading"><div><span class="cal-overline">DAILY AGENDA</span><h2>선택한 날짜의 일정</h2></div><span class="tag" id="calendarAgendaDate"></span></div><div aria-live="polite" class="calendar-agenda-list" id="calendarAgendaList"></div>
-<details class="cal-composer" id="calendarComposer"><summary><span>＋ 일정 추가 / 수정</span><span class="cal-composer-hint">선택한 날짜에 일정 등록</span></summary><form class="calendar-event-form" id="calendarEventForm"><h3 id="calendarFormTitle">새 일정 등록</h3><input id="calEventId" type="hidden"/><div class="cal-form-grid"><label>분류<select id="calEventCategory" required=""><option value="study">학습 계획</option><option value="personal">개인 일정</option></select></label><label>날짜<input id="calEventDate" required="" type="date"/></label><label>시작 시간<input id="calEventStart" type="time"/></label><label>종료 시간<input id="calEventEnd" type="time"/></label></div><label>일정 제목<input id="calEventTitle" maxlength="120" placeholder="예: 재무관리 기출 1회 / 개인 약속" required="" type="text"/></label><label>메모<textarea id="calEventMemo" maxlength="1000" placeholder="필요한 세부 내용을 입력하세요." rows="2"></textarea></label><label class="cal-all-day"><input id="calEventAllDay" type="checkbox"/> 하루 종일 일정 (시간 입력 생략)</label><div class="actions"><button id="calEventSave" type="submit">일정 저장</button><button class="secondary" id="calEventReset" type="button">입력 초기화</button><button class="secondary" id="calEventExport" type="button">일정 백업 JSON</button><label class="cal-import-label" for="calEventImport">일정 복원 JSON</label><input accept="application/json,.json" hidden="" id="calEventImport" type="file"/></div><p class="muted cal-storage-note" id="calendarStorageNote">일정은 먼저 이 브라우저에 저장됩니다. 아래에서 클라우드 동기화를 활성화하면 같은 계정의 다른 기기와 병합됩니다. 기존 공부·오답 기록은 변경되지 않습니다.</p><div aria-live="polite" id="calendarEventFeedback" role="status"></div></form></details>
+<div class="panel calendar-study-panel"><div class="cal-detail-heading"><h2 id="calendarDetailTitle">날짜별 학습 기록</h2></div><details class="cal-study-disclosure" id="calStudyDisclosure" open=""><summary><span>공부 기록 · 오답 복습</span><span class="cal-disclosure-action">상세 보기</span></summary><div aria-label="선택 날짜의 학습 기록 및 복습 목록 스크롤" class="cal-study-scroll" tabindex="0"><div class="muted" id="calendarDayDetails">날짜를 선택하면 해당 날짜의 학습 기록을 표시합니다.</div><div aria-live="polite" class="calendar-review-items" id="calendarDueReviews"></div></div></details></div>
+<div class="panel calendar-agenda"><div class="calendar-toolbar cal-agenda-heading"><div><h2>선택한 날짜의 일정</h2></div><span class="tag" id="calendarAgendaDate"></span></div><div aria-live="polite" class="calendar-agenda-list" id="calendarAgendaList"></div>
+<details class="cal-composer" id="calendarComposer"><summary><span>＋ 일정 추가 / 수정</span><span class="cal-composer-hint">선택한 날짜에 일정 등록</span></summary><form class="calendar-event-form" id="calendarEventForm"><h3 id="calendarFormTitle">새 일정 등록</h3><input id="calEventId" type="hidden"/><div class="cal-form-grid"><label>분류<select id="calEventCategory" required=""><option value="study">학습 계획</option><option value="personal">개인 일정</option></select></label><label>날짜<input id="calEventDate" required="" type="date"/></label><label>시작 시간<input id="calEventStart" type="time"/></label><label>종료 시간<input id="calEventEnd" type="time"/></label></div><label>일정 제목<input id="calEventTitle" maxlength="120" placeholder="예: 재무관리 기출 1회 / 개인 약속" required="" type="text"/></label><label>메모<textarea id="calEventMemo" maxlength="1000" placeholder="필요한 세부 내용을 입력하세요." rows="2"></textarea></label><label class="cal-all-day"><input id="calEventAllDay" type="checkbox"/> 하루 종일 일정 (시간 입력 생략)</label><div class="actions"><button id="calEventSave" type="submit">일정 저장</button><button class="secondary" id="calEventReset" type="button">입력 초기화</button></div><details class="cpa130-calendar-data"><summary>일정 백업 · 복원</summary><div class="actions"><button class="secondary" id="calEventExport" type="button">일정 백업 JSON</button><label class="cal-import-label" for="calEventImport">일정 복원 JSON</label><input accept="application/json,.json" hidden="" id="calEventImport" type="file"/></div></details><p class="muted cal-storage-note" id="calendarStorageNote">일정은 먼저 이 브라우저에 저장됩니다. 아래에서 클라우드 동기화를 활성화하면 같은 계정의 다른 기기와 병합됩니다. 기존 공부·오답 기록은 변경되지 않습니다.</p><div aria-live="polite" id="calendarEventFeedback" role="status"></div></form></details>
 </div>
 </div>
 <section aria-labelledby="cpaNoticeTitle" class="panel cpa-notice-panel" id="cpaNoticePanel">
@@ -13084,9 +13097,9 @@ activate('subject');
  document.querySelector('#tabs button[data-tab="analytics"]')?.addEventListener('click',()=>document.querySelector('#cpaV110AnalyticsNav button[data-mode="all"]')?.click());
  document.getElementById('cpaV110AnalyticsNav')?.addEventListener('click',e=>{if(e.target.closest('button[data-mode="all"]'))for(const el of analytics.querySelectorAll(':scope > .v76-group, :scope > #cpa130AdvancedAnalysis'))el.open=false;});}
  const books=document.getElementById('books');
- const bookItems=[['cpaV86Health','safety'],['v76BackupGroup','safety'],['v76AlertsGroup','alerts'],['v76AppSettingsGroup','display']];
+ const bookItems=[['v76BackupGroup','safety'],['v76AlertsGroup','alerts'],['v76AppSettingsGroup','display']];
  if(books){for(const el of books.querySelectorAll('.cpa-book-panel')){if(!el.dataset.cpa110Tag)el.dataset.cpa110Tag='books';}
-  const anchor=books.querySelector('.cpa-v86-health')||books.querySelector('.cpa-book-panel');
+  const anchor=books.querySelector('#v76BackupGroup')||books.querySelector('.cpa-book-panel');
   if(anchor)createTabs(books,anchor,[['all','전체'],['safety','데이터 안전'],['alerts','알림'],['display','화면·앱']],bookItems,'cpaV110Settings');
   // Include every book panel without moving its original form or listeners.
   const nav=document.getElementById('cpaV110SettingsNav');
@@ -13103,14 +13116,19 @@ activate('subject');
  const positions=Object.create(null);const positionsKey='cpaV111TabPositions';
  try{Object.assign(positions,JSON.parse(sessionStorage.getItem(positionsKey)||'{}'))}catch(_){}
  const getActive=()=>tabs.querySelector('button[data-tab].active')?.dataset.tab||'dashboard';
- let active=getActive(),lastY=window.scrollY||0,scrollRaf=0;
+ let active=getActive(),lastY=window.scrollY||0,scrollRaf=0,restoreTimer=0;
+ function cancelRestore(){if(restoreTimer){clearTimeout(restoreTimer);restoreTimer=0;}}
+ // Never move the viewport under a user's next pointer, keyboard or wheel interaction.
+ for(const type of ['pointerdown','keydown','wheel'])document.addEventListener(type,cancelRestore,{capture:true,passive:true});
  window.addEventListener('scroll',()=>{if(scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;lastY=window.scrollY;positions[active]=lastY})},{passive:true});
  document.addEventListener('click',e=>{
-  // Only user-initiated navigation. Quick links that deliberately scroll to a section keep their normal behavior.
-  const b=e.target.closest('#tabs button[data-tab],.cpa-v107-mobile-dock button[data-tab]');if(!b)return;
+  const b=e.target.closest('#tabs button[data-tab],.cpa-v107-mobile-dock button[data-tab]');if(!b){cancelRestore();return;}
   const next=b.dataset.tab;if(!next||next===active)return;
+  cancelRestore();
   positions[active]=lastY;
-  setTimeout(()=>{active=getActive();if(active!==next)return;const saved=Math.max(0,Number(positions[next])||0);window.scrollTo({top:saved,behavior:'instant'});lastY=window.scrollY;},110);
+  const saved=Math.max(0,Number(positions[next])||0);
+  queueMicrotask(()=>{active=getActive();lastY=window.scrollY;});
+  restoreTimer=setTimeout(()=>{restoreTimer=0;active=getActive();if(active!==next)return;window.scrollTo({top:saved,behavior:'instant'});lastY=window.scrollY;},110);
   try{sessionStorage.setItem(positionsKey,JSON.stringify(positions))}catch(_){}
  },true);
  window.addEventListener('pagehide',()=>{positions[active]=window.scrollY;try{sessionStorage.setItem(positionsKey,JSON.stringify(positions))}catch(_){}},{passive:true});
