@@ -1,8 +1,8 @@
 {
-  "version": "v129.1.3",
+  "version": "v130.1.0",
   "releaseDate": "2026-12-10",
   "activationDate": "2026-12-04",
-  "summary": "교재·회독 카드 레이아웃 및 버튼 정렬 통일",
+  "summary": "홈 화면 복습 중심 시각화 및 핵심 정보 간소화",
   "changes": [
     "2026-12-09 이후 하루 고유 복습 목표 250문항; 이전 날짜 목표 보존",
     "당일 오답 마감 복습: 오늘 실제 정규·보충 복습 오답·헷갈림 선정, 필수량 완료 직후 시작, 등록 시간 및 21시 제한 제거",
@@ -15,14 +15,15 @@
     "당일 마감 복습 정답·오답·헷갈림 시각 피드백 및 짧은 애니메이션; 동작 줄이기 설정 존중",
     "오늘의 복습 안에 마감 복습 단계 통합 · 기본 전체 과목 모드에서 실제 필수량 완료 및 정규 대기열 소진 시 자동 표시 · 당일 오답·헷갈림 기준으로 즉시 시작",
     "일자별 camoReviewClosingV1 별도 저장 · 기존 camoClosing 기록 보존 · 마감 재인출 10분 간격 유지",
-    "교재 카드 상단 정렬·데스크톱 동일 높이·하단 동일 크기 버튼·회독 및 학습 메모 분리; 모바일 단일 열"
+    "교재 카드 상단 정렬·데스크톱 동일 높이·하단 동일 크기 버튼·회독 및 학습 메모 분리; 모바일 단일 열",
+    "홈 필수 복습 달성률 원형 표시, 복습 상세·학습 전략 접기, 기존 7일 학습 그래프 보존, 완전한 동일 회차 실전 성적 표시"
   ],
   "liveServerSyncEnabled": true,
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "8ac52792 (v129.1.2)",
-  "sourceBranch": "fix/v129-1-3-book-card-layout",
+  "rollbackVersion": "ad79a5c0 (v129.1.3)",
+  "sourceBranch": "feat/v130-1-home-simplification",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
