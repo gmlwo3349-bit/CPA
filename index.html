@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.3.2</title>
-<meta content="v200.3.2" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.4.0</title>
+<meta content="v200.4.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4519,7 +4519,6 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="hidden" id="reviewActions">
 <div class="cpa-p1-action-dock">
  <div aria-label="OX 판단 후 정답 보기" class="hidden" id="v73OXReview">
- <strong>O / X와 확신도를 함께 선택하세요.</strong><p class="muted" style="margin:5px 0;font-size:12px">정답 공개 전 판단을 기록합니다. 해설 확인 후 다음 문제로 진행하세요.</p>
  <div class="v73-ox-answers" role="group" aria-label="정답 공개 전 OX 및 확신도"><button data-v73-review-ox="O" data-v73-confidence="high" type="button">O · 확신</button><button data-v73-review-ox="X" data-v73-confidence="high" type="button">X · 확신</button><button data-v73-review-ox="O" data-v73-confidence="low" type="button">O · 헷갈림</button><button data-v73-review-ox="X" data-v73-confidence="low" type="button">X · 헷갈림</button></div>
  </div>
  <button class="primary review-reveal-button" id="revealAnswer">정답 · 해설 확인하기</button>
@@ -4742,7 +4741,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div><label>과목</label><select id="mistakeListSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
 <div><label>검색</label><input id="mistakeSearch" placeholder="교재, 단원, 문제번호, 내용 검색"/></div>
 </div>
-<details class="cpa130-note-tools"><summary>FINAL NOTE · 선택 및 내보내기</summary><div class="cpa-v122-note-toolbar"><div><strong>FINAL NOTE 선별</strong><small>전체/검색결과 선택 가능 · PDF로 인쇄 가능</small></div>
+<details class="cpa130-note-tools"><summary>FINAL NOTE · 선택 및 내보내기</summary><div class="cpa-v122-note-toolbar">
  <div class="actions"><button type="button" class="secondary" id="v122NoteAll">전체 선택</button><button type="button" class="secondary" id="v122NoteFiltered">현재 검색 결과 선택</button><button type="button" class="secondary" id="v122NoteClear">전체 해제</button><button type="button" class="secondary" id="v122NotePrint">선택 항목 인쇄 / PDF</button><button type="button" class="secondary" id="v122NoteJSON">선택 JSON 백업</button></div>
  <span id="v122NoteCount" class="muted" role="status" aria-live="polite"></span></div></details>
 <div id="mistakeList" style="margin-top:12px"></div><div class="actions"><button class="secondary hidden" id="cpaV49MoreMistakes" type="button">오답 30개 더 보기</button></div>
@@ -8048,7 +8047,7 @@ function renderReviewCard(){
   actions.classList.add("hidden");document.getElementById('v73OXReview')?.classList.add('hidden');document.getElementById('v77FixOXCurrent')?.classList.add('hidden');document.getElementById('v72EnableCurrentReview')?.classList.add('hidden');window.cpaClosingSync?.();return;
  }
  cpaV80SetReviewNav(true,false);
- activeReviewId=current.id;answerRevealed=false;answer.classList.add("hidden");v73ReviewChoice=null;v73ReviewConfidence=null;
+ activeReviewId=current.id;answerRevealed=false;answer.classList.add("hidden");answer.classList.remove("review-reveal");v73ReviewChoice=null;v73ReviewConfidence=null;
  document.getElementById("v73ReviewResultLabel").textContent="이번 문제의 복습 결과를 선택하세요";
  for(const [id,label] of [["resultCorrect","정답"],["resultUnsure","헷갈림"],["resultWrong","오답"]])document.getElementById(id).textContent=label;
  document.getElementById('reviewPractice')?.classList.remove('v74-ox-correct','v74-ox-wrong');
@@ -8289,12 +8288,13 @@ document.getElementById('v73OXReview').addEventListener('click',e=>{
  info.classList.remove('hidden');
  info.textContent=(isCorrect?'✓ 정답':'× 오답')+' · 내 판단 '+chosen+' ('+(confidence==='high'?'확신':'헷갈림')+') / 정답 '+v73AnswerOf(m)+' · 기록 예정: '+result;
  info.dataset.correct=String(isCorrect);
- v74PlayOXEffect(isCorrect);
- document.getElementById('v73ReviewResultLabel').textContent='해설 확인 후 복습 결과를 저장하세요.';
+ document.getElementById('v73ReviewResultLabel').textContent='해설';
  for(const [id,label] of [['resultCorrect','정답'],['resultUnsure','헷갈림'],['resultWrong','오답']]){
   const b=document.getElementById(id);b.classList.toggle('hidden',label!==result);b.textContent='다음 문항 · '+label+' 기록';
  }
- document.getElementById('answerPanel').classList.remove('hidden');
+ const panel=document.getElementById('answerPanel');
+ panel.classList.remove('hidden');
+ panel.classList.add('review-reveal');
  document.getElementById('v73OXReview').classList.add('hidden');
  cpaMobileReviewScroll('answerPanel');
 });

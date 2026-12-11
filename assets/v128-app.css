@@ -2020,6 +2020,68 @@ body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] button.active::after {
  html body.cpa-v128-app .cpa-v107-mobile-dock button.active::before {content:none}
 }
 
+/* B review, FINAL NOTE and question bank. */
+body.cpa-v128-app #mistakes #v73OXReview {
+ padding:var(--cpa-space-2);
+ margin-top:var(--cpa-space-2);
+}
+body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers {
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ margin:0;
+}
+body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers button {width:100%}
+body.cpa-v128-app #mistakes #answerPanel.review-reveal {animation:reviewReveal 140ms ease-out}
+body.cpa-v128-app #mistakes #answerPanel #v73JudgmentInfo {margin-bottom:var(--cpa-space-2)}
+body.cpa-v128-app #mistakes .cpa130-note-tools .cpa-v122-note-toolbar {
+ margin:var(--cpa-space-2) 0 0;
+ background:var(--cpa-surface-soft);
+ border-color:var(--cpa-border);
+ border-radius:var(--cpa-radius-control);
+}
+body.cpa-v128-app #mistakes .cpa130-note-tools button {min-height:var(--cpa-ctl-touch)}
+body.cpa-v128-app #aiQuestions :is(.bank-tabs,.bank-workspace-header) {
+ background:var(--cpa-surface)!important;
+ border:1px solid var(--cpa-border)!important;
+ border-radius:var(--cpa-radius-card)!important;
+ box-shadow:none!important;
+}
+body.cpa-v128-app #aiQuestions .bank-workspace-header h2 {color:var(--cpa-ink);margin:0}
+body.cpa-v128-app #aiQuestions .bank-tabs .bank-tab {
+ border-radius:var(--cpa-radius-control)!important;
+ background:var(--cpa-surface-soft);
+ border-color:var(--cpa-border);
+ color:var(--cpa-ink);
+}
+body.cpa-v128-app #aiQuestions .bank-tabs .bank-tab[aria-selected="true"] {
+ background:var(--cpa-accent-soft);
+ color:var(--cpa-navy);
+ box-shadow:none;
+}
+body.cpa-v128-app :is(#v73OXReview .v73-ox-answers button,#mistakes .cpa130-note-tools button,#aiQuestions .bank-tabs .bank-tab) {
+ transition:background-color 140ms ease-out,border-color 140ms ease-out;
+}
+body.cpa-v128-app main:has(> #mistakes:not(.hidden)) > #uxSectionBar #uxPageDescription {display:none!important}
+body.cpa-v128-app main:has(> #mistakes:not(.hidden)) > #uxSectionBar #uxJumpLinks {
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:var(--cpa-space-1);
+}
+body.cpa-v128-app main:has(> #mistakes:not(.hidden)) > #uxSectionBar #uxJumpLinks button {
+ display:block!important;
+ min-width:0;
+ min-height:var(--cpa-ctl-touch)!important;
+ padding:0 4px!important;
+ white-space:nowrap;
+}
+@media(max-width:780px){
+ body.cpa-v128-app #mistakes #v73OXReview .v73-ox-answers {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.cpa-v128-app :is(#v73OXReview .v73-ox-answers button,#mistakes .cpa130-note-tools button,#aiQuestions .bank-tabs .bank-tab) {
+  transition:none!important;
+ }
+}
+
 /* OX registration only: shared label rhythm and native control box geometry. */
 #mistakeEditor > .cpa-ox-fields > div > label {
   display:block; margin:9px 0 5px; font-size:13px; line-height:20px;
