@@ -2,6 +2,10 @@
 
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.
 
+## V200.7.2 인수인계
+
+테마 설정은 `cpa-pass-tracker-theme`에 기기별로 저장합니다. `data-cpa-theme`이 다크 CSS의 적용 기준입니다. `node tests/v200-browser.cjs --design`으로 전환과 재로딩을 검증합니다. 실제 iPhone PWA와 운영 Supabase 검증은 별도입니다.
+
 ## V200.7.1 인수인계
 
 `358519b`에서 분기했습니다. 실제 이전 빌드 검증을 재실행하려면 `632e419`의 격리 사본 경로를 `CPA_PWA_PRIOR_DIR`에 지정하고 기존 `tests/pwa-browser-smoke.cjs`를 실행합니다. 사본을 지정하면 v130.7.1에서 작성한 합성 오프라인 기록을 업데이트 후 비교합니다.
