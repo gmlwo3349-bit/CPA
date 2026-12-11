@@ -1,9 +1,11 @@
 {
-  "version": "v200.7.1",
+  "version": "v200.7.3",
   "releaseDate": "2026-12-11",
   "activationDate": "2026-12-04",
-  "summary": "모바일 레이아웃 및 오프라인 앱 셸 검증 보완",
+  "summary": "대시보드 핵심 학습 지표 카드 배치와 표기 개선",
   "changes": [
+    "대시보드 KPI를 데스크톱 5열과 모바일 2+3 카드로 배치하고 공부시간 단위를 통일",
+    "기기별 테마 수동 선택, 다크 모드 대비, 공부시간 측정·문제풀이 타이머 이름과 열품타 접힘 배치 개선",
     "현재 모바일 레이아웃과 CAMO 연구 자산을 반영한 회귀 검증",
     "분석 차트는 펼친 화면에서 갱신하고, 연속 탭 선택은 마지막 화면만 렌더링",
     "CAMO 공통 표본에서 중복 문항·일자 제외",
@@ -33,8 +35,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "358519b (v200.6.0)",
-  "sourceBranch": "release/v200-7-1",
+  "rollbackVersion": "179a148 (v200.7.2)",
+  "sourceBranch": "ui/v200-7-3",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",

@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.7.1</title>
-<meta content="v200.7.1" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.7.3</title>
+<meta content="v200.7.3" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3737,7 +3737,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </head>
 <body>
 <header>
-<div class="top"><div class="brand-copy"><span class="brand-eyebrow">CPA · STUDY WORKSPACE</span><h1>CPA <span>PASS TRACKER</span></h1><p><span class="brand-subtitle-primary">2027 공인회계사 1차</span><span class="brand-subtitle-secondary">개인 학습 관리 시스템</span></p></div><div class="actions cpa-v107-header-actions" style="margin:0"><div class="cpa-v107-status-stack"><span class="pill" id="syncStatus" style="background:#dbeafe;color:#1e3a8a">기기 내 저장</span><span class="cpa-v79-save-status" id="cpaV79SaveStatus" role="status" aria-live="polite">기기·서버 저장 상태 확인 중</span></div><details class="cpa-v107-utility-menu" id="cpaV107Utility"><summary aria-label="데이터 및 동기화 관리">관리 <span aria-hidden="true">⌄</span></summary><div class="cpa-v107-utility-popover" role="group" aria-label="데이터 관리 도구"><button class="secondary" id="exportData">데이터 백업</button><label class="secondary" for="importFile" style="margin:0;cursor:pointer">백업 가져오기</label><input accept="application/json" id="importFile" style="display:none" type="file"/><button class="secondary" id="syncSettingsBtn" type="button">클라우드 동기화 설정</button>
+<div class="top"><div class="brand-copy"><span class="brand-eyebrow">CPA · STUDY WORKSPACE</span><h1>CPA <span>PASS TRACKER</span></h1><p><span class="brand-subtitle-primary">2027 공인회계사 1차</span><span class="brand-subtitle-secondary">개인 학습 관리 시스템</span></p></div><div class="actions cpa-v107-header-actions" style="margin:0"><div class="cpa-v107-status-stack"><span class="pill" id="syncStatus" style="background:#dbeafe;color:#1e3a8a">기기 내 저장</span><span class="cpa-v79-save-status" id="cpaV79SaveStatus" role="status" aria-live="polite">기기·서버 저장 상태 확인 중</span></div><details class="cpa-v107-utility-menu" id="cpaV107Utility"><summary aria-label="데이터 및 동기화 관리">관리 <span aria-hidden="true">⌄</span></summary><div class="cpa-v107-utility-popover" role="group" aria-label="데이터 관리 도구"><label class="cpa-theme-setting" for="cpaTheme"><span>화면 테마</span><select id="cpaTheme"><option value="system">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></label><button class="secondary" id="exportData">데이터 백업</button><label class="secondary" for="importFile" style="margin:0;cursor:pointer">백업 가져오기</label><input accept="application/json" id="importFile" style="display:none" type="file"/><button class="secondary" id="syncSettingsBtn" type="button">클라우드 동기화 설정</button>
 <button class="secondary" type="button" id="cpaV79SyncNow" title="서버 저장을 지금 확인합니다">클라우드 지금 저장</button></div></details></div></div>
 </header>
 <main>
@@ -3809,7 +3809,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <button type="button" data-tab="aiQuestions" data-nav-group="bank"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6q4-2 8 1v14q-4-3-8-1zM12 7q4-3 8-1v14q-4-2-8 1z"/></svg></span><span class="cpa-v107-nav-label">문제은행</span></button>
 <div class="cpa-v107-group-heading" data-nav-group="study">학습 기록</div>
 <button type="button" data-tab="daily" data-nav-group="study"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="cpa-v107-nav-label">학습 기록</span></button>
-<button type="button" data-tab="timer" data-nav-group="study" data-cpa130-secondary="true"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="9"/><path d="M12 13V8m0 5 4 3M9 2h6"/></svg></span><span class="cpa-v107-nav-label">타이머</span></button>
+<button type="button" data-tab="timer" data-nav-group="study" data-cpa130-secondary="true"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="9"/><path d="M12 13V8m0 5 4 3M9 2h6"/></svg></span><span class="cpa-v107-nav-label">문제풀이 타이머</span></button>
 <div class="cpa-v107-group-heading" data-nav-group="analytics">분석</div>
 <button type="button" data-tab="analytics" data-nav-group="analytics"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4M4 21h16"/></svg></span><span class="cpa-v107-nav-label">분석</span></button>
 <button type="button" data-tab="scores" data-nav-group="analytics" data-cpa130-secondary="true"><span class="cpa-v107-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13h4v7M10 20V8h4v12M16 20V4h4v16M3 20h18"/></svg></span><span class="cpa-v107-nav-label">성적</span></button>
@@ -3826,13 +3826,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 <section aria-label="핵심 학습 지표" class="metrics dash-metrics cpa-home-metrics">
 <div class="cpa-home-goal">
-<div><strong id="daysLeft">-</strong><span>시험일 <time datetime="2027-02-28">2027년 2월 28일</time></span></div>
-<div><span>목표</span><strong id="targetTotalMetric">440점</strong><span class="cpa-home-goal-scale">510점 만점</span></div>
+<div class="cpa-home-kpi"><small>시험일</small><strong id="daysLeft">-</strong><small><time datetime="2027-02-28">2027년 2월 28일</time></small></div>
+<div class="cpa-home-kpi"><small>목표</small><strong id="targetTotalMetric">440점</strong><small class="cpa-home-goal-scale">510점 만점</small></div>
 </div>
 <div class="cpa-home-times">
-<div class="metric"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0h</strong></div>
-<div class="metric"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0h</strong></div>
-<div class="metric"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong></div>
+<div class="cpa-home-kpi"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0시간</strong></div>
+<div class="cpa-home-kpi"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0시간</strong></div>
+<div class="cpa-home-kpi"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong></div>
 </div>
 </section>
 <div aria-hidden="true" class="dash-legacy-metrics" hidden="">
@@ -3981,7 +3981,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="ypt-import-footer"><div class="ypt-footer-copy"><strong>기록 보호</strong><p>같은 날짜·과목의 수기·타이머 기록은 덮어쓰지 않아요. 이전 캡처 기록만 확인 후 교체할 수 있어요.</p></div><div class="ypt-import-actions ypt-final-actions"><button class="primary" id="yptImportSave" type="button">확인한 시간 일괄 저장</button><button class="secondary" id="yptImportClear" type="button">초기화</button></div></div>
 </section></div>
 </details>
-<div class="panel"><h2>일일 공부 기록 입력</h2>
+<div class="panel"><h2>기록 입력</h2>
 <div class="grid2">
 <div><label for="logDate">날짜</label><input id="logDate" type="date"/></div>
 <div><label for="logSubject">과목</label><select id="logSubject"></select></div>
@@ -6402,8 +6402,8 @@ function renderDashboard(){
  let weekSeconds=0; for(let d=new Date(weekStart);d<=now;d.setDate(d.getDate()+1)){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;weekSeconds+=daySeconds(k)}
  const monthKey=monthStartKey.slice(0,7);
  const monthSeconds=yptMonthSum(monthKey);
- document.getElementById("weekStudyHours").textContent=fmt(weekSeconds/3600)+"h";
- document.getElementById("monthStudyHours").textContent=fmt(monthSeconds/3600)+"h";
+ document.getElementById("weekStudyHours").textContent=fmt(weekSeconds/3600)+"시간";
+ document.getElementById("monthStudyHours").textContent=fmt(monthSeconds/3600)+"시간";
  document.getElementById("todayHours").textContent=fmt(mins/60)+"h";
  document.getElementById("targetTotalMetric").textContent=examTargetTotal()+"점";
  document.getElementById("dashHours").textContent=fmt(mins/60)+"h";
@@ -9216,7 +9216,7 @@ if ("serviceWorker" in navigator) {
   // v62 curated shortcuts: fast access to real, existing elements (no duplicate screens).
   const curated={
    dashboard:[["복습","dashboardMistakesPanel"],["학습 추이","cpaVizHome"],["성적","cpa130ScoreTitle"]],
-   daily:[["오늘 타이머","studyTimer"],["일일 기록 입력","logDate"],["기록 목록","logsTable"]],
+   daily:[["공부시간 측정","studyTimer"],["기록 입력","logDate"],["기록 목록","logsTable"]],
    yptTotal:[["날짜별 공부시간","yptTotalDaily"],["월별 공부시간","yptMonthlyTable"]],
    scores:[["성적 입력","scoreEntryPanel"],["성적 기록","scoreHistoryPanel"],["목표 점수","analysis"]],
    analytics:[["학습시간","v76StudyGroup"],["성적·목표","v76ScoresGroup"],["오답·취약","v76ReviewGroup"],["문제풀이","v76PracticeGroup"]],
@@ -12954,7 +12954,7 @@ activate('subject');
     <button type="button" data-v108-go="timer" data-v108-focus="cpaV103SubjectPanel"><span class="cpa-v108-icon" aria-hidden="true">⌁</span><span><strong>문제풀이 타이머</strong><small>목표 문항 자동 표시</small></span><span class="cpa-v108-chevron" aria-hidden="true">›</span></button>
    </div>`;
   trends.insertAdjacentElement('afterend',launcher);
-  const names={dashboard:'홈',daily:'일일 기록',timer:'타이머',mistakes:'오답·복습',aiQuestions:'문제은행',yptTotal:'누적시간',scores:'성적',analytics:'통계·분석',calendar:'캘린더',books:'설정'};
+  const names={dashboard:'홈',daily:'일일 기록',timer:'문제풀이 타이머',mistakes:'오답·복습',aiQuestions:'문제은행',yptTotal:'누적시간',scores:'성적',analytics:'통계·분석',calendar:'캘린더',books:'설정'};
   function navigate(tab,target){
    if(!names[tab])return;
    const existing=document.querySelector('#tabs button[data-tab="'+tab+'"]');

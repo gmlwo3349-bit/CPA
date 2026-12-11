@@ -2,6 +2,25 @@
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  document.body.classList.add('cpa-v128-app');
+ const themeControl=$('cpaTheme');
+ if(themeControl){
+  const themeKey='cpa-pass-tracker-theme';
+  const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+  const normalizeTheme=value=>value==='dark'||value==='light'?value:'system';
+  const applyTheme=()=>{
+   const choice=themeControl.value;
+   document.documentElement.dataset.cpaTheme=choice==='system'?(systemTheme.matches?'dark':'light'):choice;
+  };
+  try{themeControl.value=normalizeTheme(localStorage.getItem(themeKey));}catch(_){themeControl.value='system';}
+  applyTheme();
+  themeControl.addEventListener('change',()=>{
+   applyTheme();
+   try{localStorage.setItem(themeKey,themeControl.value);}catch(_){}
+  });
+  if(systemTheme.addEventListener)systemTheme.addEventListener('change',applyTheme);
+  else systemTheme.addListener(applyTheme);
+ }
+
 
  const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const scrollBehavior=()=>reducedMotion()?'auto':'smooth';
@@ -51,7 +70,7 @@
    for(const b of p3Nav.querySelectorAll('button[data-tab][data-nav-group]')){
     const g=b.dataset.navGroup;
     if(!groups[g])groups[g]=[];
-    const labels={daily:'일일 기록',yptTotal:'누적시간',timer:'타이머',analytics:'통합 분석',scores:'성적 기록'};
+    const labels={daily:'일일 기록',yptTotal:'누적시간',timer:'문제풀이 타이머',analytics:'통합 분석',scores:'성적 기록'};
     groups[g].push({tab:b.dataset.tab,label:labels[b.dataset.tab]||(b.querySelector('.cpa-v107-nav-label')?.textContent||b.textContent).trim()});
    }
    return {titles,groups};

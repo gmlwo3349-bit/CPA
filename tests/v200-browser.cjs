@@ -303,6 +303,30 @@ async function checkDesign(browser, width, colorScheme) {
    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, view + ' document overflow');
    if (output) await page.screenshot({ path: output + '/' + browser.browserType().name() + '-' + width + '-' + colorScheme + '-' + view + '.png' });
   };
+  const theme = page.locator('#cpaTheme');
+  const openTheme = async () => {
+   await page.locator('#cpaV107Utility > summary').click();
+   await theme.click();
+  };
+  const activeTheme = () => page.locator('html').getAttribute('data-cpa-theme');
+  const visibleScheme = () => page.locator('body').evaluate(node => getComputedStyle(node).colorScheme);
+  assert.equal(await activeTheme(), colorScheme);
+  const manual = colorScheme === 'dark' ? 'light' : 'dark';
+  await openTheme();
+  await theme.selectOption(manual);
+  assert.equal(await activeTheme(), manual);
+  assert.equal(await visibleScheme(), manual);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForSelector('body.cpa-v128-app');
+  assert.equal(await activeTheme(), manual);
+  assert.equal(await visibleScheme(), manual);
+  await page.emulateMedia({colorScheme:manual});
+  await page.emulateMedia({colorScheme});
+  assert.equal(await activeTheme(), manual);
+  await openTheme();
+  await theme.selectOption('system');
+  assert.equal(await activeTheme(), colorScheme);
+  await page.locator('#cpaV107Utility > summary').click();
   const reviewButton = page.locator('#dashboard .dash-review-btn');
   assert.equal(await page.locator('#dashboardMistakesPanel').evaluate(node => getComputedStyle(node).borderRadius), '18px');
   assert.equal(await reviewButton.evaluate(node => getComputedStyle(node).borderRadius), '11px');
@@ -347,6 +371,14 @@ async function checkDesign(browser, width, colorScheme) {
   const daily = width === 390 ? '[data-mobile-tab="daily"]' : '#tabs [data-tab="daily"]';
   await page.locator(daily).click();
   await page.locator('#logMinutes').waitFor();
+  assert.equal(await page.locator('#studyTimer .st-top h2').textContent(), '공부시간 측정');
+  assert.equal(await page.locator('#daily .panel:has(#logMinutes) h2').first().textContent(), '기록 입력');
+  assert.equal(await page.locator('#tabs [data-tab="timer"] .cpa-v107-nav-label').textContent(), '문제풀이 타이머');
+  if(width===1440){
+   const importer=await page.locator('#yptScreenshotImport').boundingBox();
+   const form=await page.locator('#daily .panel:has(#logMinutes)').boundingBox();
+   assert.ok(Math.abs(importer.x-form.x)<2 && form.y-importer.y-importer.height<24);
+  }
   await colors('#logMinutes');
   await colors('label[for="stSubject"]', '#studyTimer .st-panel');
   await capture('daily');

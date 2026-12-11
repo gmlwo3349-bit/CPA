@@ -6,15 +6,20 @@ const media=(width,selector)=>[...app.matchAll(new RegExp('^@media\\(max-width:'
  .map(match=>match[1]).find(block=>block.includes(selector));
 const mobile=media(780,'#yptFileLabel'),tiny=media(360,'#daily .ypt-final-actions');
 const chart=analytics.slice(analytics.lastIndexOf('/* C3:'));
-test('Mobile KPI retains all three unique metric bindings and narrow layout',()=>{
- for(const id of ['weekStudyHours','monthStudyHours','totalStudyTime'])assert.equal(html.split('id="'+id+'"').length,2);
- assert.match(mobile,/\.cpa-home-times \.metric strong\{\s*font-size:20px!important/);
- assert.match(mobile,/\.cpa-home-times \.metric:last-child strong\{\s*font-size:18px!important/);
- assert.match(mobile,/\.cpa-home-times \.metric:last-child\{\s*grid-template-columns:minmax\(0,1fr\) minmax\(0,1\.4fr\)/);
+test('Dashboard retains five unique KPI bindings in display order',()=>{
+ const kpis=html.match(/<section[^>]+class="metrics dash-metrics cpa-home-metrics">([\s\S]*?)<\/section>/)[1];
+ const ids=['daysLeft','targetTotalMetric','weekStudyHours','monthStudyHours','totalStudyTime'];
+ assert.deepEqual([...kpis.matchAll(/<strong id="([^"]+)"/g)].map(match=>match[1]),ids);
+ assert.equal(kpis.match(/class="cpa-home-kpi"/g).length,ids.length);
+ for(const id of ids)assert.equal(html.split('id="'+id+'"').length,2);
 });
-test('Mobile KPI changes are scoped without modifying metric visibility or values',()=>{
- assert.match(mobile,/\.cpa-home-times \.metric strong\{[^}]*font-variant-numeric:tabular-nums;\s*overflow-wrap:anywhere/);
- for(const block of [mobile,tiny])assert.doesNotMatch(block,/(?:^|[;{\n])\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|content\s*:)/m);
+test('Dashboard KPI cards use five desktop columns and two mobile rows',()=>{
+ const styles=app.split('/* Dashboard KPI cards and trends. */')[1].split('#dashboard .cpa-home-trends')[0];
+ assert.match(styles,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ const narrow=styles.split('@media(max-width:780px)')[1];
+ assert.match(narrow,/grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+ assert.match(narrow,/\.cpa-home-kpi \{\s*grid-column:span 3/);
+ assert.match(narrow,/\.cpa-home-times \.cpa-home-kpi \{\s*grid-column:span 2/);
 });
 test('OCR mobile controls use 16px input typography and 44px touch dimensions',()=>{
  assert.match(mobile,/\.ypt-import-table input\[type=number\]\)\{\s*font-size:16px!important;\s*min-height:44px/);
