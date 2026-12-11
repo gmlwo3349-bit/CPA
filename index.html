@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.3.1</title>
-<meta content="v200.3.1" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.3.2</title>
+<meta content="v200.3.2" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3830,9 +3830,9 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div><span>목표</span><strong id="targetTotalMetric">440점</strong><span class="cpa-home-goal-scale">510점 만점</span></div>
 </div>
 <div class="cpa-home-times">
-<div class="metric"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0h</strong><small>월요일~오늘</small></div>
-<div class="metric"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0h</strong><small>1일~오늘</small></div>
-<div class="metric"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong><small>월별 과거 기록 + 이후 입력</small></div>
+<div class="metric"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0h</strong></div>
+<div class="metric"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0h</strong></div>
+<div class="metric"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong></div>
 </div>
 </section>
 <div aria-hidden="true" class="dash-legacy-metrics" hidden="">
@@ -3870,7 +3870,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </section>
 </div>
 <section aria-label="오늘의 학습 우선순위" class="panel cpa-focus-panel" id="cpaFocusPanel">
-<div class="cpa-focus-heading"><div><h2>오늘의 학습 전략</h2><p>우선순위와 권장시간을 한 곳에서 확인합니다. 실제 공부시간은 변경하지 않습니다.</p></div><button class="secondary" id="cpaFocusToAnalytics" onclick="document.querySelector('#tabs button[data-tab=scores]').click()" type="button">분석 자세히</button></div>
+<div class="cpa-focus-heading"><div><h2>오늘의 학습 전략</h2></div><button class="secondary" id="cpaFocusToAnalytics" onclick="document.querySelector('#tabs button[data-tab=scores]').click()" type="button">분석 자세히</button></div>
 <div aria-live="polite" class="cpa-focus-items" id="cpaFocusItems"><p class="muted">기록을 분석하고 있습니다.</p></div>
 <p class="cpa-focus-footnote">추천은 우선 점검 순서이며 점수 상승이나 합격을 예측하지 않습니다.</p>
 <details class="cpa-v36-panel cpa-v63-allocation" id="cpaV36PlanPanel">
@@ -3996,12 +3996,12 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="panel"><h2>공부 기록 내역</h2><div id="logsTable"></div></div>
 </section>
 <section class="tab hidden" id="yptTotal">
-<div class="v76-subnav"><span>과목별 공부시간 비중과 기간별 성적·오답 상관 지표는 통계·분석 탭에서 확인하세요.</span><button class="secondary" data-v76-switch="analytics" type="button">통합 분석 열기</button></div><div aria-label="누적 공부시간 페이지 소개" class="pro-page-hero">
+<div class="v76-subnav"><button class="secondary" data-v76-switch="analytics" type="button">통합 분석 열기</button></div><div aria-label="누적 공부시간 페이지 소개" class="pro-page-hero">
 <div class="pro-page-hero-copy"><h2>누적 공부시간</h2><p>주간·월간 공부시간과 날짜별 기록</p></div>
 
 </div>
 <div aria-labelledby="cumulativeOverviewTitle" class="panel cumulative-overview">
-<div class="cumulative-header"><div><h2 id="cumulativeOverviewTitle">주간 · 월간 공부시간</h2><p class="muted">기간을 선택해 공부시간을 비교하세요.</p></div><div aria-label="조회 단위" class="cumulative-toggle" role="group"><button aria-pressed="true" class="active" id="cumulativeWeekTab" type="button">주간</button><button aria-pressed="false" id="cumulativeMonthTab" type="button">월간</button></div></div>
+<div class="cumulative-header"><div><h2 id="cumulativeOverviewTitle">주간 · 월간 공부시간</h2></div><div aria-label="조회 단위" class="cumulative-toggle" role="group"><button aria-pressed="true" class="active" id="cumulativeWeekTab" type="button">주간</button><button aria-pressed="false" id="cumulativeMonthTab" type="button">월간</button></div></div>
 <div class="cumulative-toolbar"><button aria-label="이전 기간" class="secondary" id="cumulativePrev" type="button">← 이전</button><strong id="cumulativeRange">기간 선택</strong><button aria-label="다음 기간" class="secondary" id="cumulativeNext" type="button">다음 →</button><button class="secondary" id="cumulativeToday" type="button">현재 기간</button></div>
 <div class="cumulative-kpis"><div><small>선택 기간 공부시간</small><strong id="cumulativePeriodHours">—</strong></div><div><small id="cumulativeAvgLabel">일평균 (기록 기준)</small><strong id="cumulativeAverageHours">—</strong></div><div><small id="cumulativeDaysLabel">기록된 날짜</small><strong id="cumulativeDays">—</strong></div></div>
 <div aria-live="polite" class="cumulative-bars" id="cumulativeBars"></div>
@@ -4056,7 +4056,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 </section>
 <section aria-label="교재 및 회독 관리" class="tab hidden" id="bookCatalog">
-<div class="panel cpa-book-panel cpa-book-catalog"><div class="cpa-book-heading"><div><h2>내 교재 · 회독 목록</h2><p class="muted">과목별 교재와 회독 진도를 관리합니다.</p></div><button class="secondary" id="newBook" type="button">+ 새 교재 추가</button></div><div id="booksTable"></div></div><div class="panel cpa-book-panel" id="bookEditor"><h2 id="bookEditorHeading">새 교재 등록</h2>
+<div class="panel cpa-book-panel cpa-book-catalog"><div class="cpa-book-heading"><div><h2>내 교재 · 회독 목록</h2></div><button class="secondary" id="newBook" type="button">+ 새 교재 추가</button></div><div id="booksTable"></div></div><div class="panel cpa-book-panel" id="bookEditor"><h2 id="bookEditorHeading">새 교재 등록</h2>
 <div class="grid2"><div><label for="bookSubject">과목</label><select id="bookSubject"></select></div><div><label for="bookTitle">교재명</label><input id="bookTitle" maxlength="160" placeholder="예: 객관식 재무관리"/></div></div>
 <div class="grid2"><div><label for="bookRound">회독 상태</label><input id="bookRound" maxlength="100" placeholder="예: 3회독 진행 중"/></div><div><label for="bookProgress">진도 · 메모</label><textarea id="bookProgress" maxlength="600" placeholder="예: 5장까지 완료 · 오답 재점검" rows="2"></textarea></div></div>
 <div class="actions"><button class="primary" id="saveBook" type="button">교재 정보 저장</button><button class="secondary" id="cancelBookEdit" type="button">취소 · 새 교재 입력</button><button class="danger hidden" id="deleteBook" type="button">선택한 교재 삭제</button></div><p aria-live="polite" class="muted" id="bookSaveMessage" role="status">새 교재를 등록하거나 목록에서 기존 교재를 선택하세요.</p>
@@ -4121,8 +4121,8 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="cpa-v96-motion-setting"><label for="cpaV96MotionMode">동작 효과</label><select id="cpaV96MotionMode" aria-describedby="cpaV96MotionHelp"><option value="normal">부드럽게 · 기본</option><option value="quiet">최소 효과 · 빠르게</option><option value="off">효과 끄기</option></select><p class="muted" id="cpaV96MotionHelp">문제 풀이·저장 상태·화면 전환의 움직임만 조절합니다. iOS의 동작 줄이기 설정이 우선 적용되며, 학습 기록에는 영향을 주지 않습니다.</p></div>
 <p class="muted">전체 오답 목록은 처음 30개만 그린 후 필요한 만큼 추가 표시해 모바일 스크롤 부담을 줄입니다.</p>
 </details><details class="panel cpa-v61-panel" id="v61ReleasePanel">
-<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검 <span class="cpa-v61-mini">v122.1.0</span></summary>
-<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">v128.7.8</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
+<summary>앱 버전 · 업데이트 확인 · 자동 자체 점검</summary>
+<div class="cpa-v61-kpis"><div><small>현재 실행 버전</small><strong id="v61BuildVersion">—</strong></div><div><small>배포 상태</small><strong id="v61ReleaseState">확인 전</strong></div><div><small>자동 점검</small><strong id="v61CheckCount">검사 대기</strong></div></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RunChecks" type="button">자체 점검 다시 실행</button><button class="secondary" id="v61CheckUpdate" type="button">새 버전 확인</button></div>
 <div aria-live="polite" class="cpa-v61-status" id="v61CheckResults" role="status">기록의 구조와 주요 계산을 확인합니다. 실서버 동기화까지 자동으로 검증하는 것은 아닙니다.</div>
 <div class="cpa-v106-deployment" id="cpaV106Deployment" role="group" aria-label="배포 및 브라우저 캐시 진단"><div class="cpa-v106-head"><strong>배포 · 캐시 상태 점검</strong><button class="secondary" type="button" id="cpaV106Diagnose">진단 실행</button></div><div class="cpa-v106-results" id="cpaV106Results" role="status" aria-live="polite">배포 파일, 서비스워커, 기기 저장 상태를 읽기 전용으로 점검합니다.</div><p class="muted">버전 불일치가 있어도 앱을 강제로 새로고침하거나 기록을 삭제하지 않습니다. 서비스워커 파일 자체를 교체하지 않으며, 푸시 알림 발송 여부는 별도 서버에서 확인해야 합니다.</p></div>

@@ -1,4 +1,4 @@
-/* Shared app styles. V200.3.1 adopts the approved B palette and component tokens. */
+/* Shared app styles using the approved B palette and component tokens. */
 
 body.cpa-v128-app{
  --cpa-navy-deep:#132238;
@@ -1387,7 +1387,7 @@ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal {
  border-bottom:1px solid var(--cpa-divider)!important;
  border-radius:0!important;
  background:var(--cpa-surface-soft)!important;
- padding:10px 16px!important;
+ padding:8px 16px!important;
  box-shadow:none!important;
 }
 body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal strong {
@@ -1402,15 +1402,15 @@ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric {
  border-radius:0!important;
  box-shadow:none!important;
  background:transparent!important;
- padding:14px 16px!important;
+ padding:9px 16px!important;
 }
 body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric + .metric {
  border-inline-start:1px solid var(--cpa-divider)!important;
 }
 body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric strong {
- font-size:24px!important;
+ font-size:21px!important;
  font-weight:700!important;
- margin:4px 0 2px!important;
+ margin:2px 0 0!important;
 }
 body.cpa-v128-app #dashboard .cpa-home-trends {
  grid-template-columns:minmax(0,2.15fr) minmax(260px,1fr);
@@ -1863,14 +1863,14 @@ body.cpa-v128-app .cpa-icon-action svg {
 }
 
 
-/* C3: Narrow home KPI and study capture layouts. No data or visibility gates change. */
+/* Narrow home KPI and study capture layouts. */
 @media(max-width:780px){
  body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric{
   min-width:0!important;
-  min-height:64px!important;
+  min-height:0!important;
   align-content:center;
-  gap:5px;
-  padding:12px 14px!important;
+  gap:2px;
+  padding:7px 12px!important;
  }
  body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric small:first-child{
   font-size:12px!important;
@@ -1878,7 +1878,7 @@ body.cpa-v128-app .cpa-icon-action svg {
   overflow-wrap:anywhere;
  }
  body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric strong{
-  font-size:clamp(20px,5.5vw,25px)!important;
+  font-size:20px!important;
   line-height:1.2;
   letter-spacing:-.025em;
   font-variant-numeric:tabular-nums;
@@ -1890,7 +1890,7 @@ body.cpa-v128-app .cpa-icon-action svg {
   gap:8px;
  }
  body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric:last-child strong{
-  font-size:clamp(18px,4.8vw,22px)!important;
+  font-size:18px!important;
   text-align:end;
  }
  body.cpa-v128-app #daily .ypt-import-grid{
@@ -1940,7 +1940,7 @@ body.cpa-v128-app .cpa-icon-action svg {
 }
 @media(max-width:360px){
  body.cpa-v128-app main > .cpa-home-metrics .cpa-home-times .metric{
-  padding:10px 11px!important;
+  padding:7px 11px!important;
  }
  body.cpa-v128-app #daily .ypt-final-actions{
   grid-template-columns:minmax(0,1fr);
@@ -1949,6 +1949,75 @@ body.cpa-v128-app .cpa-icon-action svg {
   min-width:0;
   white-space:normal;
  }
+}
+
+/* B dashboard, study workspace and navigation. */
+body.cpa-v128-app main:has(> :is(#dashboard,#daily,#timer,#yptTotal,#bookCatalog):not(.hidden)) > #uxSectionBar #uxPageDescription,
+body.cpa-v128-app :is(#daily,#yptTotal) > .pro-page-hero,
+body.cpa-v128-app #timer .timer-head > .timer-badge,
+body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] .cpa-p3-group-badge {
+ display:none!important;
+}
+body.cpa-v128-app #dashboard .cpa130-ring {
+ flex-basis:68px;
+ width:68px;
+ height:68px;
+}
+body.cpa-v128-app #dashboard .cpa130-ring::before {inset:6px}
+body.cpa-v128-app #dashboard .cpa130-ring span {font-size:16px}
+body.cpa-v128-app #dashboard .cpa-home-trends > .panel,
+body.cpa-v128-app :is(#daily,#timer,#yptTotal,#bookCatalog) > .panel,
+body.cpa-v128-app #daily #studyTimer > .panel,
+body.cpa-v128-app #timer .timer-workspace {
+ border-color:var(--cpa-border);
+ border-radius:var(--cpa-radius-card)!important;
+}
+body.cpa-v128-app #yptTotal .cumulative-kpis > div {
+ background:var(--cpa-surface-soft);
+ border-color:var(--cpa-border);
+ border-radius:var(--cpa-radius-control);
+ padding:var(--cpa-space-2) var(--cpa-space-3);
+}
+body.cpa-v128-app #yptTotal .cumulative-kpis small {
+ color:var(--cpa-ink-muted);
+ margin-bottom:var(--cpa-space-1);
+}
+body.cpa-v128-app #yptTotal .cumulative-kpis strong {
+ color:var(--cpa-ink);
+ font-size:clamp(16px,2.5vw,20px);
+ overflow-wrap:anywhere;
+}
+body.cpa-v128-app #yptTotal > .v76-subnav {
+ justify-content:flex-end;
+ background:transparent;
+ border:0;
+ padding:0;
+}
+body.cpa-v128-app #yptTotal > .v76-subnav button {min-height:var(--cpa-ctl-touch)}
+body.cpa-v128-app #tabs button[data-tab] {border-radius:var(--cpa-radius-control)!important}
+body.cpa-v128-app #tabs button[data-tab]:is(.active,.cpa130-primary-current) {box-shadow:none!important}
+body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"],
+body.cpa-v128-app #timer .cpa-v103-nav {
+ background:var(--cpa-surface)!important;
+ border:1px solid var(--cpa-border)!important;
+ border-radius:var(--cpa-radius-card)!important;
+ padding:var(--cpa-space-1)!important;
+}
+body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] .cpa-p3-group-pills {width:100%}
+body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] button.active,
+body.cpa-v128-app #timer .cpa-v103-nav button[aria-selected="true"] {
+ background:var(--cpa-accent-soft)!important;
+ color:var(--cpa-navy)!important;
+ border-color:var(--cpa-shell-active-border)!important;
+}
+body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] button.active::after {content:none}
+@media(max-width:780px){
+ body.cpa-v128-app main > .cpa-home-metrics .cpa-home-goal {padding:7px 10px!important}
+ body.cpa-v128-app #cpaP3GroupTabs[data-nav-group="study"] .cpa-p3-group-pills button {
+  min-width:0;
+  padding-inline:var(--cpa-space-1)!important;
+ }
+ html body.cpa-v128-app .cpa-v107-mobile-dock button.active::before {content:none}
 }
 
 /* OX registration only: shared label rhythm and native control box geometry. */
