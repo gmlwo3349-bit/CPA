@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.7.2</title>
-<meta content="v200.7.2" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.7.3</title>
+<meta content="v200.7.3" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3826,13 +3826,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 <section aria-label="핵심 학습 지표" class="metrics dash-metrics cpa-home-metrics">
 <div class="cpa-home-goal">
-<div><strong id="daysLeft">-</strong><span>시험일 <time datetime="2027-02-28">2027년 2월 28일</time></span></div>
-<div><span>목표</span><strong id="targetTotalMetric">440점</strong><span class="cpa-home-goal-scale">510점 만점</span></div>
+<div class="cpa-home-kpi"><small>시험일</small><strong id="daysLeft">-</strong><small><time datetime="2027-02-28">2027년 2월 28일</time></small></div>
+<div class="cpa-home-kpi"><small>목표</small><strong id="targetTotalMetric">440점</strong><small class="cpa-home-goal-scale">510점 만점</small></div>
 </div>
 <div class="cpa-home-times">
-<div class="metric"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0h</strong></div>
-<div class="metric"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0h</strong></div>
-<div class="metric"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong></div>
+<div class="cpa-home-kpi"><small>이번 주 공부시간</small><strong id="weekStudyHours">0.0시간</strong></div>
+<div class="cpa-home-kpi"><small>이번 달 공부시간</small><strong id="monthStudyHours">0.0시간</strong></div>
+<div class="cpa-home-kpi"><small>누적 공부시간</small><strong id="totalStudyTime">0시간</strong></div>
 </div>
 </section>
 <div aria-hidden="true" class="dash-legacy-metrics" hidden="">
@@ -6402,8 +6402,8 @@ function renderDashboard(){
  let weekSeconds=0; for(let d=new Date(weekStart);d<=now;d.setDate(d.getDate()+1)){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;weekSeconds+=daySeconds(k)}
  const monthKey=monthStartKey.slice(0,7);
  const monthSeconds=yptMonthSum(monthKey);
- document.getElementById("weekStudyHours").textContent=fmt(weekSeconds/3600)+"h";
- document.getElementById("monthStudyHours").textContent=fmt(monthSeconds/3600)+"h";
+ document.getElementById("weekStudyHours").textContent=fmt(weekSeconds/3600)+"시간";
+ document.getElementById("monthStudyHours").textContent=fmt(monthSeconds/3600)+"시간";
  document.getElementById("todayHours").textContent=fmt(mins/60)+"h";
  document.getElementById("targetTotalMetric").textContent=examTargetTotal()+"점";
  document.getElementById("dashHours").textContent=fmt(mins/60)+"h";

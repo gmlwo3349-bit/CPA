@@ -2,6 +2,10 @@
 
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.
 
+## V200.7.3 인수인계
+
+KPI 배치는 `assets/v128-app.css`의 `.cpa-home-metrics`에서 관리합니다. `.cpa-home-times`는 분석 화면 갱신에 사용하며, 목표 점수와 공부 기록은 기존 편집 경로에서 갱신됩니다. HTML·버전 파일은 `v200.7.3`, 오프라인 캐시는 `cpa-pass-tracker-network-v200-7-3`입니다.
+
 ## V200.7.2 인수인계
 
 테마 설정은 `cpa-pass-tracker-theme`에 기기별로 저장합니다. `data-cpa-theme`이 다크 CSS의 적용 기준입니다. `node tests/v200-browser.cjs --design`으로 전환과 재로딩을 검증합니다. 실제 iPhone PWA와 운영 Supabase 검증은 별도입니다.
