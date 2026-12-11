@@ -2198,3 +2198,36 @@ body.cpa-v128-app #cpaTheme{font-size:16px;min-height:44px;width:auto;max-width:
 :root[data-cpa-theme="dark"] body.cpa-v128-app #tabs button[aria-current="location"]{
  background:var(--cpa-accent-soft)!important;color:var(--cpa-ink)!important;
 }
+
+/* v200.7.4: keep the mobile header popover outside the old scrolling action row. */
+body.cpa-v128-app #books .cpa-settings-theme{margin:0 0 12px!important;padding:10px 14px!important}
+body.cpa-v128-app #books #cpaThemeSettings{width:auto;min-width:108px;max-width:100%;min-height:44px;font-size:16px;touch-action:manipulation}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #mistakeArchiveDisclosure>.review-panel-heading .cpa-disclosure-indicator{
+ background:transparent!important;color:var(--cpa-ink-muted)!important;border:0!important;box-shadow:none!important;
+}
+@media(max-width:780px){
+ body.cpa-v128-app>header{
+  overflow:visible!important;
+  padding-top:calc(10px + var(--cpa-mobile-safe-top,env(safe-area-inset-top,0px)))!important;
+ }
+ body.cpa-v128-app>header .top,
+ body.cpa-v128-app>header .actions.cpa-v107-header-actions{overflow:visible!important}
+ body.cpa-v128-app>header .actions.cpa-v107-header-actions{padding:0!important}
+ body.cpa-v128-app>header #cpaV107Utility>summary{
+  display:flex!important;min-height:44px!important;height:44px!important;width:44px!important;min-width:44px!important;
+  touch-action:manipulation;cursor:pointer;position:relative;
+ }
+ body.cpa-v128-app>header #cpaV107Utility .cpa-v107-utility-popover{
+  right:0;left:auto;width:min(280px,calc(100vw - 28px));max-height:calc(100dvh - 150px);overflow-y:auto;
+ }
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure>.review-panel-heading{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  text-align:left!important;min-height:52px!important;margin:0!important;cursor:pointer;
+ }
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure>.review-panel-heading>div{min-width:0;text-align:left!important}
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure>.review-panel-heading h2{margin:0!important;text-align:left!important}
+ body.cpa-v128-app #mistakes #mistakeArchiveDisclosure>.review-panel-heading .cpa-disclosure-indicator{
+  position:static!important;flex:0 0 28px;background:transparent!important;color:var(--cpa-ink-muted)!important;
+  border:0!important;box-shadow:none!important;
+ }
+}

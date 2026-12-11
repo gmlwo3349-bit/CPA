@@ -2,21 +2,23 @@
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  document.body.classList.add('cpa-v128-app');
- const themeControl=$('cpaTheme');
- if(themeControl){
+ const themeControls=[$('cpaTheme'),$('cpaThemeSettings')].filter(Boolean);
+ if(themeControls.length){
   const themeKey='cpa-pass-tracker-theme';
   const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
   const normalizeTheme=value=>value==='dark'||value==='light'?value:'system';
+  let choice='system';
+  try{choice=normalizeTheme(localStorage.getItem(themeKey));}catch(_){}
   const applyTheme=()=>{
-   const choice=themeControl.value;
+   themeControls.forEach(control=>{control.value=choice;});
    document.documentElement.dataset.cpaTheme=choice==='system'?(systemTheme.matches?'dark':'light'):choice;
   };
-  try{themeControl.value=normalizeTheme(localStorage.getItem(themeKey));}catch(_){themeControl.value='system';}
   applyTheme();
-  themeControl.addEventListener('change',()=>{
+  themeControls.forEach(control=>control.addEventListener('change',()=>{
+   choice=normalizeTheme(control.value);
    applyTheme();
-   try{localStorage.setItem(themeKey,themeControl.value);}catch(_){}
-  });
+   try{localStorage.setItem(themeKey,choice);}catch(_){}
+  }));
   if(systemTheme.addEventListener)systemTheme.addEventListener('change',applyTheme);
   else systemTheme.addListener(applyTheme);
  }
