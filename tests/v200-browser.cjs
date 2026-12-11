@@ -287,7 +287,7 @@ function contrast(foreground, background) {
 }
 
 async function checkDesign(browser, width, colorScheme) {
- const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
+ const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, hasTouch: width === 390, reducedMotion: 'reduce', serviceWorkers: 'block' });
  await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
  try {
   const page = await context.newPage();
@@ -305,8 +305,21 @@ async function checkDesign(browser, width, colorScheme) {
   };
   const theme = page.locator('#cpaTheme');
   const openTheme = async () => {
-   await page.locator('#cpaV107Utility > summary').click();
-   await theme.click();
+   const trigger=page.locator('#cpaV107Utility > summary');
+   if(width===390){
+    await page.evaluate(()=>document.documentElement.style.setProperty('--cpa-mobile-safe-top','59px'));
+    const bounds=await trigger.boundingBox();
+    assert.ok(bounds && bounds.height>=44 && bounds.width>=44 && bounds.y>=59,'theme trigger outside safe area');
+    await trigger.tap();
+    assert.equal(await page.locator('#cpaV107Utility').evaluate(node=>node.open),true);
+    assert.equal(await theme.evaluate(node=>{
+     const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }),true,'theme selector must be a real hit target');
+    await theme.tap();
+   }else{
+    await trigger.click();
+    await theme.click();
+   }
   };
   const activeTheme = () => page.locator('html').getAttribute('data-cpa-theme');
   const visibleScheme = () => page.locator('body').evaluate(node => getComputedStyle(node).colorScheme);
@@ -327,6 +340,21 @@ async function checkDesign(browser, width, colorScheme) {
   await theme.selectOption('system');
   assert.equal(await activeTheme(), colorScheme);
   await page.locator('#cpaV107Utility > summary').click();
+  if(width===390){
+   await page.locator('#cpaV107More').tap();
+   await page.locator('#tabs [data-tab="books"]').tap();
+  }else await page.locator('#tabs [data-tab="books"]').click();
+  const settingsTheme=page.locator('#cpaThemeSettings');
+  await settingsTheme.waitFor();
+  await settingsTheme.click();
+  await settingsTheme.selectOption(manual);
+  assert.equal(await activeTheme(),manual);
+  assert.equal(await theme.inputValue(),manual);
+  await settingsTheme.selectOption('system');
+  assert.equal(await activeTheme(),colorScheme);
+  assert.equal(await theme.inputValue(),'system');
+  if(width===390)await page.locator('[data-mobile-tab="dashboard"]').tap();
+  else await page.locator('#tabs [data-tab="dashboard"]').click();
   const reviewButton = page.locator('#dashboard .dash-review-btn');
   assert.equal(await page.locator('#dashboardMistakesPanel').evaluate(node => getComputedStyle(node).borderRadius), '18px');
   assert.equal(await reviewButton.evaluate(node => getComputedStyle(node).borderRadius), '11px');
@@ -339,6 +367,17 @@ async function checkDesign(browser, width, colorScheme) {
   await capture('dashboard');
   await reviewButton.click();
   await page.locator('#mistakes').waitFor();
+  const archive=page.locator('#mistakeArchiveDisclosure');
+  const archiveSummary=archive.locator(':scope > summary');
+  if(await archive.evaluate(node=>node.open))await archiveSummary.click();
+  if(colorScheme==='dark'||width===390)assert.equal(await archiveSummary.locator('.cpa-disclosure-indicator').evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
+  if(width===390){
+   assert.equal(await archiveSummary.evaluate(node=>getComputedStyle(node).flexDirection),'row');
+   await archiveSummary.tap();
+   assert.equal(await archive.evaluate(node=>node.open),true);
+   await archiveSummary.tap();
+   assert.equal(await archive.evaluate(node=>node.open),false);
+  }
   await page.evaluate(() => {
    const id = 'synthetic-v20031-design', day = isoToday();
    const item = { id, subject: '재무회계', statement: '감가상각대상금액을 내용연수에 걸쳐 배분한다.',

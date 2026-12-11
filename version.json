@@ -1,9 +1,10 @@
 {
-  "version": "v200.7.3",
+  "version": "v200.7.4",
   "releaseDate": "2026-12-11",
   "activationDate": "2026-12-04",
-  "summary": "대시보드 핵심 학습 지표 카드 배치와 표기 개선",
+  "summary": "모바일 테마 접근 및 오답노트 펼침 표시 개선",
   "changes": [
+    "모바일 헤더 테마 메뉴의 오버플로 클리핑 방지, 설정 테마 선택 연동, 오답노트 펼침 아이콘 및 정렬 개선",
     "대시보드 KPI를 데스크톱 5열과 모바일 2+3 카드로 배치하고 공부시간 단위를 통일",
     "기기별 테마 수동 선택, 다크 모드 대비, 공부시간 측정·문제풀이 타이머 이름과 열품타 접힘 배치 개선",
     "현재 모바일 레이아웃과 CAMO 연구 자산을 반영한 회귀 검증",
@@ -35,8 +36,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "179a148 (v200.7.2)",
-  "sourceBranch": "ui/v200-7-3",
+  "rollbackVersion": "8b0dae3 (v200.7.3)",
+  "sourceBranch": "fix/v200-7-4-mobile-theme",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",

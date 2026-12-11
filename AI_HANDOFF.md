@@ -2,6 +2,10 @@
 
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.
 
+## V200.7.4 인수인계
+
+`assets/v128-app.css`의 모바일 헤더 overflow 및 오답노트 summary, `assets/v128-app.js`의 테마 상태 공유, 설정 `#cpaThemeSettings`를 확인하세요. `node tests/v200-browser.cjs --design`에 터치·안전영역·설정 연동·펼침 확인을 추가했습니다. 실제 iPhone PWA는 별도 확인합니다. HTML·version.json·SW 캐시는 v200.7.4 후보입니다.
+
 ## V200.7.3 인수인계
 
 KPI 배치는 `assets/v128-app.css`의 `.cpa-home-metrics`에서 관리합니다. `.cpa-home-times`는 분석 화면 갱신에 사용하며, 목표 점수와 공부 기록은 기존 편집 경로에서 갱신됩니다. HTML·버전 파일은 `v200.7.3`, 오프라인 캐시는 `cpa-pass-tracker-network-v200-7-3`입니다.
