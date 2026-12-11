@@ -39,11 +39,20 @@ function estimate(rows,value){
  return {n,items,value:point,interval:[sample[Math.floor(.025*(draws-1))],sample[Math.ceil(.975*(draws-1))]]};
 }
 
+function uniqueItemDays(rows){
+ const byItemDay=new Map();
+ for(const row of rows){
+  const itemDay=key(row);
+  byItemDay.set(itemDay,byItemDay.has(itemDay)?null:row);
+ }
+ return byItemDay;
+}
+
 function matchedRows(calibration,knowledge){
- const byItemDay=new Map(knowledge.map(row=>[key(row),row]));
- return calibration.flatMap(row=>{
-  const match=byItemDay.get(key(row));
-  if(!match||match.y!==row.y)return [];
+ const byItemDay=uniqueItemDays(knowledge);
+ return [...uniqueItemDays(calibration)].flatMap(([itemDay,row])=>{
+  const match=byItemDay.get(itemDay);
+  if(!row||!match||match.y!==row.y)return [];
   return [{id:row.id,day:row.day,y:row.y,raw:row.raw,calibrated:row.calibrated,bkt:match.bkt,pfa:match.pfa,baseline:row.baseline}];
  });
 }

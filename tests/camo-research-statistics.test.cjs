@@ -30,6 +30,11 @@ test('matching requires the same item, day and outcome and computes paired loss'
  const mismatch=summarize(calibration,[...knowledge.slice(1),{...knowledge[0],y:1}],[]);
  assert.equal(mismatch.matched[0].brier.n,19);
  assert.equal(mismatch.matched[0].brier.value,null);
+ for(const [left,right] of [[calibration.concat(calibration[0]),knowledge],
+  [calibration,knowledge.concat(knowledge[0])]]){
+  const ambiguous=summarize(left,right,[]);
+  assert.deepEqual(ambiguous.matched,mismatch.matched);
+ }
 });
 
 test('resampling uses whole items and leaves unsupported and invariant ranges unavailable',()=>{

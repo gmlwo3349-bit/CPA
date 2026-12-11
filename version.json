@@ -1,9 +1,11 @@
 {
-  "version": "v200.5.2",
+  "version": "v200.6.0",
   "releaseDate": "2026-12-11",
   "activationDate": "2026-12-04",
-  "summary": "CAMO 시간순 검증과 공통 표본 비교, PFA 과신·복습 전이·Shadow 비용 분석",
+  "summary": "초기 및 내비게이션 렌더링 최적화와 CAMO 공통 표본 보정",
   "changes": [
+    "분석 차트는 펼친 화면에서 갱신하고, 연속 탭 선택은 마지막 화면만 렌더링",
+    "CAMO 공통 표본에서 중복 문항·일자 제외",
     "홈과 누적 공부시간 지표를 압축하고 중복 문구를 정리했으며, 현재 앱 버전은 설정에서 확인",
     "2026-12-09 이후 하루 고유 복습 목표 250문항; 이전 날짜 목표 보존",
     "당일 오답 마감 복습: 오늘 실제 정규·보충 복습 오답·헷갈림 선정, 필수량 완료 직후 시작, 등록 시간 및 21시 제한 제거",
@@ -30,8 +32,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "6b2e74e (v200.5.1)",
-  "sourceBranch": "research/v200-5-2",
+  "rollbackVersion": "4cd48c1 (v200.5.2)",
+  "sourceBranch": "perf/v200-6",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
