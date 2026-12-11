@@ -9,6 +9,7 @@ on:
       - 'tests/mobile-browser-smoke.cjs'
       - 'tests/form-geometry-audit.cjs'
       - 'tests/pwa-browser-smoke.cjs'
+      - 'tests/v200-browser.cjs'
       - '.github/workflows/mobile-browser-smoke.yml'
   push:
     branches: [main]
@@ -20,6 +21,7 @@ on:
       - 'tests/mobile-browser-smoke.cjs'
       - 'tests/form-geometry-audit.cjs'
       - 'tests/pwa-browser-smoke.cjs'
+      - 'tests/v200-browser.cjs'
       - '.github/workflows/mobile-browser-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -43,6 +45,18 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/version.json && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/version.json > /dev/null
           node tests/mobile-browser-smoke.cjs
+      - name: Check v200 view geometry
+        env:
+          CPA_CAPTURE_DIR: browser-artifacts/v200
+        run: node tests/v200-browser.cjs
+      - name: Check all v200 navigation paths
+        run: node tests/v200-browser.cjs --shell
+      - name: Check study rendering and record integrity
+        run: node tests/v200-browser.cjs --study
+      - name: Check approved B design in light and dark modes
+        env:
+          CPA_CAPTURE_DIR: browser-artifacts/v20031
+        run: node tests/v200-browser.cjs --design
       - name: Audit all accessible form geometry
         if: ${{ always() }}
         timeout-minutes: 7

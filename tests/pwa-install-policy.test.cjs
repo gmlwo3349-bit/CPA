@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const source=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
 const name=source.match(/const CACHE_NAME = '([^']+)'/)[1];
 const scope='https://example.test/CPA/',old='cpa-pass-tracker-test-prior',other='unrelated-cache';
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/camo-review-timing.js','assets/camo-calibration.js','assets/camo-uncertainty.js','assets/camo-knowledge.js','assets/camo-review-cost.js','assets/camo-research-dashboard.js','assets/camo-exam-optimization.js','assets/camo-shadow-compare.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/camo-review-timing.js','assets/camo-calibration.js','assets/camo-uncertainty.js','assets/camo-knowledge.js','assets/camo-review-cost.js','assets/camo-research-statistics.js','assets/camo-research-dashboard.js','assets/camo-exam-optimization.js','assets/camo-shadow-compare.js'];
 const abs=x=>new URL(x,scope).href;
 function harness({active=true,fail='',mode='http',existing=false,incomplete=false}={}){
  const buckets=new Map([[old,new Map([[abs('index.html'),{old:true}]])],[other,new Map()]]);

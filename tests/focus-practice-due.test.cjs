@@ -21,7 +21,7 @@ function fixture(mistakes,today=day) {
     dateISO: () => today, v73IsOX: () => true, v73AnswerOf: () => 'O', v73ReviewChoice: null, v73ReviewConfidence: null,
     sessionStorage: {getItem: () => null, setItem() {}}, save: () => true, showReviewFeedback() {}
   });
-  return vm.runInContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,record(id,result){activeReviewId=id;v73ReviewChoice="O";v73ReviewConfidence="high";recordReview(result);}})', context);
+  return vm.runInContext(source + '\n({v82DueQueue,v125DailyStats,v72Count,v72EnablePlan,v72Due,record(id,result){activeReviewId=id;v73ReviewChoice="O";v73ReviewConfidence="high";recordReview(result);}})', context);
 }
 
 test('focused practice does not remove a due review or count a second unique item at the 200 limit', () => {
@@ -54,6 +54,22 @@ test('the ordinary queue still prioritizes due items and fills the goal with sup
   assert.equal(queue.queue.length, 200);
   assert.equal(queue.supplementCount, 120);
   assert.ok(queue.queue.slice(0, 80).every(item => item.id.startsWith('due-')));
+});
+
+test('five scheduled retrievals lead to maintenance and never repeat on the same day', () => {
+  const item = {id: 'five-pass', reviewHistory: [], reviewCount: 0};
+  const dueDates = ['2026-12-05','2026-12-08','2026-12-12','2026-12-18','2026-12-25','2027-01-01'];
+  assert.equal(fixture([item]).v72EnablePlan(item, day), true);
+  for (const [index, date] of dueDates.slice(0, -1).entries()) {
+    const api = fixture([item], date);
+    assert.equal(item.nextReview, date);
+    assert.equal(api.v72Due(item, date), true);
+    api.record(item.id, '정답');
+    assert.equal(api.v72Count(item), index + 1);
+    assert.equal(item.memoryPlan.phase, index < 4 ? 'initial' : 'maintenance');
+    assert.equal(item.nextReview, dueDates[index + 1]);
+    assert.equal(api.v72Due(item, date), false);
+  }
 });
 
  test('250 daily quota fills due first and supplements without counting closing records',()=>{
