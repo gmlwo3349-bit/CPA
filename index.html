@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.4.0</title>
-<meta content="v200.4.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.5.1</title>
+<meta content="v200.5.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4063,7 +4063,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 </section>
 <section aria-label="앱 설정" class="tab hidden cpa-settings-shell" id="books">
-<div aria-label="기본설정 페이지 소개" class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">STUDY SETTINGS</span><h2>설정</h2><p>데이터 백업, 알림, 화면 설정을 관리합니다.</p></div></div>
+<div aria-label="기본설정 페이지 소개" class="pro-page-hero"><div class="pro-page-hero-copy"><h2>설정</h2></div></div>
 
 
 
@@ -4131,13 +4131,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <section class="tab hidden" id="scores">
 <div class="panel" id="scoreEntryPanel"><h2>모의고사·기출 성적 입력</h2><p class="muted">실제 1차 시험 과목별 배점 기준: 경영학 80점, 경제원론 80점, 기업법 100점, 세법개론 100점, 회계학 150점. 과락 기준은 각 과목 만점의 40%입니다.</p>
 <p class="muted" style="margin:0 0 10px">공부 기록·오답·교재·기출 성적은 모두 <b>경영학</b>으로 표시합니다. 재무관리는 별도 세부 과목이며 공식 시험 총점에서는 경영학 영역에 합산됩니다.</p>
-<div class="grid3"><div><label>시험 날짜</label><input id="scoreDate" type="date"/></div><div><label>과목</label><select id="scoreSubject"></select></div><div><label>시험 구분</label><select id="scoreKind"><option>기출</option><option>모의고사</option><option>실전 세트</option></select></div></div>
-<div class="grid3"><div><label id="scoreValueLabel">점수 (80점 만점)</label><input id="scoreValue" max="80" min="0" placeholder="0~80" step="0.5" type="number"/></div><div><label>풀이 시간 (분)</label><input id="scoreTime" min="0" type="number"/></div><div><label>문항 수 (선택)</label><input id="scoreTotal" min="0" type="number"/></div></div>
+<div class="grid3"><div><label for="scoreDate">시험 날짜</label><input id="scoreDate" type="date"/></div><div><label for="scoreSubject">과목</label><select id="scoreSubject"></select></div><div><label for="scoreKind">시험 구분</label><select id="scoreKind"><option>기출</option><option>모의고사</option><option>실전 세트</option></select></div></div>
+<div class="grid3"><div><label for="scoreValue" id="scoreValueLabel">점수 (80점 만점)</label><input id="scoreValue" max="80" min="0" placeholder="0~80" step="0.5" type="number"/></div><div><label for="scoreTime">풀이 시간 (분)</label><input id="scoreTime" min="0" type="number"/></div><div><label for="scoreTotal">문항 수 (선택)</label><input id="scoreTotal" min="0" type="number"/></div></div>
 <div class="grid2"><div><label for="v61ExamRound">시험 연도 · 회차 / 세트 식별 (선택)</label><input id="v61ExamRound" maxlength="80" placeholder="예: 2025 기출 1회 · 오전 / 모의 3회" type="text"/></div><div><p class="muted" style="margin-top:23px">동일 날짜·유형이라도 회차가 다르면 별도로 집계합니다. 5과목을 같은 회차명으로 입력하세요.</p></div></div>
-<label>분석 메모</label><textarea id="scoreMemo" placeholder="예: 시간 부족 3문항, 개념 부족 4문항"></textarea>
+<label for="scoreMemo">분석 메모</label><textarea id="scoreMemo" placeholder="예: 시간 부족 3문항, 개념 부족 4문항"></textarea>
 <div class="actions"><button class="primary" id="addScore">성적 저장</button></div>
-</div><div class="panel" id="scoreHistoryPanel"><h2>성적 기록</h2><div id="scoresTable"></div></div><div class="v76-subnav"><span>점수 변동·목표 차이·회차별 종합 분석은 <strong>통계·분석</strong> 탭에서 볼 수 있습니다.</span><button class="secondary" data-v76-switch="analytics" type="button">분석 바로가기</button></div><div aria-label="성적 및 목표 분석 페이지 소개" class="pro-page-hero">
-<div class="pro-page-hero-copy"><span class="pro-eyebrow">EXAM PERFORMANCE</span><h2>성적 기록</h2><p>기출·모의고사 성적 입력과 기록 관리, 목표 점수 설정에 집중합니다. 통계는 별도 통계·분석 탭에서 확인하세요.</p></div>
+</div><div class="panel" id="scoreHistoryPanel"><h2>성적 기록</h2><div id="scoresTable" tabindex="0" role="region" aria-label="성적 기록 표"></div></div><div class="v76-subnav"><button class="secondary" data-v76-switch="analytics" type="button">분석 바로가기</button></div><div aria-label="성적 및 목표 분석 페이지 소개" class="pro-page-hero">
+<div class="pro-page-hero-copy"><h2>성적 목표</h2></div>
 <span class="pro-page-tag">510점 만점</span>
 </div>
 
@@ -4171,11 +4171,11 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="actions"><button class="primary" id="saveSubTargets">세부 목표 저장</button><button class="secondary" id="resetSubTargets">문항 비율로 다시 배분</button></div>
 <p class="muted" id="subTargetMessage">경영학 8문제 + 재무관리 24문제 / 재무회계 35문제 + 정부회계 5문제 + 원가관리회계 10문제</p>
 </div>
-<details class="panel cpa130-score-detail"><summary>과목별 성적·목표 상세</summary><div id="analysisTable"></div></details>
+<details class="panel cpa130-score-detail"><summary>과목별 성적·목표 상세</summary><div id="analysisTable" tabindex="0" role="region" aria-label="과목별 성적 및 목표 표"></div></details>
 <div class="panel cpa-a6-legacy-guide" hidden><h2>오답 분석 가이드</h2><div class="grid2"><div><b>오답 원인 분류</b><p class="muted">개념 부족 · 암기 부족 · 선지 해석 · 계산 실수 · 시간 부족 · 단순 실수</p></div><div><b>매주 확인할 지표</b><p class="muted">시간제한 정답률 · 재오답률 · 과목별 풀이 시간 · 취약 단원 변화</p></div></div></div>
 </section>
 </section><section aria-label="통합 통계 및 분석" class="tab hidden v76-analytics-page" id="analytics"><div class="v76-page-hero"><div><h1>학습 분석</h1></div><button class="secondary" id="v76RefreshAnalytics" type="button">↻ 통계 새로고침</button></div><div class="cpa-v123-analytics-shortcuts" aria-label="통계 빠른 이동"><span>분석 바로가기</span><button type="button" data-cpa-v123-jump="cpaV89Analysis">취약 단원</button><button type="button" data-cpa-v123-analytics-next="scores">시험 성적</button><button type="button" data-cpa-v123-analytics-next="yptTotal">누적 공부시간</button><button type="button" data-cpa-v123-analytics-next="mistakes">오답·복습</button></div><section class="panel cpa130-score-summary" id="cpa130AnalyticsScore" aria-label="검증된 실전 성적"><h2>실전 성적 · 목표 대비</h2><div id="cpa130AnalyticsScoreBody" aria-live="polite">성적 기록 확인 중</div></section><details class="cpa-v89-panel" id="cpaV89Analysis" open><summary><strong>학습 우선순위 · 취약 단원</strong><span>실제 오답·복습 기록 기반</span></summary><div class="cpa-v89-status" id="cpaV89Status">복습 기록을 분석합니다.</div><div class="cpa-v89-results" id="cpaV89Results"></div><p class="muted">최근 복습의 정답률과 반복 오답을 우선 고려합니다. 풀이가 적은 단원은 판단을 보류합니다. 이 분석은 공부시간이나 점수를 자동 변경하지 않습니다.</p></details><button type="button" class="secondary" id="cpaV101OpenFromAnalytics">시험 직전 집중 복습 설정</button><div aria-label="분석 항목 바로가기" class="v76-navigation"><button data-v76-open="v76StudyGroup" type="button"><span>01</span> 학습시간</button><button data-v76-open="v76ScoresGroup" type="button"><span>02</span> 성적·목표</button><button data-v76-open="v76ReviewGroup" type="button"><span>03</span> 오답·취약</button><button data-v76-open="v76PracticeGroup" type="button"><span>04</span> 문제풀이</button></div><details class="v76-group" id="v76StudyGroup"><summary class="v76-group-head"><span class="v76-step">01</span><span class="v76-group-label"><strong>학습시간 · 과목별 배분</strong><small>기간별 공부시간, 과목별 비중과 주간 학습 기록</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><section aria-label="CPA 통합 학습 분석 센터" class="panel cpa-a6" id="cpaAnalyticsCenter">
-<div class="cpa-a6-top"><div><span class="dash-section-kicker">STUDY ANALYTICS</span><h2>통합 학습 분석 센터</h2><p class="muted">공부시간 · 실전 성적 · 목표 차이 · 복습 부담을 하나의 기준으로 비교합니다.</p></div><div class="cpa-a6-controls"><label for="cpaA6Period">분석 기간</label><select aria-label="분석 기간" id="cpaA6Period"><option value="7">최근 7일</option><option selected="" value="28">최근 28일</option><option value="90">최근 90일</option><option value="all">전체 일일 기록</option></select><button class="secondary" id="cpaA6Refresh" type="button">새로고침</button></div></div>
+<div class="cpa-a6-top"><div><h2>기간별 학습 지표</h2></div><div class="cpa-a6-controls"><label for="cpaA6Period">분석 기간</label><select aria-label="분석 기간" id="cpaA6Period"><option value="7">최근 7일</option><option selected="" value="28">최근 28일</option><option value="90">최근 90일</option><option value="all">전체 일일 기록</option></select><button class="secondary" id="cpaA6Refresh" type="button">새로고침</button></div></div>
 <div aria-live="polite" class="cpa-a6-kpis" id="cpaA6Kpis"></div>
 <div aria-label="학습 기록 시각화" class="cpa-v7-visuals">
 <div class="cpa-v7-chart"><div class="cpa-v7-chart-head"><h3>최근 14일 공부시간 추이</h3><small>하루별 실제 기록 · 시간</small></div><div aria-live="polite" id="cpaV7Daily"></div></div>
@@ -4297,10 +4297,19 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <p class="v61-note">별도 타이머 결과 저장소를 조회합니다. 과목별로 최소 3회·20문제 기록이 있어야 상대적 속도 판단을 표시합니다. 점수나 공부시간에 합산하지 않습니다.</p>
 <div class="cpa-v61-kpis" id="v61TimerEfficiencyKpis"></div><div class="cpa-v61-tablewrap" id="v61TimerEfficiencyTable"></div>
 <div class="cpa-v61-actions"><button class="secondary" id="v61RefreshTimer" type="button">분석 갱신</button></div>
-</details><div class="v76-bank-link"><div><strong>문제은행 풀이 통계</strong><p>기출·AI 문제은행의 문제별 통계는 문제은행 화면의 기존 분석을 사용합니다.</p></div><button class="secondary" id="v76OpenBankStats" type="button">문제은행 분석 열기</button></div></div></details><details class="panel cpa130-advanced-analysis" id="cpa130AdvancedAnalysis"><summary><strong>고급 분석 · 연구 및 검증</strong><span>CAMO · Shadow · 집계 근거</span></summary><div class="cpa130-advanced-body"><details id="cpaV126Core" aria-label="동일 집계 기준 상세">
+</details><div class="v76-bank-link"><div><strong>문제은행 풀이 통계</strong><p>기출·AI 문제은행의 문제별 통계는 문제은행 화면의 기존 분석을 사용합니다.</p></div><button class="secondary" id="v76OpenBankStats" type="button">문제은행 분석 열기</button></div></div></details><details class="panel cpa130-advanced-analysis" id="cpa130AdvancedAnalysis"><summary><strong>연구 · 검증</strong><span>CAMO · Shadow · 집계 근거</span></summary><div class="cpa130-advanced-body"><details id="cpaV126Core" aria-label="동일 집계 기준 상세">
 <summary><span><strong>통합 학습 지표 · 동일 집계 기준</strong><small>열품타 일별 기록 우선 · 중복 제거 · 정규 복습만 평가</small></span><span aria-hidden="true">⌄</span></summary>
 <div class="cpa-v126-body"><div class="cpa-v126-kpis" id="cpaV126Kpis" aria-live="polite"></div>
-<p class="cpa-v126-note">날짜별 열품타 기록을 우선 적용하며 같은 날짜의 공부 기록과 중복 합산하지 않습니다. 날짜 미입력은 0시간 학습으로 단정하지 않고 월간 잔여 시간을 임의로 배분하지 않습니다.</p></div></details><style>.camo-research-panel{margin-block:12px}.camo-research-panel summary{cursor:pointer}.camo-research-block{margin-block:16px;min-width:0}.camo-research-block h3{font-size:1rem;margin-bottom:6px}.camo-research-block p{font-size:.85rem;overflow-wrap:anywhere}.camo-research-table{max-width:100%;overflow-x:auto}.camo-research-table table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:0}.camo-research-table th,.camo-research-table td{padding:8px 6px;text-align:left;overflow-wrap:anywhere;white-space:normal}.camo-research-table td{text-align:right;font-variant-numeric:tabular-nums}</style><details class="panel camo-research-panel" id="camoResearchDashboard"><summary><strong>CAMO · 기억·복습 연구 분석</strong></summary><p class="muted">읽기 전용 · 실제 복습 일정 및 데이터는 변경하지 않습니다.</p><button type="button" class="secondary" id="camoResearchRefresh">CAMO 분석 실행</button><div id="camoResearchResults" aria-live="polite">분석 실행 버튼을 누르면 현재 기기의 복습 기록을 계산합니다.</div><hr/><h3>CAMO Shadow · 보충 복습 비교</h3><button type="button" class="secondary" id="camoShadowRun">Shadow 비교 실행</button><div id="camoShadowResults" aria-live="polite">기존 일정은 유지하며 비교 결과만 표시합니다.</div></details><details id="cpaV1241Science" aria-label="학습과학 분석 및 검증형 예측">
+<p class="cpa-v126-note">날짜별 열품타 기록을 우선 적용하며 같은 날짜의 공부 기록과 중복 합산하지 않습니다. 날짜 미입력은 0시간 학습으로 단정하지 않고 월간 잔여 시간을 임의로 배분하지 않습니다.</p></div></details><style>.camo-research-panel{margin-block:12px}.camo-research-panel summary{cursor:pointer}.camo-research-block{margin-block:16px;min-width:0}.camo-research-block h3{font-size:1rem;margin-bottom:6px}.camo-research-block p{font-size:.85rem;overflow-wrap:anywhere}.camo-research-table{max-width:100%;overflow-x:auto}.camo-research-table table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:0}.camo-research-table th,.camo-research-table td{padding:8px 6px;text-align:left;overflow-wrap:anywhere;white-space:normal}.camo-research-table td{text-align:right;font-variant-numeric:tabular-nums}</style><details class="panel camo-research-panel" id="camoResearchDashboard"><summary><strong>CAMO · 기억·복습 연구 분석</strong></summary><p class="muted">읽기 전용 · 실제 복습 일정 및 데이터는 변경하지 않습니다.</p><button type="button" class="secondary" id="camoResearchRefresh">CAMO 분석 실행</button><div id="camoResearchResults" aria-live="polite">분석 실행 버튼을 누르면 현재 기기의 복습 기록을 계산합니다.</div><hr/><h3>CAMO Shadow · 보충 복습 비교</h3><button type="button" class="secondary" id="camoShadowRun">Shadow 비교 실행</button><div id="camoShadowResults" aria-live="polite">기존 일정은 유지하며 비교 결과만 표시합니다.</div></details><details id="cpaV127Shadow" aria-label="v127 스마트 복습 비교 실험">
+    <summary><span><strong>스마트 복습 우선순위 비교 · 실험 모드</strong><small>기존 배정과 새 위험 점수 비교 · 복습 일정과 기록은 변경하지 않음</small></span><span aria-hidden="true">⌄</span></summary>
+    <div class="cpa-v127-body"><p class="cpa-v127-summary" id="cpaV127Summary" aria-live="polite">펼치면 추천 차이를 계산합니다.</p>
+    <div class="cpa-v127-scroll" tabindex="0" role="region" aria-label="Shadow 비교 표"><table><thead><tr><th>추천</th><th>과목·단원</th><th>새 점수</th><th>기존 순위</th><th>판단 근거</th></tr></thead><tbody id="cpaV127Rows"></tbody></table></div>
+    <div id="cpaV127Balance" aria-live="polite"></div>
+    <div id="cpaV127QueuePreview" aria-live="polite"></div>
+    <p class="cpa-v127-note" id="cpaV127Backtest">과거 정규 복습 이력만으로 점수 신호를 검토합니다.</p>
+    <div class="cpa-v127-footer"><button id="cpaV127Refresh" class="secondary" type="button">비교 다시 계산</button><small>주의: 위험 점수는 기억 확률이 아니며 실제 200개 목록에 반영되지 않습니다.</small></div>
+    </div>
+   </details><details id="cpaV1241Science" aria-label="학습과학 분석 및 검증형 예측">
 <summary><span><strong>학습과학 · 성적·복습·시간 통합 분석</strong><small>인출 연습 · 분산 학습 · 기록의 시계열 추세 · 실제 예측오차 검증</small></span><span aria-hidden="true">⌄</span></summary>
 <div class="cpa-science-content">
  <div class="cpa-science-actions"><button type="button" class="secondary" id="cpaV1241ScienceRefresh">↻ 데이터 다시 분석</button><span id="cpaV1241ScienceAsOf" class="cpa-science-meta"></span></div>
@@ -4431,7 +4440,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 </section>
 <section class="tab hidden integrated-calendar" id="calendar">
-<div class="pro-page-hero"><div class="pro-page-hero-copy"><span class="pro-eyebrow">INTEGRATED PLANNER</span><h2>통합 캘린더</h2><p>학습 계획 · 개인 일정 · 오답 복습 · 실제 학습 기록을 한눈에 확인합니다.</p></div><span class="pro-page-tag">2027 CPA 1차</span></div>
+<div class="pro-page-hero"><div class="pro-page-hero-copy"><h2>통합 캘린더</h2></div><span class="pro-page-tag">2027 CPA 1차</span></div>
 <div class="panel calendar-main-panel">
 <div class="calendar-toolbar cal-month-header"><div class="cal-month-heading"><h2>월간 일정</h2></div><div class="actions cal-month-navigation"><button aria-label="이전 달" class="secondary cal-nav-arrow" id="prevMonth" type="button">‹</button><b aria-live="polite" id="monthLabel"></b><button aria-label="다음 달" class="secondary cal-nav-arrow" id="nextMonth" type="button">›</button><button class="secondary cal-today-button" id="calendarToday" type="button">오늘</button></div></div>
 <div aria-label="캘린더 표시 필터" class="calendar-filter-row"><label><input checked="" id="calFilterStudy" type="checkbox"/> 학습 계획</label><label><input checked="" id="calFilterPersonal" type="checkbox"/> 개인 일정</label><label><input checked="" id="calFilterReview" type="checkbox"/> 오답 복습</label><label><input checked="" id="calFilterLogs" type="checkbox"/> 공부 기록</label></div>
@@ -4441,7 +4450,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="calendar-detail-grid">
 <div class="panel calendar-study-panel"><div class="cal-detail-heading"><h2 id="calendarDetailTitle">날짜별 학습 기록</h2></div><details class="cal-study-disclosure" id="calStudyDisclosure" open=""><summary><span>공부 기록 · 오답 복습</span><span class="cal-disclosure-action">상세 보기</span></summary><div aria-label="선택 날짜의 학습 기록 및 복습 목록 스크롤" class="cal-study-scroll" tabindex="0"><div class="muted" id="calendarDayDetails">날짜를 선택하면 해당 날짜의 학습 기록을 표시합니다.</div><div aria-live="polite" class="calendar-review-items" id="calendarDueReviews"></div></div></details></div>
 <div class="panel calendar-agenda"><div class="calendar-toolbar cal-agenda-heading"><div><h2>선택한 날짜의 일정</h2></div><span class="tag" id="calendarAgendaDate"></span></div><div aria-live="polite" class="calendar-agenda-list" id="calendarAgendaList"></div>
-<details class="cal-composer" id="calendarComposer"><summary><span>＋ 일정 추가 / 수정</span><span class="cal-composer-hint">선택한 날짜에 일정 등록</span></summary><form class="calendar-event-form" id="calendarEventForm"><h3 id="calendarFormTitle">새 일정 등록</h3><input id="calEventId" type="hidden"/><div class="cal-form-grid"><label>분류<select id="calEventCategory" required=""><option value="study">학습 계획</option><option value="personal">개인 일정</option></select></label><label>날짜<input id="calEventDate" required="" type="date"/></label><label>시작 시간<input id="calEventStart" type="time"/></label><label>종료 시간<input id="calEventEnd" type="time"/></label></div><label>일정 제목<input id="calEventTitle" maxlength="120" placeholder="예: 재무관리 기출 1회 / 개인 약속" required="" type="text"/></label><label>메모<textarea id="calEventMemo" maxlength="1000" placeholder="필요한 세부 내용을 입력하세요." rows="2"></textarea></label><label class="cal-all-day"><input id="calEventAllDay" type="checkbox"/> 하루 종일 일정 (시간 입력 생략)</label><div class="actions"><button id="calEventSave" type="submit">일정 저장</button><button class="secondary" id="calEventReset" type="button">입력 초기화</button></div><details class="cpa130-calendar-data"><summary>일정 백업 · 복원</summary><div class="actions"><button class="secondary" id="calEventExport" type="button">일정 백업 JSON</button><label class="cal-import-label" for="calEventImport">일정 복원 JSON</label><input accept="application/json,.json" hidden="" id="calEventImport" type="file"/></div></details><p class="muted cal-storage-note" id="calendarStorageNote">일정은 먼저 이 브라우저에 저장됩니다. 아래에서 클라우드 동기화를 활성화하면 같은 계정의 다른 기기와 병합됩니다. 기존 공부·오답 기록은 변경되지 않습니다.</p><div aria-live="polite" id="calendarEventFeedback" role="status"></div></form></details>
+<details class="cal-composer" id="calendarComposer"><summary><span>＋ 일정 추가 / 수정</span></summary><form class="calendar-event-form" id="calendarEventForm"><h3 id="calendarFormTitle">새 일정 등록</h3><input id="calEventId" type="hidden"/><div class="cal-form-grid"><label>분류<select id="calEventCategory" required=""><option value="study">학습 계획</option><option value="personal">개인 일정</option></select></label><label>날짜<input id="calEventDate" required="" type="date"/></label><label>시작 시간<input id="calEventStart" type="time"/></label><label>종료 시간<input id="calEventEnd" type="time"/></label></div><label>일정 제목<input id="calEventTitle" maxlength="120" placeholder="예: 재무관리 기출 1회 / 개인 약속" required="" type="text"/></label><label>메모<textarea id="calEventMemo" maxlength="1000" placeholder="필요한 세부 내용을 입력하세요." rows="2"></textarea></label><label class="cal-all-day"><input id="calEventAllDay" type="checkbox"/> 하루 종일 일정 (시간 입력 생략)</label><div class="actions"><button id="calEventSave" type="submit">일정 저장</button><button class="secondary" id="calEventReset" type="button">입력 초기화</button></div><details class="cpa130-calendar-data"><summary>일정 백업 · 복원</summary><div class="actions"><button class="secondary" id="calEventExport" type="button">일정 백업 JSON</button><label class="cal-import-label" for="calEventImport">일정 복원 JSON</label><input accept="application/json,.json" hidden="" id="calEventImport" type="file"/></div></details><p class="muted cal-storage-note" id="calendarStorageNote">일정은 먼저 이 브라우저에 저장됩니다. 아래에서 클라우드 동기화를 활성화하면 같은 계정의 다른 기기와 병합됩니다. 기존 공부·오답 기록은 변경되지 않습니다.</p><div aria-live="polite" id="calendarEventFeedback" role="status"></div></form></details>
 </div>
 </div>
 <section aria-labelledby="cpaNoticeTitle" class="panel cpa-notice-panel" id="cpaNoticePanel">
@@ -4640,16 +4649,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
      <small class="cpa-v101-note">집중 복습은 별도의 추가 연습으로 저장되어 5회독 진행 횟수·다음 복습일을 바꾸지 않습니다. OX 정답 미설정 문제는 제외되며 원본 오답은 그대로 유지됩니다.</small>
     </div>
    </details>
-   <details id="cpaV127Shadow" aria-label="v127 스마트 복습 비교 실험">
-    <summary><span><strong>스마트 복습 우선순위 비교 · 실험 모드</strong><small>기존 배정과 새 위험 점수 비교 · 복습 일정과 기록은 변경하지 않음</small></span><span aria-hidden="true">⌄</span></summary>
-    <div class="cpa-v127-body"><p class="cpa-v127-summary" id="cpaV127Summary" aria-live="polite">펼치면 추천 차이를 계산합니다.</p>
-    <div class="cpa-v127-scroll"><table><thead><tr><th>추천</th><th>과목·단원</th><th>새 점수</th><th>기존 순위</th><th>판단 근거</th></tr></thead><tbody id="cpaV127Rows"></tbody></table></div>
-    <div id="cpaV127Balance" aria-live="polite"></div>
-    <div id="cpaV127QueuePreview" aria-live="polite"></div>
-    <p class="cpa-v127-note" id="cpaV127Backtest">과거 정규 복습 이력만으로 점수 신호를 검토합니다.</p>
-    <div class="cpa-v127-footer"><button id="cpaV127Refresh" class="secondary" type="button">비교 다시 계산</button><small>주의: 위험 점수는 기억 확률이 아니며 실제 200개 목록에 반영되지 않습니다.</small></div>
-    </div>
-   </details>
+   <button class="secondary" type="button" id="openShadowResearch">Shadow 연구 열기</button>
   </div>
  </div>
 </details>
@@ -13086,8 +13086,14 @@ activate('subject');
  }
  const analytics=document.getElementById('analytics');
  const analyticsGroups=[['cpa130AnalyticsScore','scores'],['cpaV89Analysis','review'],['cpaV101OpenFromAnalytics','review'],['v76StudyGroup','study'],['v76ScoresGroup','scores'],['v76ReviewGroup','review'],['v76PracticeGroup','practice'],['cpa130AdvancedAnalysis','advanced']];
- if(analytics){const anchor=document.getElementById('cpa130AnalyticsScore');if(anchor)createTabs(analytics,anchor,[['all','종합'],['scores','성적'],['review','취약점'],['study','공부시간'],['practice','문제풀이'],['advanced','고급 분석']],analyticsGroups,'cpaV110Analytics');
+ if(analytics){const anchor=document.getElementById('cpa130AnalyticsScore');if(anchor)createTabs(analytics,anchor,[['all','종합'],['scores','성적'],['review','취약점'],['study','공부시간'],['practice','문제풀이'],['advanced','연구']],analyticsGroups,'cpaV110Analytics');
  document.querySelector('#tabs button[data-tab="analytics"]')?.addEventListener('click',()=>document.querySelector('#cpaV110AnalyticsNav button[data-mode="all"]')?.click());
+ document.getElementById('openShadowResearch')?.addEventListener('click',()=>{
+  document.querySelector('#tabs button[data-tab="analytics"]')?.click();
+  document.querySelector('#cpaV110AnalyticsNav [data-mode="advanced"]')?.click();
+  const shadow=document.getElementById('cpaV127Shadow');
+  if(shadow){shadow.open=true;shadow.querySelector('summary')?.focus();}
+ });
  document.getElementById('cpaV110AnalyticsNav')?.addEventListener('click',e=>{if(e.target.closest('button[data-mode="all"]'))for(const el of analytics.querySelectorAll(':scope > .v76-group, :scope > #cpa130AdvancedAnalysis'))el.open=false;});}
  const books=document.getElementById('books');
  const bookItems=[['v76BackupGroup','safety'],['v76AlertsGroup','alerts'],['v76AppSettingsGroup','display']];

@@ -2082,6 +2082,121 @@ body.cpa-v128-app main:has(> #mistakes:not(.hidden)) > #uxSectionBar #uxJumpLink
  }
 }
 
+/* B analysis, scores, calendar and settings. */
+body.cpa-v128-app :is(#analytics > .v76-page-hero,#scores > .pro-page-hero,#calendar > .pro-page-hero,#books > .pro-page-hero) {
+ background:var(--cpa-surface)!important;
+ border:1px solid var(--cpa-border)!important;
+ border-radius:var(--cpa-radius-card)!important;
+ padding:var(--cpa-space-3) var(--cpa-space-4)!important;
+}
+body.cpa-v128-app :is(#analytics > .v76-page-hero h1,#scores > .pro-page-hero h2,#calendar > .pro-page-hero h2,#books > .pro-page-hero h2) {
+ color:var(--cpa-ink)!important;
+ margin:0;
+}
+body.cpa-v128-app :is(#analytics,#books) .cpa-v110-nav button {
+ border-radius:var(--cpa-radius-control)!important;
+ background:var(--cpa-surface)!important;
+ border-color:var(--cpa-border)!important;
+ color:var(--cpa-ink-body)!important;
+}
+body.cpa-v128-app :is(#analytics,#books) .cpa-v110-nav button[aria-pressed="true"] {
+ background:var(--cpa-accent-soft)!important;
+ border-color:var(--cpa-border-strong)!important;
+ color:var(--cpa-navy)!important;
+ box-shadow:none;
+}
+body.cpa-v128-app #analytics :is(.cpa-viz-panel p,.cpa-viz-day,.cpa-viz-accuracy-day,.cpa-viz-footnote,.cpa-viz-panel-head span,.cpa-viz-progress-copy span,.cpa-viz-ring small,.cpa-viz-subject-name,.cpa-v127-summary) {
+ color:var(--cpa-ink-muted);
+}
+body.cpa-v128-app #analytics :is(.cpa-viz-panel-head strong,.cpa-viz-progress-copy strong,.cpa-viz-ring strong,.cpa-viz-subject strong) {
+ color:var(--cpa-ink);
+}
+body.cpa-v128-app #analytics .cpa-viz-ring {
+ background:conic-gradient(var(--cpa-accent) var(--viz-progress),var(--cpa-divider) 0);
+}
+body.cpa-v128-app #analytics .cpa-viz-ring::before {background:var(--cpa-surface)}
+body.cpa-v128-app #analytics :is(.cpa-viz-day-track,.cpa-viz-accuracy-track) {border-bottom:1px solid var(--cpa-border-strong)}
+body.cpa-v128-app #analytics :is(.cpa-viz-day-fill,.cpa-viz-subject-fill) {background:var(--cpa-accent)}
+body.cpa-v128-app #analytics :is(.cpa-viz-day[aria-pressed="true"] .cpa-viz-day-fill,.cpa-viz-day:hover .cpa-viz-day-fill,.cpa-viz-accuracy-fill) {background:var(--cpa-ok)}
+body.cpa-v128-app #analytics :is(.cpa-viz-subject-track,.cpa130-score-track) {background:var(--cpa-divider)}
+body.cpa-v128-app #analytics :is(.cpa-viz-day-label,.cpa-viz-accuracy-day) {font-size:11px;font-variant-numeric:tabular-nums}
+body.cpa-v128-app #analytics :is(#cpa130AdvancedAnalysis,#cpaV127Shadow,#camoResearchDashboard) {
+ border:1px solid var(--cpa-border);
+ border-radius:var(--cpa-radius-card);
+}
+body.cpa-v128-app #analytics :is(#cpa130AdvancedAnalysis,#camoResearchDashboard,#cpaV127Shadow) > summary {
+ min-height:var(--cpa-ctl-touch);
+ color:var(--cpa-ink);
+}
+body.cpa-v128-app #analytics #cpaV127Shadow > summary {background:var(--cpa-surface-soft)}
+body.cpa-v128-app #analytics #cpa130AdvancedAnalysis > summary span {color:var(--cpa-ink-muted)}
+body.cpa-v128-app :is(#scores,#calendar,#books) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=color]),select,textarea),
+body.cpa-v128-app #analytics .cpa-a6-controls select {
+ box-sizing:border-box;
+ min-width:0;
+ max-width:100%;
+ border-radius:var(--cpa-radius-control)!important;
+}
+body.cpa-v128-app #scores :is(#scoreEntryPanel,#analysis) :is(select,input[type=date],input[type=text],input[type=number]),
+body.cpa-v128-app :is(#books #v76AppSettingsGroup select,#analytics .cpa-a6-controls select) {
+ height:var(--cpa-ctl-primary);
+ min-height:var(--cpa-ctl-primary);
+}
+body.cpa-v128-app #scores > .v76-subnav {
+ justify-content:flex-end;
+ border:0;
+ background:transparent;
+ padding:0;
+}
+body.cpa-v128-app :is(#scores #scoresTable,#scores #analysisTable,#analytics .cpa-v127-scroll,#analytics .camo-research-table) {
+ max-width:100%;
+ min-width:0;
+ overflow-x:auto;
+ border-radius:var(--cpa-radius-control);
+}
+body.cpa-v128-app :is(#scores #scoresTable,#scores #analysisTable,#analytics .cpa-v127-scroll,#analytics .camo-research-table) th {
+ background:var(--cpa-surface-soft);
+ color:var(--cpa-ink);
+}
+body.cpa-v128-app #scores #scoresTable td {overflow-wrap:anywhere}
+body.cpa-v128-app #scores #scoresTable td:first-child {white-space:nowrap}
+body.cpa-v128-app :is(#scores #scoresTable button,#scores > .v76-subnav button,#calendar .cal-month-navigation button,#calendar #calendarComposer > summary,#analytics #v76RefreshAnalytics) {
+ min-height:var(--cpa-ctl-touch)!important;
+}
+body.cpa-v128-app #calendar :is(.cal-composer,.calendar-main-panel,.calendar-agenda,.calendar-study-panel) {
+ border-color:var(--cpa-border);
+ border-radius:var(--cpa-radius-card)!important;
+}
+body.cpa-v128-app #calendar #calendarGrid .day button {
+ background:var(--cpa-surface);
+ color:var(--cpa-ink);
+}
+body.cpa-v128-app #calendar #calendarGrid .day button:hover,
+body.cpa-v128-app #calendar #calendarGrid .day.selected button {
+ background:var(--cpa-accent-soft);
+}
+body.cpa-v128-app #calendar #calendarGrid .day.selected button,
+body.cpa-v128-app #calendar #calendarGrid .day button:focus-visible {
+ outline-color:var(--cpa-accent);
+}
+body.cpa-v128-app #calendar #calendarComposer > summary {
+ box-sizing:border-box;
+ justify-content:center;
+ align-items:flex-start;
+ background:var(--cpa-surface-soft);
+ color:var(--cpa-ink);
+}
+@media(max-width:780px){
+ body.cpa-v128-app #analytics .cpa-viz-daily-chart {gap:2px}
+ body.cpa-v128-app #analytics .v76-page-hero {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--cpa-space-2);
+ }
+ body.cpa-v128-app #analytics .v76-page-hero button {width:auto;margin:0}
+}
+
 /* OX registration only: shared label rhythm and native control box geometry. */
 #mistakeEditor > .cpa-ox-fields > div > label {
   display:block; margin:9px 0 5px; font-size:13px; line-height:20px;
