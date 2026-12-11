@@ -8,6 +8,7 @@ const output = process.env.CPA_CAPTURE_DIR;
 const baseline = process.env.CPA_BASELINE === '1';
 const shellOnly = process.argv.includes('--shell');
 const studyOnly = process.argv.includes('--study');
+const designOnly = process.argv.includes('--design');
 const median = values => values.sort((a, b) => a - b)[Math.floor(values.length / 2)].toFixed(1);
 
 async function check(browser, width) {
@@ -78,7 +79,7 @@ async function check(browser, width) {
     assert.equal(geometry.overlaps, false, tab + ' navigation overlap');
     assert.equal(geometry.aligned, true, tab + ' view alignment');
     assert.equal(geometry.misalignedTools, false, tab + ' review utility icon alignment');
-    if (!baseline) assert.equal(geometry.radius, '8px', 'component radius token');
+    if (!baseline) assert.equal(geometry.radius, '18px', 'component radius token');
    }
   }
   assert.deepEqual(errors, []);
@@ -276,12 +277,95 @@ async function checkStudy(browser, width) {
  }
 }
 
+function contrast(foreground, background) {
+ const luminance = color => color.match(/\d+/g).slice(0, 3).map(value => {
+  const channel = Number(value) / 255;
+  return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+ }).reduce((total, channel, index) => total + channel * [.2126, .7152, .0722][index], 0);
+ const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+ return (values[0] + .05) / (values[1] + .05);
+}
+
+async function checkDesign(browser, width, colorScheme) {
+ const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
+ await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+ try {
+  const page = await context.newPage();
+  await page.goto(base + '/index.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('body.cpa-v128-app');
+  const colors = async (selector, surface = selector) => {
+   const foreground = await page.locator(selector).first().evaluate(node => getComputedStyle(node).color);
+   const background = await page.locator(surface).first().evaluate(node => getComputedStyle(node).backgroundColor);
+   const ratio = contrast(foreground, background);
+   assert.ok(ratio >= 4.5, selector + ' contrast ' + ratio.toFixed(2) + ' ' + foreground + ' on ' + background);
+  };
+  const capture = async view => {
+   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, view + ' document overflow');
+   if (output) await page.screenshot({ path: output + '/' + browser.browserType().name() + '-' + width + '-' + colorScheme + '-' + view + '.png' });
+  };
+  const reviewButton = page.locator('#dashboard .dash-review-btn');
+  assert.equal(await page.locator('#dashboardMistakesPanel').evaluate(node => getComputedStyle(node).borderRadius), '18px');
+  assert.equal(await reviewButton.evaluate(node => getComputedStyle(node).borderRadius), '11px');
+  assert.equal(await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor),
+   colorScheme === 'dark' ? 'rgb(14, 22, 34)' : 'rgb(245, 246, 248)');
+  await colors('#cpa130ReviewRemaining', '#dashboardMistakesPanel');
+  await colors('#dashboard .dash-review-btn');
+  await colors('#cpaFocusPanel h2', '#cpaFocusPanel');
+  if (width === 1440) await colors('#cpaV79SaveStatus', 'body > header');
+  await capture('dashboard');
+  await reviewButton.click();
+  await page.locator('#mistakes').waitFor();
+  await page.evaluate(() => {
+   const id = 'synthetic-v20031-design', day = isoToday();
+   const item = { id, subject: '재무회계', statement: '감가상각대상금액을 내용연수에 걸쳐 배분한다.',
+    explanation: '감가상각은 금액의 체계적 배분입니다.', actualJudgment: 'O', correctAnswer: 'O',
+    oxMode: true, createdAt: day, nextReview: day, reviewHistory: [], reviewCount: 0, sample: '아니오' };
+   v72EnablePlan(item, day);
+   state.mistakes.unshift(item);
+   cpaV80ResetReviewSession();
+   document.getElementById('reviewFilter').value = 'all';
+   document.getElementById('reviewSubject').value = '';
+   activeReviewId = id;
+   renderReviewCard();
+  });
+  const choices = page.locator('#v73OXReview [data-v73-review-ox]');
+  assert.equal(await choices.count(), 4);
+  const bounds = await choices.evaluateAll(nodes => nodes.map(node => {
+   const rect = node.getBoundingClientRect();
+   return { width: rect.width, height: rect.height, top: Math.round(rect.top) };
+  }));
+  assert.equal(new Set(bounds.map(box => box.top)).size, width === 390 ? 2 : 1);
+  assert.ok(bounds.every(box => box.height >= 52 && Math.abs(box.width - bounds[0].width) < 1));
+  await colors('#reviewCard .review-statement', '#reviewCard');
+  await colors('#v73OXReview [data-v73-confidence="high"]');
+  await colors('#v73OXReview [data-v73-confidence="low"]');
+  await capture('review');
+  await choices.first().click();
+  await page.locator('#answerPanel').waitFor();
+  await colors('#reviewAnswerContent', '#answerPanel');
+  await capture('answer');
+  const daily = width === 390 ? '[data-mobile-tab="daily"]' : '#tabs [data-tab="daily"]';
+  await page.locator(daily).click();
+  await page.locator('#logMinutes').waitFor();
+  await colors('#logMinutes');
+  await colors('label[for="stSubject"]', '#studyTimer .st-panel');
+  await capture('daily');
+  console.log('PASS B design ' + browser.browserType().name() + ' ' + width + 'px ' + colorScheme);
+ } finally {
+  await context.close();
+ }
+}
+
 (async () => {
  if (output) fs.mkdirSync(output, { recursive: true });
- for (const engine of shellOnly ? [chromium, webkit] : [chromium]) {
+ for (const engine of shellOnly || designOnly ? [chromium, webkit] : [chromium]) {
   const browser = await engine.launch();
   try {
-   if (studyOnly) {
+   if (designOnly) {
+    for (const width of [390, 1440]) {
+     for (const colorScheme of ['light', 'dark']) await checkDesign(browser, width, colorScheme);
+    }
+   } else if (studyOnly) {
     for (const width of [390, 1440]) await checkStudy(browser, width);
    } else if (shellOnly) {
     for (const [width, height] of [[320, 640], [390, 844], [430, 932], [1024, 768], [1440, 900]]) {

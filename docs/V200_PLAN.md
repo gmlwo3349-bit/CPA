@@ -27,6 +27,12 @@ Test names omit `.test.cjs` where applicable. The baseline Node suite passed. Br
 3. **Extract and optimize presentation incrementally.** Retain existing controller and state entry points while moving one view at a time. Remove measured redundant work while retaining redraws when inputs change. On comparable repeated runs, show reduced work on the targeted action without regressing startup or interaction timings beyond baseline measurement variation. Require matching synthetic queue order, review outcomes, historical daily counts, CAMO and Shadow results, and normalized backup round trips. Read-only navigation and analytics must leave persisted study data untouched.
 4. **Release and verify.** Run all Node and browser suites. Validate first install, offline reopen, offline edits and reconnect, and upgrade from v130.7.1 with consistent HTML, assets and worker cache. Exercise conflict and failure handling with mocked sync. Before release approval, separately verify Safari and installed PWA on iPhone plus approved test-account login, RLS and PC-to-iPhone sync with synthetic data. Confirm Pages serves a consistent release after deployment.
 
+## V200.3.1 approved design
+
+Concept B is the approved production visual direction. Use its muted navy and warm neutral surfaces, 18 px card radius, 11 px control radius, 999 px badges, restrained typography and consistent spacing. Use the system color preference for dark mode and keep text and controls readable in both modes.
+
+Apply the shared styles through `assets/v128-app.css`. The production review retains its existing judgment, confidence, answer and grading paths. The four choices span the available width in two columns on mobile and four on desktop. The prototype is a visual reference. Its state, metrics and handlers stay outside production.
+
 ## Rollback
 
 Keep each phase independently revertible and record the last verified SHA, version and worker cache. Stop rollout on state mismatch, sync conflict regression, inaccessible controls or mixed-version offline assets. Revert the affected PR on an isolated branch and release the known-good UI, matching assets and metadata through the normal approval process with a fresh cache namespace. Verify online update and offline reopen with an existing synthetic store. Keep browser study storage and Supabase payloads intact. Use existing backup and recovery tools only for a separately authorized data-recovery operation.

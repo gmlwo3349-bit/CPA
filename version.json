@@ -1,8 +1,8 @@
 {
-  "version": "v200.3.0",
+  "version": "v200.3.1",
   "releaseDate": "2026-12-11",
   "activationDate": "2026-12-04",
-  "summary": "대시보드와 학습 기록 화면 개선 및 동일한 화면 갱신 생략",
+  "summary": "승인된 B안의 공통 스타일과 시스템 다크 모드 적용",
   "changes": [
     "2026-12-09 이후 하루 고유 복습 목표 250문항; 이전 날짜 목표 보존",
     "당일 오답 마감 복습: 오늘 실제 정규·보충 복습 오답·헷갈림 선정, 필수량 완료 직후 시작, 등록 시간 및 21시 제한 제거",
@@ -29,7 +29,7 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "fb01dae (v200.2.0)",
+  "rollbackVersion": "4d060af (v200.3.0)",
   "sourceBranch": "feat/v200-modernization",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
