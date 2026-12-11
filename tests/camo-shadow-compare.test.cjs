@@ -9,6 +9,9 @@ const input={items:[must,a,b,c],mandatory:[must],baseline:[a,b],pool:[a,b,c],asO
 test('same baseline count and cost ceiling, mandatory unchanged and aggregate only',()=>{
  const before=JSON.stringify(input),r=compare(input,api);
  assert.equal(r.status,'ok');assert.equal(r.baseline.seconds,20);assert.equal(r.alternative.seconds,20);assert.equal(r.overlap,1);assert.equal(r.mandatoryCount,1);assert.equal(r.comparable,true);assert.ok(r.alternative.gain>r.baseline.gain);assert.equal(JSON.stringify(input),before);assert.ok(!JSON.stringify(r).includes('must'));
+ assert.equal(r.costGain.replacements,1);assert.equal(r.costGain.secondsSaved,0);
+ assert.ok(Math.abs(r.costGain.gainDelta-.2)<1e-12);
+ assert.ok(Math.abs(r.costGain.alternativeGainPerMinute-1.8)<1e-12);
 });
 test('missing baseline measurements and no optional queue fail closed',()=>{
  const x=m('missing'),r=compare({...input,items:[...input.items,x],baseline:[x,b],pool:[...input.pool,x]},api);
@@ -20,4 +23,5 @@ test('missing baseline measurements and no optional queue fail closed',()=>{
 test('explicit subject policy may leave partial alternative, no fabricated matches',()=>{
  const r=compare({...input,subjectLimits:[{subject:'기업법',min:0,max:1}]},api);
  assert.equal(r.status,'partial-alternative');assert.equal(r.comparable,false);assert.equal(r.alternative.count,1);
+ assert.equal(r.costGain,undefined);
 });

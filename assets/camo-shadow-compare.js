@@ -41,6 +41,16 @@ function compare({items,mandatory,baseline,pool,asOf,examDay,subjectLimits},api)
  out.subjectDistribution=[...groups.values()].sort((a,b)=>a.subject.localeCompare(b.subject));
  out.comparable=alt.length===base.length;
  out.status=out.comparable?'ok':'partial-alternative';out.balance=z.balance||null;
+ if(out.comparable){
+  const perMinute=m=>60*m.gain/m.seconds;
+  out.costGain={
+   baselineGainPerMinute:perMinute(out.baseline),
+   alternativeGainPerMinute:perMinute(out.alternative),
+   secondsSaved:out.baseline.seconds-out.alternative.seconds,
+   gainDelta:out.alternative.gain-out.baseline.gain,
+   replacements:base.length-out.overlap
+  };
+ }
  return out;
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={compare};return}
@@ -68,6 +78,11 @@ function run(){
    const fmt=x=>x.toFixed(3);
    nodes.push(el('p','기존 '+r.baseline.count+'개 / '+r.baseline.seconds+'초 · 대안 '+r.alternative.count+'개 / '+r.alternative.seconds+'초 · 공통 '+r.overlap+'개'));
    nodes.push(el('p','기존 기억 개선 참고합 '+fmt(r.baseline.gain)+' · 대안 '+fmt(r.alternative.gain)+(r.comparable?'':' · 문항 수 불일치: 우열 판단 보류')));
+   if(r.costGain){
+    const c=r.costGain;
+    nodes.push(el('p','추정 1분당 기억 개선 참고합 · 기존 '+fmt(c.baselineGainPerMinute)+' / 대안 '+fmt(c.alternativeGainPerMinute)));
+    nodes.push(el('p','대안 − 기존 개선 참고합 '+fmt(c.gainDelta)+' · 추정 절약 '+c.secondsSaved+'초 · 교체 '+c.replacements+'개'));
+   }
    for(const s of r.subjectDistribution)nodes.push(el('p',s.subject+' · 기존 '+s.baseline+' / 대안 '+s.alternative));
   }
   nodes.push(el('p','동일 중요도 가정 · 과목별 배정 제한 없음 · 추정 시간과 단일 추가 복습 참고값 비교. 실제 복습 순서·기록·다음 복습일 미변경. 학습효과 증명 아님.'));

@@ -1,8 +1,8 @@
 {
-  "version": "v200.5.1",
+  "version": "v200.5.2",
   "releaseDate": "2026-12-11",
   "activationDate": "2026-12-04",
-  "summary": "B안 분석·성적·캘린더·설정 및 읽기 전용 연구 화면 정리",
+  "summary": "CAMO 시간순 검증과 공통 표본 비교, PFA 과신·복습 전이·Shadow 비용 분석",
   "changes": [
     "홈과 누적 공부시간 지표를 압축하고 중복 문구를 정리했으며, 현재 앱 버전은 설정에서 확인",
     "2026-12-09 이후 하루 고유 복습 목표 250문항; 이전 날짜 목표 보존",
@@ -30,8 +30,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "fb69104 (v200.4.0)",
-  "sourceBranch": "ui/v200-5-1",
+  "rollbackVersion": "6b2e74e (v200.5.1)",
+  "sourceBranch": "research/v200-5-2",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",

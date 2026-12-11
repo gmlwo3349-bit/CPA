@@ -33,6 +33,14 @@ Concept B is the approved production visual direction. Use its muted navy and wa
 
 Apply the shared styles through `assets/v128-app.css`. The production review retains its existing judgment, confidence, answer and grading paths. The four choices span the available width in two columns on mobile and four on desktop. The prototype is a visual reference. Its state, metrics and handlers stay outside production.
 
+## V200.5.2 CAMO research
+
+- Keep research manual and isolated from scheduling, grading, sync and learning storage. Reuse the prior-day FSRS calibration and BKT/PFA evaluation outputs. Report chronological monthly metrics by cohort. Compare across models only where item, date and decisive outcome match.
+- Report paired loss differences against the same prior-day overall baseline. Use 600 deterministic item-cluster bootstrap draws for exploratory 95% intervals. Suppress estimates below 20 responses or 10 items and omit intervals when item means have no variation. The intervals do not account for dependence across items or establish causal effects.
+- Report PFA mean prediction minus observed accuracy by probability band and next observed correct retrieval by prior outcome and elapsed days. Retention is conditional on the app's historical review timing and observed responses.
+- Compare Shadow cost and gain only with full baseline coverage and equal optional counts. The existing cost ceiling and single-review projection still govern the comparison. Any displayed gain is a model projection.
+- Offer an explicit aggregate JSON download after a manual run produces supported observations. Do not backfill snapshots, store them automatically, or include item identifiers. Snapshots describe the available local history as of the run.
+
 ## Rollback
 
 Keep each phase independently revertible and record the last verified SHA, version and worker cache. Stop rollout on state mismatch, sync conflict regression, inaccessible controls or mixed-version offline assets. Revert the affected PR on an isolated branch and release the known-good UI, matching assets and metadata through the normal approval process with a fresh cache namespace. Verify online update and offline reopen with an existing synthetic store. Keep browser study storage and Supabase payloads intact. Use existing backup and recovery tools only for a separately authorized data-recovery operation.
