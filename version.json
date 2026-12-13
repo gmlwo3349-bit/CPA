@@ -1,9 +1,13 @@
 {
-  "version": "v200.7.4",
-  "releaseDate": "2026-12-11",
+  "version": "v200.8",
+  "releaseDate": "2026-12-13",
   "activationDate": "2026-12-04",
-  "summary": "모바일 테마 접근 및 오답노트 펼침 표시 개선",
+  "summary": "전체 화면 UX·다크모드 대비·복습/FINAL NOTE/문제은행 사용성·렌더링 및 입력 지연 개선",
   "changes": [
+    "다크모드 하위 카드·오답노트·문제은행·분석·캘린더·설정 대비 및 라이트모드 보조 텍스트·태그 대비 개선",
+    "모바일 접힘 메뉴 및 보조 버튼 44px 터치 영역 확보, 가독 폰트 크기 상향",
+    "오답노트 FINAL NOTE만 보기 필터 추가, 접힌 복습 필터 활성 상태 표시, 문제은행 다크모드 정오답·풀이 분석 시인성 수정",
+    "접힌 오답노트·5회독 안내·휴지통의 불필요한 재렌더링 생략 및 오답 입력 임시저장 디바운스·수식 미리보기 최적화",
     "모바일 헤더 테마 메뉴의 오버플로 클리핑 방지, 설정 테마 선택 연동, 오답노트 펼침 아이콘 및 정렬 개선",
     "대시보드 KPI를 데스크톱 5열과 모바일 2+3 카드로 배치하고 공부시간 단위를 통일",
     "기기별 테마 수동 선택, 다크 모드 대비, 공부시간 측정·문제풀이 타이머 이름과 열품타 접힘 배치 개선",
@@ -36,8 +40,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "8b0dae3 (v200.7.3)",
-  "sourceBranch": "fix/v200-7-4-mobile-theme",
+  "rollbackVersion": "5c725cb (v200.7.4)",
+  "sourceBranch": "ui/v200-8",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",

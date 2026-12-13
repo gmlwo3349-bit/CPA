@@ -2,6 +2,13 @@
 
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.
 
+## V200.8 인수인계
+
+- 브랜치 `ui/v200-8` (`origin/main` `5c725cb` 기준). HTML·`version.json`은 `v200.8`, 서비스워커 캐시는 `cpa-pass-tracker-network-v200-8`입니다.
+- `assets/v128-app.css` 하단 `/* v200.8: ... */` 블록에 다크/라이트 대비·폰트·44px 터치 영역·캘린더/문제은행/오답노트 스타일을 모았습니다.
+- `assets/v128-app.js`에 접힌 복습 필터 요약 활성 표시를 추가했고, `index.html`에 `#mistakeListFinalOnly`(FINAL NOTE만 보기), 접힌 `#mistakeArchiveDisclosure`/`#v76ReviewGuide`/`#v75Settings` 지연 렌더링 및 `v73ScheduleDraftSave` 디바운스·수식 미리보기 분리를 적용했습니다.
+- 실제 iPhone Safari/PWA 설치·업데이트, 운영 Supabase 동기화, 실제 OCR 표본은 별도 검증 필요합니다.
+
 ## V200.7.4 인수인계
 
 `assets/v128-app.css`의 모바일 헤더 overflow 및 오답노트 summary, `assets/v128-app.js`의 테마 상태 공유, 설정 `#cpaThemeSettings`를 확인하세요. `node tests/v200-browser.cjs --design`에 터치·안전영역·설정 연동·펼침 확인을 추가했습니다. 실제 iPhone PWA는 별도 확인합니다. HTML·version.json·SW 캐시는 v200.7.4 후보입니다.
