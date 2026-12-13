@@ -1,9 +1,11 @@
 {
-  "version": "v200.8",
+  "version": "v200.8.1",
   "releaseDate": "2026-12-13",
   "activationDate": "2026-12-04",
-  "summary": "전체 화면 UX·다크모드 대비·복습/FINAL NOTE/문제은행 사용성·렌더링 및 입력 지연 개선",
+  "summary": "오답 임시저장 디바운스 플러시 및 타이머 정리 핫픽스",
   "changes": [
+    "오답 입력 디바운스 대기 중 새로고침·화면 종료·visibilitychange·pagehide 시 임시저장 즉시 플러시",
+    "오답 저장 완료·임시저장 폐기·수정 시작·수정 취소 시 예약 타이머 정리로 이전 임시 입력 재생성 방지",
     "다크모드 하위 카드·오답노트·문제은행·분석·캘린더·설정 대비 및 라이트모드 보조 텍스트·태그 대비 개선",
     "모바일 접힘 메뉴 및 보조 버튼 44px 터치 영역 확보, 가독 폰트 크기 상향",
     "오답노트 FINAL NOTE만 보기 필터 추가, 접힌 복습 필터 활성 상태 표시, 문제은행 다크모드 정오답·풀이 분석 시인성 수정",
@@ -40,8 +42,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "5c725cb (v200.7.4)",
-  "sourceBranch": "ui/v200-8",
+  "rollbackVersion": "a3ae16f (v200.8)",
+  "sourceBranch": "fix/v200-8-1-draft-safety",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
