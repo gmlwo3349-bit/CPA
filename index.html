@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.8</title>
-<meta content="v200.8" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.8.1</title>
+<meta content="v200.8.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -8374,11 +8374,17 @@ function v73DraftSnapshot(){
  const values={};for(const id of ids){values[id]=document.getElementById(id)?.value||''}
  return {mode:v73InputMode,answer:document.getElementById('v73OXAnswer').value,values,at:Date.now()};
 }
+let v73DraftTimer=0;
+function v73CancelDraftSave(){
+ if(v73DraftTimer){clearTimeout(v73DraftTimer);v73DraftTimer=0;}
+}
 function v73SaveDraft(){
+ v73CancelDraftSave();
  if(editingMistakeId!==null)return;
  try{const data=v73DraftSnapshot();if(data.values.mistakeStatement.trim()||data.values.mistakeExplanation.trim())sessionStorage.setItem(V73_DRAFT_KEY,JSON.stringify(data));else sessionStorage.removeItem(V73_DRAFT_KEY)}catch(_){/* unavailable private storage is not fatal */}
 }
-function v73DiscardDraft(){try{sessionStorage.removeItem(V73_DRAFT_KEY)}catch(_){}}
+function v73DiscardDraft(){v73CancelDraftSave();try{sessionStorage.removeItem(V73_DRAFT_KEY)}catch(_){}}
+function v73FlushDraft(){if(v73DraftTimer)v73SaveDraft();}
 function v73RestoreDraft(){
  try{
   const raw=sessionStorage.getItem(V73_DRAFT_KEY);if(!raw)return;
@@ -8394,10 +8400,12 @@ document.getElementById('v73ModeOX').addEventListener('click',()=>{v73SetMode('o
 /* Legacy entry mode is retained in the DOM for backward compatibility but is not available for new edits. */
 document.querySelectorAll('[data-v73-answer]').forEach(b=>b.addEventListener('click',()=>{v73SetOX(b.dataset.v73Answer);v73Status('');v73SaveDraft()}));
 document.querySelectorAll('[data-v73-cause]').forEach(b=>b.addEventListener('click',()=>{v73SelectCause(b.dataset.v73Cause);v73SaveDraft()}));
-let v73DraftTimer=0;
-function v73ScheduleDraftSave(){clearTimeout(v73DraftTimer);v73DraftTimer=setTimeout(v73SaveDraft,220);}
+function v73ScheduleDraftSave(){v73CancelDraftSave();if(editingMistakeId!==null)return;v73DraftTimer=setTimeout(v73SaveDraft,220);}
 document.getElementById('mistakeEditor').addEventListener('input',v73ScheduleDraftSave);
-document.getElementById('mistakeEditor').addEventListener('change',()=>{clearTimeout(v73DraftTimer);v73SaveDraft()});
+document.getElementById('mistakeEditor').addEventListener('change',v73SaveDraft);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')v73FlushDraft()});
+window.addEventListener('pagehide',v73FlushDraft);
+window.addEventListener('beforeunload',v73FlushDraft);
 const mistakeFormFields={
  subject:"mistakeSubject",subsubject:"mistakeSubsubject",
  book:"mistakeBook",page:"mistakePage",number:"mistakeNumber",choice:"mistakeChoice",
@@ -8446,6 +8454,7 @@ document.getElementById('v78AiChoice').addEventListener('change',e=>{
 });
 
 function beginMistakeEdit(id){
+ v73CancelDraftSave();
  const m=(state.mistakes||[]).find(x=>String(x.id)===String(id));
  if(!m){alert("수정할 오답을 찾을 수 없습니다.");return}
  editingMistakeId=m.id;
@@ -8465,6 +8474,7 @@ function beginMistakeEdit(id){
  document.getElementById("mistakeSubject").focus({preventScroll:true});
 }
 function cancelMistakeEdit(){
+ v73CancelDraftSave();
  editingMistakeId=null;
  clearMistakeForm();
  setMistakeFormMode(false);v73Status('수정을 취소했습니다. 기존 기록은 변경되지 않았어요.');

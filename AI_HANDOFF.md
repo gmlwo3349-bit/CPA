@@ -2,6 +2,11 @@
 
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.
 
+## V200.8.1 인수인계
+
+- 브랜치 `fix/v200-8-1-draft-safety` (`origin/main` `a3ae16f` 기준). HTML·`version.json`은 `v200.8.1`, 서비스워커 캐시는 `cpa-pass-tracker-network-v200-8-1`입니다.
+- `index.html`의 `v73CancelDraftSave`/`v73FlushDraft`가 `visibilitychange(hidden)`·`pagehide`·`beforeunload` 시 대기 중인 220ms 임시저장을 플러시하고, `v73DiscardDraft`·`beginMistakeEdit`·`cancelMistakeEdit` 시 타이머를 정리합니다. 회귀 테스트는 `node --test tests/v73-draft-safety.test.cjs`입니다.
+
 ## V200.8 인수인계
 
 - 브랜치 `ui/v200-8` (`origin/main` `5c725cb` 기준). HTML·`version.json`은 `v200.8`, 서비스워커 캐시는 `cpa-pass-tracker-network-v200-8`입니다.

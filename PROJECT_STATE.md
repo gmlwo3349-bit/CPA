@@ -1,5 +1,10 @@
 # PROJECT_STATE.md — 현행 프로젝트 상태 스냅샷
 
+## V200.8.1 오답 임시저장 안전성 핫픽스 (`fix/v200-8-1-draft-safety`)
+
+- `a3ae16f`의 `v73ScheduleDraftSave` 220ms 디바운스에서 확인된 결함 3건(마지막 입력 직후 새로고침/종료 시 유실, `visibilitychange`/`pagehide` 미저장, `v73DiscardDraft`·수정 시작/취소 시 예약 타이머 미정리로 인한 이전 임시 입력 재생성)을 최소 수정했습니다.
+- `v73CancelDraftSave`·`v73FlushDraft`를 추가하고 회귀 테스트 `tests/v73-draft-safety.test.cjs` 및 브라우저 재현 검증을 통과했습니다. 학습 기록(`cpaPassTrackerLocalV1`)과 Supabase 동기화 계약은 무변경입니다.
+
 ## V200.8 UX·대비·사용성·성능 개선 후보 (`ui/v200-8`)
 
 - `5c725cb` 기준으로 기존 B안 디자인·250문항 기준·5회독·CAMO/Shadow·학습 기록 및 Supabase 동기화 계약을 유지하며 다크/라이트 모드 대비(오답노트·문제은행·분석·캘린더·설정 하위 카드 및 라이트 모드 `.pro-page-tag`/보조 텍스트), 모바일 44px 터치 영역 및 가독 폰트 크기, 오답노트 `FINAL NOTE만 보기` 필터, 접힌 복습 필터 활성 표시, 접힌 오답노트·안내·휴지통의 지연 렌더링과 오답 입력 임시저장 디바운스를 적용했습니다.
