@@ -2231,3 +2231,190 @@ body.cpa-v128-app #books #cpaThemeSettings{width:auto;min-width:108px;max-width:
   border:0!important;box-shadow:none!important;
  }
 }
+
+/* v200.8: dark/light contrast, typography, touch targets, review/archive/FINAL NOTE/bank polish */
+body.cpa-v128-app .pro-page-hero .pro-page-tag{
+ background:var(--cpa-accent-soft)!important;
+ color:var(--cpa-accent)!important;
+ border-color:var(--cpa-border)!important;
+ font-size:12px!important;
+ font-weight:700;
+}
+body.cpa-v128-app .ai-result.incorrect .ai-result-icon{background:#8a5a12!important;color:#fff!important}
+body.cpa-v128-app :is(
+ #dashDate,#dashStudyBarCaption,#cpaFocusPanel small,.cpa-focus-kicker,
+ .v76-group-label small,.cpa-a6-kpi small,.cpa-a6-kpi em,.cpa-v7-chart-head small,
+ .cpa-v7-donut-inner span,#cpaV7Goals .cpa-v7-key,.cpa-score-stats-metric small,
+ .cpa-v20-tile small,.cpa-v20-tile em,.cpa-v20-row span,.cpa-v20-note,
+ .cpa-fc-kpi small,.cpa-v35-info small,.cpa-v5-progress small,.cpa-v18-kpi small,
+ .cpa-science-note,.v61-note,.cpa-a6-micro,#cpaA6Coverage,.skill-trend-empty,
+ .cpa-fc-footer,#cpaFcAggregate,#cpaNoticeVisibleHint,.cpa-notice-disclaimer,
+ .ypt-import-stage p,.ypt-privacy-note,.ypt-footer-copy p,#yptUploadZone small,
+ #yptUploadZone .ypt-file-types,.ypt-input-unit,#yptStep2,#yptStep3,
+ .timer-guide small,.bank-view-heading span,.bank-analysis-tile span,
+ .performance-meta,.performance-empty,.performance-hint,.bank-set-summary small,
+ #mistakesTools small,#cpaP1DangerMenu>summary,
+ .bank-analysis-tile small,.performance-trend small,.cpa-v7-legend-row span,
+ .cpa-v7-goal-val,.cpa-science-kpi small,.cpa-v72-kpi small,.timer-guide span,
+ #cpaV124ExamInfo,#cpaV101Status,.v73-flow small,.cpa-v72-archive-action small,
+ .cpa-fc-row-top span,.cpa-fc-status,.cpa-fc-detail p,.cpa-v35-action,
+ .cpa-v18-note,#cpaV18Status,#cpaV24ConfirmedSummary,#cpaV109DensityControl small,
+ .dash-card-mini-label,.cpa-v5-subject small,.v76-bank-caption span,
+ #booksTools small,.cal-disclosure-action,.cpa-ypt-archive-kpis small,
+ #yptStep2 b,#yptStep3 b,.ypt-import-results p,.ypt-import-stage small,
+ .v76-bank-link p,.cpa-v47-kpis small,.cpa-v61-kpis small,.v76-bank-kpis small,
+ #cpaV71StabilitySummary small,#cpaV71CauseSummary small,#cpaV86Status small,
+ .cpa-v7-head small,.cpa-v7-head p,.cpa-fc-head p,.cpa-settings-guide small,
+ .cpa-push-schedule-line span
+){
+ color:var(--cpa-ink-muted)!important;
+}
+body.cpa-v128-app :is(
+ #cpaFocusPanel small,.cpa-focus-kicker,#dashStudyBarCaption,.cpa-viz-donut-center span,
+ .v73-old-label,#yptStep1,#yptStep2,#yptStep3,#yptStep1 b,#yptStep2 b,#yptStep3 b,
+ #yptUploadZone .ypt-file-types,.ypt-subject-row td.ypt-flag,
+ .v76-group-label small,.cpa-v7-donut-inner span,.cpa-score-stats-metric small,
+ .cpa-v36-item small,.cpa-v20-tile small,.cpa-v20-tile em,.cpa-a6-kpi small,.cpa-a6-kpi em,
+ .cpa-fc-kpi small,.cpa-v18-kpi small,.cpa-science-kpi small,.bank-analysis-tile span,
+ .cpa-ypt-archive-kpis small,.cpa-v47-kpis small,.cpa-v61-kpis small
+){
+ font-size:11.5px!important;
+}
+body.cpa-v128-app #mistakes #cpaV1222ToggleNote{min-height:44px;padding:8px 14px;touch-action:manipulation}
+body.cpa-v128-app #mistakes .cpa-archive-note-filter{
+ display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 4px;
+ padding:6px 12px;border-radius:var(--cpa-radius-control);
+ border:1px solid var(--cpa-border);background:var(--cpa-surface-soft);
+ color:var(--cpa-ink);font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation;
+}
+body.cpa-v128-app #mistakes .cpa-archive-note-filter input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--cpa-accent)}
+body.cpa-v128-app #mistakes .mistake-item .cpa-v122-note-check{
+ display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;
+}
+body.cpa-v128-app #mistakes .mistake-item .cpa-v122-note-check input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--cpa-accent)}
+body.cpa-v128-app #mistakes .cpa130-review-filters>summary[data-filter-active="true"]{
+ border-color:var(--cpa-accent)!important;background:var(--cpa-accent-soft)!important;color:var(--cpa-ink)!important;
+}
+
+/* Dark mode surfaces & text contrast across all sub-cards, archive, FINAL NOTE, bank, analytics, calendar, settings */
+:root[data-cpa-theme="dark"] body.cpa-v128-app :is(
+ #cpaV36PlanPanel,.mistake-item,.cpa-v122-math-help,#v73Details,.cpa-v72-new-plan,
+ .cpa-v72-kpi,.cpa-goal-field,#cpaV87Forecast,.cpa-v87-body,#cpaV124ExamPanel,
+ #cpaV101FocusPanel,.v73-flow,.cpa-v122-priority,#yptUploadZone,#yptImportStatus,
+ .ypt-import-review-gate,#cpaV108TimerGuide,.cpa-a6-kpi,.cpa-a6-action,
+ .cpa-v7-chart,.cpa-v7-donut-inner,.cpa-v61-kpis>div,.cpa-score-stats-metric,
+ .cpa-v47-kpis>div,.cpa-v38-kpi,.cpa-v5-perf-row,.cpa-v20-tile,.cpa-v20-row,
+ .cpa-fc-kpi,.cpa-fc-row,.cpa-v35-topic,.v76-bank-link,.cpa-science-kpi,
+ #cpaV71StabilitySummary>div,#cpaV71CauseSummary>div,.cumulative-toolbar,
+ .cpa-ypt-archive-kpis>div,#calendarDayDetails,#cpaV81PushDiagnosis,.cpa-priority-info,
+ #calCloudMetrics,#cpaV86Status>div,#cpaV18Diagnostics,.cpa-v18-kpi,
+ #cpaV24ConfirmedDetails,#cpaV109DensityControl,#v61CheckResults,#cpaV112Performance,
+ .bank-analysis-tile,.notice
+){
+ background:var(--cpa-surface-soft)!important;
+ color:var(--cpa-ink)!important;
+ border-color:var(--cpa-border)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app :is(
+ .cpa-v122-math-help code,#v122QuickMath button,.v76-step,.dash-card-mini-label,
+ #yptUploadZone .ypt-file-types,.ypt-review-flag,#yptStep1 b,#yptStep2 b,#yptStep3 b,
+ #cpaNoticeStatus,.pro-page-hero .pro-page-tag,.v73-old-label,.cpa-v72-tag
+){
+ background:var(--cpa-accent-soft)!important;
+ color:var(--cpa-ink)!important;
+ border-color:var(--cpa-border-strong)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #calendar .day{
+ background:var(--cpa-surface-soft)!important;border-color:var(--cpa-border)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #calendar .day.has-logs,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #calendar .day.selected{
+ background:var(--cpa-accent-soft)!important;border-color:var(--cpa-border-strong)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #calendar .day.exam{
+ background:var(--cpa-warn-bg)!important;border-color:var(--cpa-warn)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app .cpa-disclosure-indicator{
+ background:var(--cpa-surface-soft)!important;color:var(--cpa-ink-muted)!important;border-color:var(--cpa-border)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #calendarGrid .day button b,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #calendarDayDetails .item p,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .mistake-item p,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .mistake-item .mistake-meta,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .cpa-review-question-meta .cpa-v72-progress,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .dash-study-progress-heading span,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #cpaFocusItems li,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #cpaV123QuickSummary,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .ypt-subject-row td,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #ptPaceStatus,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .cpa-science-block p,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .cpa-science-row span,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #cpaV1241ScienceAsOf,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .cpa-v47-message,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .v76-bank-caption span,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .v76-bank-kpis>div small,
+:root[data-cpa-theme="dark"] body.cpa-v128-app #resilienceDetails,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .performance-row-label,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .performance-row-count,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .bank-set-score,
+:root[data-cpa-theme="dark"] body.cpa-v128-app .v73-info{
+ color:var(--cpa-ink-body)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app :is(.cpa-science-note a,.cpa-notice-actions a){
+ color:var(--cpa-accent)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app :is(.v73-required,.cpa-p1-danger-body small){
+ color:var(--cpa-p1-danger)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app button.danger{
+ background:var(--cpa-p1-danger-bg)!important;color:var(--cpa-p1-danger)!important;border-color:var(--cpa-p1-danger-border)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app :is(.ypt-subject-row td.ypt-flag,#cpaV71BackupStatus){
+ color:var(--cpa-warn)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #cpaV1222ToggleNote[aria-pressed="true"]{
+ background:var(--cpa-ok-bg)!important;color:var(--cpa-ok)!important;border-color:var(--cpa-ok)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-choice{
+ background:var(--cpa-surface-soft)!important;border-color:var(--cpa-border)!important;color:var(--cpa-ink)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-choice:has(input:checked){
+ background:var(--cpa-accent-soft)!important;border-color:var(--cpa-accent)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-choice.is-correct{
+ background:var(--cpa-ok-bg)!important;border-color:var(--cpa-ok)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-choice.is-correct .ai-choice-text{color:var(--cpa-ok)!important}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-choice.is-wrong{
+ background:var(--cpa-p1-danger-bg)!important;border-color:var(--cpa-p1-danger)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-choice.is-wrong .ai-choice-text{color:var(--cpa-p1-danger)!important}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-result.correct{
+ background:var(--cpa-ok-bg)!important;border-color:var(--cpa-ok)!important;color:var(--cpa-ok)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-result.incorrect{
+ background:var(--cpa-warn-bg)!important;border-color:var(--cpa-warn)!important;color:var(--cpa-warn)!important;
+}
+:root[data-cpa-theme="dark"] body.cpa-v128-app #aiQuestions .ai-result :is(strong,small){color:inherit!important;opacity:1}
+
+@media(max-width:780px){
+ body.cpa-v128-app>header .cpa-v107-status-stack{min-height:44px!important;justify-content:center}
+ body.cpa-v128-app .tab details:not(#mistakeArchiveDisclosure):not(#cpaP1ToolsDrawer):not(#mistakeEditor)>summary{
+  min-height:44px!important;display:flex!important;align-items:center!important;justify-content:space-between;
+  gap:8px;padding-block:10px!important;touch-action:manipulation;
+ }
+ body.cpa-v128-app #v122QuickMath button,
+ body.cpa-v128-app .v73-cause-grid button,
+ body.cpa-v128-app .cpai-weak-toolbar .cpai-weak-filter,
+ body.cpa-v128-app #cumulativeWeekTab,
+ body.cpa-v128-app #cumulativeMonthTab,
+ body.cpa-v128-app #cpaV127Refresh,
+ body.cpa-v128-app #cpaV1241ScienceRefresh,
+ body.cpa-v128-app .cpa-notice-actions a{
+  min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center;
+  touch-action:manipulation;
+ }
+ body.cpa-v128-app #v122QuickMath button{min-width:44px!important}
+ body.cpa-v128-app #prevMonth,
+ body.cpa-v128-app #nextMonth{min-width:44px!important;min-height:44px!important}
+}

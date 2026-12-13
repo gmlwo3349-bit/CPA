@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.7.4</title>
-<meta content="v200.7.4" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v200.8</title>
+<meta content="v200.8" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4742,6 +4742,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div><label>과목</label><select id="mistakeListSubject"><option value="">전체 과목</option><option>세법</option><option>경영학</option><option>재무관리</option><option>재무회계</option><option>경제학</option><option>정부회계</option><option>원가관리회계</option><option>감사</option><option>기업법</option></select></div>
 <div><label>검색</label><input id="mistakeSearch" placeholder="교재, 단원, 문제번호, 내용 검색"/></div>
 </div>
+<label class="cpa-archive-note-filter"><input id="mistakeListFinalOnly" type="checkbox"/> FINAL NOTE만 보기</label>
 <details class="cpa130-note-tools"><summary>FINAL NOTE · 선택 및 내보내기</summary><div class="cpa-v122-note-toolbar">
  <div class="actions"><button type="button" class="secondary" id="v122NoteAll">전체 선택</button><button type="button" class="secondary" id="v122NoteFiltered">현재 검색 결과 선택</button><button type="button" class="secondary" id="v122NoteClear">전체 해제</button><button type="button" class="secondary" id="v122NotePrint">선택 항목 인쇄 / PDF</button><button type="button" class="secondary" id="v122NoteJSON">선택 JSON 백업</button></div>
  <span id="v122NoteCount" class="muted" role="status" aria-live="polite"></span></div></details>
@@ -6353,7 +6354,8 @@ function renderAll(){
  }else if(active==='calendar'){
   renderCalendar();
  }else if(active==='mistakes'){
-  renderMistakes();renderV44Trash();
+  renderMistakes();
+  if(document.getElementById('v75Settings')?.open||document.getElementById('cpaV44TrashPanel')?.open)renderV44Trash();
   if(typeof window.v61RenderReason==='function')window.v61RenderReason();
   if(document.getElementById('cpaV71CauseDetailPanel')?.open&&typeof window.cpaV71RenderCause==='function')window.cpaV71RenderCause();
  }else if(active==='aiQuestions'){
@@ -8016,8 +8018,10 @@ function renderMistakes(){
   :`오늘 복습 ${done}/${target}개 · 기본 목표 ${pct}% 달성`;
  v82RefreshControls();
  renderReviewCard();
- renderMistakeList();
- v72RefreshOverview();
+ const archiveDisclosure=document.getElementById("mistakeArchiveDisclosure");
+ if(!archiveDisclosure||archiveDisclosure.open)renderMistakeList();
+ const guideDisclosure=document.getElementById("v76ReviewGuide");
+ if(!guideDisclosure||guideDisclosure.open)v72RefreshOverview();
  if(typeof window.cpaRenderSmartReview==="function")window.cpaRenderSmartReview();
 }
 function renderReviewCard(){
@@ -8190,7 +8194,8 @@ let cpaV49MistakeLimit=30;
 function renderMistakeList(){
  const subject=document.getElementById("mistakeListSubject").value;
  const q=document.getElementById("mistakeSearch").value.trim().toLowerCase();
- const arr=(state.mistakes||[]).filter(m=>(!subject||v74MistakeSubject(m.subject)===subject)&&(!q||[m.problemId,m.book,m.page,m.number,m.statement,m.subsubject].join(" ").toLowerCase().includes(q)));
+ const finalOnly=!!document.getElementById("mistakeListFinalOnly")?.checked;
+ const arr=(state.mistakes||[]).filter(m=>(!subject||v74MistakeSubject(m.subject)===subject)&&(!finalOnly||m.finalNote===true)&&(!q||[m.problemId,m.book,m.page,m.number,m.statement,m.subsubject].join(" ").toLowerCase().includes(q)));
   const moreButton=document.getElementById("cpaV49MoreMistakes");if(moreButton){moreButton.classList.toggle("hidden",arr.length<=cpaV49MistakeLimit);moreButton.textContent=`오답 30개 더 보기 (${Math.min(cpaV49MistakeLimit,arr.length)} / ${arr.length})`;}
  document.getElementById("mistakeList").innerHTML=arr.length?arr.slice(0,cpaV49MistakeLimit).map(m=>`<div class="mistake-item">
  <strong>${esc([m.subject,m.subsubject,m.book&&(!m.subsubject||m.subsubject!==m.book)?m.book:"",m.number?"문제 "+m.number:""].filter(Boolean).join(" · ")||"오답")}</strong>
@@ -8312,6 +8317,10 @@ document.getElementById("resultCorrect").addEventListener("click",()=>recordRevi
 document.getElementById("resultUnsure").addEventListener("click",()=>recordReview("헷갈림"));
 document.getElementById("resultWrong").addEventListener("click",()=>recordReview("오답"));
 document.getElementById("mistakeListSubject").addEventListener("change",()=>{cpaV49MistakeLimit=30;renderMistakeList()});
+document.getElementById("mistakeListFinalOnly")?.addEventListener("change",()=>{cpaV49MistakeLimit=30;renderMistakeList()});
+document.getElementById("mistakeArchiveDisclosure")?.addEventListener("toggle",e=>{if(e.currentTarget.open)renderMistakeList()});
+document.getElementById("v76ReviewGuide")?.addEventListener("toggle",e=>{if(e.currentTarget.open)v72RefreshOverview()});
+document.getElementById("v75Settings")?.addEventListener("toggle",e=>{if(e.currentTarget.open)renderV44Trash()});
 let cpaV102ArchiveInputTimer=0;document.getElementById("mistakeSearch").addEventListener("input",()=>{clearTimeout(cpaV102ArchiveInputTimer);cpaV102ArchiveInputTimer=setTimeout(()=>{cpaV49MistakeLimit=30;renderMistakeList()},170)});
 document.getElementById("cpaV49MoreMistakes")?.addEventListener("click",()=>{cpaV49MistakeLimit+=30;renderMistakeList()});
 let editingMistakeId=null;
@@ -8385,8 +8394,10 @@ document.getElementById('v73ModeOX').addEventListener('click',()=>{v73SetMode('o
 /* Legacy entry mode is retained in the DOM for backward compatibility but is not available for new edits. */
 document.querySelectorAll('[data-v73-answer]').forEach(b=>b.addEventListener('click',()=>{v73SetOX(b.dataset.v73Answer);v73Status('');v73SaveDraft()}));
 document.querySelectorAll('[data-v73-cause]').forEach(b=>b.addEventListener('click',()=>{v73SelectCause(b.dataset.v73Cause);v73SaveDraft()}));
-document.getElementById('mistakeEditor').addEventListener('input',v73SaveDraft);
-document.getElementById('mistakeEditor').addEventListener('change',v73SaveDraft);
+let v73DraftTimer=0;
+function v73ScheduleDraftSave(){clearTimeout(v73DraftTimer);v73DraftTimer=setTimeout(v73SaveDraft,220);}
+document.getElementById('mistakeEditor').addEventListener('input',v73ScheduleDraftSave);
+document.getElementById('mistakeEditor').addEventListener('change',()=>{clearTimeout(v73DraftTimer);v73SaveDraft()});
 const mistakeFormFields={
  subject:"mistakeSubject",subsubject:"mistakeSubsubject",
  book:"mistakeBook",page:"mistakePage",number:"mistakeNumber",choice:"mistakeChoice",
@@ -13307,17 +13318,17 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  function renderMath(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode()){
   const n=tw.currentNode;if(n.parentElement?.closest('math,textarea,style,script,code'))continue; if(/\\\(|\\\[|\$\$|\[\[/.test(n.nodeValue||''))nodes.push(n);
  }for(const n of nodes)renderTextNode(n)}
- let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;for(const sel of ['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview','#v122MathExplanationPreview'])document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
+ let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const archiveOpen=!$('mistakeArchiveDisclosure')||$('mistakeArchiveDisclosure').open;const sels=archiveOpen?['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview','#v122MathExplanationPreview']:['#reviewCard','#reviewAnswerContent','#v122MathPreview','#v122MathExplanationPreview'];for(const sel of sels)document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
  function refreshCount(){const v=$('v122NoteCount');if(v&&typeof state!=='undefined'){const arr=(state.mistakes||[]).filter(m=>m.finalNote===true&&m.sample!=='예'&&m.sample!==true);{const next='선택 '+arr.length+' / 전체 '+(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true).length+'건';if(v.textContent!==next)v.textContent=next}}}
  const preview=$('v122MathPreview'),input=$('mistakeStatement');
  const explPreview=$('v122MathExplanationPreview'),explInput=$('mistakeExplanation');
  let focusedEditor=input;
  const editorFields=new Set(['mistakeStatement','mistakeExplanation','mistakeWhy','mistakeTrap','mistakeMemo']);
  document.getElementById('mistakeEditor')?.addEventListener('focusin',e=>{if(editorFields.has(e.target.id))focusedEditor=e.target});
- function previewOne(field,target){if(!field||!target)return;const t=field.value;target.replaceChildren();if(!/\\\(|\\\[|\$\$|\[\[/.test(t))return;target.textContent=t;renderMath(target)}
+ function previewOne(field,target){if(!field||!target)return;const t=field.value;if(!/\\\(|\\\[|\$\$|\[\[/.test(t)){if(target.childNodes.length)target.replaceChildren();return;}target.replaceChildren();target.textContent=t;renderMath(target)}
  function previewUpdate(){previewOne(input,preview);previewOne(explInput,explPreview)}
- input?.addEventListener('input',previewUpdate);
- explInput?.addEventListener('input',previewUpdate);
+ input?.addEventListener('input',()=>previewOne(input,preview));
+ explInput?.addEventListener('input',()=>previewOne(explInput,explPreview));
  // One click inserts actual Unicode characters or a short editable math template.
  $('v122QuickMath')?.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
  $('v122QuickMath')?.addEventListener('click',e=>{
@@ -13346,8 +13357,8 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  function selected(){return (state.mistakes||[]).filter(m=>m&&m.finalNote===true&&m.sample!=='예'&&m.sample!==true)}
  function allCandidates(){return (state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true)}
  function candidatesInFilter(){
-  const subject=$('mistakeListSubject')?.value||'',q=($('mistakeSearch')?.value||'').trim().toLowerCase();
-  return allCandidates().filter(m=>(!subject||v74MistakeSubject(m.subject)===subject)&&(!q||[m.problemId,m.book,m.page,m.number,m.statement,m.subsubject].join(' ').toLowerCase().includes(q)));
+  const subject=$('mistakeListSubject')?.value||'',q=($('mistakeSearch')?.value||'').trim().toLowerCase(),finalOnly=!!$('mistakeListFinalOnly')?.checked;
+  return allCandidates().filter(m=>(!subject||v74MistakeSubject(m.subject)===subject)&&(!finalOnly||m.finalNote===true)&&(!q||[m.problemId,m.book,m.page,m.number,m.statement,m.subsubject].join(' ').toLowerCase().includes(q)));
  }
  function bulkNote(mode){
   const rows=mode==='filtered'?candidatesInFilter():allCandidates();

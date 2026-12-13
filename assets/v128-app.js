@@ -206,6 +206,29 @@
   new MutationObserver(()=>{if(dangerMenu.open)dangerMenu.open=false;}).observe(reviewCard,{childList:true});
  }
 
+ /* v200.8: Reflect active review filter state in the collapsed filter summary (read-only). */
+ const filterSummary=document.querySelector('#mistakes .cpa130-review-filters > summary');
+ const filterSubject=$('reviewSubject'),filterState=$('reviewFilter');
+ if(filterSummary&&filterSubject&&filterState){
+  const updateFilterSummary=()=>{
+   const subj=filterSubject.value;
+   const stateVal=filterState.value;
+   const parts=[];
+   if(subj)parts.push(subj);
+   if(stateVal&&stateVal!=='due'){
+    const opt=filterState.options[filterState.selectedIndex];
+    parts.push((opt?.textContent||stateVal).trim());
+   }
+   const active=parts.length>0;
+   const label=active?'과목·복습 상태 필터 ('+parts.join(' · ')+')':'과목·복습 상태 필터';
+   if(filterSummary.textContent!==label)filterSummary.textContent=label;
+   if(filterSummary.dataset.filterActive!==String(active))filterSummary.dataset.filterActive=String(active);
+  };
+  updateFilterSummary();
+  filterSubject.addEventListener('change',updateFilterSummary);
+  filterState.addEventListener('change',updateFilterSummary);
+ }
+
  window.CPA_V128_FOCUS={enabled:()=>document.body.classList.contains('cpa-v128-focus'),setFocus};
 })();
 /* v128.8.0 — unified 1.75px line icons. Text labels remain available to assistive tech. */
