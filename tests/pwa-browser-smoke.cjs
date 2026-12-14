@@ -123,7 +123,13 @@ async function checkTopics(browser,base){
     return {date:window.CPA_CAMO.localDay(d),result,schedule:'v72'};
    });
    state.mistakes=[1,2,3].map(id=>({id,subject:'세법',chapter:'공제',createdAt:history[0].date,reviewHistory:history}));
-   return JSON.stringify(state.mistakes);
+   // The app initializes legacy OX and scheduling fields on the first render.
+   // Complete that step before comparing the full records across topic analysis.
+   renderAll();
+   const baseline=JSON.stringify(state.mistakes);
+   renderAll();
+   if(JSON.stringify(state.mistakes)!==baseline)throw Error('Unstable synthetic review baseline');
+   return baseline;
   });
   for(const id of ['v76ReviewDetail','cpaV63ReviewMore']){
    const more=page.locator('#'+id);
