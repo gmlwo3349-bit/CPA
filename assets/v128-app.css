@@ -2436,3 +2436,52 @@ body.cpa-v128-app #mistakes .cpa130-review-filters>summary[data-filter-active="t
 .cpa-v2013-subfold{margin-top:8px}
 .cpa-v2013-subfold>summary{cursor:pointer;font-weight:600;font-size:.86rem}
 :root[data-cpa-theme="dark"] .cpa-v2013-hold{color:var(--cpa-warn,#fbbf24)}
+
+/* Integrated analysis, using the app's light/dark B tokens. */
+body.cpa-v128-app #analytics #cpaV110AnalyticsNav.cpa-v110-nav{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--cpa-surface-soft)!important;border-color:var(--cpa-border)!important;padding:6px}
+body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{grid-column:span 3;min-width:0;padding-inline:2px!important;font-size:13px}
+body.cpa-v128-app #analytics #cpaV110AnalyticsNav button:nth-of-type(-n+3){grid-column:span 4;font-weight:750}
+#analytics #cpaV110AnalyticsNav button[aria-pressed=true],#cpaStrategy .st-range button[aria-pressed=true]{background:var(--cpa-action)!important;color:var(--cpa-action-ink)!important}
+#cpaStrategy{color:var(--cpa-ink);font-variant-numeric:tabular-nums;min-width:0}
+#cpaStrategy .st-heading,#cpaStrategy .st-line,#cpaStrategy .st-range{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cpaStrategy .st-heading{margin:16px 0 12px}
+#cpaStrategy h2,#cpaStrategy h3{margin:0 auto 0 0;font-size:17px}
+#cpaStrategy h3{font-size:15px;margin-bottom:12px}
+#cpaStrategy label{margin:0;font-size:12px}
+#cpaStrategy select{width:auto;min-height:44px;margin:0}
+#cpaStrategy .st-kpis,#cpaStrategy .st-periods,#cpaStrategy .st-subjects{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#cpaStrategy .st-kpis{margin-bottom:12px}
+#cpaStrategy .st-kpis>div,#cpaStrategy .st-subjects>div{padding:14px;border-radius:12px;background:var(--cpa-surface);border:1px solid var(--cpa-border);overflow-wrap:anywhere}
+#cpaStrategy small,#cpaStrategy .st-note{font-size:12px;line-height:1.55;color:var(--cpa-ink-muted);font-weight:500;overflow-wrap:anywhere}
+#cpaStrategy .st-kpis strong,#cpaStrategy .st-periods strong{display:block;margin:5px 0;font-size:clamp(16px,2vw,21px);letter-spacing:-.04em}
+#cpaStrategy .st-block,#analytics #cpaVizOverview{padding:16px;margin:0 0 12px;border:1px solid var(--cpa-border);border-radius:14px;background:var(--cpa-surface);min-width:0}
+#cpaStrategy .st-periods,#cpaStrategy .st-subjects{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cpaStrategy .st-periods{padding:10px;background:var(--cpa-surface-soft);border-radius:10px;text-align:center;gap:4px}
+#cpaStrategy .st-range{justify-content:flex-end;margin:10px 0}
+#cpaStrategy .st-range button{min-height:44px;padding:6px 16px}
+#cpaStrategy .st-bars>div{display:grid;grid-template-columns:60px 1fr 100px;gap:8px;font-size:12px;align-items:center;min-height:26px}
+#cpaStrategy .st-bars b{text-align:right}
+#cpaStrategy .st-bars div div{height:9px;border-radius:3px;background:var(--cpa-surface-soft)}
+#cpaStrategy .st-bars i{display:block;height:100%;border-radius:3px;background:var(--cpa-navy-mid)}
+:root[data-cpa-theme=dark] #cpaStrategy .st-bars i{background:var(--cpa-ink-muted)}
+#cpaStrategy .st-line{font-size:13px;margin-bottom:8px}
+#cpaStrategy .st-line strong{font-size:15px}
+#cpaStrategy .st-note{margin:8px 0 0}
+#cpaStrategy summary,#analytics #cpaVizOverview>summary,#cpa130AnalyticsScore>summary{cursor:pointer;font-weight:700;font-size:14px;padding:10px 0;min-height:44px}
+#cpaStrategy summary small{display:block;margin-top:4px}
+#cpaStrategy details h3{margin-top:18px}
+#cpaStrategy .st-table{max-width:100%;overflow-x:auto}
+#cpaStrategy .st-table table{width:100%;font-size:13px;min-width:0;border-collapse:collapse}
+#cpaStrategy .st-table :is(td,th){padding:10px 7px;white-space:nowrap;text-align:right;border-bottom:1px solid var(--cpa-border)}
+#cpaStrategy .st-table :is(td,th):first-child{text-align:left}
+@media(max-width:900px){
+ #cpaStrategy .st-kpis,#cpaStrategy .st-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ #cpaStrategy .st-subjects{grid-template-columns:minmax(0,1fr)}
+ #cpaStrategy .st-block,#cpaStrategy .st-kpis>div{padding:12px}
+ #cpaStrategy .st-periods strong{font-size:13px}
+ #cpaStrategy .st-periods{padding:8px 2px}
+ #cpaStrategy .st-bars>div{grid-template-columns:52px 1fr 89px;gap:4px}
+ #analytics #cpaV110AnalyticsNav button{font-size:12px}
+}

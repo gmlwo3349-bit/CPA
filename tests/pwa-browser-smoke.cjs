@@ -6,7 +6,7 @@ const root=process.cwd(),prefix='/CPA/';
 const worker=fs.readFileSync('sw.js','utf8');
 const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/camo-research-statistics.js','assets/v2013-allocator.js','assets/v2013-allocator-ui.js','assets/v2014-prediction.js','assets/v2014-prediction-ui.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/camo-research-statistics.js','assets/v2013-allocator.js','assets/v2013-allocator-ui.js','assets/v2014-prediction.js','assets/v2014-prediction-ui.js','assets/v2015-strategy.js','assets/v2015-study.js','assets/v2015-strategy-ui.js'];
 const priorDir=process.env.CPA_PWA_PRIOR_DIR;
 const priorVersion='v201.1.0';
 const priorWorker=priorDir&&fs.readFileSync(path.join(priorDir,'sw.js'),'utf8');
@@ -272,6 +272,50 @@ async function checkReleaseUpgrade(browser,base){
   console.log('PASS',priorVersion,'offline edit survives upgrade, offline reopen and reconnect');
  }finally{servePrior=false;failTransport=false;await context.close()}
 }
+async function checkStrategy(browser,base){
+ for(const [width,colorScheme] of [[320,'light'],[390,'dark'],[1366,'light'],[1280,'dark']]){
+  const context=await browser.newContext({serviceWorkers:'block',viewport:{width,height:900},colorScheme});
+  try{
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base+'index.html');
+   await page.waitForSelector('body.cpa-v128-app');
+   const snapshot=()=>page.evaluate(()=>JSON.stringify([state,...['cpaPassTrackerLocalV1','cpa_timer_results_v1','cpa_timer_deleted_v1'].map(k=>localStorage.getItem(k))]));
+   await page.evaluate(()=>{
+    const day=n=>new Date(Date.parse(dateISO()+'T00:00:00Z')-n*86400000).toISOString().slice(0,10);
+    Object.assign(state,{scores:[],logs:[],yptDaily:[],yptMonthly:{'2026-01':3600},yptExactMonths:[],yptWeeklyArchive:[['2026-02-02',7200]],mistakes:[],examTargets:{}});
+    for(const s of examSubjects){
+     state.examTargets[s]=examMax[s]*.8;
+     for(let j=0;j<10;j++)state.scores.push({subject:s,date:day(j+1),kind:'기출',examRound:'S'+j,max:examMax[s],score:examMax[s]*(.5+j/50)});
+    }
+    for(let j=0;j<28;j++)state.logs.push({date:day(j),minutes:60,subject:'세법'});
+    localStorage.setItem('cpa_timer_results_v1',JSON.stringify([{id:'fixture',kind:'exam',subject:'1교시 (경영학 / 경제원론)',plannedSeconds:7200,elapsedSeconds:6100,solved:40,correct:32,createdAt:new Date().toISOString()}]));
+   });
+   const before=await snapshot();
+   await page.locator('#tabs [data-tab="analytics"]').first().evaluate(b=>b.click());
+   await page.waitForFunction(()=>document.querySelector('#stReport')?.textContent.length>0,null,{timeout:5000});
+   const report=page.locator('#stReport');
+   assert.match(await report.textContent(),/완전한 회차 10회/);
+   assert.equal(await page.locator('html').getAttribute('data-cpa-theme'),colorScheme);
+   await report.getByRole('button',{name:'주간',exact:true}).click();
+   await report.locator('details').evaluateAll(nodes=>nodes.forEach(d=>d.open=true));
+   assert.match(await report.textContent(),/100분 기준 1회/);
+   const overflow=()=>page.evaluate(()=>[...document.querySelectorAll('#cpaStrategy, #stReport, #cpaV110AnalyticsNav, #stReport .st-block')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.id||e.className));
+   assert.deepEqual(await overflow(),[]);
+   await page.selectOption('#stKind',{label:'모의고사'});
+   assert.match(await report.textContent(),/완전한 회차 0회/);
+   await page.locator('#cpaV110AnalyticsNav [data-mode="subjects"]').click();
+   await page.waitForFunction(()=>document.querySelector('#stReport').dataset.view==='false',null,{timeout:5000});
+   assert.deepEqual(await overflow(),[]);
+   assert.equal(await snapshot(),before);
+   const labels=await page.evaluate(()=>[...document.querySelectorAll('body :is(h1,h2,h3,h4,summary,button,label,legend,option,th,.dash-section-kicker)')]
+    .filter(e=>/(?:^|[\s(·])v\d{2,3}(?:\.\d+)*(?=[\s)·]|$)/i.test(e.textContent)).map(e=>e.textContent.trim().slice(0,90)));
+   assert.deepEqual(labels,[]);
+   assert.deepEqual(errors,[]);
+   console.log('PASS integrated analysis, visible labels and immutable state',width,colorScheme);
+  }finally{await context.close()}
+ }
+}
 async function run(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port+prefix;
@@ -311,6 +355,8 @@ async function run(){
    await offline.waitForSelector('body.cpa-v128-app',{timeout:15000});
    assert.equal(await offline.locator('meta[name=cpa-tracker-version]').getAttribute('content'),version);
    const css=await offline.evaluate(async()=>{const r=await fetch('./assets/v128-app.css');return r.ok&&(await r.text()).length>0});assert.equal(css,true);
+   await offline.locator('#tabs [data-tab="analytics"]').first().evaluate(b=>b.click());
+   await offline.waitForSelector('#stReport .st-kpis',{timeout:5000});
    assert.ok(transportFailures>failuresBefore,'origin observed failed requests');
    failTransport=false;
    const resumed=await page.evaluate(async()=> (await (await fetch('./version.json')).json()).version);assert.equal(resumed,version);
@@ -373,6 +419,7 @@ async function run(){
   await checkForecast(browser,base);
   await checkTopics(browser,base);
   await checkAllocator(browser,base);
+  await checkStrategy(browser,base);
   if(priorDir){await checkReleaseUpgrade(browser,base);await checkMixedAnalysis(browser,base)}
  }finally{await browser.close();server.close()}
 }
