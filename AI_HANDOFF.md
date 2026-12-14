@@ -2,6 +2,8 @@
 
 ## V201.3.0 과목별 추가 공부시간 배분 비교 (PR 후보)
 
+PR #95 대기열 변경 시 `node --test tests/v2013-allocator.test.cjs`로 운영 `v82DueQueue`와 문항 ID·순서 및 CAMO 중앙값·P75 예상시간을 대사하세요.
+
 기준 `ea162bd`, 브랜치 `feature/v201-3-0-allocator`. `assets/v2013-allocator.js`(DOM/저장소 비의존 순수 계산), `assets/v2013-allocator-ui.js`, `tests/v2013-allocator.test.cjs`를 확인하세요. HTML·`version.json`은 `v201.3.0`, 서비스워커 캐시는 `cpa-pass-tracker-network-v201-3-0`입니다. 실제 iPhone PWA·운영 Supabase는 미검증입니다.
 
 ## V201.2.0 취약단원 정밀 분석 (PR 후보)

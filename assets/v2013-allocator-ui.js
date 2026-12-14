@@ -97,7 +97,9 @@
   const kind=kindSel?.value||'기출';
   const res=window.CPA_STUDY_ALLOCATOR.allocate({
    state:typeof state!=='undefined'?state:{},
-   asOf,kind
+   asOf,kind,
+   priorityMode:document.getElementById('v122PriorityMode')?.value,
+   activeReviewId:typeof activeReviewId==='undefined'?null:activeReviewId
   });
   const b=res.budget,q=res.inputs?.queue,st=res.inputs?.study;
   const nodes=[];

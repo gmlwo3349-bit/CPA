@@ -56,8 +56,10 @@
  /* Exact read-only mirror of v73IsOX / v73AnswerOf / v82NeedsOX. */
  function isOX(m){return !!m&&m.oxMode===true}
  function oxAnswerOf(m){
-  const raw=str(m?.oxAnswer||m?.answer||'').toUpperCase();
-  return raw==='O'||raw==='X'?raw:'';
+  const raw=str(m.actualJudgment||'').toUpperCase();
+  if(raw==='O'||raw==='X')return raw;
+  const answer=str(m.correctAnswer||'').toUpperCase();
+  return answer==='O'||answer==='X'?answer:'';
  }
  function needsOX(m){return isOX(m)&&!oxAnswerOf(m)}
 
@@ -66,7 +68,7 @@
  }
 
  function v72Active(m){
-  return !!m?.memoryPlan&&m.memoryPlan.kind==='spaced5-v72'&&m.memoryPlan.active===true;
+  return !!m?.memoryPlan&&m.memoryPlan.kind==='spaced5-v72'&&m.memoryPlan.active!==false;
  }
 
  /* Exact read-only mirror of v72Due(m, date) using only history up to asOf. */
@@ -104,15 +106,12 @@
 
  function priorityScore(m,hist,asOf){
   const h=failStatsUpTo(hist,asOf);
-  const overdue=validDay(m.nextReview)&&m.nextReview<asOf?Math.min(14,dayDiff(m.nextReview,asOf)):0;
-  let score=overdue*4+Math.min(6,h.wrong30)*12+Math.min(6,h.unsure30)*7;
-  if(h.recentWrong)score+=14;
-  if(h.recentUnsure)score+=8;
-  if(m.importance==='상')score+=10;
-  else if(m.importance==='중')score+=4;
-  if(m.memoryPlan?.recovery)score+=12;
-  if(!Number(m.reviewCount||0))score+=5;
-  return score;
+  const age=validDay(m.nextReview)?Math.max(0,dayDiff(m.nextReview,asOf)):0;
+  return Math.min(30,age*3)+Math.min(30,h.wrong30*9)+Math.min(16,h.unsure30*4)
+   +(h.recentWrong?18:0)+(h.recentUnsure?8:0)
+   +(m.lastResult==='오답'?16:m.lastResult==='헷갈림'?8:0)
+   +(m.importance==='상'?10:m.importance==='중'?5:0)
+   +(m.memoryPlan?.recovery?8:0);
  }
 
  function fairQueue(entries,asOf){
@@ -135,7 +134,7 @@
 
  /* Read-only mirror of v82DueQueue + v125SupplementQueue (no rollover, no extra practice, no state writes).
     Distinguishes target-met vs shortfall vs blocked-ox, and preserves due items practiced today that still need regular review. */
- function buildMandatoryQueue(state,asOf){
+ function buildMandatoryQueue(state,asOf,{priorityMode='smart',activeReviewId=null}={}){
   const rawMistakes=Array.isArray(state?.mistakes)?state.mistakes:[];
   const target=dailyTargetFor(state,asOf);
   const v125=asOf>=CPA_V125_START;
@@ -159,7 +158,7 @@
   for(const e of uniqueEntries){
    e.seenToday=e.hist.some(h=>h.date===asOf);
    e.regularToday=hasRegularReviewToday(e.hist,asOf);
-   if(e.seenToday)uniqueDone++;
+   if(v125?e.seenToday:e.regularToday)uniqueDone++;
   }
   const mandatoryDone=Math.min(uniqueDone,target);
   const mandatoryRemaining=Math.max(0,target-uniqueDone);
@@ -167,8 +166,13 @@
   const allDue=uniqueEntries.filter(e=>isV72Due(e.m,asOf,e.hist));
   const blockedOxDue=allDue.filter(e=>needsOX(e.m));
   const readyDue=allDue.filter(e=>!needsOX(e.m)&&(!v125||!e.regularToday));
-  readyDue.sort((a,b)=>priorityScore(b.m,b.hist,asOf)-priorityScore(a.m,a.hist,asOf)||(a.m.nextReview||'9999-12-31').localeCompare(b.m.nextReview||'9999-12-31')||a.id.localeCompare(b.id));
-  const rankedDue=fairQueue(readyDue,asOf);
+  const byDate=priorityMode==='date';
+  for(const e of readyDue)e.score=priorityScore(e.m,e.hist,asOf);
+  readyDue.sort((a,b)=>{
+   const date=a.m.nextReview.localeCompare(b.m.nextReview),score=b.score-a.score;
+   return (byDate?date||score:score||date)||a.id.localeCompare(b.id);
+  });
+  const rankedDue=byDate?readyDue:fairQueue(readyDue,asOf);
   const readyDueIds=new Set(readyDue.map(e=>e.id));
 
   /* Due items already practiced today (practice-v80) still need regular review and consume 0 new unique slots. */
@@ -202,6 +206,11 @@
    }
   }
 
+  if(mandatoryRemaining>0&&activeReviewId!==null&&!selected.some(e=>e.id===String(activeReviewId))){
+   const pinned=available.find(e=>e.id===String(activeReviewId));
+   const lastSlot=selected.map(e=>countedDueIds.has(e.id)).lastIndexOf(false);
+   if(pinned&&lastSlot>=0){selected.splice(lastSlot,1);selected.push(pinned)}
+  }
   const dueCount=selected.filter(e=>readyDueIds.has(e.id)).length;
   const supplementCount=selected.length-dueCount;
   const shortfallCount=slots;
@@ -683,7 +692,7 @@
   return {status:'ready',sampleCounts,budget:budgetRuns,mae:maeRuns,planDeficit:planDeficitRuns,vulnerability:vulnerabilityRuns,loo:looRuns};
  }
 
- function allocate({state,asOf,kind='기출',constraints=null,dailyBudgetHours=null,todayStudyConfirmed=false,deps={}}={}){
+ function allocate({state,asOf,kind='기출',constraints=null,dailyBudgetHours=null,todayStudyConfirmed=false,deps={},priorityMode,activeReviewId}={}){
   if(!isObj(state)||!validDay(asOf)){
    return {mode:'read-only',status:'hold',reasons:['INVALID_INPUT'],asOf:asOf||null};
   }
@@ -698,7 +707,7 @@
 
   const plan=aggregatePlan(state);
   const study=analyzeStudyHistory(state,asOf,todayStudyConfirmed);
-  const queue=buildMandatoryQueue(state,asOf);
+  const queue=buildMandatoryQueue(state,asOf,{priorityMode,activeReviewId});
   const reviewCost=estimateReviewCost(asOf,queue,costApi);
   const scores=extractScoreGaps(state,asOf,kind,evidenceApi,1);
   const topics=aggregateTopics(state,asOf,topicApi,null);

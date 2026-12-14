@@ -326,3 +326,54 @@ test('water-filling, constraints, zero remaining weight, and A0 score-free tie-b
  assert.ok(tinyDefault.reasons.includes('INFEASIBLE_CONSTRAINTS'));
  assert.match(tinyDefault.constraints.ruleText,/실현 불가/);
 });
+test('mandatory IDs, order and CAMO time match production v82DueQueue',()=>{
+ const html=read('index.html');
+ const names='v72Active v72DayDiff v72History v72Due v73AnswerOf v73IsOX cpaV80PracticeToday v125Enabled v82Target v125Seen v125Done v125LastSeen v125StableKey v125SupplementQueue v82Rollover v82CountCompleted v82NeedsOX cpaV122FailStats cpaV122Score v82Priority cpaV1222FairQueue v82DueQueue';
+ const source=names.split(' ').map(name=>{
+  const start=html.indexOf('function '+name+'(');
+  assert.ok(start>=0,name);
+  const lineEnd=html.indexOf('\n',start);
+  return html.slice(start,html.slice(start,lineEnd).trimEnd().endsWith('}')?lineEnd:html.indexOf('\n}',lineEnd)+2);
+ }).join('\n');
+ const items=[
+  {lastResult:'오답',oxMode:true,actualJudgment:'X'},
+  {wrongAttempts:1,attemptAge:8},
+  {wrongAttempts:6,unsureAttempts:6},
+  {age:14,importance:'중'},
+  {age:9,importance:'상',memoryPlan:{recovery:true}},
+  {age:1,lastResult:'헷갈림',unsureAttempts:2},
+  {reviewCount:0,oxMode:true,correctAnswer:'O'},
+  {status:'확실',memoryPlan:{kind:'spaced5-v72'}},
+  {practiced:true},{age:-3},{age:-3}
+ ].map(({age=0,practiced,attemptAge=7,wrongAttempts,unsureAttempts,...fields},i)=>({
+  id:String(100+i),subject:'세법',reviewCount:3,nextReview:addDays(AS_OF,-age),...fields,
+  reviewHistory:[
+   ...[12,10,8].map(d=>({date:addDays(AS_OF,-d),schedule:'v72',result:'정답',oxChoice:'O',camoTimingV1:makeTiming(10000,10000+i*5000+(d===8?60000:0))})),
+   ...(wrongAttempts||unsureAttempts||practiced?[{date:addDays(AS_OF,practiced?0:-attemptAge),schedule:'practice-v80',wrongAttempts,unsureAttempts}]:[])
+  ]
+ }));
+ for(const priorityMode of ['smart','date']){
+  for(const [slots,activeReviewId] of [[10,null],[3,null],[3,110],[3,100],[0,110]]){
+   const state={mistakes:items.concat(Array.from({length:249-slots},(_,i)=>({
+    id:'done'+i,nextReview:AS_OF,reviewHistory:[{date:AS_OF,schedule:'v72'}]
+   })))};
+   const live=vm.runInNewContext(source+'\nv82DueQueue()',{
+    state,activeReviewId,isoToday:()=>AS_OF,CPA_V125_START:'2026-12-04',
+    v82AllowanceDay:AS_OF,v82ExtraAllowance:0,v125ExtraMode:false,v125AllowRepeat:false,
+    document:{getElementById:()=>({value:priorityMode})}
+   });
+   const q=allocator.buildMandatoryQueue(state,AS_OF,{priorityMode,activeReviewId});
+   const ids=Array.from(live.queue,m=>m.id);
+   assert.deepEqual(q.queue.map(e=>e.id),ids,priorityMode+' '+slots+' '+activeReviewId);
+   const cost=allocator.estimateReviewCost(AS_OF,q,reviewCost);
+   const fit=reviewCost.fit(state.mistakes,AS_OF);
+   const estimates=ids.map(id=>fit.estimate(id));
+   assert.ok(cost.ready&&estimates.every(e=>e?.level==='item'));
+   for(const [key,total] of [['seconds','medianSeconds'],['p75Seconds','p75Seconds']]){
+    const seconds=estimates.reduce((sum,e)=>sum+e[key],0);
+    assert.equal(cost[total],seconds);
+    assert.equal(cost[total.replace("Seconds","Minutes")],Math.ceil(seconds/60));
+   }
+  }
+ }
+});
