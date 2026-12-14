@@ -1,5 +1,9 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V201.2.0 취약단원 정밀 분석 (PR 후보)
+
+기준 7e180a7. assets/v2012-topics.js와 tests/v2012-topics.test.cjs를 확인하세요. 등록일은 createdAt과 camoRegisteredAt 중 확인되는 가장 늦은 현지 날짜를 사용합니다. 둘 다 없거나 값이 잘못된 문항은 새 분석에서 제외합니다. 실제 iPhone·운영 Supabase는 미검증입니다.
+
 ## V201.1.0 과목별 예측 검증 (PR 후보)
 
 feature/v201-1-0-forecast. assets/v1289-evidence-core.js의 forecast와 tests/v201-forecast.test.cjs를 참조하세요. V201.0.1에서 업데이트 및 신구 자산 혼재를 검증합니다. 실제 iPhone PWA·운영 Supabase는 미검증입니다.

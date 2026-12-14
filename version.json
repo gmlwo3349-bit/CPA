@@ -1,9 +1,10 @@
 {
-  "version": "v201.1.0",
+  "version": "v201.2.0",
   "releaseDate": "2026-12-14",
   "activationDate": "2026-12-04",
-  "summary": "과목별 목표 격차 및 M0·M1·M2 순차검증",
+  "summary": "등록 오답문항의 최근 30일 취약단원 정밀 분석",
   "changes": [
+    "정규 복습의 지속 취약·망각·불안정·회복 지표와 고정 기준 민감도 표시",
     "M1 기본 예측과 목표 격차, 동일 회차 오차를 득점률 차이와 과목 배점으로 비교",
     "D안 기준 성적 검증, 최초 응시 전 세부과목 학습량 집계, CAMO 연구의 미래 등록 문항 제외",
     "이전 분석 모듈이 함께 로드된 경우 학습과학 분석만 보류",
@@ -45,8 +46,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "57ac151 (v201.0.1)",
-  "sourceBranch": "feature/v201-1-0-forecast",
+  "rollbackVersion": "7e180a7 (v201.1.0)",
+  "sourceBranch": "feature/v201-2-0-topic",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",

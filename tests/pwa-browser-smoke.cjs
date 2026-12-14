@@ -6,9 +6,9 @@ const root=process.cwd(),prefix='/CPA/';
 const worker=fs.readFileSync('sw.js','utf8');
 const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/camo-research-statistics.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/camo-research-statistics.js'];
 const priorDir=process.env.CPA_PWA_PRIOR_DIR;
-const priorVersion='v201.0.1';
+const priorVersion='v201.1.0';
 const priorWorker=priorDir&&fs.readFileSync(path.join(priorDir,'sw.js'),'utf8');
 if(priorDir)assert.equal(JSON.parse(fs.readFileSync(path.join(priorDir,'version.json'),'utf8')).version,priorVersion);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
@@ -109,6 +109,36 @@ async function checkForecast(browser,base){
   console.log('PASS D forecast navigation, goals, units and immutable inputs at 320px');
  }finally{await context.close()}
 }
+async function checkTopics(browser,base){
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:720}});
+ try{
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(base+'index.html');
+  await page.locator('#tabs button[data-tab="analytics"]').evaluate(button=>button.click());
+  await page.locator('#cpaV110AnalyticsNav button[data-mode="review"]').click();
+  const before=await page.evaluate(()=>{
+   const history=['오답','헷갈림','오답','정답','정답'].map((result,i)=>{
+    const d=new Date();d.setDate(d.getDate()+i-4);
+    return {date:window.CPA_CAMO.localDay(d),result,schedule:'v72'};
+   });
+   state.mistakes=[1,2,3].map(id=>({id,subject:'세법',chapter:'공제',createdAt:history[0].date,reviewHistory:history}));
+   return JSON.stringify(state.mistakes);
+  });
+  for(const id of ['v76ReviewDetail','cpaV63ReviewMore']){
+   const more=page.locator('#'+id);
+   if(!await more.evaluate(el=>el.open))await more.locator(':scope > summary').click({timeout:5000});
+  }
+  await page.locator('#cpaTopicDetail > summary').click({timeout:5000});
+  const out=page.locator('#cpaTopicResults');
+  await out.locator('summary').click({timeout:5000});
+  assert.match(await out.textContent(),/지속 취약 .*66\.7% · 해당 \/ 해당 \/ 미달/);
+  assert.ok(await out.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),before);
+  assert.deepEqual(errors,[]);
+  console.log('PASS regular topic transitions and sensitivity at 320px');
+ }finally{await context.close()}
+}
 async function checkMixedAnalysis(browser,base){
  for(const file of ['index.html','assets/v1289-evidence-core.js']){
   const context=await browser.newContext({serviceWorkers:'block'});
@@ -120,7 +150,7 @@ async function checkMixedAnalysis(browser,base){
    await page.locator('#tabs button[data-tab="analytics"]').evaluate(button=>button.click());
    await page.evaluate(()=>{document.getElementById('cpaV1241Science').open=true;window.cpaV1241Render()});
    const status=await page.locator('#cpaV1241ScienceAsOf').textContent();
-   assert.match(status,file==='index.html'?/저장 없이 계산/:/분석 보류/);
+   assert.match(status,/저장 없이 계산/);
    assert.equal(await page.evaluate(()=>window.CPA_D_EVIDENCE.analyze({},'2026-12-09').valid),0);
    assert.deepEqual(errors,[]);
    console.log('PASS mixed analysis with previous',file);
@@ -168,6 +198,8 @@ async function checkReleaseUpgrade(browser,base){
   page=await context.newPage();
   await page.goto(base+'index.html');
   await assertBuild(version);
+  await page.evaluate(()=>{document.getElementById('cpaTopicDetail').open=true});
+  await page.waitForFunction(()=>document.getElementById('cpaTopicResults').textContent.includes('문항별 동일 가중'));
   assert.ok(await page.evaluate(()=>window.cpaV1241Render()?.today));
   assert.deepEqual(await findLog(),log);
   assert.equal(await raw(),before);
@@ -276,6 +308,7 @@ async function run(){
    console.log('PASS failed update retries and completes after origin recovery');
   }finally{failAsset='';await partial.close()}
   await checkForecast(browser,base);
+  await checkTopics(browser,base);
   if(priorDir){await checkReleaseUpgrade(browser,base);await checkMixedAnalysis(browser,base)}
  }finally{await browser.close();server.close()}
 }
