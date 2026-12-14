@@ -2,6 +2,8 @@
 
 ## V201.0.1 Data Integrity Hotfix (PR 후보)
 
+PR #92의 HTML·version.json은 v201.0.1, 서비스워커는 cpa-pass-tracker-network-v201-0-1입니다. V200.8.1 업데이트 후 오프라인 재실행과 신구 분석 모듈 혼재를 합성 기록으로 검사합니다.
+
 기준 6db2243. tests/v201-integrity.test.cjs와 D안·CAMO 연구 대시보드 테스트 17건 통과. 등록일 없는 기존 문항은 유지하므로 과거 존재 여부는 확인할 수 없습니다. 실제 기기·운영 동기화 미검증.
 
 본 문서는 여러 AI 에이전트(Codex, Antigravity 등) 간 작업 연속성을 유지하고 불필요한 재탐색·토큰 낭비를 줄이기 위한 인수인계 기준서입니다.

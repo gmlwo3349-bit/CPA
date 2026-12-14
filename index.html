@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.8.1</title>
-<meta content="v200.8.1" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v201.0.1</title>
+<meta content="v201.0.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -13526,7 +13526,10 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  const median=a=>{if(!a.length)return NaN;const z=[...a].sort((a,b)=>a-b);return (z[(z.length-1)>>1]+z[z.length>>1])/2};
  const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
  const quantile=(a,p)=>{if(!a.length)return NaN;const z=[...a].sort((x,y)=>x-y);return z[Math.min(z.length-1,Math.max(0,Math.ceil(z.length*p)-1))]};
+ // A network-first shell may temporarily load the previous analyze-only core.
+ const scienceReady=()=>['scoreRows','independent','validDay'].every(key=>typeof window.CPA_D_EVIDENCE?.[key]==='function');
  function getScience(data,today){
+   if(!scienceReady())return null;
    const {first:scores,valid}=window.CPA_D_EVIDENCE.scoreRows(data,today);
    scores.sort((a,b)=>a.date.localeCompare(b.date));
    const groups=new Map();
@@ -13604,8 +13607,13 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  function metric(title,value,desc){return `<div class="cpa-science-kpi"><small>${safe(title)}</small><strong>${safe(value)}</strong><small>${safe(desc)}</small></div>`}
  function item(label,value){return `<div class="cpa-science-row"><span>${safe(label)}</span><b>${safe(value)}</b></div>`}
  function empty(text){return `<div class="cpa-science-empty">${safe(text)}</div>`}
- function render(){const root=$('cpaV1241ScienceResults');if(!root||!window.CPA_D_EVIDENCE)return;
+ function render(){const root=$('cpaV1241ScienceResults');if(!root)return;
    const data=getScience(state,typeof dateISO==='function'?dateISO():localDay(new Date()));
+   if(!data){
+    root.textContent='학습과학 분석 업데이트가 필요합니다. 온라인에서 새로고침해 주세요.';
+    $('cpaV1241ScienceAsOf').textContent='분석 보류';
+    return;
+   }
    const fmtHours=v=>Number.isFinite(v)?v.toFixed(1)+'시간':'—';
    const readiness=data.forecasted.length?'과거검증 자료 있음':'예측 보류';
    let html='<div class="cpa-science-kpis">'
