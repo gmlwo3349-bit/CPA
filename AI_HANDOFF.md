@@ -1,5 +1,9 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V201.3.0 과목별 추가 공부시간 배분 비교 (PR 후보)
+
+기준 `ea162bd`, 브랜치 `feature/v201-3-0-allocator`. `assets/v2013-allocator.js`(DOM/저장소 비의존 순수 계산), `assets/v2013-allocator-ui.js`, `tests/v2013-allocator.test.cjs`를 확인하세요. HTML·`version.json`은 `v201.3.0`, 서비스워커 캐시는 `cpa-pass-tracker-network-v201-3-0`입니다. 실제 iPhone PWA·운영 Supabase는 미검증입니다.
+
 ## V201.2.0 취약단원 정밀 분석 (PR 후보)
 
 기준 7e180a7. assets/v2012-topics.js와 tests/v2012-topics.test.cjs를 확인하세요. 등록일은 createdAt과 camoRegisteredAt 중 확인되는 가장 늦은 현지 날짜를 사용합니다. 둘 다 없거나 값이 잘못된 문항은 새 분석에서 제외합니다. 실제 iPhone·운영 Supabase는 미검증입니다.

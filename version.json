@@ -1,9 +1,10 @@
 {
-  "version": "v201.2.0",
+  "version": "v201.3.0",
   "releaseDate": "2026-12-14",
   "activationDate": "2026-12-04",
-  "summary": "등록 오답문항의 최근 30일 취약단원 정밀 분석",
+  "summary": "읽기 전용 과목별 추가 공부시간 배분 비교(A0 기본·A1/A2 비교 전용)",
   "changes": [
+    "A0 순수 계획 비중 기본 배분과 A1(성적 격차·이행률)·A2(취약단원) 비교 전용 배분 및 민감도 분석 추가",
     "정규 복습의 지속 취약·망각·불안정·회복 지표와 고정 기준 민감도 표시",
     "M1 기본 예측과 목표 격차, 동일 회차 오차를 득점률 차이와 과목 배점으로 비교",
     "D안 기준 성적 검증, 최초 응시 전 세부과목 학습량 집계, CAMO 연구의 미래 등록 문항 제외",
@@ -46,8 +47,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "7e180a7 (v201.1.0)",
-  "sourceBranch": "feature/v201-2-0-topic",
+  "rollbackVersion": "ea162bd (v201.2.0)",
+  "sourceBranch": "feature/v201-3-0-allocator",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
