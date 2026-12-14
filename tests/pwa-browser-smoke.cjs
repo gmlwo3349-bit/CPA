@@ -8,7 +8,7 @@ const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
 const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/camo-research-statistics.js'];
 const priorDir=process.env.CPA_PWA_PRIOR_DIR;
-const priorVersion='v200.8.1';
+const priorVersion='v201.0.1';
 const priorWorker=priorDir&&fs.readFileSync(path.join(priorDir,'sw.js'),'utf8');
 if(priorDir)assert.equal(JSON.parse(fs.readFileSync(path.join(priorDir,'version.json'),'utf8')).version,priorVersion);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
@@ -77,6 +77,37 @@ async function transition(page){
  },version);
  if(state==='activated')await page.waitForFunction(version=>navigator.serviceWorker.controller?.state==='activated'&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('tracker')===version,version,{timeout:15000});
  return state;
+}
+async function checkForecast(browser,base){
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:720}});
+ try{
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(base+'index.html');
+  const before=await page.evaluate(()=>{
+   const today=new Date();
+   state.scores=Array.from({length:9},(_,i)=>{
+    const d=new Date(today);d.setDate(d.getDate()+i-8);
+    const date=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+    return {date,subject:'경영학',kind:'기출',examRound:'r'+i,max:80,score:40+4*i};
+   });
+   state.examTargets={경영학:70};
+   return JSON.stringify([state.scores,state.examTargets]);
+  });
+  await page.locator('#tabs button[data-tab="analytics"]').evaluate(button=>button.click());
+  await page.locator('#cpaV110AnalyticsNav button[data-mode="scores"]').click();
+  await page.locator('#v76ScoreDetail').evaluate(el=>{el.open=true});
+  await page.locator('#cpaOpenEvidence').click({timeout:5000});
+  const panel=page.locator('#cpaDEvidenceResults');
+  await panel.getByText('M1 예상 66.0 / 80점',{exact:true}).waitFor({timeout:5000});
+  assert.match(await panel.textContent(),/4.0점 부족 · 과거 평균 절대오차 10.0점 \(12.5%p\)/);
+  await panel.getByText('M0·M1·M2 오차 비교',{exact:true}).click();
+  assert.ok(await panel.getByText('RMSE 12.5%p · 10.0점',{exact:true}).isVisible());
+  assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.evaluate(()=>JSON.stringify([state.scores,state.examTargets])),before);
+  assert.deepEqual(errors,[]);
+  console.log('PASS D forecast navigation, goals, units and immutable inputs at 320px');
+ }finally{await context.close()}
 }
 async function checkMixedAnalysis(browser,base){
  for(const file of ['index.html','assets/v1289-evidence-core.js']){
@@ -244,6 +275,7 @@ async function run(){
    const recovered=await assertComplete(page,'retry after actual activation');assert.ok(!recovered.keys.includes(oldName));
    console.log('PASS failed update retries and completes after origin recovery');
   }finally{failAsset='';await partial.close()}
+  await checkForecast(browser,base);
   if(priorDir){await checkReleaseUpgrade(browser,base);await checkMixedAnalysis(browser,base)}
  }finally{await browser.close();server.close()}
 }

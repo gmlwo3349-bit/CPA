@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v201.0.1</title>
-<meta content="v201.0.1" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v201.1.0</title>
+<meta content="v201.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4246,14 +4246,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="cpa-v5-scroller"><div aria-live="polite" class="cpa-v5-perf-rows" id="cpaV5PerformanceRows">분석 준비 중</div></div>
 <p class="muted">성적은 최근 입력된 시험 기록의 만점 대비 비율이며, 과목별 시험 유형·난이도가 달라 직접적인 실력 비교를 의미하지 않습니다. 세부과목 시간은 공식 시험 과목으로 묶어 표시합니다.</p>
 </div>
-</div></details><section aria-label="보수적 학습 전망과 계산 근거" class="panel cpa-fc-panel" id="cpaForecastPanel">
-<div class="cpa-fc-head"><div><span class="dash-section-kicker">EVIDENCE-BASED FORECAST</span><h2>보수적 학습 전망</h2><p>기록이 충분한 과목만 잠정 점수 범위를 제시합니다. 아래의 ‘계산 근거’에서 사용한 기록·공식·제외 사유를 확인할 수 있습니다.</p></div><span class="cpa-fc-pill">과대평가 방지 · 근거 공개</span></div>
-<div aria-live="polite" class="cpa-v20-strip" id="cpaV20ForecastQuality"><div class="cpa-v20-tile"><small>데이터 점검</small><strong>기록 확인 중</strong></div></div>
-<details class="cpa-v20-fold"><summary>예측이 가능한 조건 · 계산상의 한계</summary><p class="cpa-v20-note">과목별 최근 120일의 동일 유형 점수 5회 이상, 최근 기록 45일 이내를 요구합니다. 실전 난이도 보정이 없으므로 잠정 참고치입니다. 공부시간·회독만으로 점수 보너스를 주지 않습니다.</p></details>
+</div></details><section aria-label="학습 전망과 계산 근거" class="panel cpa-fc-panel" id="cpaForecastPanel">
+<div class="cpa-fc-head"><div><span class="dash-section-kicker">EVIDENCE-BASED FORECAST</span><h2>학습 전망</h2><p>과목별로 같은 유형의 시험을 비교합니다. 최근 4회 중앙값으로 다음 점수를 추정합니다.</p></div></div>
+<div aria-live="polite" class="cpa-v20-strip" id="cpaV20ForecastQuality"></div>
 <div aria-live="polite" class="cpa-fc-kpis" id="cpaFcKpis"><p class="muted">분석을 준비하고 있습니다.</p></div>
-<div aria-live="polite" class="cpa-fc-rows" id="cpaFcScoreRows"></div>
+<div class="cpa-fc-rows" id="cpaFcScoreRows"><button type="button" id="cpaOpenEvidence">과목별 목표 격차와 예측오차 비교</button></div>
 <p class="cpa-fc-footer" id="cpaFcAggregate"></p>
-<p class="cpa-fc-footer">점수 전망은 28일 뒤 동일 유형의 연습에서 기대할 수 있는 <b>검증 전 참고 시나리오</b>이며 공식 CPA 합격 확률이나 통계적으로 보장된 예측구간이 아닙니다. 과목별 전망을 무리하게 합산해 실제 1회 시험 총점으로 표시하지 않습니다.</p>
+<p class="cpa-fc-footer">유형별 독립 시험일 9일 이상, 순차검증 5회 이상, 최근 90일 이내 기록이 필요합니다. 시험 난도 차이는 보정하지 않습니다.</p>
 </section><div class="cpa-fc-panel" id="cpaFcExtras"></div></details></div></details><details class="v76-group" id="v76ReviewGroup"><summary class="v76-group-head"><span class="v76-step">03</span><span class="v76-group-label"><strong>오답 · 취약 단원</strong><small>복습 우선순위, 오답 원인과 재오답 단원</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><div class="panel smart-review-panel" id="smartReviewPanel">
 <div class="resilience-head"><div><span class="dash-section-kicker">SMART REVIEW</span><h2>오늘의 우선 복습 추천</h2><p class="muted">복습 예정일 · 최근 결과 · 중요도 기준으로 추천합니다. 추천 순위는 합격 확률이 아닙니다.</p></div><span class="safety-chip" id="smartReviewCount">—</span></div>
 <div aria-live="polite" class="smart-review-list" id="smartReviewList">오답 기록 확인 중</div>
@@ -11350,54 +11349,18 @@ try{update()}catch(e){console.warn('analytics init:',e)}
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const names=['경영학','경제원론','기업법','세법개론','회계학'];
- const maximum={'경영학':80,'경제원론':80,'기업법':100,'세법개론':100,'회계학':150};
  const map={'경영학':'경영학','재무관리':'경영학','경제학':'경제원론','경제원론':'경제원론','상법':'기업법','기업법':'기업법','세법':'세법개론','세법개론':'세법개론','재무회계':'회계학','정부회계':'회계학','원가관리회계':'회계학','회계학':'회계학'};
  const iso=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
  const ordinal=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))&&Number.isFinite(Date.parse(s+'T12:00:00'));
- const dayDiff=(a,b)=>Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/86400000);
- const round=n=>Math.round(n*10)/10;
- const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
- const std=a=>a.length>1?Math.sqrt(a.reduce((x,y)=>x+(y-mean(a))**2,0)/(a.length-1)):0;
- const scoreFmt=x=>Number.isFinite(x)?round(x).toFixed(1):'—';
- function collect(sub){
-  const all=Array.isArray(state.scores)?state.scores:[];
-  const valid=all.filter(r=>r.subject===sub&&ordinal(r.date)&&Number(r.max)===maximum[sub]&&Number.isFinite(Number(r.score))&&Number(r.score)>=0&&Number(r.score)<=maximum[sub]&&r.date<=iso());
-  // Never mix mock tests, past papers or sets. Prefer the most represented category among the last 120 days.
-  const recent=valid.filter(r=>dayDiff(r.date,iso())<=120).sort((a,b)=>a.date.localeCompare(b.date));
-  const types=Object.create(null);recent.forEach(r=>{const k=String(r.kind||'종류 미지정');types[k]=(types[k]||0)+1});
-  const kind=Object.keys(types).sort((a,b)=>types[b]-types[a]||a.localeCompare(b))[0];
-  const selected=recent.filter(r=>String(r.kind||'종류 미지정')===kind);
-  return {valid,recent,selected,kind,excluded:all.filter(r=>r.subject===sub).length-selected.length};
- }
- function rawForecast(rows,priorPenalty=0){
-  const last=rows.slice(-5),scores=last.map(r=>Number(r.score));
-  const weights=[1,1.2,1.4,1.6,1.8],total=weights.reduce((a,b)=>a+b,0);
-  const weighted=scores.reduce((sum,x,i)=>sum+x*weights[i],0)/total;
-  const sd=std(scores);
-  const delta=(mean(scores.slice(3))-mean(scores.slice(0,2)));
-  // Positive extrapolation is disabled until backtest is available. Negative trend is never ignored.
-  const negative=Math.min(0,delta)*0.25;
-  const center=Math.max(0,weighted-Math.max(.5,.35*sd)+negative-priorPenalty);
-  const conservative=Math.max(0,center-Math.max(2,.8*sd));
-  return {last,scores,weighted,sd,delta,negative,center,conservative};
- }
- function predict(sub){
-  const data=collect(sub),rows=data.selected,n=rows.length;
-  if(n<5)return {sub,data,ok:false,reason:`최근 120일의 동일 시험 종류 기록 ${n}회 / 필요 5회`,n};
-  // Backtest: each prediction only sees prior scores; compare one subsequent recorded result.
-  const tests=[];
-  for(let i=5;i<n;i++){
-   const pred=rawForecast(rows.slice(0,i));
-   tests.push({over:pred.center-Number(rows[i].score),absolute:Math.abs(pred.center-Number(rows[i].score))});
-  }
-  const bias=tests.length>=2?Math.max(0,mean(tests.map(t=>t.over))):0;
-  const m=rawForecast(rows,bias);
-  const max=maximum[sub],center=Math.min(max,m.center),lower=Math.min(max,m.conservative);
-  const upper=Math.min(max,center+Math.max(2,.8*m.sd));
-  const stale=dayDiff(rows.at(-1).date,iso())>45;
-  return {sub,data,ok:!stale,stale,n,m,bias,tests,lower,center,upper,reason:stale?'최근 점수가 45일 이상 경과하여 전망 보류':''};
- }
+ const scoreFmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
+ $('cpaOpenEvidence')?.addEventListener('click',()=>{
+  const panel=$('cpaDEvidence');
+  if(!panel)return;
+  document.querySelector('#cpaV110AnalyticsNav [data-mode="advanced"]')?.click();
+  for(let p=panel;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+  panel.querySelector('summary')?.focus();
+  panel.scrollIntoView({block:'start'});
+ });
  function timeStats(){
  if(window.CPA_V126_METRICS){const w=window.CPA_V126_METRICS.studyWindow(state,28);return {minutes:w.seconds/60,records:w.recorded,days:w.recorded,avg:w.seconds/60/28,expected14:w.seconds/60/2,since:w.since};}
 
@@ -11428,25 +11391,21 @@ try{update()}catch(e){console.warn('analytics init:',e)}
  }
  function render(){
   if(typeof state==='undefined'||!$('cpaFcKpis')||$('analytics').classList.contains('hidden'))return;
-  const p=names.map(predict),t=timeStats(),r=reviewStats(),ok=p.filter(x=>x.ok);
-  const totalTarget=names.reduce((acc,sub)=>acc+Number(state.examTargets?.[sub]??0),0);
-  const complete=ok.length===5;
-  const low=complete?ok.reduce((a,b)=>a+b.lower,0):null;
-  const center=complete?ok.reduce((a,b)=>a+b.center,0):null;
+  const t=timeStats(),r=reviewStats();
+  const core=window.CPA_D_EVIDENCE;
+  const series=core?.forecast?core.analyze(state,iso()).series:null;
+  const subjects=new Set(series?.filter(x=>x.eligible).map(x=>x.subject));
+  $('cpaFcAggregate').textContent=series?'점수 전망 가능 과목 '+subjects.size+'/5과목':'분석 업데이트를 위해 온라인에서 새로고침해 주세요.';
+  $('cpaOpenEvidence').disabled=!series;
+  $('cpaV20ForecastQuality').innerHTML=series?'<details class="cpa-v20-fold"><summary>과목별 기록 충분성 보기</summary>'+Object.keys(core.CAPS).map(sub=>{
+   const rows=series.filter(x=>x.subject===sub);
+   return '<p>'+e(sub)+' · '+(rows.map(x=>e(x.kind)+' '+x.n+'일 '+(x.eligible?'충족':'보류')).join(' / ')||'기록 부족')+'</p>';
+  }).join('')+'</details>':'';
   $('cpaFcKpis').innerHTML=[
-   ['점수 전망 가능',`${ok.length}/5과목`,'최근 120일 · 같은 종류 5회 이상'],
+   ['예측 기준','M1','동일 유형 최근 4회 중앙값'],
    ['14일 공부시간 참고치',`${scoreFmt(t.expected14/60)}시간`,'최근 28일 평균을 14일에 단순 적용'],
    ['14일 후 복습 잔량 참고치',`${r.projected}개`,'예정 건수에서 최근 14일 처리 횟수 차감']
   ].map(([label,val,hint])=>`<div class="cpa-fc-kpi"><small>${e(label)}</small><strong>${e(val)}</strong><em>${e(hint)}</em></div>`).join('');
-  $('cpaFcScoreRows').innerHTML=p.map(x=>{
-   if(!x.ok){return `<article class="cpa-fc-row"><div class="cpa-fc-row-top"><strong>${e(x.sub)}</strong><span>예측 보류</span></div><p class="cpa-fc-status">${e(x.reason)}</p><details class="cpa-fc-detail"><summary>보류 이유 · 사용 가능 기록 확인</summary><p>총 유효 성적 ${x.data.valid.length}회 · 최근 120일 ${x.data.recent.length}회 · 같은 종류(${e(x.data.kind||'없음')}) ${x.n}회 · 제외 ${x.data.excluded}회. 서로 다른 시험 종류, 오래된 성적, 만점이 다른 점수는 섞지 않습니다.</p></details></article>`;}
-   const v=x.m,valid=x.data.selected,latest=valid.at(-1),errorCount=x.tests.length;
-   const mae=errorCount?scoreFmt(mean(x.tests.map(t=>t.absolute))):'측정 불가';
-   const history=v.last.map(z=>`${e(z.date)} ${scoreFmt(Number(z.score))}점`).join(' / ');
-   return `<article class="cpa-fc-row"><div class="cpa-fc-row-top"><strong>${e(x.sub)} · ${e(x.data.kind||'종류 미지정')}</strong><span>보수적 ${scoreFmt(x.lower)} / 기준 ${scoreFmt(x.center)}점</span></div><p class="cpa-fc-status">28일 뒤 참고 시나리오 · 상단 ${scoreFmt(x.upper)}점 · 최근 ${x.n}회 · 최신 ${e(latest.date)} · /${maximum[x.sub]}점</p><div class="cpa-fc-meter" role="img" aria-label="보수적 점수 ${scoreFmt(x.lower)} / ${maximum[x.sub]}점"><span style="width:${Math.max(0,Math.min(100,x.lower/maximum[x.sub]*100)).toFixed(1)}%"></span></div><details class="cpa-fc-detail"><summary>계산 근거 · 사용 기록 · 보수적 조정 펼치기</summary><ul><li>대상: 최근 120일의 ${e(x.data.kind)} ${x.n}회. 다른 종류·오래된 자료·범위 밖 기록 ${x.data.excluded}회 제외.</li><li>최근 5개 원점수: ${history}.</li><li>가중치(오래된 순): 1 / 1.2 / 1.4 / 1.6 / 1.8 → 가중평균 ${scoreFmt(v.weighted)}점.</li><li>최근 5회 표준편차 ${scoreFmt(v.sd)}점. 기준 전망은 가중평균에서 max(0.5, 표준편차×0.35)를 차감.</li><li>최근 2회 평균과 이전 2회 평균 차이 ${scoreFmt(v.delta)}점. 하락이면 차이×0.25만큼 추가 감점, 상승이면 점수 가산하지 않음.</li><li>과거 순차 검증 ${errorCount}회 ${errorCount>=2?'· 평균 절대오차 '+mae+'점 · 평균 과대예측 보정 '+scoreFmt(x.bias)+'점':'· 검증 표본 부족으로 과대예측 보정 0점'}.</li><li>기준 ${scoreFmt(x.center)}점에서 max(2, 표준편차×0.8)를 추가 차감한 보수적 값 ${scoreFmt(x.lower)}점. 상단은 기준 + 동일 폭으로 표시.</li><li>비포함: 공부시간·회독 수·오답 개수에 따른 임의 점수 가산. 시험 난이도·동일 시험지 편차 보정 자료 없음.</li></ul></details></article>`;
-  }).join('');
-  const summary=complete?`다섯 과목 각각의 참고 전망 합계: 보수적 ${scoreFmt(low)}점 · 기준 ${scoreFmt(center)}점 / 목표 ${scoreFmt(totalTarget)}점. <b>서로 다른 날짜의 연습 예측을 합한 참고값이므로 실제 시험 총점 전망으로 해석하면 안 됩니다.</b>`:`점수 전망 가능 과목 ${ok.length}/5. 모든 과목에 비교 가능한 성적이 모이기 전에는 총점 예측을 표시하지 않습니다.`;
-  $('cpaFcAggregate').innerHTML=summary;
   const extra=$('cpaFcExtras');if(extra)extra.innerHTML=`<details class="cpa-fc-detail"><summary>복습·공부시간 전망 계산식과 제외 데이터 보기</summary><ul><li>복습: 현재 미완료 중 오늘까지 ${r.overdue}개 + 향후 14일 예정 ${r.next14}개 − 최근 14일 실제 복습 횟수 ${r.done}회 = max(0, ${r.projected}개). 최근 처리량을 절반만 인정해 보수적으로 계산합니다. 미래 오답 발생과 복습 일정 변경은 반영하지 않습니다.</li><li>날짜 오류 등으로 제외한 복습 ${r.ignored}개. 처리 횟수는 중복 문제의 반복 복습도 포함합니다.</li><li>공부시간: 최근 28일 중 기록 ${t.days}일, 유효 과목별 일일 기록 ${scoreFmt(t.minutes/60)}시간 ÷ 28 × 14 = ${scoreFmt(t.expected14/60)}시간. 날짜 미기록은 0으로 취급되며 월별 총량만 기록된 구간은 포함하지 않습니다.</li><li>모든 지표는 현재 저장된 기록만 읽어 계산하며 성적·교재·오답 데이터는 수정하지 않습니다.</li></ul></details>`;
  }
  const orig=typeof renderAll==='function'?renderAll:null;
@@ -11665,21 +11624,6 @@ try{update()}catch(e){console.warn('analytics init:',e)}
  const now=()=>typeof dateISO==='function'?dateISO():new Date().toISOString().slice(0,10);
  const validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(String(x||''));
  const dateShift=n=>{const d=new Date(now()+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
- const groups=['경영학','경제원론','기업법','세법개론','회계학'];
- function quality(){
-  const panel=$('cpaV20ForecastQuality');if(!panel||typeof state==='undefined')return;
-  const arr=Array.isArray(state.scores)?state.scores:[];const from=dateShift(-120),stale=dateShift(-45);
-  let eligible=0,missing=0;const summaries=[];
-  for(const sub of groups){
-   const valid=arr.filter(x=>x.subject===sub&&Number(x.max)>0&&Number.isFinite(Number(x.score))&&Number(x.score)>=0&&Number(x.score)<=Number(x.max)&&validDate(x.date)&&x.date>=from&&x.date<=now()).sort((a,b)=>a.date.localeCompare(b.date));
-   const buckets={};for(const s of valid)(buckets[String(s.kind||'종류 미지정')]??=[]).push(s);
-   const winner=Object.entries(buckets).sort((a,b)=>b[1].length-a[1].length)[0];
-   const n=winner?.[1]?.length||0,latest=winner?.[1]?.at(-1)?.date||'';
-   const ok=n>=5&&latest>=stale;if(ok)eligible++;else missing++;
-   summaries.push(`<div class="cpa-v20-row"><strong>${text(sub)}</strong><span>${ok?'전망 조건 충족':'분석 보류 권장'} · ${n}/5회${latest?' · '+text(latest):''}</span></div>`);
-  }
-  panel.innerHTML=`<div class="cpa-v20-tile"><small>기본 표본 조건</small><strong>${eligible}/5과목</strong><em>최종 예측 가능 여부는 기존 예측 엔진 판정 기준</em></div><div class="cpa-v20-tile"><small>점검 필요</small><strong>${missing}과목</strong><em>동일 시험 유형 · 최신 기록 기준</em></div><div class="cpa-v20-tile"><small>예측 원칙</small><strong>보수적</strong><em>회독·공부시간으로 임의 점수 가산 없음</em></div><details class="cpa-v20-fold" style="grid-column:1/-1"><summary>과목별 기록 충분성 보기</summary><div class="cpa-v20-rows">${summaries.join('')}</div><p class="cpa-v20-note">이 표는 자료 충족도 참고치입니다. 공식 점수 전망 판정과 계산식은 바로 아래 기존 ‘보수적 학습 전망’에 표시됩니다.</p></details>`;
- }
  function review(){
   const target=$('cpaV20ReviewStats'),rows=$('cpaV20ReviewTopics');if(!target||!rows||typeof state==='undefined')return;
   const arr=Array.isArray(state.mistakes)?state.mistakes:[];
@@ -11716,10 +11660,10 @@ try{update()}catch(e){console.warn('analytics init:',e)}
  // Keep view cards current after existing app save/cloud hydration without changing save or synchronization logic.
  if(typeof renderAll==='function'){
   const prev=renderAll;
-  renderAll=function(...args){const result=prev.apply(this,args);try{quality();review()}catch(ex){console.warn('v20 panels:',ex)}return result;};
+  renderAll=function(...args){const result=prev.apply(this,args);try{review()}catch(ex){console.warn('v20 panels:',ex)}return result;};
  }
- document.querySelectorAll('#tabs button[data-tab="scores"],#tabs button[data-tab="mistakes"]').forEach(x=>x.addEventListener('click',()=>{quality();review()}));
- try{quality();review()}catch(ex){console.warn('v20 init:',ex)}
+ document.querySelectorAll('#tabs button[data-tab="scores"],#tabs button[data-tab="mistakes"]').forEach(x=>x.addEventListener('click',()=>{review()}));
+ try{review()}catch(ex){console.warn('v20 init:',ex)}
 })();
 </script>
 <script id="cpaV37ReviewEffectScript">
@@ -13523,11 +13467,9 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  const finite=n=>typeof n==='number'&&Number.isFinite(n);
  const pct=n=>finite(n)?`${Math.round(n)}%`:'—';
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const median=a=>{if(!a.length)return NaN;const z=[...a].sort((a,b)=>a-b);return (z[(z.length-1)>>1]+z[z.length>>1])/2};
  const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
- const quantile=(a,p)=>{if(!a.length)return NaN;const z=[...a].sort((x,y)=>x-y);return z[Math.min(z.length-1,Math.max(0,Math.ceil(z.length*p)-1))]};
  // A network-first shell may temporarily load the previous analyze-only core.
- const scienceReady=()=>['scoreRows','independent','validDay'].every(key=>typeof window.CPA_D_EVIDENCE?.[key]==='function');
+ const scienceReady=()=>['scoreRows','independent','validDay','forecast'].every(key=>typeof window.CPA_D_EVIDENCE?.[key]==='function');
  function getScience(data,today){
    if(!scienceReady())return null;
    const {first:scores,valid}=window.CPA_D_EVIDENCE.scoreRows(data,today);
@@ -13540,14 +13482,8 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
      const values=unique.map(x=>x.pct),n=values.length;
      const latest=mean(values.slice(-Math.min(3,n)));
      const prior=n>=6?mean(values.slice(-6,-3)):NaN;
-     const validation=[];
-     for(let i=4;i<n;i++){const pred=median(values.slice(i-4,i)),error=Math.abs(values[i]-pred);validation.push(error)}
-     const backtestN=validation.length,mae=mean(validation);
-     const recent=n>0&&difference(unique[n-1].date,today)<=90;
-     const eligible=n>=9&&backtestN>=5&&recent;
-     const forecast=eligible?median(values.slice(-4)):NaN;
-     // An empirical error band, not a calibrated confidence or prediction interval.
-     const tolerance=eligible?Math.max(8,quantile(validation,0.8)):NaN;
+     const {folds:backtestN,medianMae:mae,eligible,referencePct:forecast,tolerance}=
+      window.CPA_D_EVIDENCE.forecast(unique,today,unique[0].subject,data.examTargets);
      return {subject:unique[0]?.subject,kind:unique[0]?.kind,n,latest,prior,forecast,tolerance,mae,backtestN,eligible,latestDate:unique.at(-1)?.date,duplicatesRemoved:valid.filter(x=>x.subject===unique[0].subject&&x.kind===unique[0].kind&&x.round).length-arr.length};
    }).filter(Boolean).sort((a,b)=>b.latestDate?.localeCompare(a.latestDate||'')||0);
    const studyRecords=(Array.isArray(data?.logs)?data.logs:[]).filter(x=>x&&validDay(x.date)&&x.date<=today);

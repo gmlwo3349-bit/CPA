@@ -41,6 +41,37 @@
   ordered.sort((a,b)=>a.date.localeCompare(b.date));
   return {ordered,tiedDays};
  }
+ // All three models see exactly the previous four independent dates.
+ // Fixed oldest-to-newest weights. No fitting or model selection.
+ function predict([a,b,c,d]){
+  return {M0:d,M1:median([a,b,c,d]),M2:(a+2*b+3*c+4*d)/10};
+ }
+ function forecast(ordered,asOf,subject,targets){
+  const values=ordered.map(x=>x.pct),n=values.length,last=ordered.at(-1);
+  const errors={M0:[],M1:[],M2:[]};
+  for(let i=4;i<n;i++){
+   const prior=predict(values.slice(i-4,i));
+   for(const key of Object.keys(errors))errors[key].push(prior[key]-values[i]);
+  }
+  const folds=errors.M1.length,eligible=n>=9&&folds>=5&&age(last.date,asOf)<=90;
+  const cap=CAPS[subject],points=p=>p*cap/100;
+  const next=eligible?predict(values.slice(-4)):null,models={};
+  for(const [key,e] of Object.entries(errors)){
+   const pct=folds?{
+    mae:avg(e.map(Math.abs)),rmse:Math.sqrt(avg(e.map(v=>v*v))),
+    over:avg(e.map(v=>Math.max(0,v))),bias:avg(e)
+   }:null;
+   models[key]={pct,points:pct?Object.fromEntries(Object.entries(pct).map(([k,v])=>[k,points(v)])):null,
+    score:eligible?points(next[key]):null};
+  }
+  const goal=num(targets?.[subject]),targetScore=goal>=0&&goal<=cap?goal:null;
+  const gap=eligible&&targetScore!==null?targetScore-models.M1.score:null;
+  const sorted=errors.M1.map(Math.abs).sort((a,b)=>a-b);
+  const tolerance=eligible?Math.max(8,sorted[Math.ceil(folds*0.8)-1]):null;
+  return {n,folds,eligible,latestDate:last?.date??null,latestPct:last?.pct??null,
+   cap,models,targetScore,gap,tolerance,referencePct:next?.M1??null,
+   lastMae:models.M0.pct?.mae??null,medianMae:models.M1.pct?.mae??null};
+ }
  function analyze(data,asOf){
   const {input,valid,first,invalid,future,missingRound,duplicates,ambiguous}=scoreRows(data,asOf);
   const series=[];
@@ -48,10 +79,7 @@
    const rows=first.filter(x=>x.kind===kind&&x.subject===subject);
    if(!rows.length)continue;
    const {ordered,tiedDays}=independent(rows);
-   const values=ordered.map(x=>x.pct),folds=[];
-   for(let i=4;i<values.length;i++)folds.push({last:Math.abs(values[i]-values[i-1]),median:Math.abs(values[i]-median(values.slice(i-4,i)))});
-   const last=ordered.at(-1),n=ordered.length,eligible=!!(n>=9&&folds.length>=5&&last&&age(last.date,asOf)<=90);
-   series.push({subject,kind,n,tiedDays,latestDate:last?.date||null,latestPct:last?.pct??null,folds:folds.length,lastMae:avg(folds.map(x=>x.last)),medianMae:avg(folds.map(x=>x.median)),eligible,referencePct:eligible?median(values.slice(-4)):null});
+   series.push({subject,kind,tiedDays,...forecast(ordered,asOf,subject,data?.examTargets)});
   }
   // A complete observed paper, never a sum of unrelated latest subject scores.
   const sessions=[];
@@ -69,5 +97,5 @@
   }).filter(x=>x.missing.length).sort((a,b)=>b.date.localeCompare(a.date)||a.kind.localeCompare(b.kind)||a.round.localeCompare(b.round));
   return {asOf,input:input.length,valid:valid.length,invalid,future,missingRound,duplicates,ambiguous,series,sessions,target,coverage};
  }
- window.CPA_D_EVIDENCE=Object.freeze({analyze,scoreRows,independent,validDay:date});
+ window.CPA_D_EVIDENCE=Object.freeze({CAPS,analyze,scoreRows,independent,forecast,validDay:date});
 })();

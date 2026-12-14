@@ -267,9 +267,32 @@
   if(!v.missingRound&&!v.coverage.length)children.push(el('p','표시할 미완성 회차가 없습니다.'));
   const link=el('button','성적 기록 열기');link.type='button';link.className='secondary';link.addEventListener('click',()=>document.querySelector('#tabs button[data-tab="scores"]')?.click());children.push(link);
   children.push(el('h3','동일 유형 성적의 시간순 검증'));
+  children.push(el('p','기본 예측은 M1 최근 4회 중앙값입니다. M0 직전값과 M2 가중평균은 비교에만 사용합니다. M2 가중치는 과거부터 10%·20%·30%·40%로 고정합니다.'));
   for(const x of v.series){
    const block=el('div','');block.className='cpa-v126-kpi';
-   block.append(el('strong',x.subject+' · '+x.kind),el('p','독립 날짜 '+x.n+'건 · 검증 '+x.folds+'건 · 동일일 복수 회차 제외 '+x.tiedDays+'일'),el('p',x.eligible?'최근 4회 중앙값 '+fmt(x.referencePct)+'% · 직전값 MAE '+fmt(x.lastMae)+'%p · 중앙값 MAE '+fmt(x.medianMae)+'%p':'참고 예측 보류 (9회 이상, 검증 5회 이상, 최근 90일 이내 필요)'));
+   block.append(el('strong',x.subject+' · '+x.kind),el('p','독립 날짜 '+x.n+'건 · 검증 '+x.folds+'건 · 동일일 복수 회차 제외 '+x.tiedDays+'일'));
+   if(!x.models)block.append(el('p','분석 업데이트를 위해 온라인에서 새로고침해 주세요.'));
+   else if(!x.eligible)block.append(el('p','예측 보류 · 독립 9일 이상, 검증 5회 이상, 최근 90일 내 기록 필요'));
+   else{
+    const m=x.models.M1;
+    const gap=x.gap===null?'목표 격차 보류 · 과목 목표 확인':
+     '목표 '+fmt(x.targetScore)+'점 · '+(Math.abs(x.gap)<0.05?'목표와 동일':fmt(Math.abs(x.gap))+(x.gap>0?'점 부족':'점 초과'));
+    block.append(el('strong','M1 예상 '+fmt(m.score)+' / '+x.cap+'점'),
+     el('p',gap+' · 과거 평균 절대오차 '+fmt(m.points.mae)+'점 ('+fmt(m.pct.mae)+'%p)'));
+    const compare=document.createElement('details');
+    compare.append(el('summary','M0·M1·M2 오차 비교'),el('p','%p는 득점률 차이, 점은 과목 배점 환산값입니다. 편향은 예상에서 실측을 뺀 평균이며 과대예측은 음수 오차를 0으로 바꾼 평균입니다.'));
+    const grid=document.createElement('div');grid.className='cpa-model-comparison';
+    for(const [key,model] of Object.entries(x.models)){
+     const column=document.createElement('div');
+     column.append(el('strong',key+(key==='M1'?' 기본':' 비교')+' · '+fmt(model.score)+'점'));
+     for(const [k,label] of [['mae','MAE'],['rmse','RMSE'],['over','과대예측'],['bias','편향']]){
+      column.append(el('p',label+' '+fmt(model.pct[k])+'%p · '+fmt(model.points[k])+'점'));
+     }
+     grid.append(column);
+    }
+    compare.append(grid,el('p',x.folds<20?'검증 20회 미만으로 모델 채택 판단을 보류합니다.':'오차 순위로 기본 모델을 변경하지 않습니다.'));
+    block.append(compare);
+   }
    children.push(block);
   }
   if(!v.series.length)children.push(el('p','회차가 입력된 공식 배점 성적이 필요합니다.'));
@@ -277,6 +300,7 @@
   results.replaceChildren(...children);
  }
  panel.addEventListener('toggle',render);
+ document.getElementById('cpaOpenEvidence')?.addEventListener('click',render);
  document.getElementById('v76RefreshAnalytics')?.addEventListener('click',render);
  document.getElementById('tabs')?.addEventListener('click',e=>{if(e.target?.closest('[data-tab="analytics"]'))requestAnimationFrame(render)});
 })();

@@ -1,9 +1,10 @@
 {
-  "version": "v201.0.1",
+  "version": "v201.1.0",
   "releaseDate": "2026-12-14",
   "activationDate": "2026-12-04",
-  "summary": "학습과학 성적 검증 및 CAMO 과거 집계 정합성 수정",
+  "summary": "과목별 목표 격차 및 M0·M1·M2 순차검증",
   "changes": [
+    "M1 기본 예측과 목표 격차, 동일 회차 오차를 득점률 차이와 과목 배점으로 비교",
     "D안 기준 성적 검증, 최초 응시 전 세부과목 학습량 집계, CAMO 연구의 미래 등록 문항 제외",
     "이전 분석 모듈이 함께 로드된 경우 학습과학 분석만 보류",
     "오답 입력 디바운스 대기 중 새로고침·화면 종료·visibilitychange·pagehide 시 임시저장 즉시 플러시",
@@ -44,8 +45,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "6db2243 (v200.8.1)",
-  "sourceBranch": "fix/v201-0-1-data-integrity",
+  "rollbackVersion": "57ac151 (v201.0.1)",
+  "sourceBranch": "feature/v201-1-0-forecast",
   "limitations": [
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
