@@ -7,7 +7,16 @@ const statistics=typeof module!=='undefined'&&module.exports?require('./camo-res
  typeof window!=='undefined'?window.CPA_CAMO_ResearchStatistics:null;
 function summarize(input,asOf,examDay,api){
  if(!valid(asOf))throw Error('Invalid date');
- const arr=Array.isArray(input)?input:[],counts=new Map();
+ // Filter before duplicate detection so a future ID cannot suppress an earlier item.
+ const arr=(Array.isArray(input)?input:[]).filter(m=>{
+  for(const stamp of [m?.createdAt,m?.camoRegisteredAt]){
+   if(!stamp)continue; // Legacy items may have no registration metadata.
+   if(valid(stamp)){if(stamp>asOf)return false;continue}
+   if(typeof stamp!=='string'||!valid(stamp.slice(0,10))||stamp[10]!=='T'||!Number.isFinite(Date.parse(stamp)))return false;
+   if(api.memory.localDay(new Date(stamp))>asOf)return false;
+  }
+  return true;
+ }),counts=new Map();
  for(const m of arr){const k=id(m?.id);counts.set(k,(counts.get(k)||0)+1)}
  const items=arr.filter(m=>m&&id(m.id)&&counts.get(id(m.id))===1&&m.sample!==true&&m.sample!=='예');
  const fs=api.memory.evaluate(items,asOf),cal=api.calibration.evaluate(api.calibration.collect(items,asOf,api.memory)),u=api.uncertainty.summarize(items,asOf),k=api.knowledge.evaluate(items,asOf),cost=api.cost.fit(items,asOf).summary;

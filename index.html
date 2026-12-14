@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v200.8.1</title>
-<meta content="v200.8.1" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v201.0.1</title>
+<meta content="v201.0.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -13516,7 +13516,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 /* Learning science panel v124.1: descriptive and backtested guidance ONLY. No study state or scheduler writes. */
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
- const validDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
+ const validDay=s=>window.CPA_D_EVIDENCE.validDay(s);
  const localDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const shift=(d,offset)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+offset);return localDay(x)};
  const difference=(a,b)=>Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/86400000);
@@ -13526,13 +13526,17 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  const median=a=>{if(!a.length)return NaN;const z=[...a].sort((a,b)=>a-b);return (z[(z.length-1)>>1]+z[z.length>>1])/2};
  const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
  const quantile=(a,p)=>{if(!a.length)return NaN;const z=[...a].sort((x,y)=>x-y);return z[Math.min(z.length-1,Math.max(0,Math.ceil(z.length*p)-1))]};
+ // A network-first shell may temporarily load the previous analyze-only core.
+ const scienceReady=()=>['scoreRows','independent','validDay'].every(key=>typeof window.CPA_D_EVIDENCE?.[key]==='function');
  function getScience(data,today){
-   const scores=(Array.isArray(data?.scores)?data.scores:[]).filter(x=>x&&validDay(x.date)&&x.date<=today&&finite(Number(x.score))&&finite(Number(x.max))&&Number(x.max)>0&&Number(x.score)>=0&&Number(x.score)<=Number(x.max)).map(x=>({date:x.date,subject:String(x.subject||'').trim()||'미분류',kind:String(x.kind||'').trim()||'구분 없음',pct:Number(x.score)/Number(x.max)*100,round:String(x.examRound||'').trim()})).sort((a,b)=>a.date.localeCompare(b.date));
+   if(!scienceReady())return null;
+   const {first:scores,valid}=window.CPA_D_EVIDENCE.scoreRows(data,today);
+   scores.sort((a,b)=>a.date.localeCompare(b.date));
    const groups=new Map();
    for(const x of scores){const key=x.subject+'\u241f'+x.kind;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)}
    const performance=[...groups].map(([k,arr])=>{
-     // A repeated paper with the same declared examRound is not an independent forecast observation.
-     const used=new Set(),unique=arr.filter(x=>{if(!x.round)return true;const key=x.round;if(used.has(key))return false;used.add(key);return true});
+     const {ordered:unique}=window.CPA_D_EVIDENCE.independent(arr);
+     if(!unique.length)return null;
      const values=unique.map(x=>x.pct),n=values.length;
      const latest=mean(values.slice(-Math.min(3,n)));
      const prior=n>=6?mean(values.slice(-6,-3)):NaN;
@@ -13544,8 +13548,8 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
      const forecast=eligible?median(values.slice(-4)):NaN;
      // An empirical error band, not a calibrated confidence or prediction interval.
      const tolerance=eligible?Math.max(8,quantile(validation,0.8)):NaN;
-     return {subject:unique[0]?.subject,kind:unique[0]?.kind,n,latest,prior,forecast,tolerance,mae,backtestN,eligible,latestDate:unique.at(-1)?.date,duplicatesRemoved:arr.length-unique.length};
-   }).sort((a,b)=>b.latestDate?.localeCompare(a.latestDate||'')||0);
+     return {subject:unique[0]?.subject,kind:unique[0]?.kind,n,latest,prior,forecast,tolerance,mae,backtestN,eligible,latestDate:unique.at(-1)?.date,duplicatesRemoved:valid.filter(x=>x.subject===unique[0].subject&&x.kind===unique[0].kind&&x.round).length-arr.length};
+   }).filter(Boolean).sort((a,b)=>b.latestDate?.localeCompare(a.latestDate||'')||0);
    const studyRecords=(Array.isArray(data?.logs)?data.logs:[]).filter(x=>x&&validDay(x.date)&&x.date<=today);
    const allDates=new Set([...(data?.yptDaily||[]).filter(x=>validDay(x?.date)&&x.date<=today).map(x=>x.date),...studyRecords.map(x=>x.date)]);
    const dailySeconds=day=>{
@@ -13588,9 +13592,8 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
    const topicRank=[...byTopic.values()].filter(x=>x.attempts.length>=5&&x.ids.size>=3).map(x=>({subject:x.subject,topic:x.topic,n:x.attempts.length,items:x.ids.size,correct:x.attempts.filter(a=>a.correct).length})).sort((a,b)=>a.correct/a.n-b.correct/b.n||b.n-a.n).slice(0,6);
    const interval=lagGroups.map(x=>({label:x.label,n:x.attempts.length,correct:x.attempts.filter(a=>a.correct).length,rate:x.attempts.length?100*x.attempts.filter(a=>a.correct).length/x.attempts.length:NaN}));
    // An observational join of three independently recorded signals; NOT used as an unvalidated predictive feature.
-   const subjectKey=s=>({'세법개론':'세법','경제원론':'경제학','상법':'기업법','일반경영':'경영학'}[s]||s);
-   const seenSessions=new Set();
-   const contexts=scores.slice().reverse().filter(x=>{const key=subjectKey(x.subject)+'\u241f'+x.kind+'\u241f'+(x.round||x.date);if(seenSessions.has(key))return false;seenSessions.add(key);return true}).slice(0,5).map(x=>{
+   const subjectKey=s=>Object.hasOwn(subjectExamMap,s)?subjectExamMap[s]:s==='일반경영'?'경영학':s;
+   const contexts=scores.slice().reverse().slice(0,5).map(x=>{
      const from=shift(x.date,-7),to=shift(x.date,-1),subject=subjectKey(x.subject);
      const logs7=studyRecords.filter(r=>r.date>=from&&r.date<=to&&subjectKey(String(r.subject||''))===subject);
      const minutes=logs7.reduce((n,r)=>n+Math.max(0,Number(r.minutes)||0),0);
@@ -13599,13 +13602,18 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
    });
    const scored=performance.filter(x=>x.n>=2);
    const forecasted=performance.filter(x=>x.eligible);
-   return {today,last7,prev7,answeredQ,correctQ,logAccuracy:answeredQ>=20?100*correctQ/answeredQ:NaN,scoreTotal:scores.length,performance,scored,forecasted,contexts,recentAttemptN:recentAttempts.length,recentCorrect,recentRate:recentAttempts.length?100*recentCorrect/recentAttempts.length:NaN,lag:interval,topicRank,registeredMistakes:mistakes.length,hasEnoughReview:recentAttempts.length>=10,eligiblePredictionCount:forecasted.length};
+   return {today,last7,prev7,answeredQ,correctQ,logAccuracy:answeredQ>=20?100*correctQ/answeredQ:NaN,scoreTotal:valid.length,performance,scored,forecasted,contexts,recentAttemptN:recentAttempts.length,recentCorrect,recentRate:recentAttempts.length?100*recentCorrect/recentAttempts.length:NaN,lag:interval,topicRank,registeredMistakes:mistakes.length,hasEnoughReview:recentAttempts.length>=10,eligiblePredictionCount:forecasted.length};
  }
  function metric(title,value,desc){return `<div class="cpa-science-kpi"><small>${safe(title)}</small><strong>${safe(value)}</strong><small>${safe(desc)}</small></div>`}
  function item(label,value){return `<div class="cpa-science-row"><span>${safe(label)}</span><b>${safe(value)}</b></div>`}
  function empty(text){return `<div class="cpa-science-empty">${safe(text)}</div>`}
  function render(){const root=$('cpaV1241ScienceResults');if(!root)return;
    const data=getScience(state,typeof dateISO==='function'?dateISO():localDay(new Date()));
+   if(!data){
+    root.textContent='학습과학 분석 업데이트가 필요합니다. 온라인에서 새로고침해 주세요.';
+    $('cpaV1241ScienceAsOf').textContent='분석 보류';
+    return;
+   }
    const fmtHours=v=>Number.isFinite(v)?v.toFixed(1)+'시간':'—';
    const readiness=data.forecasted.length?'과거검증 자료 있음':'예측 보류';
    let html='<div class="cpa-science-kpis">'
@@ -13658,7 +13666,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  $('tabs')?.addEventListener('click',e=>{if(e.target?.closest('button[data-tab="analytics"]'))requestAnimationFrame(render)});
  $('v76RefreshAnalytics')?.addEventListener('click',()=>requestAnimationFrame(render));
  $('cpaV1241Science')?.addEventListener('toggle',e=>{if(e.target.open)render()});
- if(document.querySelector('#tabs button[data-tab="analytics"].active'))render();
+ if(document.querySelector('#tabs button[data-tab="analytics"].active'))window.addEventListener('DOMContentLoaded',render,{once:true});
 })();
 </script>
 <script src="./assets/v126-core.js" defer></script>

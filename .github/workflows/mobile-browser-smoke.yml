@@ -61,7 +61,15 @@ jobs:
         if: ${{ always() }}
         timeout-minutes: 7
         run: node tests/form-geometry-audit.cjs
+      - name: Load V200.8.1 for the offline upgrade test
+        uses: actions/checkout@v4
+        with:
+          ref: 6db224357da5eda56ae6bca50509f594c673edaa
+          path: .pwa-prior
+          persist-credentials: false
       - name: Verify real Service Worker on isolated local scope
+        env:
+          CPA_PWA_PRIOR_DIR: .pwa-prior
         timeout-minutes: 4
         run: node tests/pwa-browser-smoke.cjs
       - name: Upload synthetic browser screenshots

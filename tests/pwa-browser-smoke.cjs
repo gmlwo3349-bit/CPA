@@ -8,7 +8,7 @@ const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
 const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/camo-research-statistics.js'];
 const priorDir=process.env.CPA_PWA_PRIOR_DIR;
-const priorVersion='v130.7.1';
+const priorVersion='v200.8.1';
 const priorWorker=priorDir&&fs.readFileSync(path.join(priorDir,'sw.js'),'utf8');
 if(priorDir)assert.equal(JSON.parse(fs.readFileSync(path.join(priorDir,'version.json'),'utf8')).version,priorVersion);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
@@ -16,7 +16,7 @@ const csp="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'un
 const oldName='cpa-pass-tracker-test-old';
 const oldWorker="self.addEventListener('install',e=>e.waitUntil((async()=>{await caches.open('"+oldName+"');await self.skipWaiting()})()));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));";
 let failShell=false,queryShell=false,versionRequests=0,failTransport=false,transportFailures=0,failAsset='',assetFailures=0;
-let servePrior=false;
+let servePrior=false,priorFile='';
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  // Browser offline emulation can leave worker-originated requests online. Fail at the origin instead.
@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{
  if(file==='index.html'&&failShell){res.statusCode=503;return res.end('synthetic outage')}
  if(file==='index.html'&&u.searchParams.has('synthetic_callback')&&queryShell){res.setHeader('Content-Type',mime['.html']);return res.end('<!doctype html><title>synthetic callback</title>')}
  if(!/^[a-zA-Z0-9_./-]+$/.test(file)||file.split('/').includes('..')){res.statusCode=400;return res.end()}
- const full=path.join(servePrior?priorDir:root,file);
+ const full=path.join(servePrior||file===priorFile?priorDir:root,file);
  if(!fs.existsSync(full)||!fs.statSync(full).isFile()){res.statusCode=404;return res.end()}
  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(full).pipe(res);
 });
@@ -78,13 +78,31 @@ async function transition(page){
  if(state==='activated')await page.waitForFunction(version=>navigator.serviceWorker.controller?.state==='activated'&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('tracker')===version,version,{timeout:15000});
  return state;
 }
+async function checkMixedAnalysis(browser,base){
+ for(const file of ['index.html','assets/v1289-evidence-core.js']){
+  const context=await browser.newContext({serviceWorkers:'block'});
+  try{
+   priorFile=file;
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',err=>errors.push(err.message));
+   await page.goto(base+'index.html');
+   await page.locator('#tabs button[data-tab="analytics"]').evaluate(button=>button.click());
+   await page.evaluate(()=>{document.getElementById('cpaV1241Science').open=true;window.cpaV1241Render()});
+   const status=await page.locator('#cpaV1241ScienceAsOf').textContent();
+   assert.match(status,file==='index.html'?/저장 없이 계산/:/분석 보류/);
+   assert.equal(await page.evaluate(()=>window.CPA_D_EVIDENCE.analyze({},'2026-12-09').valid),0);
+   assert.deepEqual(errors,[]);
+   console.log('PASS mixed analysis with previous',file);
+  }finally{priorFile='';await context.close()}
+ }
+}
 async function checkReleaseUpgrade(browser,base){
  const context=await browser.newContext({serviceWorkers:'allow'});
  const marker='synthetic offline upgrade';
  const storageKey='cpaPassTrackerLocalV1';
  try{
   servePrior=true;
-  const page=await context.newPage();
+  let page=await context.newPage();
   const assertBuild=async build=>{
    await page.waitForSelector('body.cpa-v128-app');
    assert.equal(await page.locator('meta[name=cpa-tracker-version]').getAttribute('content'),build);
@@ -115,14 +133,17 @@ async function checkReleaseUpgrade(browser,base){
   const priorCache=priorWorker.match(/const CACHE_NAME = '([^']+)'/)[1];
   assert.ok(!snapshot.keys.includes(priorCache));
   failTransport=true;
-  await page.reload();
+  await page.close();
+  page=await context.newPage();
+  await page.goto(base+'index.html');
   await assertBuild(version);
+  assert.ok(await page.evaluate(()=>window.cpaV1241Render()?.today));
   assert.deepEqual(await findLog(),log);
   assert.equal(await raw(),before);
   failTransport=false;
   assert.equal(await page.evaluate(async()=> (await (await fetch('./version.json')).json()).version),version);
   assert.equal(await raw(),before);
-  console.log('PASS v130.7.1 offline edit survives upgrade, offline reopen and reconnect');
+  console.log('PASS',priorVersion,'offline edit survives upgrade, offline reopen and reconnect');
  }finally{servePrior=false;failTransport=false;await context.close()}
 }
 async function run(){
@@ -223,7 +244,7 @@ async function run(){
    const recovered=await assertComplete(page,'retry after actual activation');assert.ok(!recovered.keys.includes(oldName));
    console.log('PASS failed update retries and completes after origin recovery');
   }finally{failAsset='';await partial.close()}
-  if(priorDir)await checkReleaseUpgrade(browser,base);
+  if(priorDir){await checkReleaseUpgrade(browser,base);await checkMixedAnalysis(browser,base)}
  }finally{await browser.close();server.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;server.close()});

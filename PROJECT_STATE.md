@@ -1,5 +1,11 @@
 # PROJECT_STATE.md — 현행 프로젝트 상태 스냅샷
 
+## V201.0.1 Data Integrity Hotfix (PR 후보)
+
+PR #92의 HTML·version.json은 v201.0.1, 서비스워커는 cpa-pass-tracker-network-v201-0-1입니다. V200.8.1 업데이트 후 오프라인 재실행과 신구 분석 모듈 혼재를 합성 기록으로 검사합니다.
+
+학습과학의 성적·배점·날짜·최초 응시·독립일 검증을 D안과 공유하고 시험 전 7일에 공식 과목 매핑을 적용합니다. CAMO 연구 집계만 미래 등록 문항을 제외합니다.
+
 ## V200.8.1 오답 임시저장 안전성 핫픽스 (`fix/v200-8-1-draft-safety`)
 
 - `a3ae16f`의 `v73ScheduleDraftSave` 220ms 디바운스에서 확인된 결함 3건(마지막 입력 직후 새로고침/종료 시 유실, `visibilitychange`/`pagehide` 미저장, `v73DiscardDraft`·수정 시작/취소 시 예약 타이머 미정리로 인한 이전 임시 입력 재생성)을 최소 수정했습니다.
