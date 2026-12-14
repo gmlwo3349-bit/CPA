@@ -2417,4 +2417,22 @@ body.cpa-v128-app #mistakes .cpa130-review-filters>summary[data-filter-active="t
  body.cpa-v128-app #v122QuickMath button{min-width:44px!important}
  body.cpa-v128-app #prevMonth,
  body.cpa-v128-app #nextMonth{min-width:44px!important;min-height:44px!important}
+ body.cpa-v128-app #cpaV2013Refresh,
+ body.cpa-v128-app #cpaV2013Kind{min-height:44px!important}
 }
+
+/* v201.3.0: read-only study-time allocator comparison panel */
+.cpa-v2013-panel{margin-block:12px;min-width:0}
+.cpa-v2013-panel>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cpa-v2013-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:10px 0}
+.cpa-v2013-controls label{display:grid;gap:4px;font-size:.85rem}
+.cpa-v2013-controls select{min-height:44px}
+.cpa-v2013-note,.cpa-v2013-summary,.cpa-v2013-hold{font-size:.85rem;line-height:1.5;margin:6px 0;overflow-wrap:anywhere}
+.cpa-v2013-hold{color:var(--cpa-warn,#b45309);font-weight:600}
+.cpa-v2013-table-wrap{max-width:100%;overflow-x:auto;margin:8px 0}
+.cpa-v2013-table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:0}
+.cpa-v2013-table th,.cpa-v2013-table td{padding:8px 6px;border-bottom:1px solid var(--cpa-border,#dce6f1);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cpa-v2013-table th:first-child,.cpa-v2013-table td:first-child{text-align:left;white-space:normal}
+.cpa-v2013-subfold{margin-top:8px}
+.cpa-v2013-subfold>summary{cursor:pointer;font-weight:600;font-size:.86rem}
+:root[data-cpa-theme="dark"] .cpa-v2013-hold{color:var(--cpa-warn,#fbbf24)}
