@@ -1,9 +1,10 @@
 {
-  "version": "v201.3.0",
+  "version": "v201.4.0",
   "releaseDate": "2026-12-14",
   "activationDate": "2026-12-04",
-  "summary": "읽기 전용 과목별 추가 공부시간 배분 비교(A0 기본·A1/A2 비교 전용)",
+  "summary": "학습성과 통합 예측 연구(M3~M5)",
   "changes": [
+    "과목·시험 유형별 Ridge 순차검증과 동일 표본 오차, 채택 기준 및 민감도 비교 추가",
     "A0 순수 계획 비중 기본 배분과 A1(성적 격차·이행률)·A2(취약단원) 비교 전용 배분 및 민감도 분석 추가",
     "정규 복습의 지속 취약·망각·불안정·회복 지표와 고정 기준 민감도 표시",
     "M1 기본 예측과 목표 격차, 동일 회차 오차를 득점률 차이와 과목 배점으로 비교",
@@ -47,9 +48,10 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "ea162bd (v201.2.0)",
-  "sourceBranch": "feature/v201-3-0-allocator",
+  "rollbackVersion": "9264d74 (v201.3.0)",
+  "sourceBranch": "feature/v201-4-0-integrated-prediction",
   "limitations": [
+    "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
     "대안 복습 엔진 비활성; 실제 추천 효과·성적 예측 정확도 미검증",
