@@ -12,10 +12,14 @@
   INSUFFICIENT_BUDGET:'추가 배분 가능 시간이 30분 미만',
   INFEASIBLE_CONSTRAINTS:'최소·최대 제약 충돌',
   ZERO_REMAINING_WEIGHT:'잔여 배분 가능 과목의 가중치 합이 0',
+  UNCONFIRMED_TODAY_STUDY:'오늘 공부시간 미기록(명시적 0시간과 구분·확인 전 배분 보류)',
+  DUPLICATE_ITEM_ID:'오답 문항 중복 ID 감지',
+  BLOCKED_OX_ITEMS:'정답 미입력 OX 복습 문항으로 필수 복습시간 산출 불가',
+  MANDATORY_QUEUE_SHORTFALL:'필수 복습 목표 대비 가용 문항 부족(부족분 0분 대체 금지)',
   MISSING_CAMO_COST:'필수 복습시간 CAMO 표본 부족',
   MISSING_PLAN:'주간 계획 시간 미설정',
   MISSING_SUBJECT_PLAN:'공식 5과목 중 주간 계획 0시간 과목 존재',
-  INCOMPLETE_LAST_7_DAYS:'직전 완료 7일 기록 불완전(누락 또는 열품타·과목합 불일치)',
+  INCOMPLETE_LAST_7_DAYS:'직전 완료 7일 기록 불완전(미기록·과목 누락·합계 불일치)',
   INSUFFICIENT_28D_HISTORY:'최근 28일 기록 14일 미만',
   MISSING_SCORE_SERIES:'선택 시험 유형의 과목별 순차검증 표본 부족',
   MISSING_TOPIC_METRICS:'과목별 유효 취약단원(4지표 모두 유효 3개 이상·관측 50% 이상) 부족'
@@ -55,7 +59,7 @@
 
  function renderSensitivity(sens){
   const det=el('details',null,'cpa-v2013-subfold');
-  det.append(el('summary','A2 가중치 · 개별 지표 제거 민감도 분석'));
+  det.append(el('summary','A2 민감도 분석 (가용시간 ±60분 · MAE · 계획미달 · 취약도 · LOO)'));
   if(sens.status!=='ready'){
    det.append(el('p','A2 배분이 보류되어 민감도 분석을 표시하지 않습니다.','muted'));
    return det;
@@ -68,7 +72,8 @@
   thead.append(hr);
   tbl.append(thead);
   const tbody=el('tbody');
-  for(const row of [...sens.weights,...sens.loo]){
+  const rows=[...sens.budget,...sens.mae,...sens.planDeficit,...sens.vulnerability,...sens.loo];
+  for(const row of rows){
    const tr=el('tr');
    tr.append(el('td',row.label));
    tr.append(el('td',row.status==='ready'?row.maxDeltaMin+'분':'보류'));
@@ -98,8 +103,11 @@
   const nodes=[];
   nodes.push(el('p',`${res.asOf} 기준 · 시험 유형: ${res.kind} (유형 혼합 없음) · ${res.planBasisNote}`,'cpa-v2013-note'));
   if(b){
-   nodes.push(el('p',`예산 ${b.dailyBudgetHours}h (${b.dailyBudgetMinutes}분) − 오늘 기록 ${b.todayMinutes}분 (${b.todaySource==='yptDaily'?'열품타 우선':b.todaySource==='logs'?'과목 기록':'없음'}) − 잔여 필수 복습 ${q.queue.length}문항(정규 ${q.dueCount}·보충 ${q.supplementCount}) [중앙값 ${b.reviewMedianMinutes??'보류'}분 / P75 ${b.reviewP75Minutes??'보류'}분] → 추가 배분 가능: 중앙값 ${res.models.allocatableMinutes}분 (잔여 ${b.unallocatedMedianBuffer??'-'}분) / P75 ${res.p75Comparison.allocatableMinutes}분`,'cpa-v2013-summary'));
-   nodes.push(el('p',`기록 검증 · 최근 28일 ${st.recordedDays28}/28일 (${st.last28Ready?'충족':'14일 미만'}) · 직전 7일 완전성 ${st.last7Complete?'충족':'미충족'}`,'cpa-v2013-note'));
+   const todayText=b.todayConfirmed?`${b.todayMinutes}분 (${b.todaySource==='yptDaily'?'열품타 우선':b.todaySource==='logs'?'과목 기록':'명시 0시간'})`:'미기록(확인 필요)';
+   nodes.push(el('p',`예산 ${b.dailyBudgetHours}h (${b.dailyBudgetMinutes}분) − 오늘 기록 ${todayText} − 잔여 필수 복습 ${q.queue.length}문항(정규 ${q.dueCount}·보충 ${q.supplementCount}·차단OX ${q.blockedOxDueCount}·부족 ${q.shortfallCount}) [중앙값 ${b.reviewMedianMinutes??'보류'}분 / P75 ${b.reviewP75Minutes??'보류'}분] → 추가 배분 가능: 중앙값 ${res.models.allocatableMinutes}분 (잔여 ${b.unallocatedMedianBuffer??'-'}분) / P75 ${res.p75Comparison.allocatableMinutes}분`,'cpa-v2013-summary'));
+   const cRule=res.models.constraints?.ruleText||'추가 배분 가능 시간 부족 또는 보류로 제약 미적용';
+   nodes.push(el('p',`제약 근거 · ${cRule}`,'cpa-v2013-note'));
+   nodes.push(el('p',`기록 검증 · 최근 28일 ${st.recordedDays28}/28일 (${st.last28Ready?'충족':'14일 미만'}) · 직전 7일 완전성 ${st.last7Complete?'충족':'미충족'}${st.last7ExplicitZeroDays.length?' (명시 0시간 '+st.last7ExplicitZeroDays.length+'일 포함)':''}`,'cpa-v2013-note'));
    nodes.push(renderTable(res));
    const statuses=[
     ['A0 기본',res.models.A0],

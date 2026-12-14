@@ -145,6 +145,34 @@ async function checkTopics(browser,base){
   console.log('PASS regular topic transitions and sensitivity at 320px');
  }finally{await context.close()}
 }
+async function checkAllocator(browser,base){
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});
+ const storageKey='cpaPassTrackerLocalV1';
+ try{
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(base+'index.html');
+  await page.waitForSelector('body.cpa-v128-app');
+  const rawBefore=await page.evaluate(k=>localStorage.getItem(k),storageKey);
+  const stateBefore=await page.evaluate(()=>JSON.stringify(state));
+  await page.locator('#tabs button[data-tab="analytics"]').evaluate(b=>b.click());
+  for(const id of ['cpa130AdvancedAnalysis','cpaV2013Allocator']){
+   const det=page.locator('#'+id);
+   if(!await det.evaluate(el=>el.open))await det.locator(':scope > summary').click({timeout:5000});
+  }
+  const out=page.locator('#cpaV2013Results');
+  await page.waitForFunction(()=>document.getElementById('cpaV2013Results')?.textContent.includes('제약 근거'));
+  const text=await out.textContent();
+  assert.match(text,/현재 주간 계획/);
+  assert.match(text,/제약 근거/);
+  assert.match(text,/보류:/);
+  assert.ok(await out.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),storageKey),rawBefore,'allocator UI must not write localStorage');
+  assert.equal(await page.evaluate(()=>JSON.stringify(state)),stateBefore,'allocator UI must not mutate global state');
+  assert.deepEqual(errors,[]);
+  console.log('PASS V201.3 allocator panel rendering, hold reasons, and full state immutability');
+ }finally{await context.close()}
+}
 async function checkMixedAnalysis(browser,base){
  for(const file of ['index.html','assets/v1289-evidence-core.js']){
   const context=await browser.newContext({serviceWorkers:'block'});
@@ -315,6 +343,7 @@ async function run(){
   }finally{failAsset='';await partial.close()}
   await checkForecast(browser,base);
   await checkTopics(browser,base);
+  await checkAllocator(browser,base);
   if(priorDir){await checkReleaseUpgrade(browser,base);await checkMixedAnalysis(browser,base)}
  }finally{await browser.close();server.close()}
 }
