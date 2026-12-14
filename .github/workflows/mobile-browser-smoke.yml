@@ -61,10 +61,10 @@ jobs:
         if: ${{ always() }}
         timeout-minutes: 7
         run: node tests/form-geometry-audit.cjs
-      - name: Load V201.0.1 for the offline upgrade test
+      - name: Load V201.1.0 for the offline upgrade test
         uses: actions/checkout@v4
         with:
-          ref: 57ac151becb1ef13f9942fcbbe6c7ea1759d800c
+          ref: 7e180a74a92f4a8e39a3de8209ae2efaee91c92c
           path: .pwa-prior
           persist-credentials: false
       - name: Verify real Service Worker on isolated local scope

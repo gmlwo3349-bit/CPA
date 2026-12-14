@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
-<title>CPA PASS TRACKER · v201.1.0</title>
-<meta content="v201.1.0" name="cpa-tracker-version"/>
+<title>CPA PASS TRACKER · v201.2.0</title>
+<meta content="v201.2.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4267,7 +4267,14 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <p class="v61-note">오답 등록·수정 또는 전체 목록에서 원인을 직접 선택할 수 있습니다. 선택값을 분석에 우선 반영하며, 선택하지 않은 과거 기록만 메모에서 추정합니다. 기존 `category`(선지 유형)는 변경하지 않습니다.</p>
 <div class="cpa-v61-kpis" id="v61MistakeReasonKpis"></div><div class="cpa-v61-tablewrap" id="v61MistakeReasonResults"></div>
 </details><details class="cpa-v63-review-more" id="cpaV63ReviewMore"><summary>추가 복습 분석 · 이번 주 현황과 취약 단원</summary>
-<section aria-label="복습 우선순위 요약" class="panel" id="cpaV20ReviewPulse"><div class="cpa-v20-toolbar"><h2>복습 우선순위 · 이번 주</h2><button class="secondary" id="cpaV20Refresh" type="button">새로고침</button></div><div aria-live="polite" class="cpa-v20-strip" id="cpaV20ReviewStats"></div><div class="cpa-v20-rows" id="cpaV20ReviewTopics"></div><details class="cpa-v20-fold"><summary>우선순위 계산 기준</summary><p class="cpa-v20-note">이미 기한이 지난 오답, 중요도, 최근 재오답을 우선합니다. 날짜가 누락된 항목은 미래 복습량에 임의 포함하지 않습니다. 점수 향상을 보장하는 지표는 아닙니다.</p></details></section>
+<section aria-label="복습 우선순위 요약" class="panel" id="cpaV20ReviewPulse"><div class="cpa-v20-toolbar"><h2>복습 우선순위 · 이번 주</h2><button class="secondary" id="cpaV20Refresh" type="button">새로고침</button></div><div aria-live="polite" class="cpa-v20-strip" id="cpaV20ReviewStats"></div><div class="cpa-v20-rows" id="cpaV20ReviewTopics"></div>
+<details class="cpa-v20-fold" id="cpaTopicDetail">
+<summary>취약단원 정밀 분석 · 최근 30일</summary>
+<p class="cpa-v20-note">문항별 하루 첫 정규 응답만 사용합니다. 순서가 불분명한 날은 제외합니다. 단원별 3문항·5회 이상, 지표별 3문항·전이 5건 이상에서 판정합니다.</p>
+<p class="cpa-v20-note">오답과 헷갈림을 실패로 봅니다. 지속 취약은 실패 후 재실패, 망각은 정답 후 실패, 불안정은 정답·오답·헷갈림 사이의 변화, 회복은 실패 후 연속 두 번 정답인 비율입니다.</p>
+<p class="cpa-v20-note">민감도는 기준 −10%p / 기본 / +10%p 순입니다. 기본 기준만 표시에 사용하며 복습 순서는 바뀌지 않습니다.</p>
+<div id="cpaTopicResults" aria-live="polite">분석 모듈을 불러오는 중입니다. 열리지 않으면 온라인에서 새로고침해 주세요.</div>
+</details><details class="cpa-v20-fold"><summary>우선순위 계산 기준</summary><p class="cpa-v20-note">이미 기한이 지난 오답, 중요도, 최근 재오답을 우선합니다. 날짜가 누락된 항목은 미래 복습량에 임의 포함하지 않습니다. 점수 향상을 보장하는 지표는 아닙니다.</p></details></section>
 <div aria-label="취약 단원 우선순위" class="panel cpa-v5-panel" id="cpaV5WeakTopics">
 <div class="cpa-v5-heading"><div><span class="dash-section-kicker">TOPIC PRIORITY · v35</span><h2>취약 단원별 맞춤형 복습</h2><p class="muted">실제 복습 결과·기한·중요도로 세부 단원을 정렬하고 해당 문제까지 연결합니다. 표본이 부족한 경우 판단을 보류합니다.</p></div><button class="secondary" id="cpaV5WeakRefresh" type="button">다시 분석</button></div>
 <div class="cpa-v5-chips" id="cpaV5WeakStats"></div>
@@ -11178,6 +11185,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   const topic=main?((detail&&detail!==main)?main+' › '+detail:main):'단원 미지정';
   return {subject,topic,key:subject+'\u001f'+topic};
  };
+ window.cpaV35TopicParts=v35TopicParts;
  function weakTopics(){
   const root=$('cpaV5WeakRows'),stats=$('cpaV5WeakStats');if(!root||!stats||typeof state==='undefined')return;
   const today=localISO(),groups=new Map(),mistakes=(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true);
@@ -13611,6 +13619,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v1289-evidence-core.js" defer></script>
 <script src="./assets/v1287-analytics.js" defer></script>
 <script src="./assets/camo-v1.js" defer></script>
+<script src="./assets/v2012-topics.js" defer></script>
 <script src="./assets/camo-review-timing.js" defer></script>
 <script src="./assets/camo-calibration.js" defer></script>
 <script src="./assets/camo-uncertainty.js" defer></script>
