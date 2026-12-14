@@ -6,7 +6,7 @@ const root=process.cwd(),prefix='/CPA/';
 const worker=fs.readFileSync('sw.js','utf8');
 const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/camo-research-statistics.js','assets/v2013-allocator.js','assets/v2013-allocator-ui.js'];
+const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/camo-research-statistics.js','assets/v2013-allocator.js','assets/v2013-allocator-ui.js','assets/v2014-prediction.js','assets/v2014-prediction-ui.js'];
 const priorDir=process.env.CPA_PWA_PRIOR_DIR;
 const priorVersion='v201.1.0';
 const priorWorker=priorDir&&fs.readFileSync(path.join(priorDir,'sw.js'),'utf8');
@@ -171,6 +171,35 @@ async function checkAllocator(browser,base){
   assert.equal(await page.evaluate(()=>JSON.stringify(state)),stateBefore,'allocator UI must not mutate global state');
   assert.deepEqual(errors,[]);
   console.log('PASS V201.3 allocator panel rendering, hold reasons, and full state immutability');
+  const panel=page.locator('#cpaV2014Prediction');
+  assert.ok(await panel.evaluate(el=>!!el.closest('#cpa130AdvancedAnalysis')));
+  await panel.locator(':scope > summary').click({timeout:5000});
+  await page.waitForFunction(()=>document.getElementById('cpaV2014Results')?.textContent.includes('6개 모델 공통 검증'),null,{timeout:5000});
+  await page.selectOption('#cpaV2014Subject',{label:'세법개론'});
+  await page.selectOption('#cpaV2014Kind',{label:'모의고사'});
+  await page.click('#cpaV2014Refresh');
+  const report=page.locator('#cpaV2014Results');
+  assert.match(await report.textContent(),/세법개론 모의고사.*예측 보류/);
+  assert.ok(await report.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),storageKey),rawBefore);
+  assert.equal(await page.evaluate(()=>JSON.stringify(state)),stateBefore);
+  assert.deepEqual(errors,[]);
+  console.log('PASS V201.4 prediction panel, selectors, hold and immutability at 390px');
+  const synthetic=await page.evaluate(()=>{
+   const day=n=>new Date(Date.parse(dateISO()+'T00:00:00Z')-n*86400000).toISOString().slice(0,10);
+   state.logs=Array.from({length:64},(_,i)=>({date:day(i+1),subject:'세법',minutes:30+i%5}));
+   state.scores=Array.from({length:36},(_,i)=>({date:day(i+1),subject:'세법개론',kind:'모의고사',score:60,max:100,examRound:'E'+i}));
+   return JSON.stringify(state);
+  });
+  await page.click('#cpaV2014Refresh');
+  assert.match(await report.textContent(),/M360.00.*동일 시험 20회.*미충족/);
+  await report.locator('details > summary').first().click({timeout:5000});
+  assert.ok(await report.getByText('28일 시간',{exact:true}).isVisible());
+  assert.ok(await report.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.evaluate(()=>JSON.stringify(state)),synthetic);
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),storageKey),rawBefore);
+  assert.deepEqual(errors,[]);
+  console.log('PASS V201.4 score, 20 paired folds and sensitivity with isolated synthetic data');
  }finally{await context.close()}
 }
 async function checkMixedAnalysis(browser,base){
