@@ -1,5 +1,9 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V201.1.0 과목별 예측 검증 (PR 후보)
+
+feature/v201-1-0-forecast. assets/v1289-evidence-core.js의 forecast와 tests/v201-forecast.test.cjs를 참조하세요. V201.0.1에서 업데이트 및 신구 자산 혼재를 검증합니다. 실제 iPhone PWA·운영 Supabase는 미검증입니다.
+
 ## V201.0.1 Data Integrity Hotfix (PR 후보)
 
 PR #92의 HTML·version.json은 v201.0.1, 서비스워커는 cpa-pass-tracker-network-v201-0-1입니다. V200.8.1 업데이트 후 오프라인 재실행과 신구 분석 모듈 혼재를 합성 기록으로 검사합니다.

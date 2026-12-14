@@ -153,3 +153,7 @@ body.cpa-v128-app #dashboard .cpa-viz-detail-link:hover {
  #dashboard .cpa-viz-legend-name{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
  #dashboard .cpa-viz-legend-row{grid-template-columns:8px minmax(0,1fr) auto auto}
 }
+
+#cpaDEvidenceResults .cpa-v126-kpi{margin-block:16px;padding-block:12px;border-top:1px solid var(--line,currentColor);font-variant-numeric:tabular-nums}
+#cpaDEvidenceResults .cpa-model-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-block:12px}
+#cpaDEvidenceResults .cpa-model-comparison p{margin-block:6px;overflow-wrap:anywhere}
