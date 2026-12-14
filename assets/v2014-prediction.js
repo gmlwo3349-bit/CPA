@@ -21,8 +21,12 @@
  function hours(data,cut,subject,map){
   const start=shift(cut,-28),days=new Map();
   for(const [list,isTotal] of [[data.logs,false],[data.yptDaily,true]]){
+   const ids=new Set();
    for(const r of rows(list)){
     if(!window.CPA_D_EVIDENCE.validDay(r?.date)||!(r.date>=start&&r.date<cut)||!visible(r,cut))continue;
+    const id=String(r.id??'').trim();
+    if(id&&ids.has(id))return null;
+    if(id)ids.add(id);
     const d=days.get(r.date)||{sum:0};
     days.set(r.date,d);
     if(isTotal){
@@ -180,10 +184,16 @@
   const evidence=window.CPA_D_EVIDENCE,allocator=window.CPA_STUDY_ALLOCATOR;
   if(!evidence.validDay(asOf)||!allocator.KINDS.includes(kind)||!allocator.SUBJECTS.includes(subject))throw Error('Invalid series');
   const cap=evidence.CAPS[subject];
-  // Disallow known retrospective score edits/imports, including in duplicate resolution.
-  const scores=rows(data.scores).filter(r=>r?.kind===kind&&r.subject===subject&&
-   evidence.validDay(r.date)&&r.date<asOf&&visible(r,shift(r.date,1)));
-  const {ordered}=evidence.independent(evidence.scoreRows({scores},asOf).first);
+  // Reserve the original sitting before filtering late writes. Never use its late score.
+  const attempts=rows(data.scores).filter(r=>real(r)&&r.kind===kind&&r.subject===subject&&
+   evidence.validDay(r.date)&&r.date<asOf);
+  const earliest=new Map();
+  for(const {round,date} of evidence.scoreRows({scores:attempts},asOf).valid){
+   if(round&&(!earliest.has(round)||date<earliest.get(round)))earliest.set(round,date);
+  }
+  const scores=attempts.filter(r=>visible(r,shift(r.date,1)));
+  const first=evidence.scoreRows({scores},asOf).first.filter(r=>earliest.get(r.round)===r.date);
+  const {ordered}=evidence.independent(first);
   function design(i,date){
    const prior=ordered.slice(0,i);
    const baseline=evidence.forecast(prior,date,subject).models;

@@ -2,6 +2,8 @@
 
 ## V201.4.0 학습성과 통합 예측 연구 (개발 중)
 
+PR #96 보완 시 최초 응시일을 입력 시각 필터보다 먼저 확정해 재응시 승격을 차단했습니다. 직전 28일에 이용 가능한 `logs`와 `yptDaily`는 각각 비어 있지 않은 ID가 중복되면 해당 표본을 제외합니다. 두 회귀 사례를 포함해 예측 테스트 8개가 통과했습니다. 패널에는 당시 분류 미저장에 따른 M4·M5 장기 보류 가능성과 입력 시각 누락에 따른 시점 재구성 한계를 표시합니다.
+
 브랜치 `feature/v201-4-0-integrated-prediction`, 기준 `9264d74`. `assets/v2014-prediction.js`와 `assets/v2014-prediction-ui.js`를 분리했습니다. `node --test tests/v2014-prediction.test.cjs`와 `node tests/pwa-browser-smoke.cjs`로 확인하세요. 실제 iPhone PWA·운영 Supabase는 미검증입니다.
 
 - 시험 당일 제외, 독립 회차 직전 4개 점수와 완료 7·28일 과목 시간. YPT 총량과 과목 합계 불일치, 누락 일자, 알려진 사후 작성 성적은 제외합니다.

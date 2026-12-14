@@ -85,6 +85,34 @@ test('test-day and later observations, hindsight labels and synthetic rows canno
  }
 });
 
+test('a late first sitting excludes the round instead of promoting a retake',()=>{
+ const data=fixture(12);
+ const first=data.scores.pop();
+ const expected=analyze(data,12);
+ data.scores.push({...first,recordedAt:day(78)},
+  {...first,examRound:'  e11 ',date:day(80),score:99});
+ assert.deepEqual(analyze(data,12),expected);
+ data.scores.reverse();
+ assert.deepEqual(analyze(data,12),expected);
+});
+
+test('duplicate IDs invalidate only visible study windows in each source',()=>{
+ const data=fixture(16);
+ data.mistakes=[];
+ const last=data.logs.at(-1),prev=data.logs.at(-2);
+ last.id=42;
+ const expected=analyze(data,16);
+ assert.ok(Number.isFinite(expected.models.M3.prediction));
+ data.logs.push({...last,id:' 42 '});
+ assert.equal(analyze(data,16).models.M3.prediction,null);
+ data.logs.at(-1).recordedAt=day(112);
+ assert.deepEqual(analyze(data,16),expected);
+ data.yptDaily=[prev,last].map(r=>({date:r.date,seconds:r.minutes*60,id:'daily'}));
+ assert.equal(analyze(data,16).models.M3.prediction,null);
+ data.yptDaily[0].id='other';
+ assert.deepEqual(analyze(data,16),expected);
+});
+
 test('no current label fallback, valid topic subset and six-way intersection',()=>{
  const data=fixture();
  for(const m of data.mistakes){
