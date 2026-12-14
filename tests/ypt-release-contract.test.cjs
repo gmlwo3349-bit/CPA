@@ -4,7 +4,12 @@ const fs=require('node:fs'),path=require('node:path');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const html=read('index.html'),sw=read('sw.js'),v=JSON.parse(read('version.json'));
 test('App title, version metadata and service worker cache namespace match',()=>{
- assert.ok(html.includes('<title>CPA PASS TRACKER · '+v.version+'</title>'));
+ assert.ok(html.includes('<title>CPA PASS TRACKER</title>'));
+ for(const region of ['rail-identity','drawer-head']){
+  const line=html.split('\n').find(l=>l.includes('<div class="cpa-v107-'+region+'">'));
+  assert.ok(line?.includes('class="cpa-v107-brand-glyph"><img src="./icon-v42-192.png"'));
+ }
+ assert.ok(sw.includes("'icon-v42-192.png'"));
  assert.ok(html.includes('content="'+v.version+'" name="cpa-tracker-version"'));
  assert.equal(sw.match(/const CACHE_NAME = '([^']+)'/)[1],"cpa-pass-tracker-network-"+v.version.replace(/\./g,'-'));
 });
