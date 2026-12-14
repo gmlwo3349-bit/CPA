@@ -13,13 +13,14 @@
   if(!valid(end)||end<start)throw Error('DATE');
   const {autoFrom,estimates,archive,reconcile}=source;
   const exact=new Set(list(data.yptExactMonths));
-  const daily=new Map(),invalid=new Set(),subjects=new Map();
+  const daily=new Map(),invalid=new Set(),subjects={7:{},14:{},28:{},all:{}};
+  let duplicate=0,overlap=0;
   for(const key of ['yptDaily','logs']){
    const seen=new Map();
    for(const r of list(data[key])){
     if(!real(r)||!valid(r.date)||r.date<start||r.date>end)continue;
     const id=String(r.id??'').trim(),manual=key==='yptDaily';
-    if(!manual&&r.date<autoFrom)continue;
+
     const seconds=manual?number(r.seconds):number(r.minutes)*60;
     if(!(seconds>=0&&seconds<=86400)){invalid.add(r.date);continue}
     if(id&&seen.has(id)){
@@ -27,6 +28,7 @@
      if(prev.date!==r.date||prev.seconds!==seconds||prev.subject!==r.subject){
       invalid.add(prev.date);invalid.add(r.date);
      }
+     else if(manual||(r.date>=autoFrom&&!daily.get(r.date)?.yptDaily.length))duplicate+=seconds;
      continue;
     }
     if(id)seen.set(id,{date:r.date,seconds,subject:r.subject});
@@ -39,16 +41,21 @@
    if(invalid.has(d))continue;
    if(bucket.yptDaily.length>1){
     if(new Set(bucket.yptDaily.map(r=>number(r.seconds))).size>1){invalid.add(d);continue}
+    duplicate+=(bucket.yptDaily.length-1)*number(bucket.yptDaily[0].seconds);
     bucket.yptDaily.length=1;
    }
    const value=daySeconds(bucket,d);
-   if(value===null||value>86400){invalid.add(d);continue}
-   dates.set(d,value);
-   if(d<shift(end,-27))continue;
+   if(value!==null){
+    if(value>86400){invalid.add(d);continue}
+    dates.set(d,value);
+   }
    // Subject figures are separately logged, never inferred from a daily or monthly total.
    for(const r of bucket.logs){
     const s=window.CPA_STUDY_ALLOCATOR.SUBJECT_EXAM_MAP[window.CPA_V126_METRICS.canonical(r.subject)];
-    if(typeof s==='string')subjects.set(s,(subjects.get(s)??0)+number(r.minutes)*60);
+    if(typeof s!=='string')continue;
+    for(const [period,totals] of Object.entries(subjects)){
+     if(period==='all'||d>=shift(end,1-Number(period)))totals[s]=(totals[s]??0)+number(r.minutes)*60;
+    }
    }
   }
   function span(from,to){
@@ -69,6 +76,7 @@
    // The transition month's legacy base ends immediately before automatic logs.
    // Otherwise an imported month covers the month, unless replaced by exact days.
    const extra=base===null?dated.seconds:m===month(autoFrom)?span(autoFrom,to).seconds:null;
+   overlap+=(dated.seconds??0)-(extra??0);
    const residual=reconcile(m);
    const seconds=base===null&&extra===null?null:(base??0)+(extra??0)+residual;
    months.push({label:m,seconds,source:estimated?'주간 추정':base!==null?'이관':residual?'일별 · 월 보정':'일별'});
@@ -84,8 +92,11 @@
    weeks.push({label:from,seconds:use?saved:span(from,to).seconds,source:use?'주간 원본':'일별'});
   }
   const known=months.filter(m=>m.seconds!==null);
-  return {start,end,windows,weeks,months,subjects:Object.fromEntries(subjects),
-   total:known.length?sum(known.map(m=>m.seconds)):null,invalid:invalid.size};
+  const total=known.length?sum(known.map(m=>m.seconds)):null;
+  const {legacy,before}=source;
+  const adjustment=Number.isFinite(legacy)&&Number.isFinite(before)?
+   {legacy,before,duplicate,overlap,other:legacy-before-duplicate-overlap-(total??0)}:null;
+  return {start,end,windows,weeks,months,subjects:subjects[28],byPeriod:subjects,total,adjustment,invalid:invalid.size};
  }
  window.CPA_STRATEGY_STUDY=study;
 })();

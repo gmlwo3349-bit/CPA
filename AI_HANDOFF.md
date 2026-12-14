@@ -2,6 +2,8 @@
 
 ## V201.5.0 학습분석 통합과 실전 시험 전략 (개발 중)
 
+PR #97 보완분은 홈·분석에서 `cpaStudySnapshot`을 공유합니다. 기존 `yptRecordedMonths`·`yptMonthSum` 합계에서 시작일 이전·귀속 불명, 월별·일별 중복, 동일 기록 중복, 기타 제외액을 구분합니다. 과목별 조회는 실제 `logs`만 사용하며 목표 대입 후에도 다른 과목의 과락을 확인합니다. 관련 합성 회귀 18개와 Chromium 화면 4개가 통과했습니다. 사용자 백업이 없어 운영 데이터 대사는 미검증입니다.
+
 독립 브랜치 `feature/v201-5-0-exam-strategy`, 기준 `a32cff0`. `assets/v2015-strategy.js`는 시험 유형별 최초 응시와 타이머, `assets/v2015-study.js`는 기간별 시간, `assets/v2015-strategy-ui.js`는 분석 탭 표시만 담당합니다.
 
 - 배점과 과락은 `examMax`·`examCut`, 교시는 기존 리포트의 `cpaExamPeriods`를 사용합니다. 타이머 원본 설정과의 대사는 `tests/v2015-strategy.test.cjs`에서 확인합니다. 과목별 분포는 선형 보간, 총점 시나리오는 동일 유형·날짜·회차의 완전한 최초 응시 5회 이상에서 경험적 순위 올림입니다. 합격확률은 계산하지 않습니다.

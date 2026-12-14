@@ -5606,6 +5606,28 @@ function yptRecordedMonths(){
   ...(state.logs||[]).filter(x=>x.date>=YPT_DAILY_AUTO_FROM).map(x=>String(x.date||'').slice(0,7))
  ])].filter(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m)).sort();
 }
+function cpaStudySnapshot(end){
+ const yptMonths=yptRecordedMonths();
+ const legacy=yptMonths.reduce((sum,m)=>sum+yptMonthSum(m),0);
+ if(!window.CPA_STRATEGY_STUDY)return {total:legacy};
+ const start='2025-12-31',boundary=start.slice(0,7);
+ const estimates=cpaYptWeeklyMonthEstimates(start,end);
+ let before=yptMonths.filter(m=>m<boundary).reduce((sum,m)=>sum+yptMonthSum(m),0);
+ if(yptMonths.includes(boundary)){
+  // A December lump sum cannot be attributed to December 31.
+  before+=yptMonthSum(boundary)-yptCombinedDaySeconds(start)-
+   ((state.yptExactMonths||[]).includes(boundary)?0:(estimates[boundary]??0));
+ }
+ return window.CPA_STRATEGY_STUDY(state,end,{legacy,before,estimates,
+  autoFrom:YPT_DAILY_AUTO_FROM,archiveEnd:CPA_YPT_WEEKLY_END_EXCLUSIVE,
+  archive:cpaYptWeeklyArchive(),reconcile:cpaYptNovReconciliation});
+}
+function cpaRenderStudyTotal(){
+ const seconds=cpaStudySnapshot(dateISO()).total;
+ const el=document.getElementById('totalStudyTime');
+ el.textContent=seconds===null?'—':Math.floor(seconds/3600).toLocaleString('ko-KR')+'시간 '+Math.floor(seconds%3600/60)+'분';
+ el.title=seconds===null?'미기록':hms(seconds);
+}
 function cpaRenderYptWeeklyArchive(){
  const table=document.getElementById("cpaYptWeeklyArchiveTable");if(!table)return;
  const archive=cpaYptWeeklyArchive();
@@ -6455,10 +6477,7 @@ function renderDashboard(){
  const recordToday=new Date(); recordToday.setHours(0,0,0,0);
  const elapsedRecordDays=Math.max(0,Math.floor((recordToday-recordStart)/86400000)+1);
  document.getElementById("recordDays").textContent=elapsedRecordDays.toLocaleString("ko-KR")+"일";
- const yptMonths=yptRecordedMonths();
- const yptTotalSeconds=[...yptMonths].reduce((sum,month)=>sum+yptMonthSum(month),0);
- document.getElementById("totalStudyTime").textContent=`${Math.floor(yptTotalSeconds/3600).toLocaleString("ko-KR")}시간`;
- document.getElementById("totalStudyTime").title=hms(yptTotalSeconds);
+ cpaRenderStudyTotal();
  let days=Math.ceil((new Date("2027-02-28T00:00:00")-new Date())/86400000);
  document.getElementById("daysLeft").textContent=Math.max(0,days)+"일";
  const countdownEl=document.getElementById("countdown");if(countdownEl)countdownEl.textContent=Math.max(0,days)+"일 남음";
@@ -11606,10 +11625,10 @@ try{update()}catch(e){console.warn('analytics init:',e)}
   const oldLogs=logs.filter(x=>validDate(x.date)&&x.date<'2026-11-07');
   if(oldLogs.length&&!rangeIsConfirmed())issue(warnings,'warning','과거 월간 누적과 일일 기록의 범위 확인',`2026-11-07 이전 일일 기록 ${oldLogs.length}건은 과거 월간 누적에 자동으로 더해지지 않습니다. 기존 누적 포함 여부를 확인했다면 정상 확인할 수 있습니다.`,{rangeReview:true});
   const actualMonths=typeof yptRecordedMonths==='function'?yptRecordedMonths():[];
-  const reported=[...actualMonths].reduce((sum,month)=>sum+(typeof yptMonthSum==='function'?yptMonthSum(month):0),0);
+  const reported=cpaStudySnapshot(dateISO()).total??0;
   if(!Number.isFinite(reported)||reported<0)issue(warnings,'error','누적 합계 계산 오류','월별 누적을 집계하는 중 비정상값이 발견됐습니다.');
   const currentShown=$('totalStudyTime')?.textContent||'';
-  const shownInt=Number(currentShown.replace(/[^0-9]/g,''));
+  const shownInt=Number(currentShown.split('시간')[0].replace(/[^0-9]/g,''));
   if(currentShown&&Number.isFinite(shownInt)&&shownInt!==Math.floor(reported/3600))issue(warnings,'warning','대시보드 누적 표시 확인',`계산 합계 ${Math.floor(reported/3600)}시간 · 대시보드 표시 ${shownInt}시간 (화면 갱신 전일 수도 있습니다)`);
   render(warnings);renderApprovalHistory();renderRangeApprovalHistory();
   const severe=warnings.filter(x=>x.level==='error').length;

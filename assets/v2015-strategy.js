@@ -77,7 +77,9 @@
   const combinations=latest&&target!==null?stats.map(({subject,cut,cap,target:goal})=>{
    const observed=latest.points[subject],rest=latest.total-observed;
    const required=Math.max(cut,target-rest);
-   return {subject,observed,total:rest+goal,required,possible:required<=cap};
+   const otherBelow=latest.below.filter(s=>s!==subject);
+   return {subject,observed,total:rest+goal,required,possible:required<=cap,otherBelow,
+    cutsMet:goal>=cut&&otherBelow.length===0};
   }):[];
   // Nearest ranks preserve the observed joint score vector, including ties.
   const ranked=papers.slice().sort((a,b)=>a.total-b.total);

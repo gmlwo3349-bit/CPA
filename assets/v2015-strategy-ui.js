@@ -67,6 +67,13 @@
   });
   show(0);
   box.append(nav,chart,note('오늘 포함 · — 미기록 · 월간은 이관값과 주간 원본 기반 추정치를 포함합니다. 최근 일수는 일별 기록만 집계합니다.'),more);
+  if(study.adjustment){
+   const {legacy,before,duplicate,overlap,other}=study.adjustment;
+   const delta=v=>signed(-v)+'초';
+   box.append(note('기존 누적 '+fmt(legacy)+'초 · 시작일 이전·귀속 불명 '+delta(before)+
+    ' · 월별·일별 중복 '+delta(overlap)+' · 동일 기록 중복 '+delta(duplicate)+
+    ' · 기타 제외 '+delta(other)+' · 반영 합계 '+fmt(study.total)+'초'));
+  }
   if(study.invalid)box.append(note('값 또는 ID 충돌로 제외한 날짜 '+study.invalid+'일'));
   return box;
  }
@@ -79,8 +86,9 @@
   box.append(title('목표 조합 · 한 과목만 바꾸는 가정'));
   if(r.combinations.length){
    box.append(note(r.latest.date+' · '+r.latest.round+'의 나머지 과목 점수를 고정합니다. 필요점수는 총점 목표와 해당 과목 과락선을 함께 맞추는 최소 계산값입니다.'),
-    table(['과목','실측','개인 목표','목표 대입 총점','필요점수'],r.combinations.map((c,i)=>[
-     c.subject,fmt(c.observed),fmt(r.stats[i].target),fmt(c.total),c.possible?fmt(c.required):'배점 초과'])));
+    table(['과목','실측','개인 목표','목표 대입 총점','필요점수','대입 후 전체 과락 조건'],r.combinations.map((c,i)=>[
+     c.subject,fmt(c.observed),fmt(r.stats[i].target),fmt(c.total),c.possible?fmt(c.required):'배점 초과',
+     c.cutsMet?'충족':'미충족 · '+[...c.otherBelow,...(r.stats[i].target<r.stats[i].cut?[c.subject]:[])].join(', ')])));
    if(r.latest.below.length)box.append(note('실측 과락선 미달 · '+r.latest.below.join(', ')));
   }else box.append(note('동일 날짜·유형·회차의 전 과목 성적과 전체 목표가 필요합니다.'));
   box.append(title('실측 총점의 경험적 시나리오'));
@@ -113,11 +121,7 @@
     records=JSON.parse(localStorage.getItem('cpa_timer_results_v1')||'[]');
     deleted=JSON.parse(localStorage.getItem('cpa_timer_deleted_v1')||'{}');
    }catch{records=null}
-   const study=window.CPA_STRATEGY_STUDY(state,asOf,{
-    autoFrom:YPT_DAILY_AUTO_FROM,archiveEnd:CPA_YPT_WEEKLY_END_EXCLUSIVE,
-    estimates:cpaYptWeeklyMonthEstimates('2025-12-31',asOf),archive:cpaYptWeeklyArchive(),
-    reconcile:cpaYptNovReconciliation
-   });
+   const study=cpaStudySnapshot(asOf);
    const r=api.analyze({data:state,kind:kind.value,asOf,records,deleted,
     rules:{subjects:examSubjects,caps:examMax,cuts:examCut,periods:cpaExamPeriods}});
    const linked=api.links(state,asOf,kind.value,{
@@ -136,6 +140,12 @@
    }
    const subjects=el('section',null,'panel st-block');
    subjects.append(title('과목별 분석'));
+   const period=el('select');
+   period.setAttribute('aria-label','과목별 공부시간 조회 기간');
+   for(const v of ['7','14','28','all'])period.add(new Option(v==='all'?'전체 기간':'최근 '+v+'일',v));
+   period.value=out.dataset.period||'28';
+   period.addEventListener('change',()=>{out.dataset.period=period.value;render()});
+   subjects.append(period);
    const cards=el('div',null,'st-subjects');
    for(const s of r.stats){
     const link=linked.find(t=>t.subject===s.subject);
@@ -144,7 +154,7 @@
     const line=el('div',null,'st-line');
     line.append(el('span','실측 중앙값 '+fmt(s.median)),el('b','격차 '+signed(s.gap)));
     const text=link.observed?(link.weak.length?link.weak[0]+(link.weak.length>1?' 외 '+(link.weak.length-1)+'개':''):'해당 없음'):'표본 부족';
-    card.append(head,line,note('28일 기록 '+duration(study.subjects[s.subject])+' · 추가 배분 '+(link.minutes===null?'보류':link.minutes+'분')),
+    card.append(head,line,note(period.selectedOptions[0].text+' 기록 '+duration(study.byPeriod[period.value][s.subject])+' · 추가 배분 '+(link.minutes===null?'보류':link.minutes+'분')),
      note('취약 단원 · '+text+'  /  성적 예측 '+(s.forecast===null?'보류':fmt(s.forecast)+'점')));
     cards.append(card);
    }
@@ -171,5 +181,6 @@
  $('v76RefreshAnalytics')?.addEventListener('click',schedule);
  $('cpaV110AnalyticsNav')?.addEventListener('click',schedule);
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
+ cpaRenderStudyTotal();
  schedule();
 })();

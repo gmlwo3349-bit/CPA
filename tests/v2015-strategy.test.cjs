@@ -90,12 +90,12 @@ test('topic and A0 links reuse existing calculations without changing snapshots'
 });
 
 function study(data,end=asOf,residual=0){
- const legacy=new Function('state','residual',
+ const legacy=new Function('state','residual','window',
   'const CPA_YPT_WEEKLY_SCREENSHOTS=[];const YPT_DAILY_AUTO_FROM='+JSON.stringify(constant('YPT_DAILY_AUTO_FROM'))+';'+
   html.slice(html.indexOf('const CPA_YPT_WEEKLY_END_EXCLUSIVE'),html.indexOf('function cpaYptHasEstimatedMonth'))+
   'const cpaYptHasEstimatedMonth=m=>Object.hasOwn(cpaYptWeeklyMonthEstimates(),m);const cpaYptNovReconciliation=m=>m==="2026-11"?residual:0;'+
   html.slice(html.indexOf('function subjectLogSecondsForDate'),html.indexOf('function cpaRenderYptWeeklyArchive'))+
-  'return {archive:cpaYptWeeklyArchive(),autoFrom:YPT_DAILY_AUTO_FROM,archiveEnd:CPA_YPT_WEEKLY_END_EXCLUSIVE,reconcile:cpaYptNovReconciliation,estimate:cpaYptWeeklyMonthEstimates,months:yptRecordedMonths,sum:yptMonthSum}')(data,residual);
+  'return {snapshot:cpaStudySnapshot,archive:cpaYptWeeklyArchive(),autoFrom:YPT_DAILY_AUTO_FROM,archiveEnd:CPA_YPT_WEEKLY_END_EXCLUSIVE,reconcile:cpaYptNovReconciliation,estimate:cpaYptWeeklyMonthEstimates,months:yptRecordedMonths,sum:yptMonthSum}')(data,residual,window);
  const result=window.CPA_STRATEGY_STUDY(data,end,{...legacy,estimates:legacy.estimate('2025-12-31',end)});
  return {result,legacy};
 }
@@ -136,4 +136,31 @@ test('manual date wins, monthly overlap not added, exact replacement, ID and syn
  d.logs[2].minutes=25;
  assert.equal(study(d).result.invalid,1);
  assert.equal(study(d).result.windows[0].seconds,0);
+});
+
+test('shared total reconciles boundary week, monthly overlaps, November and duplicate logs',()=>{
+ const data={yptWeeklyArchive:[['2025-12-29',7000]],yptMonthly:{'2026-02':9000,'2026-11':4000},
+  yptDaily:[{date:'2026-02-01',seconds:700},{date:'2026-11-02',seconds:600},{date:'2026-11-07',seconds:300}],
+  logs:[{date:'2026-12-12',minutes:10,id:'a'},{date:'2026-12-12',minutes:10,id:'a'}]};
+ const before=JSON.stringify(data),{legacy}=study(data,asOf,360);
+ const r=legacy.snapshot(asOf);
+ assert.equal(r.total,5000+9000+4000+300+360+600);
+ assert.deepEqual({...r.adjustment},{legacy:r.total+3900,before:2000,overlap:1300,duplicate:600,other:0});
+ assert.equal(JSON.stringify(data),before);
+ data.yptExactMonths=['2026-11'];
+ const exact=legacy.snapshot(asOf);
+ assert.equal(exact.total,r.total-4000+600);
+ assert.equal(exact.adjustment.other,0);
+});
+test('subject windows include dated historical logs only and never allocate imported time',()=>{
+ const data={yptMonthly:{'2026-01':9000},logs:['2025-12-30','2025-12-31','2026-01-10','2026-11-17','2026-12-01','2026-12-08'].map(date=>({date,minutes:1,subject:'세법'}))};
+ const r=study(data).legacy.snapshot(asOf);
+ assert.deepEqual(['7','14','28','all'].map(k=>r.byPeriod[k]['세법개론']),[60,120,180,300]);
+ assert.equal(r.total,9180);
+ assert.equal(r.byPeriod.all['회계학'],undefined);
+});
+test('substituting one goal cannot clear another subject below its cut',()=>{
+ const r=report(fixture());
+ assert.ok(r.combinations[0].otherBelow.includes(r.stats[1].subject));
+ assert.equal(r.combinations[0].cutsMet,false);
 });
