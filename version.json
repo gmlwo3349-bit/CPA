@@ -1,9 +1,10 @@
 {
-  "version": "v201.5.0",
+  "version": "v201.5.1",
   "releaseDate": "2026-12-14",
   "activationDate": "2026-12-04",
-  "summary": "학습분석 통합 대시보드와 실전 시험 전략 분석",
+  "summary": "CPA PASS TRACKER 브랜드 아이콘 교체",
   "changes": [
+    "승인된 신규 PWA 아이콘·Apple Touch Icon·파비콘·Maskable 아이콘 교체; 학습 기능과 데이터 불변",
     "최초 응시 실측과 동일 회차 총점 시나리오, 타이머 효율 및 이관 공부시간 추이 통합",
     "과목·시험 유형별 Ridge 순차검증과 동일 표본 오차, 채택 기준 및 민감도 비교 추가",
     "A0 순수 계획 비중 기본 배분과 A1(성적 격차·이행률)·A2(취약단원) 비교 전용 배분 및 민감도 분석 추가",
@@ -49,8 +50,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "a32cff0 (v201.4.0)",
-  "sourceBranch": "feature/v201-5-0-exam-strategy",
+  "rollbackVersion": "2bada25 (v201.5.0)",
+  "sourceBranch": "feature/v201-5-1-brand-icon",
   "limitations": [
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
