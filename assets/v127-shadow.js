@@ -15,7 +15,7 @@
   const wrong=recent.filter(x=>x.result==='오답').length,unsure=recent.filter(x=>x.result==='헷갈림').length;
   const lastFail=latest?.result==='오답'?15:latest?.result==='헷갈림'?7:0;
   const novelty=h.length===0?14:0;
-  const components={gap:Math.min(40,Math.max(0,gap-strength)*3),wrong:Math.min(24,wrong*8),unsure:Math.min(15,unsure*5),lastFail,novelty,importance:m.importance==='상'?10:m.importance==='중'?5:0};
+  const components={gap:Math.min(40,Math.max(0,gap-strength)*3),wrong:Math.min(24,wrong*8),unsure:Math.min(15,unsure*5),lastFail,novelty,importance:0};
   const points=Object.values(components).reduce((sum,x)=>sum+x,0);
   return {points:Math.round(points),gap,wrong,unsure,novelty,strength,components};
  }

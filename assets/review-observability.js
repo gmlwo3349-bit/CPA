@@ -239,7 +239,7 @@
     g.append(line(b.label,ratio(b.reached,b.count)),note('지문당 '+(b.attempts/b.count).toFixed(1)+'회 · 공백 '+summary(b.gap)));return g;
    });
   }
-  x.append(select('복습 빈도 분류',[['subject','과목별'],['unit','단원별'],['importance','중요도별']],show),
+  x.append(select('복습 빈도 분류',[['subject','과목별'],['unit','단원별'],['importance','과거 중요도별(배정 미반영)']],show),
    note('현재 분류 · 28일 도달률과 정규·보충 빈도. 마지막 시도(없으면 등록)부터 공백 중앙값 / P90 / 최대.'),box);
   show('subject');
  }
@@ -253,7 +253,7 @@
    paged(box,rows,b=>{
     const g=el('div',null,'obs-entry');
     g.append(line(b.subject+' · '+b.topic,b.rounds+'/5회 · '+b[key]+'일'),el('div',b.statement),
-     note('최근 정규 '+(b.last||'없음')+' · 현재 예정 '+(b.next||'불명')+' · 중요도 '+b.importance));return g;
+     note('최근 정규 '+(b.last||'없음')+' · 현재 예정 '+(b.next||'불명')+' · 과거 중요도(배정 미반영) '+b.importance));return g;
    });
   }
   x.append(threshold,type,note('5회독은 서로 다른 정규 5회독 일정일만 집계합니다. 첫 시도 전에는 등록일부터 계산합니다.'),n,box);show();
@@ -315,7 +315,7 @@
    ' · 이 브라우저·프로필의 현재 계정 또는 비로그인 범위만 포함합니다. 타 기기·저장 전 기록은 빠질 수 있습니다. 미계측은 0으로 보지 않으며 공부시간과 합산하지 않습니다.'));
   box.append(reach,backlog,time,
    section('5회독 미달 · 장기 미복습',x=>idlePanel(x,r)),
-   section('과목·단원·중요도별 빈도와 공백',x=>groupsPanel(x,r)),
+   section('과목·단원·과거 중요도별 빈도와 공백',x=>groupsPanel(x,r)),
    section('일별 유입·처리·잔량과 복습시간',x=>trendPanel(x,r,report,at)));
  }
  const loading='복습 이력과 이 기기의 시간 확인 중';

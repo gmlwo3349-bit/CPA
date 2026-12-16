@@ -77,13 +77,15 @@ test('Historical comparison ignores present importance, due date and recovery fi
 });
 
 
-test('Explanation components sum exactly to unchanged risk score',()=>{
+test('Explanation components sum exactly to importance-neutral risk score',()=>{
  const h=[row('2026-11-01','오답'),row('2026-11-02','헷갈림'),row('2026-11-03','오답')];
  const x=api.risk({importance:'상'},h,'2026-12-01');
- assert.equal(x.points,86);
+ assert.equal(x.points,76);
  assert.equal(Object.values(x.components).reduce((a,b)=>a+b,0),x.points);
  assert.match(api.riskExplanation(x),/최근 오답 \+16점/);
- assert.match(api.riskExplanation(x),/중요도 \+10점/);
+ assert.equal(x.components.importance,0);
+ assert.doesNotMatch(api.riskExplanation(x),/중요도/);
+ for(const importance of ['상','중','하','',undefined])assert.deepEqual(api.risk({importance},h,'2026-12-01'),x);
 });
 test('Zero score has no invented reason and unseen question has explicit novelty',()=>{
  const x=api.risk({},[row('2026-12-05')],'2026-12-06');
