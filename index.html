@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v201.5.1" name="cpa-tracker-version"/>
+<meta content="v201.6.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3734,6 +3734,7 @@ body.cpa-v128-app #books #cpaV110SettingsNav button{min-width:0;min-height:44px!
 body.cpa-v128-app #aiQuestions :is(#aiSubject,#aiTopic,#aiType,#aiSource),body.cpa-v128-app #timer :is(#ptSubject,#ptBaseCount,#ptBaseMinutes,#ptActualCount){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important}
 body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ctl-touch)!important}
 </style>
+<link rel="stylesheet" href="./assets/review-observability.css"/>
 </head>
 <body>
 <header>
@@ -4255,7 +4256,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="cpa-fc-rows" id="cpaFcScoreRows"><button type="button" id="cpaOpenEvidence">과목별 목표 격차와 예측오차 비교</button></div>
 <p class="cpa-fc-footer" id="cpaFcAggregate"></p>
 <p class="cpa-fc-footer">유형별 독립 시험일 9일 이상, 순차검증 5회 이상, 최근 90일 이내 기록이 필요합니다. 시험 난도 차이는 보정하지 않습니다.</p>
-</section><div class="cpa-fc-panel" id="cpaFcExtras"></div></details></div></details><details class="v76-group" id="v76ReviewGroup"><summary class="v76-group-head"><span class="v76-step">03</span><span class="v76-group-label"><strong>오답 · 취약 단원</strong><small>복습 우선순위, 오답 원인과 재오답 단원</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><div class="panel smart-review-panel" id="smartReviewPanel">
+</section><div class="cpa-fc-panel" id="cpaFcExtras"></div></details></div></details><section class="panel" id="reviewObservability" aria-label="복습 현황"></section><details class="v76-group" id="v76ReviewGroup"><summary class="v76-group-head"><span class="v76-step">03</span><span class="v76-group-label"><strong>오답 · 취약 단원</strong><small>복습 우선순위, 오답 원인과 재오답 단원</small></span><span aria-hidden="true" class="v76-toggle">⌄</span></summary><div class="v76-group-body"><div class="panel smart-review-panel" id="smartReviewPanel">
 <div class="resilience-head"><div><span class="dash-section-kicker">SMART REVIEW</span><h2>오늘의 우선 복습 추천</h2><p class="muted">복습 예정일 · 최근 결과 · 중요도 기준으로 추천합니다. 추천 순위는 합격 확률이 아닙니다.</p></div><span class="safety-chip" id="smartReviewCount">—</span></div>
 <div aria-live="polite" class="smart-review-list" id="smartReviewList">오답 기록 확인 중</div>
 </div><details class="panel cpa-v71-panel" id="cpaV71CauseDetailPanel">
@@ -6210,9 +6211,11 @@ function aiSubmitCurrent(){
   v78ConvertAIWrong(mistake,origin);
   state.mistakes.unshift(mistake);
   if(typeof v72EnablePlan==='function')v72EnablePlan(mistake,dateISO());
+  const originalDue=mistake.nextReview;
   v82ScheduleOne(mistake);
- }
- save();renderAiQuestion();
+  if(save())try{window.cpaReviewObs?.registered(String(mistake.id),originalDue,mistake.camoRegisteredAt)}catch(_){/* observation must not affect save */}
+ }else save();
+ renderAiQuestion();
 }
 /* Compatibility: legacy error/hold flags remain preserved in saved question records.
  * No manual verification UI or workflow is exposed. */
@@ -8085,6 +8088,7 @@ function renderReviewCard(){
   ||candidates.find(m=>!cpaV80Seen.has(String(m.id)));
  const card=document.getElementById("reviewCard"),actions=document.getElementById("reviewActions"),answer=document.getElementById("answerPanel");
  if(!current){
+  try{window.cpaReviewObs?.regularHidden()}catch(_){/* optional */}
   activeReviewId=null;
   const allSeen=candidates.length>0;
   card.innerHTML=allSeen
@@ -8143,6 +8147,10 @@ function renderReviewCard(){
  }
  window.cpaClosingSync?.();
  if(useOX&&!pendingOX&&current.sample!==true&&current.sample!=='예')try{window.cpaReviewTimingV1?.prepare(String(current.id))}catch(_){/* optional */}
+ try{
+  if(!pendingOX&&current.sample!==true&&current.sample!=='예')window.cpaReviewObs?.regularShown(String(current.id),card.querySelector('.review-statement'));
+  else window.cpaReviewObs?.regularHidden();
+ }catch(_){/* optional */}
 }
 function recordReview(result){
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);if(!m||!v73AnswerOf(m))return;
@@ -8154,11 +8162,14 @@ function recordReview(result){
  const entry={date:today,result,schedule:practice?'practice-v80':modern?'v72':'legacy',at:new Date().toISOString()};
  if(v73IsOX(m)&&v73ReviewChoice){entry.oxChoice=v73ReviewChoice;entry.camoConfidenceV1={version:1,level:v73ReviewConfidence,correct:v73ReviewChoice===v73AnswerOf(m)};}
  if(entry.oxChoice&&m.sample!==true&&m.sample!=='예')try{const timing=window.cpaReviewTimingV1?.finish(String(m.id),entry.oxChoice);if(timing)entry.camoTimingV1=timing}catch(_){/* optional measurement never blocks save */}
+ let observationOrdinal=1;
+ const observationMode={extra:!!(v125ExtraMode||v125AllowRepeat||v82ExtraAllowance),focus:!!window.cpaV101Focus?.active};
  if(practice){
   // One compact summary per item per day prevents unbounded iPhone storage growth.
   const prior=m.reviewHistory.find(h=>h.date===today&&h.schedule==='practice-v80');
   if(prior){
    prior.attempts=Math.max(1,Number(prior.attempts)||1)+1;
+   observationOrdinal=prior.attempts;
    prior.result=result;prior.at=entry.at;
    // Compact practice rows describe the latest attempt; never keep stale timing.
    delete prior.camoTimingV1;if(entry.camoTimingV1)prior.camoTimingV1=entry.camoTimingV1;
@@ -8198,13 +8209,16 @@ function recordReview(result){
  }
  // Put the finished item behind us BEFORE save() rerenders the active review tab.
  cpaV80Seen.add(String(m.id));activeReviewId=null;v73ReviewChoice=null;v73ReviewConfidence=null;
+ try{window.cpaReviewObs?.regularFinish(String(m.id))}catch(_){/* optional */}
  if(!save()){
+  try{window.cpaReviewObs?.regularFailed()}catch(_){/* optional */}
   // save() normalizes the array even on failure, so restore by id in current state.
   const index=(state.mistakes||[]).findIndex(x=>x.id===previousActive);
   if(index>=0)state.mistakes[index]=original;
   cpaV80Seen.delete(String(previousActive));activeReviewId=previousActive;v73ReviewChoice=previousChoice;v73ReviewConfidence=previousConfidence;
   return;
  }
+ if(m.sample!==true&&m.sample!=='예')try{window.cpaReviewObs?.regularSaved(String(m.id),entry,observationMode,observationOrdinal)}catch(_){/* optional */}
  cpaV1222SaveSession();
  window.cpaV101OnRecorded?.(String(m.id),result);
  answerRevealed=false;
@@ -8324,7 +8338,10 @@ document.getElementById("revealAnswer").addEventListener("click",()=>{
  const panel=document.getElementById("answerPanel"),wasHidden=panel.classList.contains('hidden');
  panel.classList.remove("hidden");
  panel.classList.remove("review-reveal");void panel.offsetWidth;panel.classList.add("review-reveal");
- if(wasHidden)cpaMobileReviewScroll('answerPanel',{mobileOnly:true});
+ if(wasHidden){
+  try{if(activeReviewId!==null)window.cpaReviewObs?.regularChoice(String(activeReviewId))}catch(_){/* optional */}
+  cpaMobileReviewScroll('answerPanel',{mobileOnly:true});
+ }
 });
 document.getElementById('v73OXReview').addEventListener('click',e=>{
  const button=e.target.closest('[data-v73-review-ox]');if(!button)return;
@@ -8332,6 +8349,7 @@ document.getElementById('v73OXReview').addEventListener('click',e=>{
  if(!m||!v73IsOX(m)||v73ReviewChoice!==null||document.getElementById('v73OXReview').classList.contains('hidden'))return;
  const result=v73ConfidenceResult(chosen,confidence,v73AnswerOf(m));if(!result)return;
  try{window.cpaReviewTimingV1?.choose(String(m.id),chosen)}catch(_){/* optional */}
+ try{window.cpaReviewObs?.regularChoice(String(m.id))}catch(_){/* optional */}
  v73ReviewChoice=chosen;v73ReviewConfidence=confidence;
  const isCorrect=chosen===v73AnswerOf(m);
  const info=document.getElementById('v73JudgmentInfo');
@@ -8632,9 +8650,11 @@ document.getElementById('addMistake').addEventListener('click',()=>{
   m.actualJudgment=ox;m.correctAnswer=ox;
  }
  v72EnablePlan(m,isoToday());
+ const originalDue=m.nextReview;
  state.mistakes.unshift(m);
  v82ScheduleOne(m);
  if(!save()){state.mistakes=state.mistakes.filter(x=>x.id!==m.id);v73Status('기기에 저장하지 못했습니다. 작성한 내용은 남아 있습니다.',true);return;}
+ try{window.cpaReviewObs?.registered(String(m.id),originalDue,m.camoRegisteredAt)}catch(_){/* optional */}
  clearMistakeForm(true);
  v73DiscardDraft();
  v73Status(`✓ 저장 완료 · 첫 복습 ${m.nextReview} · 5회독 일정에 맞춰 일일 분량을 분산합니다. 다음 선지를 입력하세요.`);
@@ -13100,7 +13120,7 @@ activate('subject');
   show(pairs.some(x=>x[0]===last)?last:'all');
  }
  const analytics=document.getElementById('analytics');
- const analyticsGroups=[['cpaStrategy','subjects'],['cpa130AnalyticsScore','scores'],['cpaV89Analysis','review'],['cpaV101OpenFromAnalytics','review'],['v76StudyGroup','study'],['v76ScoresGroup','scores'],['v76ReviewGroup','review'],['v76PracticeGroup','practice'],['cpa130AdvancedAnalysis','advanced']];
+ const analyticsGroups=[['cpaStrategy','subjects'],['cpa130AnalyticsScore','scores'],['cpaV89Analysis','review'],['cpaV101OpenFromAnalytics','review'],['v76StudyGroup','study'],['v76ScoresGroup','scores'],['reviewObservability','review'],['v76ReviewGroup','review'],['v76PracticeGroup','practice'],['cpa130AdvancedAnalysis','advanced']];
  if(analytics){const anchor=document.getElementById('cpaStrategy');if(anchor)createTabs(analytics,anchor,[['all','종합 현황'],['subjects','과목별 분석'],['advanced','연구·검증'],['scores','성적'],['review','취약점'],['study','공부시간'],['practice','문제풀이']],analyticsGroups,'cpaV110Analytics');
  document.querySelector('#tabs button[data-tab="analytics"]')?.addEventListener('click',()=>document.querySelector('#cpaV110AnalyticsNav button[data-mode="all"]')?.click());
  document.getElementById('openShadowResearch')?.addEventListener('click',()=>{
@@ -13651,6 +13671,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v128-app.js" defer></script>
 <script src="./assets/v1289-evidence-core.js" defer></script>
 <script src="./assets/v1287-analytics.js" defer></script>
+<script src="./assets/review-observability-timing.js" defer></script>
 <script src="./assets/camo-v1.js" defer></script>
 <script src="./assets/v2012-topics.js" defer></script>
 <script src="./assets/camo-review-timing.js" defer></script>
@@ -13669,5 +13690,6 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v2015-strategy.js" defer></script>
 <script src="./assets/v2015-study.js" defer></script>
 <script src="./assets/v2015-strategy-ui.js" defer></script>
+<script src="./assets/review-observability.js" defer></script>
 </body>
 </html>

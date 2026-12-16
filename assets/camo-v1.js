@@ -147,20 +147,22 @@
   if(typeof state==='undefined'||busy)return;
   const active=allowed(),entering=active&&!stageActive;stageActive=active;
   panel.hidden=!active;document.getElementById('reviewPractice')?.classList.toggle('camo-closing-active',active);
-  if(!active){panel.open=false;return}
+  if(!active){try{window.cpaReviewObs?.closingHidden()}catch(_){/* optional */}panel.open=false;return}
   if(entering)panel.open=true;
   const p=snapshot();
   if(feedback&&feedback.day!==p.day){feedback=null;current=null;}
   count.textContent=' · '+p.completed+'/'+p.eligible+' · 오늘 오답·헷갈림 '+p.weakToday;
-  if(!panel.open)return;
+  if(!panel.open){try{window.cpaReviewObs?.closingHidden()}catch(_){/* optional */}return;}
   const out=[el('p','오늘 복습 오답·헷갈림 '+p.weakToday+'개 · 마감 정답 '+p.correct+' · 헷갈림 '+p.unsure+' · 오답 '+p.wrong+' · 정답 미확인 '+p.blocked,'muted')];
   if(feedback){
    const symbol=feedback.result==='정답'?'✓':feedback.result==='오답'?'×':'?';
    const verdict=el('h3',symbol+' '+feedback.result+' · 정답 '+feedback.answer,'camo-closing-verdict');
    verdict.dataset.result=feedback.result;verdict.setAttribute('role','status');
    if(!feedback.shown){verdict.classList.add('is-playing');feedback.shown=true;}
-   out.push(verdict,el('p',feedback.explanation||'해설 없음'),btn('다음 문항',()=>{feedback=null;current=null;refresh()},'primary'));
-   body.replaceChildren(...out);return;
+   out.push(verdict,el('p',feedback.explanation||'해설 없음'),btn('다음 문항',()=>{try{window.cpaReviewObs?.closingNext()}catch(_){/* optional */}feedback=null;current=null;refresh()},'primary'));
+   body.replaceChildren(...out);
+   try{window.cpaReviewObs?.closingFeedback(verdict)}catch(_){/* optional */}
+   return;
   }
   const list=p.queue.length?p.queue:p.retry,kind=p.queue.length?'first':'retry';
   const m=list.find(x=>String(x.id)===current?.id&&kind===current?.kind)||list[0];
@@ -190,19 +192,23 @@
   }));
   evidence.append(el('p','기존 정규 복습의 확실한 정답 여부만 평가합니다. 실제 추천 순서나 다음 복습일은 변경하지 않습니다.','muted'));out.push(evidence);
   body.replaceChildren(...out);
+  try{if(current)window.cpaReviewObs?.closingShown(current.id,current.kind,body.querySelector('.review-statement'));else window.cpaReviewObs?.closingHidden()}catch(_){/* optional */}
  }
  function record(selected,choice){
   if(busy||!selected||feedback||!allowed())return;
   const index=state.mistakes.findIndex(m=>String(m.id)===selected.id);if(index<0){current=null;refresh();return}
   const m=state.mistakes[index],answer=v73AnswerOf(m),next=makeAttempt(m,new Date(),choice,answer,selected.kind);
   if(!next){current=null;refresh();return}
+  try{window.cpaReviewObs?.closingChoice(selected.id,selected.kind)}catch(_){/* optional */}
   const original=JSON.parse(JSON.stringify(m));busy=true;
   const day=next.first.day; m.camoReviewClosingV1={...(m.camoReviewClosingV1||{}),[day]:next};
   try{
    if(!save()){
+    try{window.cpaReviewObs?.closingFailed()}catch(_){/* optional */}
     const i=state.mistakes.findIndex(x=>String(x.id)===selected.id);if(i>=0)state.mistakes[i]=original;
     return;
    }
+   try{window.cpaReviewObs?.closingSaved(selected.id,selected.kind,next[selected.kind])}catch(_){/* optional */}
    feedback={day,result:next[selected.kind].result,answer,explanation:[m.why,m.trap,m.explanation].filter(Boolean).join('\n\n')};current=null;
   }finally{busy=false;refresh()}
  }
