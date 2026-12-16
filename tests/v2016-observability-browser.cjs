@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium,webkit}=require('playwright');
 const root=path.resolve(__dirname,'..'), baseline=process.env.CPA_OBS_BASELINE;
+const version=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8')).version;
 if(!baseline)throw Error('CPA_OBS_BASELINE must point at pinned V201.5 source');
 const mime={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 const server=http.createServer((req,res)=>{
@@ -99,7 +100,7 @@ async function offline(browser){
  const page=await ctx.newPage();
  try{
   await page.goto(base+'/after/index.html',{waitUntil:'load'});
-  await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('v201.6.0'),null,{timeout:10000});
+  await page.waitForFunction(v=>navigator.serviceWorker.controller?.scriptURL.includes(v),version,{timeout:10000});
   await ctx.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>!!window.cpaReviewObs?.report&&!!window.CPA_REVIEW_OBSERVABILITY?.analyze);

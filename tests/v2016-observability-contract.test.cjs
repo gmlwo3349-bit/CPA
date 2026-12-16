@@ -21,7 +21,7 @@ test('app entry and offline shell load both read-only observability modules',()=
  a.ok(html.includes(timing)&&html.includes(stats));
  a.ok(html.indexOf(timing)<html.indexOf(stats));
  a.ok(sw.includes(timing.slice(2))&&sw.includes(stats.slice(2)));
- a.ok(html.includes('content="v201.6.0" name="cpa-tracker-version"'));
+ a.ok(html.includes('content="'+JSON.parse(fs.readFileSync('version.json','utf8')).version+'" name="cpa-tracker-version"'));
 });
 
 test('Champion scheduler, priority, quotas, closing rules, and cloud save entrypoints match pinned baseline',()=>{

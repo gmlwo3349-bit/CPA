@@ -190,11 +190,15 @@
  window.CPA_REVIEW_OBSERVABILITY=api;
  // Only render for the visible analytics tab. No observers on review cards or study data.
  const $=id=>document.getElementById(id),root=$('analytics'),mount=$('reviewObservability');
- if(!mount||!root)return;
+ const caption=$('reviewObservabilityCaption'),content=$('reviewObservabilityBody');
+ if(!mount||!root||!caption||!content)return;
  const el=(tag,s,cls)=>{
   const x=document.createElement(tag);if(s!=null)x.textContent=s;if(cls)x.className=cls;return x;
  };
  const note=s=>el('p',s,'obs-note');
+ function card(title){
+  const x=el('section',null,'panel obs-card');x.append(el('h3',title));return x;
+ }
  const line=(s,v)=>{const x=el('div',null,'obs-line');x.append(el('span',s),el('b',v));return x};
  const ratio=(a,b)=>b?(100*a/b).toFixed(1)+'% ('+a+'/'+b+')':'—';
  const duration=n=>!Number.isFinite(n)||n<=0?'—':n<1000?'<1초':Math.floor(n/60000)+'분 '+Math.floor(n%60000/1000)+'초';
@@ -202,8 +206,12 @@
   (ongoing?'현재까지 ':'')+duration(d.totalMs):d.timed?'부분 '+duration(d.totalMs):'미계측';
  const summary=x=>x.n?x.median+' / '+x.p90+' / '+x.max+'일 ('+x.n+'건, 누락 '+x.missing+')':'표본 없음 · 누락 '+x.missing;
  function section(s,render){
-  const x=el('details');x.append(el('summary',s));
-  x.addEventListener('toggle',()=>{if(x.open&&x.childElementCount===1)render(x)});
+  const x=el('details',null,'panel obs-disclosure'),head=el('summary',null,'v76-group-head');
+  const label=el('span',null,'v76-group-label');label.append(el('strong',s));head.append(label);x.append(head);
+  x.addEventListener('toggle',()=>{
+   if(!x.open||x.childElementCount!==1)return;
+   const sub=el('div',null,'obs-subbody');x.append(sub);render(sub);
+  });
   return x;
  }
  function select(title,options,onChange){
@@ -270,54 +278,53 @@
  }
  function details(box,r,report,at,queue,closing){
   const {first:f,repeat:b,today:d}=r,t=report?.days?.find(v=>v.day===r.asOf);
+  const reach=card('고유 지문 도달률'),backlog=card('현재 대기열'),time=card('오늘 복습시간 · 이 기기');
   const grid=el('div',null,'obs-grid');
   for(const c of r.coverage){
    const g=el('div');g.append(el('small',c.days+'일 · '+(c.days===28?'핵심':'조기 경보')),el('strong',ratio(c.reached,r.total)),
     note('첫 '+c.first+' · 정규 전체 '+c.regular+' · 보충 '+c.practice),note('마감만 '+c.closingOnly+' · OX 선택 기록 없음 '+c.unverified));
    grid.append(g);
   }
-  box.append(el('h3','고유 지문 도달률'),grid,note('OX 선택 기록 기준입니다. 등록 지문 전체를 분모로, 정규·보충에서 OX 선택이 남은 지문을 한 번만 셉니다. 기록만으로 정답 공개 순서는 확인할 수 없습니다. 마감만 본 지문은 별도입니다.'),
+  reach.append(grid,note('OX 선택 기록 기준입니다. 등록 지문 전체를 분모로, 정규·보충에서 OX 선택이 남은 지문을 한 번만 셉니다. 기록만으로 정답 공개 순서는 확인할 수 없습니다. 마감만 본 지문은 별도입니다.'),
    section('도달률 분모와 기록 품질',x=>{
     for(const c of r.coverage)x.append(line(c.days+'일 · 창 시작 전 등록',ratio(c.fixedReached,c.fixedTotal)),
      line(c.days+'일 · 첫 기한 도래 또는 정규 경험, OX 차단 제외',ratio(c.eligibleReached,c.eligibleTotal)));
     x.append(note('등록일 미확인 '+r.missingReg+' · OX 정답 미설정 '+r.unansweredOX+' · 현재 일정 미확인 '+r.missingSchedule+
       ' · 첫 시도 불명 '+r.unknownFirst+' · 이력 오류 '+r.invalid+' · 제외된 중복 ID '+r.duplicateIds+' / ID 누락 '+r.missingId));
-   }),
-   el('h3','현재 대기열'),
-   line('첫 대기 '+f.pending+'개','최초 기한 전 '+f.future+' · 당일 '+f.today+' · 초과 '+f.overdue+' · 불명 '+f.unknown),
+   }));
+  backlog.append(line('첫 대기 '+f.pending+'개','최초 기한 전 '+f.future+' · 당일 '+f.today+' · 초과 '+f.overdue+' · 불명 '+f.unknown),
    note('기한 직접 관측 '+f.observed+' · 등록·활성화 일치로 복원 '+f.restored+' · 최초보다 늦게 예정 '+f.postponed+' · 이미 초과했지만 미래로 연기 '+f.hidden),
    line('현재 예정일 기준 첫 복습','가능 '+f.ready+' (초과 '+f.currentLate+') · 차단 '+f.blocked),
    line('현재 예정일 기준 재복습','당일 '+b.today+' · 초과 '+b.overdue+' · 차단 '+b.blocked),
    note('재복습 중 오답 재학습 '+b.recovery+'개. 가능은 250개 한도 적용 전 정규 후보만 포함합니다. OX 정답 미설정과 현재 예정일 불명은 가능에 포함하지 않습니다.'),
    line('오늘 등록 / 첫 처리',d.registered+' / '+d.first+'개'),line('정규 재복습 / 보충',d.repeat+' / '+d.practice+'회'),
    line('마감 최초 / 재인출',d.closingFirst+' / '+d.closingRetry+'회'));
-  if(queue)box.append(note('기본 필수 '+queue.mandatoryDone+'/'+queue.target+'개 · 제한 내 정규 '+queue.dueCount+' / 보충 '+queue.supplementCount+
+  if(queue)backlog.append(note('기본 필수 '+queue.mandatoryDone+'/'+queue.target+'개 · 제한 내 정규 '+queue.dueCount+' / 보충 '+queue.supplementCount+
    (closing?' · 미처리 마감 '+closing.queue.length+' / 재인출 '+(closing.retry.length+closing.retryWaiting)+' (대기 '+closing.retryWaiting+') · 차단 '+closing.blocked:'')));
-  box.append(line('첫 처리까지',summary(r.completedWait)),line('현재 첫 대기',summary(r.pendingWait)),
-   note('등록일부터 중앙값 / P90 / 최대. 첫 정규 응답은 정오답과 관계없이 저장된 시도로 셉니다.'),
-   el('h3','오늘 복습시간 · 이 기기'));
+  backlog.append(line('첫 처리까지',summary(r.completedWait)),line('현재 첫 대기',summary(r.pendingWait)),
+   note('등록일부터 중앙값 / P90 / 최대. 첫 정규 응답은 정오답과 관계없이 저장된 시도로 셉니다.'));
   if(t){
-   box.append(line(t.complete?'현재 기록 '+t.timed+'/'+t.expected+'회 계측 · 선택 포함':t.expected?'현재 기록 부분 계측 · 선택 포함':'현재 기록 계측 없음',labelTime(t,true)),
+   time.append(line(t.complete?'현재 기록 '+t.timed+'/'+t.expected+'회 계측 · 선택 포함':t.expected?'현재 기록 부분 계측 · 선택 포함':'현재 기록 계측 없음',labelTime(t,true)),
     note('계측 '+t.timed+'/'+t.expected+'회 · 결측 '+t.missing+' · 중단/미완료 '+t.interrupted+' · 충돌 '+t.conflicts),
     line('정규 / 보충',duration(t.regularMs)+' / '+duration(t.practiceMs)),
     line('마감 최초 / 재인출',duration(t.closingFirstMs)+' / '+duration(t.closingRetryMs)),
     line('마감 판단 / 해설',duration(t.decisionMs)+' / '+duration(t.feedbackMs)),
     note('추가 모드 '+t.extraN+'회 '+duration(t.extraMs)+' · 집중 '+t.focusN+'회 '+duration(t.focusMs)+' (위 합계와 중복)'));
   }
-  box.append(note('기기별 로컬 관측 '+(report?.fromDay?report.fromDay+' ~ '+report.throughDay:'없음')+
-   ' · 이 브라우저·프로필의 현재 계정 또는 비로그인 범위만 포함합니다. 타 기기·저장 전 기록은 빠질 수 있습니다. 미계측은 0으로 보지 않으며 공부시간과 합산하지 않습니다.'),
+  time.append(note('기기별 로컬 관측 '+(report?.fromDay?report.fromDay+' ~ '+report.throughDay:'없음')+
+   ' · 이 브라우저·프로필의 현재 계정 또는 비로그인 범위만 포함합니다. 타 기기·저장 전 기록은 빠질 수 있습니다. 미계측은 0으로 보지 않으며 공부시간과 합산하지 않습니다.'));
+  box.append(reach,backlog,time,
    section('5회독 미달 · 장기 미복습',x=>idlePanel(x,r)),
    section('과목·단원·중요도별 빈도와 공백',x=>groupsPanel(x,r)),
    section('일별 유입·처리·잔량과 복습시간',x=>trendPanel(x,r,report,at)));
  }
- let pending=false,generation=0;
+ const loading='복습 이력과 이 기기의 시간 확인 중';
+ let pending=false,generation=0,expand=null;
  const visible=()=>!root.classList.contains('hidden')&&!mount.classList.contains('cpa-v110-hidden');
  async function refresh(){
   const rev=++generation;
-  if(!visible()){mount.replaceChildren();return}
-  const open=mount.firstElementChild?.open===true;
-  const host=el('details'),head=el('summary','복습 현황'),caption=el('small','복습 이력과 이 기기의 시간 확인 중');
-  head.append(caption);host.append(head);mount.replaceChildren(host);host.open=open;
+  expand=null;content.replaceChildren();caption.textContent=loading;
+  if(!visible())return;
   const original=state.mistakes,items=list(original),asOf=isoToday(),obs=window.cpaReviewObs;
   let report;
   try{report=await obs?.report(items,asOf)}catch{/* no local timing store */}
@@ -330,27 +337,31 @@
   }
   const t=report?.days?.find(x=>x.day===asOf);
   caption.textContent='첫 기한 초과 '+r.first.overdue+'개 · 지금 가능 '+r.ready+'개 · 오늘 '+labelTime(t,true);
-  if(!report||report.status!=='ok')host.append(note('이 기기의 관측 저장소를 확인하지 못했습니다. 시간과 누적 잔량이 누락될 수 있습니다.'));
-  if(kst(at)!==asOf)host.append(note('기기 날짜와 한국 날짜가 다릅니다. 오늘 잔량을 저장하지 않습니다.'));
-  function expand(){
-   if(!host.open||host.dataset.loaded)return;
-   host.dataset.loaded='1';
+  if(!report||report.status!=='ok')content.append(note('이 기기의 관측 저장소를 확인하지 못했습니다. 시간과 누적 잔량이 누락될 수 있습니다.'));
+  if(kst(at)!==asOf)content.append(note('기기 날짜와 한국 날짜가 다릅니다. 오늘 잔량을 저장하지 않습니다.'));
+  expand=()=>{
+   if(!mount.open||!visible())return;
+   expand=null;
    try{
     let queue,closing;
     try{
      queue=window.CPA_STUDY_ALLOCATOR?.buildMandatoryQueue(state,asOf,{priorityMode:$('v122PriorityMode')?.value,activeReviewId});
      closing=window.CPA_CAMO?.plan(items,new Date(at),v73AnswerOf);
     }catch{/* optional budget and closing status */}
-    details(host,r,report,at,queue,closing);
-   }catch{host.append(note('복습 상세 집계를 확인할 수 없습니다.'))}
-  }
-  host.addEventListener('toggle',expand);expand();
+    details(content,r,report,at,queue,closing);
+   }catch{content.append(note('복습 상세 집계를 확인할 수 없습니다.'))}
+  };
+  expand();
  }
  function schedule(){
   if(pending)return;pending=true;
-  requestAnimationFrame(()=>{pending=false;refresh().catch(()=>mount.replaceChildren(note('복습 현황 집계를 보류합니다.')))});
+  requestAnimationFrame(()=>{pending=false;refresh().catch(()=>{
+   caption.textContent='복습 현황 집계를 보류합니다.';
+   content.replaceChildren(note(caption.textContent));
+  })});
  }
  window.reviewObsStatsRefresh=schedule;
+ mount.addEventListener('toggle',()=>expand?.());
  $('v76RefreshAnalytics')?.addEventListener('click',schedule);
  $('cpaV110AnalyticsNav')?.addEventListener('click',schedule);
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
