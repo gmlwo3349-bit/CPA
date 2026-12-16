@@ -1,9 +1,10 @@
 {
-  "version": "v201.6.1",
+  "version": "v201.6.2",
   "releaseDate": "2026-12-16",
   "activationDate": "2026-12-04",
-  "summary": "분석 화면 UI 정합성 개선",
+  "summary": "수동 중요도 편향 제거",
   "changes": [
+    "수동 중요도 입력 제거 및 정규 복습·추천·집중 복습·읽기 전용 대기열 비교의 중요도 가중치 중립화. 기존 중요도 값·기록·일정·250문항·5회독·동기화 보존.",
     "분석 화면 상세 카드 01~05, 복습 현황, Chevron 및 연구·검증 구역을 공통 스타일로 정리했습니다. 복습·계측·저장 정책은 그대로입니다.",
     "복습 통계와 기기 로컬 시간 관측을 추가합니다. CAMO·일일 250문항·5회독·기존 학습 저장·예정일·마감·Supabase는 변경하지 않습니다.",
     "오늘 부분일을 종료된 일일 총시간 P75에서 제외하고, 기존 OX 선택 기록은 정답 공개 전 인출 증거와 구분합니다.",
@@ -53,8 +54,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "2bada25 (v201.5.0)",
-  "sourceBranch": "feature/v201-5-1-brand-icon",
+  "rollbackVersion": "a81a08a (v201.6.1)",
+  "sourceBranch": "fix/v201-6-2-importance-neutral",
   "limitations": [
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",

@@ -110,7 +110,6 @@
   return Math.min(30,age*3)+Math.min(30,h.wrong30*9)+Math.min(16,h.unsure30*4)
    +(h.recentWrong?18:0)+(h.recentUnsure?8:0)
    +(m.lastResult==='오답'?16:m.lastResult==='헷갈림'?8:0)
-   +(m.importance==='상'?10:m.importance==='중'?5:0)
    +(m.memoryPlan?.recovery?8:0);
  }
 

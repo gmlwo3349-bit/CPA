@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v201.6.1" name="cpa-tracker-version"/>
+<meta content="v201.6.2" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3682,7 +3682,7 @@ body.cpa-v128-app #mistakes .cpa-review-workspace-controls .cpa-v128-actions{dis
 body.cpa-v128-app #mistakes .cpa-review-workspace-controls .cpa-v128-actions > button.cpa-icon-action{box-sizing:border-box!important;width:var(--cpa-ctl-touch)!important;min-width:var(--cpa-ctl-touch)!important;max-width:var(--cpa-ctl-touch)!important;height:var(--cpa-ctl-touch)!important;min-height:var(--cpa-ctl-touch)!important;max-height:var(--cpa-ctl-touch)!important;flex:0 0 var(--cpa-ctl-touch)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:var(--cpa-radius-control)!important}
 #mistakes #mistakeArchiveDisclosure .cpa130-note-tools{margin-top:16px!important;margin-bottom:0!important}
 #mistakes .cpa-v128-actions svg{flex:0 0 auto}
-#mistakes #mistakeImportance,#mistakes #mistakeMemo,#mistakes #mistakeListSubject,#mistakes #mistakeSearch{box-sizing:border-box!important;height:46px!important;min-height:46px!important;max-height:none!important;width:100%;margin:0!important}
+#mistakes #mistakeMemo,#mistakes #mistakeListSubject,#mistakes #mistakeSearch{box-sizing:border-box!important;height:46px!important;min-height:46px!important;max-height:none!important;width:100%;margin:0!important}
 body.cpa-v128-app #aiQuestions .bank-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;min-width:0;overflow:visible!important}
 body.cpa-v128-app #aiQuestions .bank-tabs .bank-tab{width:100%;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;min-height:44px!important;padding:7px 5px!important;border-radius:6px!important;line-height:1.25}
 body.cpa-v128-app #aiQuestions .bank-workspace-header{padding:12px 16px!important;min-height:0}
@@ -4257,7 +4257,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <p class="cpa-fc-footer" id="cpaFcAggregate"></p>
 <p class="cpa-fc-footer">유형별 독립 시험일 9일 이상, 순차검증 5회 이상, 최근 90일 이내 기록이 필요합니다. 시험 난도 차이는 보정하지 않습니다.</p>
 </section><div class="cpa-fc-panel" id="cpaFcExtras"></div></details></div></details><details class="v76-group" id="v76ReviewGroup"><summary class="v76-group-head"><span class="v76-step">03</span><span class="v76-group-label"><strong>오답 · 취약 단원</strong><small>복습 우선순위, 오답 원인과 재오답 단원</small></span><span aria-hidden="true" class="v76-toggle"></span></summary><div class="v76-group-body"><div class="panel smart-review-panel" id="smartReviewPanel">
-<div class="resilience-head"><div><span class="dash-section-kicker">SMART REVIEW</span><h2>오늘의 우선 복습 추천</h2><p class="muted">복습 예정일 · 최근 결과 · 중요도 기준으로 추천합니다. 추천 순위는 합격 확률이 아닙니다.</p></div><span class="safety-chip" id="smartReviewCount">—</span></div>
+<div class="resilience-head"><div><span class="dash-section-kicker">SMART REVIEW</span><h2>오늘의 우선 복습 추천</h2><p class="muted">복습 예정일 · 최근 결과 기준으로 추천합니다. 추천 순위는 합격 확률이 아닙니다.</p></div><span class="safety-chip" id="smartReviewCount">—</span></div>
 <div aria-live="polite" class="smart-review-list" id="smartReviewList">오답 기록 확인 중</div>
 </div><details class="panel cpa-v71-panel" id="cpaV71CauseDetailPanel">
 <summary><strong>취약 원인 × 단원 정밀 분석</strong><span class="muted">직접 선택 우선 · 재오답 이력 구분</span></summary>
@@ -4277,9 +4277,9 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <p class="cpa-v20-note">오답과 헷갈림을 실패로 봅니다. 지속 취약은 실패 후 재실패, 망각은 정답 후 실패, 불안정은 정답·오답·헷갈림 사이의 변화, 회복은 실패 후 연속 두 번 정답인 비율입니다.</p>
 <p class="cpa-v20-note">민감도는 기준 −10%p / 기본 / +10%p 순입니다. 기본 기준만 표시에 사용하며 복습 순서는 바뀌지 않습니다.</p>
 <div id="cpaTopicResults" aria-live="polite">분석 모듈을 불러오는 중입니다. 열리지 않으면 온라인에서 새로고침해 주세요.</div>
-</details><details class="cpa-v20-fold"><summary>우선순위 계산 기준</summary><p class="cpa-v20-note">이미 기한이 지난 오답, 중요도, 최근 재오답을 우선합니다. 날짜가 누락된 항목은 미래 복습량에 임의 포함하지 않습니다. 점수 향상을 보장하는 지표는 아닙니다.</p></details></section>
+</details><details class="cpa-v20-fold"><summary>우선순위 계산 기준</summary><p class="cpa-v20-note">이미 기한이 지난 오답과 최근 재오답을 우선합니다. 날짜가 누락된 항목은 미래 복습량에 임의 포함하지 않습니다. 점수 향상을 보장하는 지표는 아닙니다.</p></details></section>
 <div aria-label="취약 단원 우선순위" class="panel cpa-v5-panel" id="cpaV5WeakTopics">
-<div class="cpa-v5-heading"><div><span class="dash-section-kicker">TOPIC PRIORITY</span><h2>취약 단원별 맞춤형 복습</h2><p class="muted">실제 복습 결과·기한·중요도로 세부 단원을 정렬하고 해당 문제까지 연결합니다. 표본이 부족한 경우 판단을 보류합니다.</p></div><button class="secondary" id="cpaV5WeakRefresh" type="button">다시 분석</button></div>
+<div class="cpa-v5-heading"><div><span class="dash-section-kicker">TOPIC PRIORITY</span><h2>취약 단원별 맞춤형 복습</h2><p class="muted">실제 복습 결과·기한으로 세부 단원을 정렬하고 해당 문제까지 연결합니다. 표본이 부족한 경우 판단을 보류합니다.</p></div><button class="secondary" id="cpaV5WeakRefresh" type="button">다시 분석</button></div>
 <div class="cpa-v5-chips" id="cpaV5WeakStats"></div>
 <div aria-live="polite" class="cpa-v5-weak-rows" id="cpaV5WeakRows">분석 준비 중</div>
 </div>
@@ -4639,7 +4639,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
      <div class="cpa-v122-priority-head"><strong>오늘 복습 우선순위</strong><small>5회독 일정·복습 횟수·다음 복습일 변경 없음</small></div>
      <label class="cpa-v122-priority-field" for="v122PriorityMode"><span>표시 순서</span><select id="v122PriorityMode"><option value="smart">취약 개념 우선</option><option value="date">복습 예정일 우선</option></select></label>
     </div>
-    <p id="v122PriorityExplain" class="cpa-v122-explain">최근 오답·헷갈림, 반복 실패, 복습 지연, 중요도로 순서를 정합니다. 일정 자체는 바꾸지 않습니다.</p>
+    <p id="v122PriorityExplain" class="cpa-v122-explain">최근 오답·헷갈림, 반복 실패, 복습 지연으로 순서를 정합니다. 과거 수동 중요도는 반영하지 않습니다. 일정 자체는 바꾸지 않습니다.</p>
    </section>
    <div class="cpa-v88-shortcuts" id="cpaV88Shortcuts"><span>빠른 복습</span><small>PC 단축키: O / X 판단 · 1 정답 · 2 헷갈림 · 3 오답 · N 다음</small><button class="secondary cpa-p1-dedup-hidden" type="button" id="cpaV88JumpRegister" aria-hidden="true" tabindex="-1">오답 등록으로 이동</button></div>
   </div>
@@ -4662,7 +4662,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
      <div class="cpa-v101-fields">
       <label>과목<select id="cpaV101Subject"><option value="">전체 과목</option></select></label>
       <label>단원<select id="cpaV101Unit"><option value="">전체 단원</option></select></label>
-      <label>대상<select id="cpaV101Mode"><option value="weak">최근 오답·헷갈림</option><option value="repeat">반복 오답</option><option value="high">중요도 상</option><option value="due">예정일 도래</option><option value="all">전체 OX</option></select></label>
+      <label>대상<select id="cpaV101Mode"><option value="weak">최근 오답·헷갈림</option><option value="repeat">반복 오답</option><option value="due">예정일 도래</option><option value="all">전체 OX</option></select></label>
       <label>이번 세션<select id="cpaV101Limit"><option value="25">25문제</option><option value="50">50문제</option><option value="100">100문제</option></select></label>
      </div>
      <div class="cpa-v101-actions"><button class="primary" id="cpaV101Start" type="button">집중 복습 시작</button><button class="secondary hidden" id="cpaV101Stop" type="button">집중 복습 종료 · 일반 복습</button></div>
@@ -4748,7 +4748,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 <label for="mistakeWhy">구체적으로 틀린 이유</label><textarea id="mistakeWhy" rows="2"></textarea>
 <label for="mistakeTrap">틀린 표현·함정</label><textarea id="mistakeTrap" rows="2"></textarea>
-<div class="grid2"><div><label for="mistakeImportance">중요도</label><select id="mistakeImportance"><option>중</option><option>상</option><option>하</option></select></div><div><label for="mistakeMemo">추가 메모</label><input id="mistakeMemo"/></div></div>
+<input type="hidden" id="mistakeImportance" value="중" disabled/><div><label for="mistakeMemo">추가 메모</label><input id="mistakeMemo"/></div>
 <div class="cpa-v72-new-plan"><label for="v72PlanChoice">복습 일정</label><select disabled="" id="v72PlanChoice"><option value="v72">모든 오답 · 30일 5회독 + 장기 유지 (자동)</option></select><small class="muted">기존 오답에도 자동 적용합니다. 과거 복습 횟수와 해설은 보존하며, 새 5회독 진행률은 일정 적용일부터 따로 계산합니다.</small></div>
 </details>
 <div class="v73-savebar"><button class="primary" id="addMistake" type="button">저장 후 다음 선지 등록</button><button class="secondary hidden" id="cancelMistakeEdit" type="button">수정 취소</button></div>
@@ -6284,10 +6284,10 @@ function renderStudyBrief(){
  const rows=examSubjects.map(exam=>({exam,hours14:0,hours7:0,due:0,late:0,high:0,repeated:0,score:null,scoreCount:0,target:Number(state.examTargets?.[exam]??0),max:Number(examMax[exam]||0),hasSubject:false,topics:{}}));
  const byExam=Object.fromEntries(rows.map(x=>[x.exam,x]));
  (state.logs||[]).forEach(x=>{const exam=subjectExamMap[x.subject]||x.subject, r=byExam[exam], minutes=Number(x.minutes);if(!r||!validDate(x.date)||x.date>today||!Number.isFinite(minutes)||minutes<=0)return;if(x.date>=since14)r.hours14+=minutes/60;if(x.date>=since7)r.hours7+=minutes/60;});
- (state.mistakes||[]).forEach(m=>{if(m.sample==='예'||m.status==='확실')return;const r=byExam[subjectExamMap[m.subject]||m.subject];if(!r)return;r.hasSubject=true;const date=String(m.nextReview||'');if(!validDate(date)||date>today)return;r.due++;if(date<today)r.late++;if(m.importance==='상')r.high++;if((Number(m.reviewCount)||0)>=2 && /오답|틀림|헷갈|모름|X|×/.test(String(m.lastResult||'')))r.repeated++;const chapter=String(m.subsubject||m.chapter||'단원 미지정').trim()||'단원 미지정';r.topics[chapter]=(r.topics[chapter]||0)+1;});
+ (state.mistakes||[]).forEach(m=>{if(m.sample==='예'||m.status==='확실')return;const r=byExam[subjectExamMap[m.subject]||m.subject];if(!r)return;r.hasSubject=true;const date=String(m.nextReview||'');if(!validDate(date)||date>today)return;r.due++;if(date<today)r.late++;if((Number(m.reviewCount)||0)>=2 && /오답|틀림|헷갈|모름|X|×/.test(String(m.lastResult||'')))r.repeated++;const chapter=String(m.subsubject||m.chapter||'단원 미지정').trim()||'단원 미지정';r.topics[chapter]=(r.topics[chapter]||0)+1;});
  for(const r of rows){const scores=(state.scores||[]).filter(x=>x.subject===r.exam&&validDate(x.date)&&x.date<=today&&x.date>=since90&&Number.isFinite(Number(x.score))&&Number(x.max)===r.max&&Number(x.score)>=0&&Number(x.score)<=r.max).sort((a,b)=>b.date.localeCompare(a.date));r.scoreCount=scores.length;if(scores.length){r.score=scores[0];r.scorePct=100*Number(r.score.score)/r.max;r.targetPct=r.max?100*r.target/r.max:0;r.gapPct=Math.max(0,r.targetPct-r.scorePct);r.scoreAge=Math.round((new Date(today+'T12:00:00')-new Date(r.score.date+'T12:00:00'))/86400000);}}
  const ranked=rows.map(r=>{
-  const reviewScore=Math.min(48,r.due*3+r.late*2+r.high+r.repeated*3);
+  const reviewScore=Math.min(48,r.due*3+r.late*2+r.repeated*3);
   const examEligible=!!r.score&&r.scoreAge<=45&&r.target>0;
   const gradeScore=examEligible?Math.min(32,r.gapPct*1.15):0;
   // A 7-day gap is a planning prompt only, not a claim that competence has declined.
@@ -6308,7 +6308,7 @@ function renderStudyBrief(){
  }).filter(r=>r.evidence).sort((a,b)=>b.priority-a.priority||b.due-a.due||a.exam.localeCompare(b.exam,'ko'));
  const chosen=ranked.slice(0,3);
  if(!chosen.length){el.innerHTML='<div class="cpa-focus-item"><strong>추천에 필요한 기록이 부족합니다.</strong><p>과목별 공부시간·복습 예정일·실전 성적을 기록하면 확인 가능한 근거로 우선순위를 제안합니다.</p></div>';return;}
- el.innerHTML=chosen.map((r,i)=>`<article class="cpa-focus-item cpa-v33-item"><span class="cpa-focus-kicker">${i+1}순위 · ${r.due?'복습 우선':r.gapPct>0?'목표 대비':'학습 균형'}</span><strong>${esc(r.action)}</strong><p>${esc(r.why[0])}</p><div class="cpa-v33-actions"><button type="button" class="secondary" data-cpa-v33-tab="${r.due?'mistakes':r.gapPct>0?'scores':'daily'}">${r.due?'복습으로 이동':r.gapPct>0?'성적 확인':'일일 기록'}</button><details><summary>추천 근거</summary><ul>${r.why.map(v=>`<li>${esc(v)}</li>`).join('')}<li>최근 14일 과목별 기록 ${r.hours14.toFixed(1)}시간</li><li>점검 지수 ${r.priority.toFixed(0)}점 (복습 ${Math.min(48,r.due*3+r.late*2+r.high+r.repeated*3).toFixed(0)} + 목표 ${r.score&&r.scoreAge<=45&&r.target>0?Math.min(32,r.gapPct*1.15).toFixed(0):'0'} + 공백 ${r.hours7===0?'12':r.hours7<2?'5':'0'})</li></ul><small>상대적 점검 순서이며 실력·합격 확률·예상 점수가 아닙니다. 성적의 시험 난이도 차이는 보정하지 않았습니다.</small></details></div></article>`).join('');
+ el.innerHTML=chosen.map((r,i)=>`<article class="cpa-focus-item cpa-v33-item"><span class="cpa-focus-kicker">${i+1}순위 · ${r.due?'복습 우선':r.gapPct>0?'목표 대비':'학습 균형'}</span><strong>${esc(r.action)}</strong><p>${esc(r.why[0])}</p><div class="cpa-v33-actions"><button type="button" class="secondary" data-cpa-v33-tab="${r.due?'mistakes':r.gapPct>0?'scores':'daily'}">${r.due?'복습으로 이동':r.gapPct>0?'성적 확인':'일일 기록'}</button><details><summary>추천 근거</summary><ul>${r.why.map(v=>`<li>${esc(v)}</li>`).join('')}<li>최근 14일 과목별 기록 ${r.hours14.toFixed(1)}시간</li><li>점검 지수 ${r.priority.toFixed(0)}점 (복습 ${Math.min(48,r.due*3+r.late*2+r.repeated*3).toFixed(0)} + 목표 ${r.score&&r.scoreAge<=45&&r.target>0?Math.min(32,r.gapPct*1.15).toFixed(0):'0'} + 공백 ${r.hours7===0?'12':r.hours7<2?'5':'0'})</li></ul><small>상대적 점검 순서이며 실력·합격 확률·예상 점수가 아닙니다. 성적의 시험 난이도 차이는 보정하지 않았습니다.</small></details></div></article>`).join('');
  el.querySelectorAll('[data-cpa-v33-tab]').forEach(btn=>btn.addEventListener('click',()=>document.querySelector(`#tabs button[data-tab="${btn.dataset.cpaV33Tab}"]`)?.click()));
 }
 
@@ -6323,7 +6323,7 @@ function cpaV36Allocation(budgetHours=13){
  for(const l of state.logs||[]){const r=lookup[l.subject],mins=Number(l.minutes);if(r&&l.date>=since&&l.date<=today&&Number.isFinite(mins)&&mins>0)r.minutes7+=mins;}
  for(const m of state.mistakes||[]){const r=lookup[m.subject];if(!r||m.sample==='예'||m.status==='확실')continue;
   const day=String(m.nextReview||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>today)continue;
-  r.due++;if(day<today)r.late++;if(m.importance==='상')r.high++;
+  r.due++;if(day<today)r.late++;
  }
  const latestByExam={};
  for(const x of state.scores||[]){const exam=x.subject,max=Number(examMax[exam]),score=Number(x.score);if(!max||Number(x.max)!==max||!Number.isFinite(score)||score<0||score>max||!/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))||x.date>today)continue;
@@ -6339,7 +6339,7 @@ function cpaV36Allocation(budgetHours=13){
   // Weekly target is the dominant component. Boosts are capped so recommendations
   // do not swamp subjects with no mistakes/scores yet.
   const baseline=allWeekly>0?r.weekly/Math.max(allWeekly,1):1/subjects.length;
-  const reviewBoost=Math.min(.35,r.due*.035+r.late*.025+r.high*.012);
+  const reviewBoost=Math.min(.35,r.due*.035+r.late*.025);
   const scoreBoost=r.scoreEvidence?Math.min(.17,r.scoreGap*.28):0;
   const coverageBoost=r.weekly>0?.08*gap:0;
   r.weight=Math.max(.001,baseline*(1+reviewBoost+scoreBoost+coverageBoost));
@@ -7899,15 +7899,14 @@ function cpaV122Score(m){
  return Math.min(30,age*3)+Math.min(30,h.wrong30*9)+Math.min(16,h.unsure30*4)
    +(h.recentWrong?18:0)+(h.recentUnsure?8:0)
    +(m.lastResult==='오답'?16:m.lastResult==='헷갈림'?8:0)
-   +(m.importance==='상'?10:m.importance==='중'?5:0)
    +(m.memoryPlan?.recovery?8:0);
 }
 function cpaV122Reason(m){
  const age=m.nextReview?Math.max(0,v72DayDiff(m.nextReview,isoToday())):0,h=cpaV122FailStats(m),parts=[];
  if(age)parts.push('지연 '+age+'일');if(h.wrong30)parts.push('30일 오답 '+h.wrong30+'회');
- if(h.unsure30)parts.push('헷갈림 '+h.unsure30+'회');if(m.importance==='상')parts.push('중요도 상');
+ if(h.unsure30)parts.push('헷갈림 '+h.unsure30+'회');
  if(m.memoryPlan?.recovery)parts.push('재학습 단계');
- return '복습 우선도 '+cpaV122Score(m)+'점'+(parts.length?' · '+parts.slice(0,3).join(' · '):' · 예정일·중요도 기준');
+ return '복습 우선도 '+cpaV122Score(m)+'점'+(parts.length?' · '+parts.slice(0,3).join(' · '):' · 예정일·복습 결과 기준');
 }
 function v82Priority(a,b){
  const da=a.nextReview||'9999-12-31',db=b.nextReview||'9999-12-31';
@@ -8427,7 +8426,7 @@ function v73Status(message,error=false){
  const n=document.getElementById('v73Status');if(n){n.textContent=message;n.style.color=error?'#b53948':'#2b6850'}
 }
 function v73DraftSnapshot(){
- const ids=['mistakeSubject','mistakeSubsubject','mistakeBook','mistakePage','mistakeNumber','mistakeChoice','mistakeStatement','mistakeMyAnswer','mistakeCorrectAnswer','mistakeCause','mistakeWhy','mistakeTrap','mistakeExplanation','mistakeImportance','mistakeMemo','v72PlanChoice'];
+ const ids=['mistakeSubject','mistakeSubsubject','mistakeBook','mistakePage','mistakeNumber','mistakeChoice','mistakeStatement','mistakeMyAnswer','mistakeCorrectAnswer','mistakeCause','mistakeWhy','mistakeTrap','mistakeExplanation','mistakeMemo','v72PlanChoice'];
  const values={};for(const id of ids){values[id]=document.getElementById(id)?.value||''}
  return {mode:v73InputMode,answer:document.getElementById('v73OXAnswer').value,values,at:Date.now()};
 }
@@ -8447,7 +8446,7 @@ function v73RestoreDraft(){
   const raw=sessionStorage.getItem(V73_DRAFT_KEY);if(!raw)return;
   const data=JSON.parse(raw);if(!data||!data.values||Date.now()-Number(data.at)>72*3600*1000)return;
   if(!data.values.mistakeStatement&&!data.values.mistakeExplanation)return;
-  for(const [id,val] of Object.entries(data.values)){const el=document.getElementById(id);if(el)el.value=String(val??'')}
+  for(const [id,val] of Object.entries(data.values)){if(id==='mistakeImportance')continue;const el=document.getElementById(id);if(el)el.value=String(val??'')}
   v73SetOX(data.answer);v73SelectCause(String(data.values.mistakeCause||''));v73SetMode('ox');
   v73Status('이 기기에서 작성 중이던 임시 입력을 복원했어요. 아직 오답으로 저장되지는 않았습니다.');
  }catch(_){/* invalid draft cannot affect study state */}
@@ -8468,19 +8467,18 @@ const mistakeFormFields={
  book:"mistakeBook",page:"mistakePage",number:"mistakeNumber",choice:"mistakeChoice",
  statement:"mistakeStatement",myAnswer:"mistakeMyAnswer",correctAnswer:"mistakeCorrectAnswer",
  mistakeCause:"mistakeCause",why:"mistakeWhy",trap:"mistakeTrap",explanation:"mistakeExplanation",
- importance:"mistakeImportance",memo:"mistakeMemo"
+ memo:"mistakeMemo"
 };
 function setMistakeFormMode(editing){
  document.getElementById("addMistake").textContent=editing?"수정 내용 저장":"저장 후 다음 선지 등록";
  document.getElementById("cancelMistakeEdit").classList.toggle("hidden",!editing);
 }
 function clearMistakeForm(keepContext=false){
- const sticky=keepContext?Object.fromEntries(['mistakeSubject','mistakeSubsubject','mistakeBook','mistakeImportance'].map(id=>[id,document.getElementById(id)?.value||''])):null;
+ const sticky=keepContext?Object.fromEntries(['mistakeSubject','mistakeSubsubject','mistakeBook'].map(id=>[id,document.getElementById(id)?.value||''])):null;
  Object.values(mistakeFormFields).forEach(id=>{
   const el=document.getElementById(id);
   if(el) el.value="";
  });
- document.getElementById("mistakeImportance").value="중";
  document.getElementById('v72PlanChoice').value='v72';
  if(sticky)for(const [id,value] of Object.entries(sticky))document.getElementById(id).value=value;
  v73SetOX('');v73SelectCause('');
@@ -8642,7 +8640,7 @@ document.getElementById('addMistake').addEventListener('click',()=>{
  if(same.length&&!confirm(`동일 과목에서 문장이 같은 오답 ${same.length}건이 이미 등록되어 있습니다. 그래도 새 문제로 저장할까요?`)){
   v73Status('중복 등록을 취소했습니다. 입력 내용은 유지됩니다.');return;
  }
- const m={id:'M-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),...values,
+ const m={id:'M-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),...values,importance:'중',
   oxMode:v73InputMode==='ox',
   status:'복습 필요',createdAt:isoToday(),camoRegisteredAt:new Date().toISOString(),nextReview:addDaysISO(isoToday(),1),
   lastReview:'',lastResult:'',reviewCount:0,intervalStage:0,reviewHistory:[],sample:'아니오'};
@@ -9992,15 +9990,14 @@ if ("serviceWorker" in navigator) {
  });
  // Snapshot does not overwrite an already-populated safety history merely by opening the app.
  renderPoints();
- // Review priority: only actionable, real mistakes, overdue first, then importance and prior performance.
+ // Review priority: only actionable, real mistakes, overdue first, then prior performance; legacy manual importance is ignored.
  function getPriority(m){
   const due=String(m.nextReview||'');const now=today();
   const isDue=/^\d{4}-\d{2}-\d{2}$/.test(due)&&due<=now;
   const days=isDue?Math.min(90,Math.floor((new Date(now+'T12:00:00')-new Date(due+'T12:00:00'))/86400000)):0;
   const last=String(m.lastResult||'');
-  const importance=String(m.importance||'');
   const count=Number(m.reviewCount||0);
-  let value=(isDue?100:0)+days*2+(importance==='상'?15:importance==='중'?7:0)+(last==='오답'?18:last==='헷갈림'?12:0)+(count===0?8:0);
+  let value=(isDue?100:0)+days*2+(last==='오답'?18:last==='헷갈림'?12:0)+(count===0?8:0);
   return {value,isDue,days,due};
  }
  function eligible(m){return m&&m.sample!=='예'&&(typeof v72Active!=='function'||v72Active(m)||m.status!=='확실')&&m.id}
@@ -10008,7 +10005,7 @@ if ("serviceWorker" in navigator) {
   const target=$('smartReviewList');if(!target||typeof state!=='object')return;
   const ranked=(Array.isArray(state.mistakes)?state.mistakes:[]).filter(eligible).map(m=>({...getPriority(m),m})).filter(x=>x.isDue).sort((a,b)=>b.value-a.value||String(a.due).localeCompare(String(b.due))).slice(0,5);
   $('smartReviewCount').textContent=ranked.length?`우선 ${ranked.length}문제`:'예정 없음';
-  target.innerHTML=ranked.length?ranked.map((x,i)=>`<div class="smart-review-row"><span class="smart-review-rank">${i+1}</span><div class="smart-review-text"><strong>${escapeText(x.m.subject||'과목 미지정')} · ${escapeText(x.m.subsubject||x.m.chapter||x.m.problemId||'오답')}</strong><small>${escapeText([x.m.book,x.m.number?'문제 '+x.m.number:''].filter(Boolean).join(' · ')||'등록된 오답')} · ${x.days?x.days+'일 지연':'오늘까지 복습'} · 중요도 ${escapeText(x.m.importance||'미지정')} · 최근 결과 ${escapeText(x.m.lastResult||'기록 없음')}</small></div><button type="button" class="secondary" data-smart-id="${escapeText(x.m.id)}">이 문제 복습</button></div>`).join(''):'<p class="muted">오늘까지 예정된 실제 오답이 없습니다. 전체 오답 목록에서 새로운 복습을 진행할 수 있어요.</p>';
+  target.innerHTML=ranked.length?ranked.map((x,i)=>`<div class="smart-review-row"><span class="smart-review-rank">${i+1}</span><div class="smart-review-text"><strong>${escapeText(x.m.subject||'과목 미지정')} · ${escapeText(x.m.subsubject||x.m.chapter||x.m.problemId||'오답')}</strong><small>${escapeText([x.m.book,x.m.number?'문제 '+x.m.number:''].filter(Boolean).join(' · ')||'등록된 오답')} · ${x.days?x.days+'일 지연':'오늘까지 복습'} · 최근 결과 ${escapeText(x.m.lastResult||'기록 없음')}</small></div><button type="button" class="secondary" data-smart-id="${escapeText(x.m.id)}">이 문제 복습</button></div>`).join(''):'<p class="muted">오늘까지 예정된 실제 오답이 없습니다. 전체 오답 목록에서 새로운 복습을 진행할 수 있어요.</p>';
  };
  $('smartReviewList')?.addEventListener('click',e=>{
   const b=e.target.closest('[data-smart-id]');if(!b)return;
@@ -11250,7 +11247,6 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
    const finished=m.status==='확실';
    const due=v35Date(m.nextReview);
    if(!finished){if(due&&due<=today){x.due++;if(due<today)x.late++;}else if(!due){x.unknown++;missing++;}}
-   if(!finished&&m.importance==='상')x.high++;
    const hist=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
    const outcomes=hist.map(h=>String(h?.result||h?.status||'')).filter(v=>['정답','오답','헷갈림'].includes(v));
    const errors=outcomes.filter(v=>v==='오답'||v==='헷갈림').length;
@@ -11263,15 +11259,15 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
   const all=[...groups.values()].map(x=>{
    // Review attempts are correlated; the fraction describes recorded review outcomes, not exam accuracy.
    const rate=x.history>=5?(x.wrong+x.unsure)/x.history:null;
-   const score=Math.min(100, x.due*6+x.late*3+x.high*2+x.repeated*12+(rate===null?0:Math.round(rate*20)));
+   const score=Math.min(100, x.due*6+x.late*3+x.repeated*12+(rate===null?0:Math.round(rate*20)));
    const evidence=x.due>0||x.repeated>0||(rate!==null&&rate>=.4);
    const priority=evidence?'우선 복습':x.history<5?'표본 부족':'경과 관찰';
-   const reason=[x.due?`복습 기한 도래 ${x.due}건`:null,x.late?`지연 ${x.late}건`:null,x.repeated?`반복 오답 ${x.repeated}문제`:null,x.high?`미확실·중요도 상 ${x.high}문제`:null,rate!==null?`기록된 복습 중 오답·헷갈림 ${(rate*100).toFixed(0)}% (${x.history}회 결과)`:null].filter(Boolean);
+   const reason=[x.due?`복습 기한 도래 ${x.due}건`:null,x.late?`지연 ${x.late}건`:null,x.repeated?`반복 오답 ${x.repeated}문제`:null,rate!==null?`기록된 복습 중 오답·헷갈림 ${(rate*100).toFixed(0)}% (${x.history}회 결과)`:null].filter(Boolean);
    const minutes=x.due>=6||x.repeated>=3?50:x.due>=3||x.repeated>=1?35:x.due?20:15;
    const action=x.repeated?'반복 오답의 판단 근거 비교 → 재풀이':x.due?'기한 도래 문제 재풀이 → 선지 근거 확인':rate!==null&&rate>=.4?'오답·헷갈림 기록 확인 → 예시 문제 재풀이':'오답 단원 분류 확인 및 표본 축적';
    const candidates=x.items.filter(m=>typeof v72Active==='function'&&v72Active(m)||m.status!=='확실').sort((a,b)=>{
     const aa=v35Date(a.nextReview)||'9999-12-31',bb=v35Date(b.nextReview)||'9999-12-31';
-    return aa.localeCompare(bb)||Number(b.importance==='상')-Number(a.importance==='상');
+    return aa.localeCompare(bb)||String(a.id).localeCompare(String(b.id));
    });
    return {...x,score,priority,evidence,reason,minutes,action,firstId:String((candidates[0]||x.items[0])?.id||'')};
   }).sort((a,b)=>Number(b.evidence)-Number(a.evidence)||b.score-a.score||b.repeated-a.repeated||b.count-a.count||a.topic.localeCompare(b.topic,'ko'));
@@ -11392,7 +11388,7 @@ function update(){
  if(missing.length)actions.push(['실전 점수 보완',`${missing.join('·')}은 공식과목 성적 미기록. 같은 기준의 기출 또는 모의고사 기록을 먼저 확보하세요.`]);
  ranks.sort((a,b)=>b.value-a.value);
  for(const r of ranks.slice(0,2))actions.push([`${r.sub} 목표 점수 점검`,r.txt+' · 오답 유형과 풀이 시간 함께 확인']);
- if(due>0)actions.push(['밀린 복습부터 처리',`오늘까지 복습 예정 ${due}개. 중요도 높은 오답부터 우선 처리하세요.`]);
+ if(due>0)actions.push(['밀린 복습부터 처리',`오늘까지 복습 예정 ${due}개. 지연된 오답과 반복 오답부터 우선 처리하세요.`]);
  if(n!=='all'&&prevTotal>0){const change=(hours-prevTotal)/prevTotal*100;if(change < -15)actions.push(['학습량 변화 확인',`직전 ${n}일 대비 공부시간 ${Math.abs(change).toFixed(1)}% 감소. 계획한 휴식인지, 기록 누락인지 확인하세요.`]);}
  if(!actions.length)actions.push(['현재 기록 확인',`목표 미달 과목이나 복습 지연이 확인되지 않았어요. 같은 시험 유형의 성적을 누적 기록해 변화 추세를 추적하세요.`]);
  $('cpaA6Actions').innerHTML=actions.slice(0,4).map(([head,body])=>`<div class="cpa-a6-action"><strong>${esc(head)}</strong>${esc(body)}</div>`).join('');
@@ -12579,7 +12575,7 @@ nav.addEventListener('click',()=>requestAnimationFrame(update));document.addEven
   }
   return {wrong,unsure};
  };
- const score=m=>{const r=recent(m);return r.wrong*5+r.unsure*2+(m.lastResult==='오답'?4:m.lastResult==='헷갈림'?2:0)+(m.importance==='상'?3:m.importance==='중'?1:0)+(m.nextReview&&m.nextReview<=isoToday()?2:0)};
+ const score=m=>{const r=recent(m);return r.wrong*5+r.unsure*2+(m.lastResult==='오답'?4:m.lastResult==='헷갈림'?2:0)+(m.nextReview&&m.nextReview<=isoToday()?2:0)};
  function refreshSelectors(){
   const items=available();const ss=[...new Set(items.map(m=>canonical(m.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
   const original=subject.value;
@@ -12608,7 +12604,6 @@ nav.addEventListener('click',()=>requestAnimationFrame(update));document.addEven
   const filtered=good.filter(m=>{const r=recent(m);
    if(mode.value==='repeat')return r.wrong+r.unsure>=2;
    if(mode.value==='weak')return r.wrong>0||r.unsure>0||m.lastResult==='오답'||m.lastResult==='헷갈림';
-   if(mode.value==='high')return m.importance==='상';
    if(mode.value==='due')return !!m.nextReview&&m.nextReview<=isoToday();
    return true;
   }).sort((a,b)=>score(b)-score(a)||(a.nextReview||'9999').localeCompare(b.nextReview||'9999')||String(a.id).localeCompare(String(b.id)));
@@ -13404,7 +13399,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   const w=window.open('','_blank');if(!w){alert('새 창을 열 수 없습니다. 팝업 허용 후 다시 시도하거나 JSON을 내려받으세요.');return}
   const subjects=[...new Set(rows.map(m=>m.subject))];let html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>CPA FINAL NOTE</title><style>@page{size:A4;margin:15mm}body{font:12px/1.65 system-ui,sans-serif;color:#20252b;max-width:860px;margin:24px auto;padding:0 16px}h1{font-size:22px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:5px}.item{break-inside:avoid;margin:13px 0;border-bottom:1px solid #ddd;padding-bottom:10px}.item strong{font-size:13px}.label{color:#666;font-size:11px}.statement{white-space:normal}math{font-family:serif}math[display=block]{display:block;max-width:100%;overflow-x:auto}button{padding:8px 12px;margin-bottom:12px}@media print{button{display:none}body{margin:0;padding:0}}</style></head><body><button onclick="window.print()">인쇄 / PDF 저장</button><h1>CPA FINAL NOTE</h1><p>선택 오답 '+rows.length+'건 · '+dateISO()+' · 원본 앱 데이터는 변경되지 않습니다.</p>';
   for(const subject of subjects){html+='<h2>'+esc(subject)+'</h2>';for(const m of rows.filter(r=>r.subject===subject)){
-   html+='<div class="item"><div class="label">'+esc(m.subsubject||'')+' · '+esc(m.importance||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
+   html+='<div class="item"><div class="label">' +esc(m.subsubject||'')+'</div><div class="statement"><strong>'+htmlText(m.statement)+'</strong></div><div>정답 '+esc(v73AnswerOf(m)||'미설정')+'</div><div>'+htmlText(m.explanation||'해설 없음')+'</div>'+(m.trap?'<div class="label">함정: '+htmlText(m.trap)+'</div>':'')+'</div>';
   }}html+='</body></html>';
   w.document.open();w.document.write(html);w.document.close();
  });
