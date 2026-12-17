@@ -214,7 +214,7 @@ async function check(browser,width,height){
   // Synthetic closing item, fixed local time and real local save path (no account).
   await page.clock.setFixedTime(new Date(2026,11,10,8,30));
   await page.evaluate(()=>{
-   const item={id:'synthetic-camo-closing',subject:'세법',statement:String.raw`CAMO synthetic question [[frac(a,b)]] \(\beta_i\) <b>literal</b>`,actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:String.raw`CAMO synthetic explanation \[\frac{1}{2}\] $x^2$`,createdAt:'2026-12-01',nextReview:'2026-12-11',reviewHistory:[{date:'2026-12-10',result:'오답',schedule:'v72'}],reviewCount:1,sample:'아니오'};
+   const item={id:'synthetic-camo-closing',subject:'세법',statement:String.raw`CAMO synthetic question [[frac(a,b)]] \(\beta_i\) <b>literal</b>`,actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:String.raw`CAMO synthetic explanation \[\frac{1}{2}\] $$x^2$$`,createdAt:'2026-12-01',nextReview:'2026-12-11',reviewHistory:[{date:'2026-12-10',result:'오답',schedule:'v72'}],reviewCount:1,sample:'아니오'};
    v72EnablePlan(item,'2026-12-01');item.nextReview='2026-12-11';
    state.mistakes.unshift(item);
    state.mistakes.push({id:'synthetic-closing-new-only',subject:'세법',statement:'New only must not close',actualJudgment:'O',correctAnswer:'O',oxMode:true,createdAt:'2026-12-10',nextReview:'2026-12-11',reviewHistory:[],sample:'아니오'});
