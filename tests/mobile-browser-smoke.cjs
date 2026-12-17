@@ -214,7 +214,7 @@ async function check(browser,width,height){
   // Synthetic closing item, fixed local time and real local save path (no account).
   await page.clock.setFixedTime(new Date(2026,11,10,8,30));
   await page.evaluate(()=>{
-   const item={id:'synthetic-camo-closing',subject:'세법',statement:'CAMO synthetic question',actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:'CAMO synthetic explanation',createdAt:'2026-12-01',nextReview:'2026-12-11',reviewHistory:[{date:'2026-12-10',result:'오답',schedule:'v72'}],reviewCount:1,sample:'아니오'};
+   const item={id:'synthetic-camo-closing',subject:'세법',statement:String.raw`CAMO synthetic question [[frac(a,b)]] \(\beta_i\) <b>literal</b>`,actualJudgment:'O',correctAnswer:'O',oxMode:true,explanation:String.raw`CAMO synthetic explanation \[\frac{1}{2}\] $$x^2$$`,createdAt:'2026-12-01',nextReview:'2026-12-11',reviewHistory:[{date:'2026-12-10',result:'오답',schedule:'v72'}],reviewCount:1,sample:'아니오'};
    v72EnablePlan(item,'2026-12-01');item.nextReview='2026-12-11';
    state.mistakes.unshift(item);
    state.mistakes.push({id:'synthetic-closing-new-only',subject:'세법',statement:'New only must not close',actualJudgment:'O',correctAnswer:'O',oxMode:true,createdAt:'2026-12-10',nextReview:'2026-12-11',reviewHistory:[],sample:'아니오'});
@@ -238,10 +238,21 @@ async function check(browser,width,height){
   await bounded('#camoClosingBody');
   await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic question'));
   assert.ok(!(await page.locator('#camoClosingBody').textContent()).includes('CAMO synthetic explanation'));
+  await closing.locator('.review-statement math mfrac').waitFor();
+  assert.equal(await closing.locator('.review-statement math').count(),2);
+  assert.equal(await closing.locator('.review-statement b').count(),0,'HTML-like source must remain text');
+  assert.ok((await closing.locator('.review-statement').textContent()).includes('<b>literal</b>'));
+  assert.ok(!(await closing.locator('.review-statement').textContent()).includes('[[frac('));
+  await page.evaluate(()=>{window.cpaV122MathRefresh();window.cpaV122MathRefresh()});
+  await page.waitForFunction(()=>document.querySelectorAll('#camoClosingBody .review-statement math').length===2);
   const before=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {target:v82Target(),stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory)}});
   assert.equal(before.target,250);
   await closing.getByRole('button',{name:'O',exact:true}).click();
   await page.waitForFunction(()=>document.getElementById('camoClosingBody')?.textContent.includes('CAMO synthetic explanation'));
+  await closing.locator('math mfrac').waitFor();
+  assert.equal(await closing.locator('math').count(),2);
+  assert.equal(await closing.locator('math[display="block"]').count(),2);
+  await bounded('#camoClosingBody');
   const after=await page.evaluate(()=>{const m=state.mistakes.find(x=>x.id==='synthetic-camo-closing');return {stats:v125DailyStats(),next:m.nextReview,count:m.reviewCount,history:JSON.stringify(m.reviewHistory),closing:m.camoReviewClosingV1?.[isoToday()],local:JSON.parse(cpaV85DecodeState(localStorage.getItem('cpaPassTrackerLocalV1'))).mistakes.find(x=>x.id===m.id)?.camoReviewClosingV1?.[isoToday()]}});
   assert.deepEqual(after.stats,before.stats);assert.equal(after.next,before.next);assert.equal(after.count,before.count);assert.equal(after.history,before.history);assert.equal(after.closing.first.result,'정답');assert.deepEqual(after.closing,after.local);
   const verdict=closing.locator('.camo-closing-verdict');assert.equal(await verdict.getAttribute('data-result'),'정답');assert.match(await verdict.textContent(),/✓ 정답/);assert.equal(await verdict.getAttribute('role'),'status');

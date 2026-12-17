@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v201.6.3" name="cpa-tracker-version"/>
+<meta content="v201.6.4" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -13216,7 +13216,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  function renderMath(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode()){
   const n=tw.currentNode;if(n.parentElement?.closest('math,textarea,style,script,code'))continue; if(/\\\(|\\\[|\$\$|\[\[/.test(n.nodeValue||''))nodes.push(n);
  }for(const n of nodes)renderTextNode(n)}
- let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const archiveOpen=!$('mistakeArchiveDisclosure')||$('mistakeArchiveDisclosure').open;const sels=archiveOpen?['#reviewCard','#reviewAnswerContent','#mistakeList','#v122MathPreview','#v122MathExplanationPreview']:['#reviewCard','#reviewAnswerContent','#v122MathPreview','#v122MathExplanationPreview'];for(const sel of sels)document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
+ let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const archiveOpen=!$('mistakeArchiveDisclosure')||$('mistakeArchiveDisclosure').open;const sels=archiveOpen?['#reviewCard','#reviewAnswerContent','#camoClosingBody','#mistakeList','#v122MathPreview','#v122MathExplanationPreview']:['#reviewCard','#reviewAnswerContent','#camoClosingBody','#v122MathPreview','#v122MathExplanationPreview'];for(const sel of sels)document.querySelectorAll(sel).forEach(renderMath);refreshCount()})}
  function refreshCount(){const v=$('v122NoteCount');if(v&&typeof state!=='undefined'){const arr=(state.mistakes||[]).filter(m=>m.finalNote===true&&m.sample!=='예'&&m.sample!==true);{const next='선택 '+arr.length+' / 전체 '+(state.mistakes||[]).filter(m=>m&&m.sample!=='예'&&m.sample!==true).length+'건';if(v.textContent!==next)v.textContent=next}}}
  const preview=$('v122MathPreview'),input=$('mistakeStatement');
  const explPreview=$('v122MathExplanationPreview'),explInput=$('mistakeExplanation');
