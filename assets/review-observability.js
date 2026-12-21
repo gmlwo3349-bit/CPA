@@ -86,9 +86,10 @@
    const firstDay=partial?'':regularDates[0]||'';
    const origin=original(m,id,reg,firstDue,partial);
    const due=origin&&valid(origin.day)&&origin.day>=reg?origin.day:'';
-   const next=valid(m.nextReview)?m.nextReview:'';
+   const effective=globalThis.CPA_COVERAGE?.dueDate(m,asOf)??m.nextReview;
+   const next=valid(effective)?effective:'';
    const isDue=next&&next<=asOf&&!regToday&&(rules.due?rules.due(m,asOf):active||m.status!=='확실');
-   if(!next)r.missingSchedule++;
+   if(!valid(m.nextReview))r.missingSchedule++;
    if(isDue){if(blocked)r.blocked++;else r.ready++}
    if(!hasPrior&&!partial){
     first.pending++;if(reg)pending.push(diff(reg,asOf));
@@ -296,7 +297,7 @@
    note('기한 직접 관측 '+f.observed+' · 등록·활성화 일치로 복원 '+f.restored+' · 최초보다 늦게 예정 '+f.postponed+' · 이미 초과했지만 미래로 연기 '+f.hidden),
    line('현재 예정일 기준 첫 복습','가능 '+f.ready+' (초과 '+f.currentLate+') · 차단 '+f.blocked),
    line('현재 예정일 기준 재복습','당일 '+b.today+' · 초과 '+b.overdue+' · 차단 '+b.blocked),
-   note('재복습 중 오답 재학습 '+b.recovery+'개. 가능은 250개 한도 적용 전 정규 후보만 포함합니다. OX 정답 미설정과 현재 예정일 불명은 가능에 포함하지 않습니다.'),
+   note('재복습 중 오답 재학습 '+b.recovery+'개. 가능은 하루 목표 적용 전 정규 후보만 포함합니다. OX 정답 미설정과 현재 예정일 불명은 가능에 포함하지 않습니다.'),
    line('오늘 등록 / 첫 처리',d.registered+' / '+d.first+'개'),line('정규 재복습 / 보충',d.repeat+' / '+d.practice+'회'),
    line('마감 최초 / 재인출',d.closingFirst+' / '+d.closingRetry+'회'));
   if(queue)backlog.append(note('기본 필수 '+queue.mandatoryDone+'/'+queue.target+'개 · 제한 내 정규 '+queue.dueCount+' / 보충 '+queue.supplementCount+

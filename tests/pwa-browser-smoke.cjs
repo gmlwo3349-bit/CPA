@@ -6,7 +6,7 @@ const root=process.cwd(),prefix='/CPA/';
 const worker=fs.readFileSync('sw.js','utf8');
 const version=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 const cacheName=worker.match(/const CACHE_NAME = '([^']+)'/)[1];
-const required=['index.html','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/v2043-similar.js','assets/camo-research-statistics.js','assets/v2013-allocator.js','assets/v2013-allocator-ui.js','assets/v2014-prediction.js','assets/v2014-prediction-ui.js','assets/v2015-strategy.js','assets/v2015-study.js','assets/v2015-strategy-ui.js'];
+const required=['index.html','assets/review-coverage.js','assets/v126-core.css','assets/v126-core.js','assets/v127-shadow.css','assets/v127-shadow.js','assets/v128-app.css','assets/v128-app.js','assets/v1287-analytics.css','assets/v1287-analytics.js','assets/v1289-evidence-core.js','assets/camo-v1.js','assets/v2012-topics.js','assets/v2043-similar.js','assets/camo-research-statistics.js','assets/v2013-allocator.js','assets/v2013-allocator-ui.js','assets/v2014-prediction.js','assets/v2014-prediction-ui.js','assets/v2015-strategy.js','assets/v2015-study.js','assets/v2015-strategy-ui.js'];
 const priorDir=process.env.CPA_PWA_PRIOR_DIR;
 const priorVersion='v201.1.0';
 const priorWorker=priorDir&&fs.readFileSync(path.join(priorDir,'sw.js'),'utf8');
