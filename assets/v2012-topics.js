@@ -17,20 +17,24 @@
   const t=timestamp(s);
   return Number.isFinite(t)?window.CPA_CAMO.localDay(new Date(t)):null;
  }
- function observations(item,start,end,skipped){
+ function observations(item,start,end,skipped,detail=false){
   const byDay=new Map();
   for(const h of Array.isArray(item.m.reviewHistory)?item.m.reviewHistory:[]){
    if(!valid(h?.date)){skipped.invalid++;continue}
    if(h.date>end||dayNumber(h.date)<start)continue;
    if(h.schedule==='practice-v80')continue;
-   if(!['v72','legacy'].includes(h.schedule)){skipped.unknown++;continue}
+   if(!['v72','legacy'].includes(h.schedule)){
+    skipped.unknown++;
+    if(detail&&h.date>=item.registered)byDay.set(h.date,[{at:NaN,state:null}]);
+    continue;
+   }
    if(h.date<item.registered){skipped.invalid++;continue}
    const at=timestamp(h.at);
    if(Number.isFinite(at)&&window.CPA_CAMO.localDay(new Date(at))>end)continue;
    if(!byDay.has(h.date))byDay.set(h.date,[]);
    const state=states.get(h.result);
    if(!state)skipped.invalid++;
-   byDay.get(h.date).push({at,state});
+   byDay.get(h.date).push({at,state,schedule:h.schedule});
   }
   const rows=[];
   for(const date of [...byDay.keys()].sort()){
@@ -42,7 +46,7 @@
     group.sort((a,b)=>a.at-b.at);
    }
    if(!group[0].state){rows.push(null);continue}
-   rows.push({day:dayNumber(date),state:group[0].state});
+   rows.push(detail?{day:dayNumber(date),date,...group[0]}:{day:dayNumber(date),state:group[0].state});
   }
   return rows;
  }
@@ -115,6 +119,89 @@
   return {asOf,skipped,topics:[...topics.values()]};
  }
  window.CPA_TOPIC_ANALYSIS=Object.freeze({analyze});
+ // V204.2. Count each observed transition once, anchored on its outcome date.
+ function retention(input,asOf,subject='',topic=''){
+  if(!valid(asOf))throw Error('Invalid as-of date');
+  const start=dayNumber(asOf)-89,ids=new Map(),items=[],subjects=new Set(),topics=new Set();
+  const skipped={invalid:0,ambiguous:0,unknown:0};
+  const groups=['정답 후 전체','1~3일','4~7일','8~14일','15~30일','31일 이상',
+   '오답 교정 후','마감 첫 시도 정답 후','5회독 직후'].map(label=>({label,C:0,U:0,W:0,n:0,pending:0,items:0}));
+  for(const m of Array.isArray(input)?input:[]){
+   if(!m||m.sample===true||m.sample==='예')continue;
+   const id=clean(m.id),dates=[m.createdAt,m.camoRegisteredAt].filter(Boolean).map(registration);
+   if(!id||!dates.length||dates.some(d=>!d||d>asOf))continue;
+   ids.set(id,(ids.get(id)||0)+1);
+   items.push({id,m,registered:dates.sort().at(-1)});
+  }
+  for(const item of items){
+   if(ids.get(item.id)!==1)continue;
+   const {m}=item,s=clean(m.subject)||'미분류',t=clean(m.subsubject)||clean(m.chapter)||'미분류';
+   subjects.add(s);
+   if(subject&&subject!==s)continue;
+   topics.add(t);
+   if(topic&&topic!==t)continue;
+   const rows=observations(item,-Infinity,asOf,skipped,true),seen=new Set();
+   const fifth=[...new Set(rows.filter(r=>r?.schedule==='v72').map(r=>r.day))][4];
+   for(let i=0;i<rows.length;i++){
+    const a=rows[i],b=rows[i+1];
+    if(!a||b===null||(b||a).day<start)continue;
+    const count=k=>{
+     const g=groups[k];
+     if(!b){g.pending++;return}
+     g[b.state]++;g.n++;
+     if(!seen.has(k)){seen.add(k);g.items++}
+    };
+    if(a.state==='C'){
+     count(0);
+     if(b){const gap=b.day-a.day;count(gap<=3?1:gap<=7?2:gap<=14?3:gap<=30?4:5)}
+     if(rows[i-1]?.state==='W')count(6);
+    }else{
+     const first=m.camoReviewClosingV1?.[a.date]?.first;
+     if(first?.day===a.date&&first.result==='정답'&&['O','X'].includes(first.choice)&&
+        timestamp(first.at)>a.at&&registration(first.at)===a.date)count(7);
+    }
+    if(a.day===fifth&&(!b||b.schedule==='v72')&&!rows.slice(0,i+1).includes(null))count(8);
+   }
+  }
+  return {groups,subjects:[...subjects].sort(),topics:[...topics].sort(),skipped};
+ }
+ window.CPA_RETENTION=Object.freeze({retention});
+ const view=document.getElementById('cpaRetention');
+ if(view){
+  const out=document.getElementById('retentionRows'),subject=document.getElementById('retentionSubject'),topic=document.getElementById('retentionTopic');
+  const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+  function options(select,values,label){
+   const selected=select.value;
+   select.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));
+   if(values.includes(selected))select.value=selected;
+  }
+  function show(){
+   if(!view.open)return;
+   if(!window.CPA_D_EVIDENCE?.validDay||!window.CPA_CAMO?.localDay)return;
+   const compute=()=>retention(state.mistakes,dateISO(),subject.value,topic.value);
+   let data=compute();
+   if(subject.value&&!data.subjects.includes(subject.value)){subject.value='';topic.value='';data=compute()}
+   if(topic.value&&!data.topics.includes(topic.value)){topic.value='';data=compute()}
+   options(subject,data.subjects,'전체 과목');options(topic,data.topics,'전체 단원');
+   const grid=node('div','');grid.className='retentionGrid';
+   for(const g of data.groups){
+    const box=node('div',''),rate=g.items>=3&&g.n>=5;
+    box.append(node('strong',g.label),node('b',rate?'정답 '+(100*g.C/g.n).toFixed(1)+'%':g.n?'표본 부족':'관측 전'));
+    box.append(node('span','정답 '+g.C+' · 헷갈림 '+g.U+' · 오답 '+g.W),
+     node('small',g.items+'문항 · '+g.n+'건'+(g.pending?' · 대기 '+g.pending+'건':'')));
+    grid.append(box);
+   }
+   out.replaceChildren(grid);
+   if(data.skipped.ambiguous)out.append(node('p','순서 불명확으로 제외한 문항별 복습일 '+data.skipped.ambiguous+'건'));
+  }
+  view.addEventListener('toggle',show);
+  subject.addEventListener('change',()=>{topic.value='';show()});
+  topic.addEventListener('change',show);
+  document.getElementById('tabs')?.addEventListener('click',e=>{
+   if(e.target.closest('[data-tab="analytics"]'))requestAnimationFrame(show);
+  });
+  document.getElementById('cpaV20Refresh')?.addEventListener('click',show);
+ }
  const panel=document.getElementById('cpaTopicDetail');
  if(!panel)return;
  function render(){
