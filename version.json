@@ -1,9 +1,10 @@
 {
-  "version": "v204.2.0",
+  "version": "v204.3.0",
   "releaseDate": "2026-12-21",
   "activationDate": "2026-12-04",
-  "summary": "장기기억과 재망각 분석",
+  "summary": "유사 지문 비교와 혼동 후보 분석",
   "changes": [
+    "오답 등록과 OX 응답 후에 비슷한 지문을 기기 안에서 찾고, 최근 90일의 오답 일수를 비교합니다.",
     "최근 90일의 복습 간격별 정답·헷갈림·오답과 교정·마감·5회독 후의 다음 응답을 분석합니다.",
     "최근 정규 복습 4일 이내 같은 문항에서 확신 오답이 반복되면 응답 후 안내합니다. 복습 순서와 일정은 유지합니다.",
     "빈 지문 칸에 [지문] [정답] [해설]을 줄별로 붙여넣어 한 문항을 채울 수 있습니다. [과목]과 [단원]은 선택 항목입니다.",
@@ -59,8 +60,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "451dbc3 (v204.0.0)",
-  "sourceBranch": "feat/v204-2-retention",
+  "rollbackVersion": "4555edb (v204.2.0)",
+  "sourceBranch": "feat/v204-3-similar",
   "limitations": [
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
