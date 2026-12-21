@@ -1,0 +1,43 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const src=require('node:fs').readFileSync('index.html','utf8');
+const code=src.slice(src.indexOf('function cpa204Feedback'),src.indexOf("document.getElementById('mistakeStatement').addEventListener('paste'"));
+const [feedback,parse]=Function(code+';return [cpa204Feedback,cpa204Parse]')();
+const old={schedule:'v72',date:'2026-12-01',oxChoice:'X',result:'오답',camoConfidenceV1:{level:'high',correct:false}};
+const run=(history,choice='X',level='high')=>feedback({reviewHistory:history},'2026-12-12','O',choice,level);
+test('two distinct days',()=>assert.match(run([old]),/2일 확신/));
+test('unknown confidence',()=>assert.equal(run([{...old,camoConfidenceV1:null}]),''));
+test('same day',()=>assert.equal(run([old,{...old,date:'2026-12-12'}]),''));
+test('duplicates',()=>assert.equal(run([old,old]),''));
+test('practice',()=>assert.equal(run([{...old,schedule:'practice-v80'}]),''));
+test('low',()=>assert.equal(run([old],'X','low'),''));
+test('correct',()=>assert.equal(run([old],'O'),''));
+test('changed answer',()=>assert.equal(run([{...old,oxChoice:'O'}]),''));
+test('window',()=>assert.equal(run([old,...[2,3,4].map(i=>({...old,date:'2026-12-0'+i,result:'정답'}))]),''));
+const input='[지문]\r\n가\r\n[정답] X\n[해설]\n나\n다';
+test('multiline',()=>assert.equal(parse(input).해설,'나\n다'));
+test('multiple items',()=>assert.equal(parse(input+'\n'+input),null));
+test('missing fields',()=>assert.equal(parse('[지문] 가'),null));
+test('invalid answer',()=>assert.equal(parse(input.replace('X','?')),null));
+test('paste and reveal handlers with simulated DOM',()=>{
+ const cut=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+ const nodes=new Map(),handlers={};
+ function el(id){
+  if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},dispatchEvent(){},addEventListener(k,f){handlers[k]=f},append(_,msg){this.textContent+=msg}});
+  return nodes.get(id);
+ }
+ const document={getElementById:el,createElement:()=>({}),querySelectorAll:()=>[]};
+ const state={mistakes:[{id:'q',statement:'가',oxMode:true,actualJudgment:'O',reviewHistory:[old]}]};
+ const setup=`const editingMistakeId=null,activeReviewId='q',isoToday=()=>'2026-12-12',cpaV80PracticeToday=()=>false,v125Enabled=()=>false,cpaMobileReviewScroll=()=>{};
+ let v73ReviewChoice=null,v73ReviewConfidence=null;`;
+ Function('document','state','window','v73Status',setup+cut('function cpa204Feedback','// End V204')+cut('function v73ConfidenceResult','function v73SetMode')+cut("document.getElementById('v73OXReview').addEventListener('click'","document.getElementById('v77FixOXCurrent').addEventListener"))(document,state,{},msg=>assert.match(msg,/같은 지문/));
+ el('mistakeSubject').options=[{value:'정부회계'}];
+ let prevented=0;
+ const event={target:el('mistakeStatement'),clipboardData:{getData:()=>input+'\n[과목] 정부회계\n[단원] 국가'},preventDefault(){prevented++}};
+ handlers.paste(event);handlers.paste(event);
+ assert.equal(prevented,1);
+ assert.deepEqual(['mistakeStatement','v73OXAnswer','mistakeExplanation','mistakeSubject','mistakeSubsubject'].map(id=>el(id).value),['가','X','나\n다','정부회계','국가']);
+ assert.equal(el('v73JudgmentInfo').textContent,undefined);
+ handlers.click({target:{closest:()=>({dataset:{v73ReviewOx:'X',v73Confidence:'high'}})}});
+ assert.match(el('v73JudgmentInfo').textContent,/2일 확신 오답/);
+ assert.equal(state.mistakes[0].reviewHistory.length,1);
+});
