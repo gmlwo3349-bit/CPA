@@ -171,6 +171,8 @@
  function renderPairs(out,results){
   out.replaceChildren();
   if(!results.length)out.append(node('p','최근 90일에 두 지문 모두 틀린 비교 후보가 없습니다.'));
+  const followups=window.CPA_RETENTION?.retention?.([...new Set(results.flatMap(p=>[p.a.m,p.b.m]))],dateISO())?.followups;
+  if(results.length&&followups)out.append(node('p','최근 정규 오답 뒤의 첫 정규 응답입니다. 비교창 열람 여부는 기록하지 않습니다.'));
   for(const p of results){
    const bar=node('div','');
    for(const r of [p.a,p.b]){
@@ -178,7 +180,12 @@
     meter.setAttribute('aria-label',r.topic+' 정규 오답 '+r.errors+'일');
     bar.append(meter,node('small',r.errors+'일'));
    }
-   out.append(compare(p,true),bar);
+   const fold=compare(p,true);
+   if(followups){
+    const boxes=fold.querySelectorAll('div');
+    [p.a,p.b].forEach((r,i)=>boxes[i].append(node('p','최근 오답 후 · '+(followups.get(r.id)||'확인 불가'))));
+   }
+   out.append(fold,bar);
   }
  }
  panel.addEventListener('toggle',report);

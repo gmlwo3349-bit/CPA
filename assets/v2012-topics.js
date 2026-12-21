@@ -34,7 +34,7 @@
    if(!byDay.has(h.date))byDay.set(h.date,[]);
    const state=states.get(h.result);
    if(!state)skipped.invalid++;
-   byDay.get(h.date).push({at,state,schedule:h.schedule});
+   byDay.get(h.date).push({at,state,schedule:h.schedule,source:h});
   }
   const rows=[];
   for(const date of [...byDay.keys()].sort()){
@@ -124,8 +124,10 @@
   if(!valid(asOf))throw Error('Invalid as-of date');
   const start=dayNumber(asOf)-89,ids=new Map(),items=[],subjects=new Set(),topics=new Set();
   const skipped={invalid:0,ambiguous:0,unknown:0};
+  const followups=new Map();
   const groups=['정답 후 전체','1~3일','4~7일','8~14일','15~30일','31일 이상',
-   '오답 교정 후','마감 첫 시도 정답 후','5회독 직후'].map(label=>({label,C:0,U:0,W:0,n:0,pending:0,items:0}));
+   '오답 교정 후','마감 첫 시도 정답 후','5회독 직후','반복 확신 오답 후','5회독 정답 후 7일 이상',
+   '복습 10초 미만','복습 10~30초 미만','복습 30초 이상'].map(label=>({label,C:0,U:0,W:0,n:0,pending:0,items:0}));
   for(const m of Array.isArray(input)?input:[]){
    if(!m||m.sample===true||m.sample==='예')continue;
    const id=clean(m.id),dates=[m.createdAt,m.camoRegisteredAt].filter(Boolean).map(registration);
@@ -141,6 +143,11 @@
    topics.add(t);
    if(topic&&topic!==t)continue;
    const rows=observations(item,-Infinity,asOf,skipped,true),seen=new Set();
+   const lastWrong=rows.findLastIndex(r=>r?.state==='W'&&r.day>=start);
+   if(lastWrong>=0){
+    const next=rows[lastWrong+1];
+    followups.set(item.id,next===null?'순서 확인 불가':next?next.date+' · '+next.source.result:'다음 복습 대기');
+   }
    const fifth=[...new Set(rows.filter(r=>r?.schedule==='v72').map(r=>r.day))][4];
    for(let i=0;i<rows.length;i++){
     const a=rows[i],b=rows[i+1];
@@ -151,6 +158,18 @@
      g[b.state]++;g.n++;
      if(!seen.has(k)){seen.add(k);g.items++}
     };
+    const wrongChoice=r=>{
+     const h=r?.source,c=h?.camoConfidenceV1;
+     return r?.state==='W'&&c?.version===1&&c.level==='high'&&c.correct===false&&
+      ['O','X'].includes(h.oxChoice)?h.oxChoice:null;
+    };
+    const choice=wrongChoice(a);
+    if(choice&&rows.slice(Math.max(0,i-3),i).some(r=>wrongChoice(r)===choice))count(9);
+    const t=a.source.camoTimingV1;
+    if(t?.version===1&&[t.decisionMs,t.reviewMs,t.totalMs].every(v=>Number.isInteger(v)&&v>=0)
+       &&t.totalMs===t.decisionMs+t.reviewMs&&t.totalMs>=500&&t.totalMs<=600000){
+     count(t.totalMs<10000?11:t.totalMs<30000?12:13);
+    }
     if(a.state==='C'){
      count(0);
      if(b){const gap=b.day-a.day;count(gap<=3?1:gap<=7?2:gap<=14?3:gap<=30?4:5)}
@@ -160,10 +179,13 @@
      if(first?.day===a.date&&first.result==='정답'&&['O','X'].includes(first.choice)&&
         timestamp(first.at)>a.at&&registration(first.at)===a.date)count(7);
     }
-    if(a.day===fifth&&(!b||b.schedule==='v72')&&!rows.slice(0,i+1).includes(null))count(8);
+    if(a.day===fifth&&(!b||b.schedule==='v72')&&!rows.slice(0,i+1).includes(null)){
+     count(8);
+     if(a.state==='C'&&b&&b.day-a.day>=7)count(10);
+    }
    }
   }
-  return {groups,subjects:[...subjects].sort(),topics:[...topics].sort(),skipped};
+  return {groups,followups,subjects:[...subjects].sort(),topics:[...topics].sort(),skipped};
  }
  window.CPA_RETENTION=Object.freeze({retention});
  const view=document.getElementById('cpaRetention');
@@ -189,6 +211,7 @@
     box.append(node('strong',g.label),node('b',rate?'정답 '+(100*g.C/g.n).toFixed(1)+'%':g.n?'표본 부족':'관측 전'));
     box.append(node('span','정답 '+g.C+' · 헷갈림 '+g.U+' · 오답 '+g.W),
      node('small',g.items+'문항 · '+g.n+'건'+(g.pending?' · 대기 '+g.pending+'건':'')));
+    if(rate&&g===data.groups[6])box.append(node('small','다시 틀린 비율 '+(100*g.W/g.n).toFixed(1)+'%'));
     grid.append(box);
    }
    out.replaceChildren(grid);
