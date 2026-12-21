@@ -20,7 +20,7 @@ test('missing fields',()=>assert.equal(parse('[지문] 가'),null));
 test('invalid answer',()=>assert.equal(parse(input.replace('X','?')),null));
 test('paste and reveal handlers with simulated DOM',()=>{
  const cut=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
- const nodes=new Map(),handlers={};
+ const nodes=new Map(),handlers={},messages=[];
  function el(id){
   if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},dispatchEvent(){},addEventListener(k,f){handlers[k]=f},append(_,msg){this.textContent+=msg}});
   return nodes.get(id);
@@ -29,12 +29,23 @@ test('paste and reveal handlers with simulated DOM',()=>{
  const state={mistakes:[{id:'q',statement:'가',oxMode:true,actualJudgment:'O',reviewHistory:[old]}]};
  const setup=`const editingMistakeId=null,activeReviewId='q',isoToday=()=>'2026-12-12',cpaV80PracticeToday=()=>false,v125Enabled=()=>false,cpaMobileReviewScroll=()=>{};
  let v73ReviewChoice=null,v73ReviewConfidence=null;`;
- Function('document','state','window','v73Status',setup+cut('function cpa204Feedback','// End V204')+cut('function v73ConfidenceResult','function v73SetMode')+cut("document.getElementById('v73OXReview').addEventListener('click'","document.getElementById('v77FixOXCurrent').addEventListener"))(document,state,{},msg=>assert.match(msg,/같은 지문/));
+ Function('document','state','window','v73Status',setup+cut('function cpa204Feedback','// End V204')+cut('function v73ConfidenceResult','function v73SetMode')+cut("document.getElementById('v73OXReview').addEventListener('click'","document.getElementById('v77FixOXCurrent').addEventListener"))(document,state,{},msg=>messages.push(msg));
  el('mistakeSubject').options=[{value:'정부회계'}];
  let prevented=0;
  const event={target:el('mistakeStatement'),clipboardData:{getData:()=>input+'\n[과목] 정부회계\n[단원] 국가'},preventDefault(){prevented++}};
- handlers.paste(event);handlers.paste(event);
- assert.equal(prevented,1);
+ const paste=text=>handlers.paste({...event,clipboardData:{getData:()=>text}});
+ paste('일반 지문');
+ assert.equal(prevented,0);
+ paste(input+'\n'+input);
+ assert.match(messages.pop(),/한 문항/);
+ paste(input+'\n[과목] 미등록');
+ assert.match(messages.pop(),/과목 이름/);
+ assert.equal(el('mistakeStatement').value,'');
+ handlers.paste(event);
+ assert.match(messages.pop(),/같은 지문/);
+ handlers.paste(event);
+ assert.match(messages.pop(),/입력 중/);
+ assert.equal(prevented,4);
  assert.deepEqual(['mistakeStatement','v73OXAnswer','mistakeExplanation','mistakeSubject','mistakeSubsubject'].map(id=>el(id).value),['가','X','나\n다','정부회계','국가']);
  assert.equal(el('v73JudgmentInfo').textContent,undefined);
  handlers.click({target:{closest:()=>({dataset:{v73ReviewOx:'X',v73Confidence:'high'}})}});

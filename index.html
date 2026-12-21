@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v201.6.4" name="cpa-tracker-version"/>
+<meta content="v204.0.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -8394,12 +8394,20 @@ function cpa204Parse(text){
 
 document.getElementById('mistakeStatement').addEventListener('paste',e=>{
  const el=id=>document.getElementById(id);
- if(e.defaultPrevented||editingMistakeId!==null||e.target.value||el('mistakeExplanation').value||el('v73OXAnswer').value)return;
- const fields=cpa204Parse(e.clipboardData?.getData('text/plain')||'');
- if(!fields)return;
- const subject=el('mistakeSubject'),topic=el('mistakeSubsubject');
- if(fields.과목&&![...subject.options].some(o=>o.value===fields.과목))return;
+ if(e.defaultPrevented)return;
+ const raw=(e.clipboardData?.getData('text/plain')||'').trim();
+ if(!/^\[(지문|정답|해설|과목|단원)\]/.test(raw)||!/^\[(정답|해설)\]/m.test(raw))return;
+ // Never insert an entire answer block into the question on a failed import.
  e.preventDefault();
+ if(editingMistakeId!==null||e.target.value||el('mistakeExplanation').value||el('v73OXAnswer').value){
+  v73Status('입력 중인 내용이 있습니다. 빈 새 문항에서 붙여넣어 주세요.',true);return;
+ }
+ const fields=cpa204Parse(raw);
+ if(!fields){v73Status('한 문항의 [지문], [정답] O 또는 X, [해설]을 줄별로 구분해 주세요.',true);return}
+ const subject=el('mistakeSubject'),topic=el('mistakeSubsubject');
+ if(fields.과목&&![...subject.options].some(o=>o.value===fields.과목)){
+  v73Status('과목 이름을 확인하거나 [과목] 줄을 빼고 붙여넣어 주세요.',true);return;
+ }
  if(fields.과목&&fields.과목!==subject.value){
   subject.value=fields.과목;
   topic.value='';
@@ -8410,7 +8418,7 @@ document.getElementById('mistakeStatement').addEventListener('paste',e=>{
  el('mistakeExplanation').value=fields.해설;
  v73SetOX(fields.정답);
  for(const node of [e.target,el('mistakeExplanation')])node.dispatchEvent(new Event('input',{bubbles:true}));
- const duplicate=(state.mistakes||[]).find(m=>m?.statement?.trim()===fields.지문);
+ const duplicate=(state.mistakes||[]).find(m=>m?.sample!=='예'&&m?.sample!==true&&String(m?.statement||'').trim()===fields.지문);
  v73Status(duplicate?'같은 지문이 있습니다. 기존 정답과 해설을 확인하세요.':'한 문항을 채웠습니다. 과목과 정답을 확인하고 저장하세요.',!!duplicate);
 });
 // End V204
