@@ -50,8 +50,11 @@ async function coverageSmoke(){
   assert.equal(await checkbox.isChecked(),true);
   await page.click('#coverageShelf');assert.equal(await checkbox.isChecked(),true);
   await page.locator('#mistakeSearch').fill('M-FAIL');
+  // The search handler debounces rendering. Check the actual empty result, not the old DOM.
+  await page.locator('#mistakeList').getByText('조건에 맞는 오답이 없습니다.',{exact:true}).waitFor();
   assert.equal(await page.locator('#mistakeList .mistake-item').count(),0);
   await page.locator('#mistakeSearch').fill('');
+  await checkbox.waitFor({state:'visible'});
   await checkbox.click();
   assert.equal(await checkbox.isChecked(),false);
   const result=await page.evaluate(()=>{
