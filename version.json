@@ -1,9 +1,11 @@
 {
-  "version": "v201.6.4",
-  "releaseDate": "2026-12-17",
+  "version": "v204.0.0",
+  "releaseDate": "2026-12-21",
   "activationDate": "2026-12-04",
-  "summary": "당일 오답 마감복습 수식 표시 수정",
+  "summary": "반복 확신 오답 안내와 OX 한 문항 붙여넣기",
   "changes": [
+    "최근 정규 복습 4일 이내 같은 문항에서 확신 오답이 반복되면 응답 후 안내합니다. 복습 순서와 일정은 유지합니다.",
+    "빈 지문 칸에 [지문] [정답] [해설]을 줄별로 붙여넣어 한 문항을 채울 수 있습니다. [과목]과 [단원]은 선택 항목입니다.",
     "당일 마감복습 지문 및 해설에 기존 MathML 렌더러 적용. 복습 배정·채점·기록·일정·250문항·5회독 및 저장·동기화 계약 불변.",
     "미사용 수동 오답 원인 입력·목록 선택·복습 원인 표시·원인별 및 원인×단원 분석 제거. 기존 원인 데이터·자유 메모·정오답 기반 취약단원 분석·복습 정책·저장 계약 보존.",
     "수동 중요도 입력 제거 및 정규 복습·추천·집중 복습·읽기 전용 대기열 비교의 중요도 가중치 중립화. 기존 중요도 값·기록·일정·250문항·5회독·동기화 보존.",
@@ -56,8 +58,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "77babf6 (v201.6.2)",
-  "sourceBranch": "fix/v201-6-3-remove-manual-cause",
+  "rollbackVersion": "1664086 (v201.6.4)",
+  "sourceBranch": "feat/v204-ox-feedback",
   "limitations": [
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
