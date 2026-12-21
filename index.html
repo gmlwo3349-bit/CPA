@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v205.0.0" name="cpa-tracker-version"/>
+<meta content="v205.0.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -1552,6 +1552,7 @@ header .brand-subtitle-secondary{display:block;font-size:11px;font-weight:400;li
 #mistakeEditor .v73-details[open] summary{margin-bottom:10px}
 #mistakeEditor .v73-savebar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
 #mistakeEditor #addMistake{flex:1;min-height:48px;font-weight:800}
+#mistakeEditor #resetMistakeInput{min-height:44px}
 #mistakeEditor #v73Status{font-size:12px;line-height:1.6;color:#2c6654;min-height:19px;margin-top:3px}
 #mistakeEditor .v73-info{font-size:12px;color:#5b708d;line-height:1.6;margin-top:5px}
 #mistakes #v73OXReview{border:1px solid #dce6f2;background:#f7faff;border-radius:12px;padding:12px;margin:2px 0 12px}
@@ -4774,7 +4775,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <input type="hidden" id="mistakeImportance" value="중" disabled/><div><label for="mistakeMemo">추가 메모</label><input id="mistakeMemo"/></div>
 <div class="cpa-v72-new-plan"><label for="v72PlanChoice">복습 일정</label><select disabled="" id="v72PlanChoice"><option value="v72">30일 5회독 · 이후 유지 복습 또는 보관</option></select><small class="muted">기존 오답에도 자동 적용합니다. 과거 복습 횟수와 해설은 보존하며, 새 5회독 진행률은 일정 적용일부터 따로 계산합니다.</small></div>
 </details>
-<div class="v73-savebar"><button class="primary" id="addMistake" type="button">저장 후 다음 선지 등록</button><button class="secondary hidden" id="cancelMistakeEdit" type="button">수정 취소</button></div>
+<div class="v73-savebar"><button class="primary" id="addMistake" type="button">저장 후 다음 선지 등록</button><button class="secondary" id="resetMistakeInput" type="button">입력 초기화</button><button class="secondary hidden" id="cancelMistakeEdit" type="button">수정 취소</button></div>
 <div class="similarBox" id="similarDraft"></div><div aria-live="polite" id="v73Status" role="status"></div>
 <p class="v73-info">기존 오답도 모두 OX 형식으로 복습합니다. 저장된 O/X 판단값이 없는 과거 문제는 정답을 먼저 지정해야 하며, 객관식 정답 번호를 O/X로 자동 추측하지 않습니다. 기존 해설·정답 번호·복습 이력은 보존합니다.</p>
 </details><div class="panel review-archive-panel" id="mistakeArchive">
@@ -8519,14 +8520,20 @@ document.getElementById('mistakeStatement').addEventListener('paste',e=>{
  if(!/^\[(지문|정답|해설|과목|단원)\]/.test(raw)||!/^\[(정답|해설)\]/m.test(raw))return;
  // Never insert an entire answer block into the question on a failed import.
  e.preventDefault();
- if(editingMistakeId!==null||e.target.value||el('mistakeExplanation').value||el('v73OXAnswer').value){
-  v73Status('입력 중인 내용이 있습니다. 빈 새 문항에서 붙여넣어 주세요.',true);return;
+ if(editingMistakeId!==null){
+  v73Status('기존 오답 수정 중입니다. 수정 취소 후 새 문항을 붙여넣어 주세요.',true);return;
  }
  const fields=cpa204Parse(raw);
  if(!fields){v73Status('한 문항의 [지문], [정답] O 또는 X, [해설]을 줄별로 구분해 주세요.',true);return}
  const subject=el('mistakeSubject'),topic=el('mistakeSubsubject');
  if(fields.과목&&![...subject.options].some(o=>o.value===fields.과목)){
   v73Status('과목 이름을 확인하거나 [과목] 줄을 빼고 붙여넣어 주세요.',true);return;
+ }
+ // A leftover answer selection or whitespace alone is not a draft.
+ if(e.target.value.trim()||el('mistakeExplanation').value.trim()){
+  if(!confirm('입력 중인 지문·해설·정답을 새 문항으로 교체할까요?')){
+   v73Status('붙여넣기를 취소했습니다. 입력 중인 내용은 유지합니다.');return;
+  }
  }
  if(fields.과목&&fields.과목!==subject.value){
   subject.value=fields.과목;
@@ -8623,6 +8630,7 @@ const mistakeFormFields={
 function setMistakeFormMode(editing){
  document.getElementById("addMistake").textContent=editing?"수정 내용 저장":"저장 후 다음 선지 등록";
  document.getElementById("cancelMistakeEdit").classList.toggle("hidden",!editing);
+ document.getElementById("resetMistakeInput").classList.toggle("hidden",editing);
 }
 function clearMistakeForm(keepContext=false){
  window.cpaSimilar?.reset();
@@ -8638,6 +8646,18 @@ function clearMistakeForm(keepContext=false){
  document.getElementById('v73Details').open=false;
  document.getElementById('v78AiEditor').classList.add('hidden');
 }
+
+document.getElementById('resetMistakeInput').addEventListener('click',()=>{
+ if(editingMistakeId!==null)return;
+ const draft=v73DraftSnapshot();
+ const hasContent=draft.answer||Object.entries(draft.values).some(([id,val])=>!['mistakeSubject','mistakeSubsubject','mistakeBook','v72PlanChoice'].includes(id)&&val.trim());
+ if(hasContent&&!confirm('작성 중인 입력을 초기화할까요? 저장한 오답과 복습 이력은 변경되지 않습니다.'))return;
+ clearMistakeForm(true);
+ for(const id of ['mistakeStatement','mistakeExplanation'])document.getElementById(id).dispatchEvent(new Event('input',{bubbles:true}));
+ v73DiscardDraft();
+ v73Status('입력을 초기화했습니다. 새 문항을 붙여넣어 주세요.');
+ document.getElementById('mistakeStatement').focus({preventScroll:true});
+});
 
 function v78PrepareAIEditor(m){
  const panel=document.getElementById('v78AiEditor'),select=document.getElementById('v78AiChoice');
