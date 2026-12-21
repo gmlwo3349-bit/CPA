@@ -11,7 +11,7 @@ const core=function core(){
  function preview({mandatory=[],optional=[],projections=[],asOf,examDay,maxUnique=250,secondsBudget,subjectLimits}={}){
   const required=Array.isArray(mandatory)?mandatory:[],pool=Array.isArray(optional)?optional:[];
   const out={mode:'research-only',status:'invalid-input',mandatoryIds:required.map(m=>id(m?.id)),optionalIds:[],mandatoryCount:required.length,selectedSeconds:0,weightedGain:0,eligibleCount:0,excludedCount:pool.length,coverage:{missingProjection:0,invalid:0,duplicate:0,nonpositive:0},shortfall:null};
-  if(!validDay(asOf)||!validDay(examDay)||examDay<asOf||!Number.isInteger(maxUnique)||maxUnique<0||maxUnique>250||!Number.isInteger(secondsBudget)||secondsBudget<0||secondsBudget>36000)return out;
+  if(!validDay(asOf)||!validDay(examDay)||examDay<asOf||!Number.isInteger(maxUnique)||maxUnique<0||maxUnique>(globalThis.CPA_COVERAGE?.enabled(asOf)?globalThis.CPA_COVERAGE.target:250)||!Number.isInteger(secondsBudget)||secondsBudget<0||secondsBudget>36000)return out;
   const mandatorySet=new Set(out.mandatoryIds);
   if(mandatorySet.size!==required.length||out.mandatoryIds.some(x=>!x)||required.some(m=>m?.sample===true||m?.sample==='예'))return {...out,status:'invalid-mandatory'};
   // Explicit optional-only policy. Unspecified subjects are excluded, never assigned a made-up quota.
@@ -20,7 +20,7 @@ const core=function core(){
    if(!Array.isArray(subjectLimits)||!subjectLimits.length)return {...out,status:'invalid-subject-limits'};
    for(const l of subjectLimits){
     const subject=str(l?.subject);
-    if(!subject||limits.has(subject)||!Number.isInteger(l.min)||!Number.isInteger(l.max)||l.min<0||l.max<l.min||l.max>250)return {...out,status:'invalid-subject-limits'};
+    if(!subject||limits.has(subject)||!Number.isInteger(l.min)||!Number.isInteger(l.max)||l.min<0||l.max<l.min||l.max>(globalThis.CPA_COVERAGE?.enabled(asOf)?globalThis.CPA_COVERAGE.target:250))return {...out,status:'invalid-subject-limits'};
     limits.set(subject,{min:l.min,max:l.max,count:0,eligible:0});
    }
    out.balance={mode:'explicit-optional-only',unlisted:0,minimumShortfall:0,subjects:[]};

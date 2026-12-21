@@ -12,6 +12,7 @@
  });
  const YPT_DAILY_AUTO_FROM='2026-11-07';
  const CPA_V125_START='2026-12-04';
+ const coverage=typeof module!=='undefined'&&module.exports&&typeof require==='function'?require('./review-coverage.js'):globalThis.CPA_COVERAGE;
  const CPA_V250_START='2026-12-09';
  const VULN_KEYS=Object.freeze(['persistent','forgot','unstable','recovered']);
  const EPS=1e-9;
@@ -40,6 +41,7 @@
  }
 
  function dailyTargetFor(state,asOf){
+  if(coverage?.enabled(asOf))return coverage.target;
   if(asOf>=CPA_V250_START)return 250;
   if(asOf>=CPA_V125_START)return 200;
   const n=Number(state?.reviewDailyTarget);
@@ -73,7 +75,8 @@
 
  /* Exact read-only mirror of v72Due(m, date) using only history up to asOf. */
  function isV72Due(m,asOf,hist){
-  if(isSample(m)||!validDay(m.nextReview)||m.nextReview>asOf)return false;
+  const due=coverage?.dueDate(m,asOf)??m.nextReview;
+  if(isSample(m)||!validDay(due)||due>asOf)return false;
   if(v72Active(m))return !hist.some(h=>h.schedule==='v72'&&h.date===asOf);
   return m.status!=='확실';
  }
@@ -171,7 +174,11 @@
    const date=a.m.nextReview.localeCompare(b.m.nextReview),score=b.score-a.score;
    return (byDate?date||score:score||date)||a.id.localeCompare(b.id);
   });
-  const rankedDue=byDate?readyDue:fairQueue(readyDue,asOf);
+  let rankedDue;
+  if(coverage?.enabled(asOf)){
+   const byItem=new Map(readyDue.map(e=>[e.m,e]));
+   rankedDue=coverage.rank([...byItem.keys()],uniqueEntries.map(e=>e.m),asOf,byDate).map(m=>byItem.get(m));
+  }else rankedDue=byDate?readyDue:fairQueue(readyDue,asOf);
   const readyDueIds=new Set(readyDue.map(e=>e.id));
 
   /* Due items already practiced today (practice-v80) still need regular review and consume 0 new unique slots. */
@@ -181,7 +188,7 @@
   let blockedOxSupplementCount=0;
   if(v125){
    for(const e of uniqueEntries){
-    if(readyDueIds.has(e.id))continue;
+    if(readyDueIds.has(e.id)||coverage?.archived(e.m,asOf))continue;
     if(needsOX(e.m)){blockedOxSupplementCount++;continue}
     if(e.seenToday)continue;
     const last=lastSeenUpTo(e.m,asOf,e.hist);

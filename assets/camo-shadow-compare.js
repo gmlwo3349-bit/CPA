@@ -17,7 +17,7 @@ function compare({items,mandatory,baseline,pool,asOf,examDay,subjectLimits},api)
  if(!must||!base||!candidates)return out;
  const mustIds=new Set(must.map(id)),poolIds=new Set(candidates.map(id));
  out.mandatoryCount=must.length;out.baselineCount=base.length;out.poolCount=candidates.length;
- if(candidates.some(m=>mustIds.has(id(m)))||base.some(m=>!poolIds.has(id(m)))||base.length+must.length>250)return out;
+ if(candidates.some(m=>mustIds.has(id(m)))||base.some(m=>!poolIds.has(id(m)))||base.length+must.length>(globalThis.CPA_COVERAGE?.enabled(asOf)?globalThis.CPA_COVERAGE.target:250))return out;
  if(!base.length)return {...out,status:'no-baseline-optional'};
  const model=api.cost.fit(items,asOf),pred=api.memory.examProjection(candidates,asOf,examDay),byPred=new Map(pred.map(x=>[String(x.id),x]));
  const projections=[],lookup=new Map();

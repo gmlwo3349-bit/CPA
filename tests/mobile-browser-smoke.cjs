@@ -427,5 +427,6 @@ async function check(browser,width,height){
   }}
   finally{await browser.close()}
  }
+ await require('./review-coverage-browser.cjs')();
  assert.equal(failures.length,0,failures.join('\n'));
 })().catch(e=>{console.error(e);process.exitCode=1});
