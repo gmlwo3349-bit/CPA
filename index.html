@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v204.2.0" name="cpa-tracker-version"/>
+<meta content="v204.3.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3744,6 +3744,16 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 #cpaRetention .retentionGrid b{font-size:18px}
 #cpaRetention .retentionGrid small{font-size:12px}
 #cpaRetention .retentionGrid>div:first-child{background:color-mix(in srgb,currentColor 5%,transparent)}
+</style><style>
+.similarBox:empty{display:none}
+.similarBox{min-width:0;overflow-wrap:anywhere;line-height:1.6;font-size:14px;margin:10px 0}
+.similarBox summary{cursor:pointer;font-weight:700;padding:10px 0}
+.similarBox details>div{padding:10px;border-radius:10px;margin:5px 0;background:color-mix(in srgb,currentColor 6%,transparent)}
+.similarBox strong{margin-right:8px}
+.similarBox mark{background:#fde598;color:#362904;border-radius:3px}
+.similarBox p{margin:6px 0;white-space:pre-wrap}
+#similarRows>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}
+#similarRows meter{width:100%;min-width:0}
 </style></head>
 <body>
 <header>
@@ -4268,7 +4278,13 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </section><div class="cpa-fc-panel" id="cpaFcExtras"></div></details></div></details><details class="v76-group" id="v76ReviewGroup"><summary class="v76-group-head"><span class="v76-step">03</span><span class="v76-group-label"><strong>오답 · 취약 단원</strong><small>복습 우선순위와 재오답 단원</small></span><span aria-hidden="true" class="v76-toggle"></span></summary><div class="v76-group-body"><div class="panel smart-review-panel" id="smartReviewPanel">
 <div class="resilience-head"><div><span class="dash-section-kicker">SMART REVIEW</span><h2>오늘의 우선 복습 추천</h2><p class="muted">복습 예정일 · 최근 결과 기준으로 추천합니다. 추천 순위는 합격 확률이 아닙니다.</p></div><span class="safety-chip" id="smartReviewCount">—</span></div>
 <div aria-live="polite" class="smart-review-list" id="smartReviewList">오답 기록 확인 중</div>
-</div><details class="panel" id="cpaRetention">
+</div><details class="panel similarBox" id="similarAnalysis">
+<summary>혼동하기 쉬운 지문 · 최근 90일</summary>
+<p>같은 과목에서 표현이 비슷하고 저장된 정답이 다른 두 지문을 비교합니다. 둘 다 정규 복습에서 틀린 경우만 단원 조합별로 한 쌍씩 보여 줍니다.</p>
+<p>막대는 각 지문의 오답 일수입니다. 한 쌍 안에서 비교하세요. 색으로 표시한 어절과 해설을 확인해 보세요.</p>
+<div id="similarRows">분석 모듈을 불러오는 중입니다.</div>
+</details>
+<details class="panel" id="cpaRetention">
 <summary>장기기억 · 재망각 분석 · 최근 90일</summary>
 <p class="muted">같은 문항을 다음 정규 복습에서 어떻게 답했는지 보여 줍니다. 정답 후 전체를 복습 간격별로 나눴습니다.</p>
 <div class="grid2"><label>과목<select id="retentionSubject"></select></label><label>단원<select id="retentionTopic"></select></label></div>
@@ -4565,7 +4581,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </div>
 <div class="hidden panel review-answer-panel" id="answerPanel">
 <div aria-live="polite" class="hidden" id="v73JudgmentInfo"></div>
-<div id="reviewAnswerContent"></div>
+<div id="reviewAnswerContent"></div><div class="similarBox" id="similarReview"></div>
 <div class="cpa-p1-judge-dock">
  <label class="review-result-label" id="v73ReviewResultLabel">이번 문제의 복습 결과를 선택하세요</label>
  <div class="grid3">
@@ -4750,7 +4766,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div class="cpa-v72-new-plan"><label for="v72PlanChoice">복습 일정</label><select disabled="" id="v72PlanChoice"><option value="v72">모든 오답 · 30일 5회독 + 장기 유지 (자동)</option></select><small class="muted">기존 오답에도 자동 적용합니다. 과거 복습 횟수와 해설은 보존하며, 새 5회독 진행률은 일정 적용일부터 따로 계산합니다.</small></div>
 </details>
 <div class="v73-savebar"><button class="primary" id="addMistake" type="button">저장 후 다음 선지 등록</button><button class="secondary hidden" id="cancelMistakeEdit" type="button">수정 취소</button></div>
-<div aria-live="polite" id="v73Status" role="status"></div>
+<div class="similarBox" id="similarDraft"></div><div aria-live="polite" id="v73Status" role="status"></div>
 <p class="v73-info">기존 오답도 모두 OX 형식으로 복습합니다. 저장된 O/X 판단값이 없는 과거 문제는 정답을 먼저 지정해야 하며, 객관식 정답 번호를 O/X로 자동 추측하지 않습니다. 기존 해설·정답 번호·복습 이력은 보존합니다.</p>
 </details><div class="panel review-archive-panel" id="mistakeArchive">
 <details class="cpa-section-disclosure" id="mistakeArchiveDisclosure">
@@ -8061,6 +8077,7 @@ function renderMistakes(){
  if(typeof window.cpaRenderSmartReview==="function")window.cpaRenderSmartReview();
 }
 function renderReviewCard(){
+ window.cpaSimilar?.clear();
  try{window.cpaReviewTimingV1?.cancel()}catch(_){/* timing is optional */}
  if(cpaV80SessionDay!==isoToday())cpaV80ResetReviewSession();
  const subject=document.getElementById("reviewSubject").value;
@@ -8364,6 +8381,7 @@ document.getElementById('v73OXReview').addEventListener('click',e=>{
  panel.classList.add('review-reveal');
  document.getElementById('v73OXReview').classList.add('hidden');
  cpaMobileReviewScroll('answerPanel');
+ window.cpaSimilar?.reveal(m);
 });
 document.getElementById('v77FixOXCurrent').addEventListener('click',()=>{
  const m=(state.mistakes||[]).find(x=>x.id===activeReviewId);
@@ -8523,6 +8541,7 @@ function setMistakeFormMode(editing){
  document.getElementById("cancelMistakeEdit").classList.toggle("hidden",!editing);
 }
 function clearMistakeForm(keepContext=false){
+ window.cpaSimilar?.reset();
  const sticky=keepContext?Object.fromEntries(['mistakeSubject','mistakeSubsubject','mistakeBook'].map(id=>[id,document.getElementById(id)?.value||''])):null;
  Object.values(mistakeFormFields).forEach(id=>{
   const el=document.getElementById(id);
@@ -8559,6 +8578,7 @@ document.getElementById('v78AiChoice').addEventListener('change',e=>{
 
 function beginMistakeEdit(id){
  v73CancelDraftSave();
+ window.cpaSimilar?.reset();
  const m=(state.mistakes||[]).find(x=>String(x.id)===String(id));
  if(!m){alert("수정할 오답을 찾을 수 없습니다.");return}
  editingMistakeId=m.id;
@@ -13643,6 +13663,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/review-observability-timing.js" defer></script>
 <script src="./assets/camo-v1.js" defer></script>
 <script src="./assets/v2012-topics.js" defer></script>
+<script src="./assets/v2043-similar.js" defer></script>
 <script src="./assets/camo-review-timing.js" defer></script>
 <script src="./assets/camo-calibration.js" defer></script>
 <script src="./assets/camo-uncertainty.js" defer></script>
