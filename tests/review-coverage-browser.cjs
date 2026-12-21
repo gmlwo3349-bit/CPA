@@ -13,7 +13,7 @@ async function coverageSmoke(){
   page.on('console',m=>{if(m.type()==='error'&&m.text().includes('저장 후 화면 갱신 오류'))errors.push(m.text().slice(0,120))});
   page.setDefaultTimeout(6500);
   await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  await page.clock.setFixedTime(new Date('2026-12-23T01:00:00Z'));
+  await page.clock.setFixedTime(new Date('2026-12-22T01:00:00Z'));
   const open=async()=>{
    await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
    await page.click(width<780?'[data-mobile-tab="mistakes"]':'#tabs button[data-tab="mistakes"]');
@@ -62,6 +62,29 @@ async function coverageSmoke(){
    return {enabled:m.keepInReview===true,history:JSON.stringify(m.reviewHistory),final:m.finalNote,queue:v82DueQueue().queue.map(m=>m.id)};
   });
   assert.deepEqual(result,{enabled:false,history:seed.history,final:true,queue:['M-FAIL']});
+  await page.evaluate(()=>{document.getElementById('mistakeEditor').open=true});
+  const statement=page.locator('#mistakeStatement'),explanation=page.locator('#mistakeExplanation');
+  const paste=async(text)=>page.evaluate(text=>{
+   const data=new DataTransfer();data.setData('text/plain',text);
+   document.getElementById('mistakeStatement').dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+  },text);
+  await statement.fill('  ');await explanation.fill(' ');
+  await page.click('[data-v73-answer="O"]');
+  await paste('[지문] 합성 새 문항\n[정답] X\n[해설] 합성 해설');
+  assert.equal(await statement.inputValue(),'합성 새 문항');
+  assert.equal(await page.locator('#v73OXAnswer').inputValue(),'X');
+  page.once('dialog',d=>d.dismiss());
+  await paste('[지문] 다른 문항\n[정답] O\n[해설] 다른 해설');
+  assert.equal(await statement.inputValue(),'합성 새 문항');
+  page.once('dialog',d=>d.accept());
+  await page.click('#resetMistakeInput');
+  assert.equal(await statement.inputValue(),'');
+  assert.equal(await explanation.inputValue(),'');
+  assert.equal(await page.locator('#v73OXAnswer').inputValue(),'');
+  await paste('[지문] 연속 새 문항\n[정답] O\n[해설] 연속 해설');
+  assert.equal(await statement.inputValue(),'연속 새 문항');
+  assert.equal(await page.locator('#v73OXAnswer').inputValue(),'O');
+  assert.equal(await page.evaluate(()=>state.mistakes.length),2);
   assert.deepEqual(errors,[]);
   console.log('PASS',width);
   await page.close();

@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const policy=require('../assets/review-coverage.js'),mirror=require('../assets/v2013-allocator.js');
-const html=fs.readFileSync('index.html','utf8'),day='2026-12-23';
+const html=fs.readFileSync('index.html','utf8'),day='2026-12-22';
 function part(from,to){const i=html.indexOf(from),j=html.indexOf(to,i+from.length);assert.ok(i>=0&&j>i);return html.slice(i,j)}
 const range=(count,fn)=>Array.from({length:count},(_,i)=>fn(i));
 function item(id,rounds=5){
@@ -21,7 +21,7 @@ test('only complete, distinct, all-correct histories may retire',()=>{
  assert.equal(policy.archived(m,day),true);assert.equal(JSON.stringify(m),before);
  assert.equal(policy.archived(item('q',4),day),false);
  assert.equal(policy.archived(item('q',6),day),true);
- assert.equal(policy.archived(m,'2026-12-22'),false);
+ assert.equal(policy.archived(m,'2026-12-21'),false);
  for(const mutate of [
   x=>x.reviewCount++,x=>x.reviewHistory[1].result='헷갈림',x=>x.reviewHistory[2].result='오답',
   x=>x.reviewHistory[4].date=x.reviewHistory[0].date,x=>x.memoryPlan.recovery=true,
@@ -49,11 +49,11 @@ test('keep remains in mastered and scheduled views, preserves original date, not
 test('first deadline is virtual; historical targets, priority and mirror agree',()=>{
  const items=range(310,i=>item('repeat'+i,2));
  const retry=item('error',1);retry.lastResult='오답';retry.memoryPlan.recovery=true;
- items.push(retry,...range(90,i=>({...item('first'+i,0),createdAt:'2026-12-20',nextReview:'2026-12-26',memoryPlan:{...item('n',0).memoryPlan,anchorDate:'2026-12-20'}})));
+ items.push(retry,...range(90,i=>({...item('first'+i,0),createdAt:'2026-12-19',nextReview:'2026-12-26',memoryPlan:{...item('n',0).memoryPlan,anchorDate:'2026-12-19'}})));
  const before=JSON.stringify(items);
  for(const mode of ['smart','date']){
   const a=live(items,mode);
-  assert.equal(a.quota('2026-12-08'),200);assert.equal(a.quota('2026-12-22'),250);assert.equal(a.quota(day),300);
+  assert.equal(a.quota('2026-12-08'),200);assert.equal(a.quota('2026-12-21'),250);assert.equal(a.quota(day),300);
   const q=a.queue().queue;
   assert.equal(q.length,300);
   assert.deepEqual(Array.from(q,x=>x.id),mirror.buildMandatoryQueue({mistakes:items},day,{priorityMode:mode}).queue.map(e=>e.id));
@@ -63,7 +63,7 @@ test('first deadline is virtual; historical targets, priority and mirror agree',
  assert.equal(JSON.stringify(items),before);
 });
 test('daily reserve survives per-answer refresh and saved first reviews reduce the reserve',()=>{
- const items=range(90,i=>({...item('first'+i,0),createdAt:'2026-12-20',memoryPlan:{...item('n',0).memoryPlan,anchorDate:'2026-12-20'}})).concat(range(250,i=>({...item('repeat'+i,2),nextReview:'2026-12-09'})));
+ const items=range(90,i=>({...item('first'+i,0),createdAt:'2026-12-19',memoryPlan:{...item('n',0).memoryPlan,anchorDate:'2026-12-19'}})).concat(range(250,i=>({...item('repeat'+i,2),nextReview:'2026-12-09'})));
  const a=live(items);
  for(let i=0;i<80;i++){
   const q=a.queue().queue[0];assert.equal(q.reviewCount,0);

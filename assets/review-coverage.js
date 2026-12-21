@@ -1,7 +1,7 @@
 /* Shared by the live review queue and its read-only workload estimate. No persistence. */
 (function(){
  'use strict';
- const start='2026-12-23',target=300,limit=350,firstGoal=80,ms=86400000;
+ const start='2026-12-22',target=300,limit=350,firstGoal=80,ms=86400000;
  const enabled=day=>day>=start;
  const valid=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
  const history=m=>Array.isArray(m.reviewHistory)?m.reviewHistory:[];
