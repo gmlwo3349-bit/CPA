@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v204.3.0" name="cpa-tracker-version"/>
+<meta content="v204.4.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4285,14 +4285,16 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div id="similarRows">분석 모듈을 불러오는 중입니다.</div>
 </details>
 <details class="panel" id="cpaRetention">
-<summary>장기기억 · 재망각 분석 · 최근 90일</summary>
+<summary>학습 성과 · 장기기억 · 재망각 분석 · 최근 90일</summary>
 <p class="muted">같은 문항을 다음 정규 복습에서 어떻게 답했는지 보여 줍니다. 정답 후 전체를 복습 간격별로 나눴습니다.</p>
 <div class="grid2"><label>과목<select id="retentionSubject"></select></label><label>단원<select id="retentionTopic"></select></label></div>
 <div id="retentionRows" aria-live="polite">온라인에서 새로고침하면 분석 모듈을 불러옵니다.</div>
 <details><summary>집계 기준 보기</summary>
 <p>최근 90일에 확인된 다음 응답을 건별로 집계합니다. 문항마다 하루 첫 정규 응답만 사용하며 현재 과목·단원으로 분류합니다. 3문항·5건 이상이면 정답 비율을 표시합니다.</p>
 <p>오답 교정 후는 오답 → 정답 다음의 결과입니다. 마감 첫 시도 정답 후는 정규 오답이나 헷갈림 뒤 당일 첫 마감에서 맞힌 경우로, 시각이 확인된 기록만 사용합니다. 5회독 직후는 5회독 일정의 다섯 번째 복습일 다음 정규 결과입니다.</p>
-<p>대기는 최근 90일에 기준 응답만 있고 다음 응답이 없는 건입니다. 비율에서 제외합니다. 아래 세 항목은 서로 겹칠 수 있으며 학습 효과의 인과관계를 보여 주지는 않습니다.</p>
+<p>반복 확신 오답은 직전 세 번의 정규 복습일 안에 같은 답을 확신하고 틀린 기록이 또 있는 경우입니다. 5회독 후 장기 유지는 5회차에 맞히고 다음 복습까지 7일 이상 지난 경우입니다.</p>
+<p>복습 시간은 문제 노출부터 저장까지 측정된 시간입니다. 구간별 다음 정답률에는 문제 난도와 복습 간격도 영향을 줍니다.</p>
+<p>대기는 최근 90일에 기준 응답만 있고 다음 응답이 없는 건입니다. 비율에서 제외합니다. 항목은 서로 겹칠 수 있으며 학습 효과의 인과관계를 보여 주지는 않습니다.</p>
 </details></details><details class="v76-subdetails" id="v76ReviewDetail"><summary>추가 분석 · 주간 복습 현황과 취약 단원</summary><details class="cpa-v63-review-more" id="cpaV63ReviewMore"><summary>추가 복습 분석 · 이번 주 현황과 취약 단원</summary>
 <section aria-label="복습 우선순위 요약" class="panel" id="cpaV20ReviewPulse"><div class="cpa-v20-toolbar"><h2>복습 우선순위 · 이번 주</h2><button class="secondary" id="cpaV20Refresh" type="button">새로고침</button></div><div aria-live="polite" class="cpa-v20-strip" id="cpaV20ReviewStats"></div><div class="cpa-v20-rows" id="cpaV20ReviewTopics"></div>
 <details class="cpa-v20-fold" id="cpaTopicDetail">
