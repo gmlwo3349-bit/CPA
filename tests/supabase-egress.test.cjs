@@ -44,7 +44,7 @@ function fixture(){
   }
   now=end;
  }
- const api=vm.runInContext(src+'\n({rememberCloudRow,cloudSafetyFetch,queueCloudSave,setConflict:()=>cloudSafetyPending={}})',ctx);
+ const api=vm.runInContext(src+'\n({createQuotaFetch,cloudQuotaPaused,rememberCloudRow,cloudSafetyFetch,queueCloudSave,setConflict:()=>cloudSafetyPending={}})',ctx);
  return {ctx,calls,writes,events,tick,...api};
 }
 test('unchanged revision returns isolated copies, changed revision and explicit sync refetch full row',async()=>{
@@ -114,4 +114,39 @@ test('repeated automatic checks never extend TTL or transfer the large payload o
  }
  f.tick(50000);await f.cloudSafetyFetch();
  assert.deepEqual(f.calls,['payload,updated_at',...Array(5).fill('updated_at'),'payload,updated_at']);
+});
+test('REST 402 pauses auto saves across page events while local reviews survive reopen',async()=>{
+ const f=fixture(),q=f.createQuotaFetch(),reply={status:402,ok:false};
+ Object.assign(f.ctx,{URL,location:{href:'https://synthetic.test'},fetch:async()=>reply,cpaV34ScheduleRetry(){},cpaV34Paint(){}});
+ q.bindClient(f.ctx.sbClient);
+ await q.request('/auth/v1/token');assert.equal(f.cloudQuotaPaused(),false);
+ f.queueCloudSave();
+ assert.equal(await q.request('/rest/v1/user_data'),reply);
+ assert.equal(f.cloudQuotaPaused(),true);
+ f.ctx.document.visibilityState='hidden';f.events.visibilitychange();f.events.pagehide();
+ const map=new Map(),localStorage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
+ function reopen(){
+  return vm.runInNewContext(block('const CPA_V85_PREFIX=', '// Normalize legacy review dates')+
+   '\ncpaV85KnownRaw=localStorage.getItem(key); ({cpaV85WriteState,cpaV85ReadState})',
+   {localStorage,key:'cpaPassTrackerLocalV1',navigator:{},AbortController,window:{addEventListener(){}},
+    document:{addEventListener(){},visibilityState:'visible'},v77PersistInitialMigration(){},btoa,atob,TextEncoder,TextDecoder});
+ }
+ const data={reviews:[{id:'fixture',answer:'X'}],unknown:{keep:true}};
+ reopen().cpaV85WriteState(data);f.queueCloudSave();
+ assert.deepEqual(JSON.parse(reopen().cpaV85ReadState()),data);
+ f.tick(899999);assert.deepEqual(f.writes,[]);f.tick(1);assert.equal(f.cloudQuotaPaused(),false);
+ f.ctx.document.visibilityState='visible';f.queueCloudSave();f.tick(60000);assert.equal(f.writes.length,1);
+ f.ctx.sbClient={};await q.request('/rest/v1/user_data');assert.equal(f.cloudQuotaPaused(),false);
+});
+test('failed timer polls respect both intervals and pause during 402',()=>{
+ let now=100000,tick,paused=false;
+ const calls={};
+ const source=block('async function refresh(silent=false)', 'async function apply(action,minutes=null)')+
+ block('async function importCompleted(manual=false)','async function reconnect(){const account=user()')+
+ block("setInterval(()=>{if(document.visibilityState!=='visible')return;render();if(user()&&!busy&&!cloudQuotaPaused()", "document.addEventListener('visibilitychange'");
+ vm.runInNewContext(source,{Date:{now:()=>now},setInterval:fn=>tick=fn,document:{visibilityState:'visible'},
+  cloudQuotaPaused:()=>paused,cloudSafetyPending:null,lastAccount:'a',user:()=>'a',busy:false,lastRefresh:0,lastCompletedFetch:0,
+  render(){},status(){},client:()=>({from(table){calls[table]=(calls[table]||0)+1;throw Error('unavailable')}})});
+ for(let i=0;i<120;i++){paused=i>=60;tick();now+=1000}
+ assert.deepEqual(calls,{cpa_study_timer_active:5,cpa_study_timer_completed:1});
 });
