@@ -14,7 +14,7 @@ const source=[part('const V72_OFFSETS=', 'function v72ProgressLabel('),part('con
  part('function v73AnswerOf(', 'function v73SetOX(')].join('\n');
 function live(items,mode='smart',day='2026-12-22'){
  const ctx=vm.createContext({state:{mistakes:items},document:{getElementById:()=>({value:mode})},activeReviewId:null,CPA_COVERAGE:policy,dateISO:()=>day,isoToday:()=>day,window:{}});
- return vm.runInContext(source+'\n({queue:v82DueQueue,quota:v82Target,extra:()=>{v82ExtraAllowance=50},allowance:()=>v82ExtraAllowance})',ctx);
+ return vm.runInContext(source+'\n({queue:v82DueQueue,range:v82Range,quota:v82Target,extra:()=>{v82ExtraAllowance=50},allowance:()=>v82ExtraAllowance})',ctx);
 }
 test('only complete, distinct, all-correct histories may retire',()=>{
  const m=item('a');const before=JSON.stringify(m);
@@ -173,4 +173,15 @@ test('two-day overdue recovery is protected and smaller pools release unused slo
  const q=live(items,'balanced',asOf).queue().queue;
  assert.equal(q[0],old);assert.equal(q.length,300);
  assert.equal(q.filter(m=>m.id.startsWith('R')).length,215);
+});
+
+test('D+1 is also the load-balancing ceiling for new schedules only',()=>{
+ const m=mixed().find(m=>m.id==='Y0');
+ const api=live([m],'balanced',asOf);
+ m.createdAt=m.memoryPlan.anchorDate=asOf;
+ assert.equal(api.range(m,'2026-12-28',asOf).latest,'2026-12-28');
+ m.createdAt=m.memoryPlan.anchorDate='2026-12-26';
+ assert.equal(api.range(m,asOf,'2026-12-26').latest,'2026-12-29');
+ const ordinary=item('ordinary',2);ordinary.memoryPlan.anchorDate='2026-12-02';
+ assert.equal(api.range(ordinary,'2026-12-28',asOf).latest,'2027-01-01');
 });
