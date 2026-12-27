@@ -1,6 +1,17 @@
 # PROJECT_STATE.md — 현행 프로젝트 상태 스냅샷
 
-## V206.0.3 PostgREST 전송량 근본 최적화 (PR 후보)
+## V206.0.4 보안 안정화 패치 (PR 후보)
+
+`main` `052ce08`(V206.0.3) 기준, CAMO·복습 정책·V206.0.3 PostgREST 전송량 최적화·DB 스키마를 보존하면서 보안 감사에서 확인된 실제 결함 D1~D6을 최소 수정했습니다.
+
+- **D1 (Stored XSS·인라인 onclick 제거)**: `renderScores`, `renderLogs`(데스크톱·모바일), `renderYptTotal`, `renderScoreTrendChart`, `renderStudyTrendChart`, `renderSubTargets`, `renderAnalysis`, `renderPlan`의 출력 값을 `esc()`/유한 숫자 검증으로 안전화하고 `deleteScore`/`deleteLog`/`deleteYptTotal` 동적 인라인 `onclick`을 `data-delete-*` 이벤트 위임으로 전환했습니다.
+- **D2·D5 (세션 만료·로그아웃·계정 전환 격리)**: `onAuthStateChange`에서 `SIGNED_OUT`/세션 소실 및 계정 전환을 처리해 `sbUser`·`cloudConfirmedRow`·`cpaV84BaseCache`·재시도/저장 타이머·Realtime 채널(`sbChannel` 및 스톱워치 `channel`)을 안전 정리하며, 미전송 로컬 학습 기록(`cpaPassTrackerLocalV1`)은 절대 삭제하지 않습니다.
+- **D3 (비밀키 입력 차단)**: `isForbiddenSupabaseSecretKey()`로 `sb_secret_` 및 `service_role`/`supabase_admin`/`postgres` JWT 입력·자동 연결을 저장·전송 전에 거부하며 비밀값을 로그/화면에 출력하지 않습니다. 공개 `anon`·`sb_publishable_` 키는 그대로 호환됩니다.
+- **D4 (구형 JSON 가져오기 안전화)**: `#importFile`에 40 MB 상한을 적용하고 기존 원자적 안전 복원 미리보기(`cpaV64PreviewRestore` → `cpaV19CommitRestore`)로 통합했으며 `validate()`의 배열·객체 스키마 검증을 보강했습니다(기존 백업 형식·미지 필드 보존).
+- **D6 (재시도 상태 표시)**: 백그라운드(`document.hidden`)에서 재시도 타이머가 만료되면 `cpaV34RetryDeferred`로 `"화면 복귀 시 재시도 대기"`를 표시하고 복귀 시 즉시 재시도합니다. 수동 `지금 재확인`의 강제 전체 확인은 데이터 안전을 위해 유지합니다.
+- 합성 검증: `tests/v20604-security-hardening.test.cjs`, 전체 Node 회귀, Chromium·WebKit(390×844) 보안·5.52 MB 오프라인/복원 검증 통과. 운영 DB RLS/GRANT·실기기 iPhone PWA·실계정 동기화는 별도 확인 대상입니다.
+
+## V206.0.3 PostgREST 전송량 근본 최적화 (PR #114 병합 완료)
 
 2026-12-26 Supabase Dashboard 실측(PostgREST 1.228GB, 전체 Egress의 99.97%)을 근거로 `public.user_data` 및 보조 테이블의 PostgREST 응답 크기를 최소화했습니다. 운영 DB·DDL·스키마·Auth·Realtime·Edge Functions·CAMO·복습 정책·UI는 유지합니다.
 

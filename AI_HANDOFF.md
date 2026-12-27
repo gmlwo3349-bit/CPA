@@ -1,6 +1,16 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
-## V206.0.3 PostgREST 전송량 근본 최적화 (PR 후보)
+## V206.0.4 보안 안정화 패치 (PR 후보)
+
+- 브랜치 `fix/v206-0-4-security-hardening` (`origin/main` `052ce08`, V206.0.3 병합본 기준).
+- D1: `renderScores`/`renderLogs`/`renderYptTotal`/차트/목표 설정 출력 이스케이프 및 `data-delete-*` 이벤트 위임 전환(동적 인라인 `onclick` 제거).
+- D2·D5: `clearCloudAuthSession()`·`teardownCloudChannel()` 추가, `onAuthStateChange`의 `SIGNED_OUT`/계정 전환 정리 및 `stModule` 채널 해제(로컬 학습 기록 무삭제).
+- D3: `isForbiddenSupabaseSecretKey()`로 `sb_secret_` 및 `service_role` JWT 저장·전송 전 거부(비밀값 비출력, `anon`/`sb_publishable_` 호환).
+- D4: `#importFile`을 40 MB 제한 + `cpaV64PreviewRestore`(`cpaV19CommitRestore`) 안전 복원 경로로 통합.
+- D6: 숨김 탭 재시도 만료 시 `cpaV34RetryDeferred` 상태 표시 및 복귀 즉시 재시도; `#cpaV34RetryNow` 강제 전체 확인 유지.
+- 검증: `node --test tests/v20604-security-hardening.test.cjs` 및 전체 CI. 운영 DB RLS·실기기 iPhone PWA 미검증, 병합·배포는 소유자 승인 대기.
+
+## V206.0.3 PostgREST 전송량 근본 최적화 (PR #114 병합 완료)
 
 - 브랜치 `perf/v206-0-3-postgrest-egress` (`origin/main` `2c855a0`, PR #113 병합본 기준). PR #113(`v206.0.2`, 402 일시 중지) 위에 중복 작업 없이 PostgREST 최적화만 독립 적용했습니다.
 - `pushCloudState()` `UPDATE` 응답을 `.select("user_id,updated_at")`로 축소(~96B)하고 `expectedRevision` 기준 낙관적 동시성·`user_id` 일치·`updated_at` 증가 검증을 유지합니다.

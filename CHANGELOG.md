@@ -1,6 +1,14 @@
 # CHANGELOG.md — CPA PASS TRACKER 변경 이력
 
-## V206.0.3 PostgREST 전송량 근본 최적화 (PR 후보)
+## V206.0.4 보안 안정화 패치 (PR 후보)
+
+- D1: 성적·학습기록·YPT·차트·목표설정 렌더링의 XSS 취약점과 동적 인라인 `onclick`을 제거하고 `data-delete-*` 이벤트 위임으로 전환했습니다.
+- D2·D5: 인증 세션 만료(`SIGNED_OUT`)·로그아웃·계정 전환 시 메모리 캐시·타이머·Realtime 채널(학습·스톱워치)을 안전 정리하며 미전송 로컬 학습 기록은 보존합니다.
+- D3: `service_role` JWT 및 `sb_secret_` 비밀키 입력·자동 연결을 저장·전송 전에 차단합니다(공개 `anon`/`sb_publishable_` 호환, 비밀값 비출력).
+- D4: 구형 `#importFile` JSON 가져오기에 40 MB 제한과 기존 원자적 안전 복원(`cpaV64PreviewRestore`/`cpaV19CommitRestore`) 경로를 적용했습니다.
+- D6: 백그라운드 상태에서 재시도 타이머 만료 시 화면 복귀 대기 상태를 명시하고 복귀 시 즉시 재시도합니다(수동 강제 전체 재확인 유지).
+
+## V206.0.3 PostgREST 전송량 근본 최적화 (PR #114 병합 완료)
 
 - `public.user_data` 조건부 `UPDATE` 응답에서 5.52MB 전체 payload 반환을 제거하고 `user_id,updated_at` 메타데이터(~96B)만 반환·검증합니다.
 - `cloudSafetyFetch()`의 5분 TTL 강제 재조회를 제거하고 앱 재실행·복귀·수동 저장 확인 시 IndexedDB 기준본과 서버 `updated_at`(~60B)을 우선 비교합니다.
