@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v206.0.1" name="cpa-tracker-version"/>
+<meta content="v206.0.2" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -6860,6 +6860,32 @@ const CLOUD_SAFETY_PREFIX="cpaPassTrackerCloudSafetyV1:";
 // One verified server response in memory, never a local edit or a persistent cache.
 // The existing write protocol uses updated_at as the compare-and-swap revision.
 let cloudConfirmedRow=null;
+// The SDK may omit HTTP status from its error object. Observe the response
+// before parsing, without reading headers, bodies or credentials.
+let cloudQuotaUntil=0;
+function cloudQuotaPaused(){return Date.now()<cloudQuotaUntil}
+function createQuotaFetch(){
+ let client;
+ return {
+  bindClient(value){client=value;cloudQuotaUntil=0},
+  async request(input,init){
+   const response=await fetch(input,init);
+   if(!client||client!==sbClient)return response;
+   const path=new URL(typeof input==='string'?input:(input.url||input.href),location.href).pathname;
+   if(path.startsWith('/rest/v1/')&&response.status===402){
+    cloudConfirmedRow=null;
+    cloudQuotaUntil=Date.now()+15*60*1000;
+    if(sbUser&&!passwordRecoveryMode&&!cloudSafetyPending){
+     cpaV34ScheduleRetry(Error('HTTP 402'));
+     cpaV34Paint();
+    }
+   }else if(path==='/rest/v1/user_data'&&response.ok){
+    cloudQuotaUntil=0;
+   }
+   return response;
+  }
+ };
+}
 function rememberCloudRow(payload,revision){
  if(!sbUser||!sbClient||!revision||!payload)return;
  const previous=cloudConfirmedRow,raw=JSON.stringify(payload);
@@ -7180,6 +7206,12 @@ function cpaV34Paint(){
  if(passwordRecoveryMode){title="비밀번호 복구 중";message="복구 완료 전 자동 업로드를 중지합니다.";variant="warn"}
  else if(!connected){title="기기 내 기록 보관 중";message="클라우드 로그인 전에는 기기에만 저장됩니다."}
  else if(cloudSafetyPending){title="기록 차이 · 확인 필요";message="자동 덮어쓰기 차단됨 · 기기 기록 보존 · 서버 재확인 또는 기준 기록 선택";variant="warn"}
+ else if(cloudQuotaPaused()){
+  title="클라우드 사용 제한 (402)";
+  message="서버 저장을 확인할 수 없습니다. 한 기기에서 복습하고 전체 JSON 백업을 보관하세요. 제한 해제 후 지금 재확인을 눌러 주세요.";
+  variant="warn";
+  if(!cpaV85StorageCorrupt)cpaV79SaveIndicator("서버 제한 (402) · 기기 기록 백업 필요","error");
+ }
  else if(!online){title="오프라인 · 기기에 저장됨";message="연결 복구 시 서버와 자동 재확인";variant="warn"}
  else if(cpaV34RetryTimer){title="동기화 재시도 예약";message=`미전송 변경 ${pending?'있음':'확인 중'} · ${cpaV34RetryAttempts}회 실패 · ${new Date(cpaV34RetryAt).toLocaleTimeString('ko-KR')} 재시도 · ${cpaV34LastError}`;variant="warn"}
  else if(pending){title="클라우드 반영 대기";message="기기 기록은 저장됨 · 서버 반영 여부 자동 확인 중"}
@@ -7195,7 +7227,7 @@ function cpaV34ScheduleRetry(err){
  if(cpaV34RetryTimer)return;
  cpaV34LastError=String(err?.message||err||"서버 요청 실패").slice(0,140);
  cpaV34RetryAttempts++;
- const delay=Math.min(CPA_V34_RETRY_MAX_MS,CPA_V34_RETRY_MIN_MS*2**Math.min(7,cpaV34RetryAttempts-1));
+ const delay=Math.max(cloudQuotaUntil-Date.now(),Math.min(CPA_V34_RETRY_MAX_MS,CPA_V34_RETRY_MIN_MS*2**Math.min(7,cpaV34RetryAttempts-1)));
  cpaV34RetryAt=Date.now()+delay;
  cpaV34RetryTimer=setTimeout(()=>{
   cpaV34RetryTimer=null;
@@ -7214,12 +7246,13 @@ function cpaV34ProtectBeforeRemote(){
 document.getElementById("cpaV34RetryNow")?.addEventListener("click",()=>{
  if(!sbUser){showSyncPanel(true);return}
  if(cloudSafetyPending){pullCloudState();return}
- cpaV34ClearRetry();cpaV28AutoCheck(true);
+ cloudQuotaUntil=0;cpaV34ClearRetry();cpaV28AutoCheck(true);
 });
 window.addEventListener("online",()=>{if(cpaV34RetryTimer)clearTimeout(cpaV34RetryTimer);cpaV34RetryTimer=null;cpaV34Paint()});
 window.addEventListener("offline",()=>{if(cpaV34RetryTimer)clearTimeout(cpaV34RetryTimer);cpaV34RetryTimer=null;cpaV34Paint()});
 async function cpaV28AutoCheck(force=false){
  if(document.hidden||!navigator.onLine||passwordRecoveryMode||!sbClient||!sbUser||cloudSafetyPending||cloudSafetyBusy||cpaV28Checking)return;
+ if(cloudQuotaPaused()){cpaV34ScheduleRetry(Error('HTTP 402'));return}
  if(!force&&Date.now()-cpaV28CheckAt<45000)return;
  cpaV28Checking=true;cpaV28CheckAt=Date.now();
  try{await pullCloudState(!force)}finally{cpaV28Checking=false}
@@ -7385,6 +7418,7 @@ let cloudBatchDeadline=0;
 function queueCloudSave(){
  if(cpaV85StorageCorrupt)return;
  if(passwordRecoveryMode||!sbClient||!sbUser||applyingCloud||cloudSafetyPending)return;
+ if(cloudQuotaPaused()){cpaV34ScheduleRetry(Error('HTTP 402'));return}
  const uid=sbUser.id,client=sbClient,now=Date.now();
  const batch=cloudRowForSession()?.raw.length>=CLOUD_BATCH_MIN_CHARS&&!document.hidden;
  if(!cloudSaveTimer||!batch)cloudBatchDeadline=now+60000;
@@ -7393,21 +7427,21 @@ function queueCloudSave(){
  cloudSaveTimer=setTimeout(()=>{
   cloudSaveTimer=null;
   if(uid!==sbUser?.id||client!==sbClient)return;
-  if(cloudSafetyBusy){queueCloudSave();return}
+  if(cloudQuotaPaused()||cloudSafetyBusy){queueCloudSave();return}
   pushCloudState();
  },delay);
 }
 // On iOS the app may be suspended almost immediately after leaving the screen.
 // This is best-effort only; the explicit manual button gives a verifiable server acknowledgement.
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='hidden'&&cloudSaveTimer&&sbClient&&sbUser&&!cloudSafetyPending&&!cloudSafetyBusy){
+ if(document.visibilityState==='hidden'&&cloudSaveTimer&&sbClient&&sbUser&&!cloudSafetyPending&&!cloudSafetyBusy&&!cloudQuotaPaused()){
   clearTimeout(cloudSaveTimer);cloudSaveTimer=null;pushCloudState().catch(e=>console.warn('백그라운드 동기화 실패',e));
  }else if(document.visibilityState==='visible'&&sbClient&&sbUser&&!cloudSafetyPending){
   if(cpaV34PendingLocal())queueCloudSave();
  }
 });
 window.addEventListener('pagehide',()=>{
- if(cloudSaveTimer&&sbClient&&sbUser&&!cloudSafetyPending&&!cloudSafetyBusy){
+ if(cloudSaveTimer&&sbClient&&sbUser&&!cloudSafetyPending&&!cloudSafetyBusy&&!cloudQuotaPaused()){
   clearTimeout(cloudSaveTimer);cloudSaveTimer=null;pushCloudState().catch(e=>console.warn('종료 전 동기화 실패',e));
  }
 });
@@ -7614,7 +7648,9 @@ async function connectSupabase(){
  const url=document.getElementById("sbUrl").value.trim(),keyValue=document.getElementById("sbKey").value.trim();
  if(!url||!keyValue){syncMsg("Project URL과 anon/publishable key를 입력하세요.");return}
  if(!window.supabase?.createClient){syncMsg("동기화 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return}
- localStorage.setItem(SB_CFG_KEY,JSON.stringify({url,key:keyValue}));sbClient=window.supabase.createClient(url,keyValue);
+ localStorage.setItem(SB_CFG_KEY,JSON.stringify({url,key:keyValue}));const quotaFetch=createQuotaFetch();
+ sbClient=window.supabase.createClient(url,keyValue,{global:{fetch:quotaFetch.request}});
+ quotaFetch.bindClient(sbClient);
  // Register before getSession: Supabase emits PASSWORD_RECOVERY on a valid recovery link.
  sbClient.auth.onAuthStateChange((event,session)=>{
   if(event==="PASSWORD_RECOVERY"){
@@ -10620,6 +10656,8 @@ function render(){const active=!!current, running=current?.status==='running';$(
  if(active&&$('stSwitchTo').value===current.subject){$('stSwitchTo').value=options.find(x=>x!==current.subject)||current.subject;}
  const today=(state.logs||[]).filter(x=>x.date===dayOf(Date.now()));const mins=today.reduce((a,x)=>a+Number(x.minutes||0),0);const by=new Map();today.forEach(x=>by.set(x.subject,(by.get(x.subject)||0)+Number(x.minutes||0)));$('stTodaySummary').innerHTML=`<div class="subject"><span>오늘 저장된 공부시간</span><strong>${Math.floor(mins/60)}시간 ${mins%60}분</strong></div>`+[...by].map(([n,m])=>`<div class="subject"><span>${esc(n)}</span><strong>${Math.floor(m/60)}시간 ${m%60}분</strong></div>`).join('');}
 async function refresh(silent=false){if(!client()||!user()){current=null;revision=0;status('Supabase 로그인 필요');render();return}
+ if(silent&&cloudQuotaPaused())return;
+ lastRefresh=Date.now();
  try{const {data,error}=await client().from('cpa_study_timer_active').select('session,revision').eq('user_id',user()).maybeSingle();if(error)throw error;current=data?.session||null;revision=Number(data?.revision||0);lastRefresh=Date.now();status(`클라우드 연결 · 동기화 ${new Date().toLocaleTimeString('ko-KR')}`);if(!silent)msg('두 기기에서 동일한 타이머 상태를 확인했습니다.');render()}
  catch(e){status('타이머 동기화 오류');if(!silent)msg('서버 조회 실패: '+e.message);render()}}
 async function apply(action,minutes=null){if(busy)return false;if(!user()||!client()){msg('Supabase 로그인 후 사용 가능합니다.');return}const prior=current?{id:current.id,subject:current.subject}:null;busy=true;render();try{
@@ -10671,8 +10709,11 @@ $('stSwitchSubject').onclick=async()=>{
 $('stRefresh').onclick=()=>refresh();
 $('stImport').onclick=()=>importCompleted(true);
 function allocate(parts){const by={};for(const [start,end] of parts){let cursor=Number(start);while(cursor<Number(end)){const day=dayOf(cursor);const nextMidnight=new Date(day+'T00:00:00+09:00').getTime()+86400000;const edge=Math.min(nextMidnight,Number(end));if(edge<=cursor)break;by[day]=(by[day]||0)+(edge-cursor);cursor=edge}}return by}
-async function importCompleted(manual=false){if(!client()||!user())return;if(cloudSafetyPending){if(manual)msg('학습 기록 동기화 충돌이 있습니다. 클라우드 기록 보호에서 충돌을 해결한 후 다시 가져오세요.');return}
- try{const account=user();const {data,error}=await client().from('cpa_study_timer_completed').select('session_id,subject,minutes,parts,created_at').eq('user_id',account).order('created_at',{ascending:false}).limit(300);if(error)throw error;
+async function importCompleted(manual=false){
+ if(!client()||!user()||(!manual&&cloudQuotaPaused()))return;
+ lastCompletedFetch=Date.now();
+ if(cloudSafetyPending){if(manual)msg('학습 기록 동기화 충돌이 있습니다. 클라우드 기록 보호에서 충돌을 해결한 후 다시 가져오세요.');return}
+ try{const account=user();const {data,error}=await client().from('cpa_study_timer_completed').select('session_id,subject,minutes,parts,created_at').eq('user_id',account).order('created_at',{ascending:false}).limit(300);if(error)throw error;if(account!==user()||cloudSafetyPending)return;
  let count=0;for(const s of (data||[]).reverse()){if((state.logs||[]).some(x=>x.timerSessionId===s.session_id))continue;
  const chunks=allocate(s.parts||[]);let days=Object.entries(chunks).sort(([a],[b])=>a.localeCompare(b));if(!days.length)days=[[dayOf(Date.parse(s.created_at)),1]];const denom=days.reduce((n,[,ms])=>n+ms,0);let used=0;
  days.forEach(([day,ms],i)=>{const value=i===days.length-1?Number(s.minutes)-used:Math.round(Number(s.minutes)*ms/denom);used+=value;if(value>0){state.logs.push({id:`study-timer-${s.session_id}-${day}`,date:day,subject:s.subject,minutes:value,questions:0,correct:null,type:'이론',memo:'과목별 학습 스톱워치 측정',source:'트래커 타이머',timerSessionId:s.session_id});count++}})
@@ -10683,7 +10724,7 @@ async function reconnect(){const account=user();if(!account){lastAccount=null;cu
  if(account!==lastAccount){lastAccount=account;current=null;revision=0;lastCompletedFetch=0;await loadPushChoice();await refresh(true);await importCompleted(false);if(channel)await client().removeChannel(channel);
  channel=client().channel('cpa-study-timer-'+account).on('postgres_changes',{event:'*',schema:'public',table:'cpa_study_timer_active',filter:'user_id=eq.'+account},()=>refresh(true)).subscribe();}
  }
- setInterval(()=>{if(document.visibilityState!=='visible')return;render();if(user()&&Date.now()-lastRefresh>12000&&!busy)refresh(true);if(user()&&Date.now()-lastCompletedFetch>60000&&!busy)importCompleted(false);if(user()!==lastAccount)reconnect()},1000);
+ setInterval(()=>{if(document.visibilityState!=='visible')return;render();if(user()&&!busy&&!cloudQuotaPaused()){if(Date.now()-lastRefresh>12000)refresh(true);if(Date.now()-lastCompletedFetch>60000)importCompleted(false)}if(user()!==lastAccount)reconnect()},1000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){reconnect();refresh(true);importCompleted(false)}});
  window.addEventListener('cpa:auth-updated',reconnect);
  reconnect();render();
