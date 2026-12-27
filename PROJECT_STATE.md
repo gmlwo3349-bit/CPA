@@ -1,6 +1,16 @@
 # PROJECT_STATE.md — 현행 프로젝트 상태 스냅샷
 
-## V206.0.2 서버 사용 제한 대응 (PR 후보)
+## V206.0.3 PostgREST 전송량 근본 최적화 (PR 후보)
+
+2026-12-26 Supabase Dashboard 실측(PostgREST 1.228GB, 전체 Egress의 99.97%)을 근거로 `public.user_data` 및 보조 테이블의 PostgREST 응답 크기를 최소화했습니다. 운영 DB·DDL·스키마·Auth·Realtime·Edge Functions·CAMO·복습 정책·UI는 유지합니다.
+
+- `pushCloudState()` 조건부 `UPDATE` 응답을 `.select("user_id,updated_at").maybeSingle()`로 축소해 매 저장 시 5.52MB payload 에코를 제거(~96B 메타데이터)하면서 기존 `updated_at` 낙관적 동시성·충돌 감지와 mid-write 캐시 갱신을 보존합니다. 최초 `INSERT`는 전체 검증을 유지합니다.
+- `cloudSafetyFetch()`의 5분 TTL 만료를 제거하고, 앱 재실행·PWA 복귀·온라인 복구·수동 저장 확인 시에도 IndexedDB 검증 기준(`cpaV28LoadBase`) 또는 무변경 로컬 상태와 서버 `SELECT updated_at`(~60B)을 우선 비교해 동일 revision 전체 재조회를 차단합니다. `서버 기록 다시 확인`/`지금 재확인`/충돌 해결/타 기기 변경 시 전체 조회합니다.
+- 일일 자동 백업(`cpa_tracker_backups`)은 당일 존재 여부를 `user_data` 조회보다 먼저 확인하며, 확정 세션에서는 `updated_at` 검증으로 5.52MB 선조회를 생략합니다.
+- 보조 테이블 최적화: 스톱워치 완료(`cpa_study_timer_completed`) `created_at` 증분 커서 및 폴링 주기 완화(60s/300s/300s), 캘린더 자동 동기화 120초 쿨다운, 문제풀이 타이머 무변경 시 2차 전체 조회 생략, 공식 공고 초기 중복 조회 제거 및 10분 캐시.
+- 합성 검증: `tests/postgrest-egress-optimization.test.cjs`, `tests/supabase-egress.test.cjs`, `tests/supabase-acknowledgment.test.cjs` 및 전체 Node 회귀 통과. 상세 분석은 `docs/V206_POSTGREST_EGRESS_ANALYSIS.md`. 실기기 iPhone PWA·운영 Supabase 실측은 별도 확인 대상입니다.
+
+## V206.0.2 서버 사용 제한 대응 (PR #113 병합 완료)
 
 - Supabase REST 402 응답 시 해당 클라이언트의 자동 동기화와 타이머 조회를 15분간 보류한다. 기기 기록 백업 안내와 수동 재확인을 제공한다.
 - 타이머 조회 실패 시에도 조회 간격을 유지한다. 로컬 학습 저장, 동기화 충돌 보호, CAMO 규칙과 DB 스키마는 유지한다.

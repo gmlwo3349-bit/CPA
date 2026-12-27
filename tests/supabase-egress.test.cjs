@@ -66,11 +66,10 @@ test('missing rows and request failures cannot be acknowledged from memory',asyn
   if(mode==='switch'){f.ctx.onRead=()=>f.ctx.sbUser={id:'b'};await assert.rejects(f.cloudSafetyFetch(),/계정 변경/)}
  }
 });
-test('cold, expired, other client, other user and conflicted sessions require full data',async()=>{
- for(const mode of ['cold','expired','client','user','conflict']){
+test('cold, other client, other user and conflicted sessions require full data',async()=>{
+ for(const mode of ['cold','client','user','conflict']){
   const f=fixture();
   if(mode!=='cold')f.rememberCloudRow(f.ctx.row.payload,'r1');
-  if(mode==='expired')f.tick(300001);
   if(mode==='client')f.ctx.sbClient={...f.ctx.sbClient};
   if(mode==='user')f.ctx.sbUser={id:'b'};
   if(mode==='conflict')f.setConflict();
@@ -101,19 +100,18 @@ test('hiding a tab attempts immediate upload exactly once, conflicts block it',(
  }
 });
 
-test('repeated automatic checks never extend TTL or transfer the large payload on a hit',async()=>{
+test('repeated automatic checks stay revision-only across long sessions when unchanged',async()=>{
  const f=fixture();
  f.ctx.row.payload=large;
  const first=await f.cloudSafetyFetch();
  f.rememberCloudRow(first.payload,first.updated_at);
- for(let i=0;i<5;i++){
-  f.tick(50000);
+ for(let i=0;i<6;i++){
+  f.tick(600000);
   const hit=await f.cloudSafetyFetch();
   f.rememberCloudRow(hit.payload,hit.updated_at);
   assert.equal(hit.payload.synthetic.length,large.synthetic.length);
  }
- f.tick(50000);await f.cloudSafetyFetch();
- assert.deepEqual(f.calls,['payload,updated_at',...Array(5).fill('updated_at'),'payload,updated_at']);
+ assert.deepEqual(f.calls,['payload,updated_at',...Array(6).fill('updated_at')]);
 });
 test('REST 402 pauses auto saves across page events while local reviews survive reopen',async()=>{
  const f=fixture(),q=f.createQuotaFetch(),reply={status:402,ok:false};
@@ -147,6 +145,6 @@ test('failed timer polls respect both intervals and pause during 402',()=>{
  vm.runInNewContext(source,{Date:{now:()=>now},setInterval:fn=>tick=fn,document:{visibilityState:'visible'},
   cloudQuotaPaused:()=>paused,cloudSafetyPending:null,lastAccount:'a',user:()=>'a',busy:false,lastRefresh:0,lastCompletedFetch:0,
   render(){},status(){},client:()=>({from(table){calls[table]=(calls[table]||0)+1;throw Error('unavailable')}})});
- for(let i=0;i<120;i++){paused=i>=60;tick();now+=1000}
- assert.deepEqual(calls,{cpa_study_timer_active:5,cpa_study_timer_completed:1});
+ for(let i=0;i<720;i++){paused=i>=360;tick();now+=1000}
+ assert.deepEqual(calls,{cpa_study_timer_active:2,cpa_study_timer_completed:2});
 });

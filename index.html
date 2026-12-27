@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v206.0.2" name="cpa-tracker-version"/>
+<meta content="v206.0.3" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -6827,7 +6827,7 @@ function describePasswordError(error){
  if(/rate.limit|over_request_rate_limit/i.test(code+" "+message))return "요청 제한이 발생했습니다. 잠시 후 새 링크로 다시 진행하세요. ("+code+")";
  return message+(code?" ["+code+"]":"");
 }
-let sbClient=null,sbUser=null,sbChannel=null,cloudSaveTimer=null,applyingCloud=false;
+let sbClient=null,sbUser=null,sbChannel=null,sbChannelUid=null,sbChannelClient=null,cloudSaveTimer=null,applyingCloud=false;
 function syncMsg(t){const e=document.getElementById("syncMessage");if(e)e.textContent=t;else console.warn("syncMessage element is not present:",t)}
 function syncBadge(t,ok=false){const e=document.getElementById("syncStatus");if(e){e.textContent=t;e.style.background=ok?"#dcfce7":"#dbeafe";e.style.color=ok?"#166534":"#1e3a8a"}}
 function readSbConfig(){try{return JSON.parse(localStorage.getItem(SB_CFG_KEY)||"{}")}catch(e){return {}}}
@@ -6837,7 +6837,7 @@ function recoveryMsg(message){const el=document.getElementById("sbRecoveryMessag
 function showRecoveryForm(message){
  passwordRecoveryMode=true;
  cloudConfirmedRow=null;
- sbUser=null; // Never upload local data during a recovery callback.
+ sbUser=null;sbChannelUid=null;sbChannelClient=null; // Never upload local data during a recovery callback.
  clearTimeout(cloudSaveTimer);
  document.getElementById("sbRecoveryPanel").classList.remove("hidden");
  showSyncPanel(true);
@@ -6889,15 +6889,42 @@ function createQuotaFetch(){
 function rememberCloudRow(payload,revision){
  if(!sbUser||!sbClient||!revision||!payload)return;
  const previous=cloudConfirmedRow,raw=JSON.stringify(payload);
- if(previous?.revision===revision&&previous.uid===sbUser.id&&previous.client===sbClient){
-  if(previous.raw===raw)return; // Don't extend freshness on a cache hit.
- }
- cloudConfirmedRow={uid:sbUser.id,client:sbClient,revision,raw,until:Date.now()+300000};
+ if(previous?.revision===revision&&previous.uid===sbUser.id&&previous.client===sbClient&&previous.raw===raw)return;
+ cloudConfirmedRow={uid:sbUser.id,client:sbClient,revision,raw};
 }
 const CLOUD_BATCH_MIN_CHARS=512*1024;
 function cloudRowForSession(){
  const row=cloudConfirmedRow;
  return row&&row.client===sbClient&&row.uid===sbUser?.id?row:null;
+}
+function cloudIsLargePayload(){
+ const row=cloudRowForSession();
+ if(row)return row.raw.length>=CLOUD_BATCH_MIN_CHARS;
+ if(typeof cloudSafetyMeta==="function"){
+  const fp=String(cloudSafetyMeta().fingerprint||"");
+  const sep=fp.lastIndexOf(":");
+  if(sep>=0){
+   const len=Number(fp.slice(sep+1));
+   if(Number.isFinite(len)&&len>=CLOUD_BATCH_MIN_CHARS)return true;
+  }
+ }
+ if(typeof cpaV85KnownRaw==="string"&&cpaV85KnownRaw.length>=CLOUD_BATCH_MIN_CHARS/2)return true;
+ return false;
+}
+function cloudKnownServerRow(uid){
+ const row=cloudRowForSession();
+ if(row&&row.uid===uid&&row.revision)return {revision:row.revision,raw:row.raw,fromMemory:true};
+ if(typeof cloudSafetyMeta!=="function")return null;
+ const meta=cloudSafetyMeta();
+ if(!meta||meta.userId!==uid||typeof meta.revision!=="string"||!meta.revision)return null;
+ if(typeof cpaV28LoadBase==="function"){
+  const base=cpaV28LoadBase();
+  if(base&&typeof base==="object")return {revision:meta.revision,payload:base,fromMemory:false};
+ }
+ if(typeof state==="object"&&state&&typeof cloudSafetyFingerprint==="function"&&meta.fingerprint&&meta.fingerprint===cloudSafetyFingerprint(state)){
+  return {revision:meta.revision,payload:state,fromMemory:false};
+ }
+ return null;
 }
 let cloudSafetyPending=null,cloudSafetyBusy=false,cloudSafetyLastSaved="",cloudSafetyLastChecked="",cpaV84Pulling=false;
 // v83: only a backup export initiated for the current conflict can authorize the
@@ -7246,16 +7273,16 @@ function cpaV34ProtectBeforeRemote(){
 document.getElementById("cpaV34RetryNow")?.addEventListener("click",()=>{
  if(!sbUser){showSyncPanel(true);return}
  if(cloudSafetyPending){pullCloudState();return}
- cloudQuotaUntil=0;cpaV34ClearRetry();cpaV28AutoCheck(true);
+ cloudQuotaUntil=0;cpaV34ClearRetry();cpaV28AutoCheck(true,true);
 });
 window.addEventListener("online",()=>{if(cpaV34RetryTimer)clearTimeout(cpaV34RetryTimer);cpaV34RetryTimer=null;cpaV34Paint()});
 window.addEventListener("offline",()=>{if(cpaV34RetryTimer)clearTimeout(cpaV34RetryTimer);cpaV34RetryTimer=null;cpaV34Paint()});
-async function cpaV28AutoCheck(force=false){
+async function cpaV28AutoCheck(force=false,fullFetch=false){
  if(document.hidden||!navigator.onLine||passwordRecoveryMode||!sbClient||!sbUser||cloudSafetyPending||cloudSafetyBusy||cpaV28Checking)return;
  if(cloudQuotaPaused()){cpaV34ScheduleRetry(Error('HTTP 402'));return}
  if(!force&&Date.now()-cpaV28CheckAt<45000)return;
  cpaV28Checking=true;cpaV28CheckAt=Date.now();
- try{await pullCloudState(!force)}finally{cpaV28Checking=false}
+ try{await pullCloudState(!fullFetch)}finally{cpaV28Checking=false}
 }
 window.addEventListener("online",()=>{setTimeout(()=>cpaV28AutoCheck(true),350)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>cpaV28AutoCheck(),350)});
@@ -7277,7 +7304,7 @@ function cloudSafetyStatus(status,message,warning=false){
 }
 function cloudSafetyOnLocalSave(){
  if(!sbUser)return;
- cloudSafetyStatus(cloudSafetyPending?"충돌 보호 중":"변경 사항 대기",cloudSafetyPending?"로컬 변경은 저장됐지만 클라우드 업로드를 중지했습니다.":(cloudRowForSession()?.raw.length>=CLOUD_BATCH_MIN_CHARS?"기기에 저장됨 · 20초간 추가 변경이 없거나 첫 변경 1분 후 자동 전송합니다. 기기 전환 전에는 지금 저장을 눌러 주세요.":"이 기기에서 변경한 기록을 서버에 확인 후 업로드합니다."),!!cloudSafetyPending);
+ cloudSafetyStatus(cloudSafetyPending?"충돌 보호 중":"변경 사항 대기",cloudSafetyPending?"로컬 변경은 저장됐지만 클라우드 업로드를 중지했습니다.":(cloudIsLargePayload()?"기기에 저장됨 · 20초간 추가 변경이 없거나 첫 변경 1분 후 자동 전송합니다. 기기 전환 전에는 지금 저장을 눌러 주세요.":"이 기기에서 변경한 기록을 서버에 확인 후 업로드합니다."),!!cloudSafetyPending);
 }
 function cloudSafetyAcknowledge(remote,updatedAt){
  if(!sbUser||!cpaV28RemoteMatches(state,remote))return false;
@@ -7344,14 +7371,17 @@ async function cloudSafetyFetch(allowReuse=true){
  }
  await cpaV84PrepareStorage();
  checkAccount();
- const row=cloudRowForSession();
- if(allowReuse&&!cloudSafetyPending&&row&&Date.now()<row.until){
+ const known=allowReuse&&!cloudSafetyPending?cloudKnownServerRow(uid):null;
+ if(known){
   const probe=await client.from("user_data").select("updated_at").eq("user_id",uid).maybeSingle();
   checkAccount();
   if(probe.error){cloudConfirmedRow=null;throw probe.error}
-  if(probe.data?.updated_at===row.revision&&row===cloudConfirmedRow){
+  if(!probe.data){cloudConfirmedRow=null;cloudSafetyLastChecked=new Date().toISOString();return null}
+  if(probe.data.updated_at===known.revision&&(!known.fromMemory||cloudRowForSession()?.revision===known.revision)){
    cloudSafetyLastChecked=new Date().toISOString();
-   return {payload:JSON.parse(row.raw),updated_at:row.revision};
+   const payload=known.fromMemory?JSON.parse(known.raw):JSON.parse(JSON.stringify(known.payload));
+   if(!known.fromMemory)rememberCloudRow(payload,known.revision);
+   return {payload,updated_at:known.revision};
   }
  }
  cloudConfirmedRow=null;
@@ -7420,7 +7450,7 @@ function queueCloudSave(){
  if(passwordRecoveryMode||!sbClient||!sbUser||applyingCloud||cloudSafetyPending)return;
  if(cloudQuotaPaused()){cpaV34ScheduleRetry(Error('HTTP 402'));return}
  const uid=sbUser.id,client=sbClient,now=Date.now();
- const batch=cloudRowForSession()?.raw.length>=CLOUD_BATCH_MIN_CHARS&&!document.hidden;
+ const batch=cloudIsLargePayload()&&!document.hidden;
  if(!cloudSaveTimer||!batch)cloudBatchDeadline=now+60000;
  const delay=batch?Math.min(20000,Math.max(0,cloudBatchDeadline-now)):150;
  clearTimeout(cloudSaveTimer);
@@ -7487,33 +7517,47 @@ async function pushCloudState(force=false){
    cloudSafetyConflict(current?.payload||null,current?.updated_at||null,"승인 중 서버 기록 변경");return false;
   }
   // Optimistic concurrency: only update against the revision just fetched.
+  // Return only metadata (user_id, updated_at) on updates so PostgREST never echoes the multi-MB payload.
+  const expectedRevision=current?.updated_at||null;
+  let nextRevision=new Date().toISOString();
+  if(expectedRevision&&nextRevision===expectedRevision){
+   const parsed=Date.parse(expectedRevision);
+   nextRevision=new Date((Number.isFinite(parsed)?parsed:Date.now())+1).toISOString();
+  }
   let data,error;
   if(current){
-   const result=await sbClient.from("user_data").update({payload:local,updated_at:new Date().toISOString()})
-    .eq("user_id",uid).eq("updated_at",current.updated_at).select("user_id,updated_at,payload").maybeSingle();
+   const result=await sbClient.from("user_data").update({payload:local,updated_at:nextRevision})
+    .eq("user_id",uid).eq("updated_at",expectedRevision).select("user_id,updated_at").maybeSingle();
    data=result.data;error=result.error;
    if(!error&&!data){requestCheck=true;syncMsg("다른 기기에서 먼저 저장해 최신 기록을 다시 확인합니다.");return false}
   }else{
    // First upload remains an explicit user-confirmed operation (force=true).
    if(!force){cloudSafetyConflict(null,null,"최초 업로드 승인 필요");return false}
-   const result=await sbClient.from("user_data").insert({user_id:uid,payload:local,updated_at:new Date().toISOString()}).select("user_id,updated_at,payload").single();
+   const result=await sbClient.from("user_data").insert({user_id:uid,payload:local,updated_at:nextRevision}).select("user_id,updated_at,payload").single();
    data=result.data;error=result.error;
   }
   if(error)throw error;
   if(uid!==sbUser?.id)throw Error("저장 중 로그인 계정이 변경됨");
-  if(!cpaV28RemoteMatches(local,data?.payload)){
-   cloudSafetyConflict(data?.payload??null,data?.updated_at??null,"서버 저장 응답에 학습 기록이 누락됨 · 기기와 서버 기록을 다시 확인하세요.");
+  const hasReturnedPayload=!!data&&Object.prototype.hasOwnProperty.call(data,"payload");
+  const ackPayload=hasReturnedPayload?data.payload:local;
+  const validAck=!!data&&typeof data.updated_at==="string"&&data.updated_at.length>0
+   &&(!Object.prototype.hasOwnProperty.call(data,"user_id")||data.user_id===uid)
+   &&(!expectedRevision||data.updated_at!==expectedRevision)
+   &&(!hasReturnedPayload||cpaV28RemoteMatches(local,data.payload));
+  if(!validAck){
+   cloudSafetyConflict(hasReturnedPayload?(data?.payload??null):null,data?.updated_at??null,"서버 저장 응답 확인에 실패했습니다 · 기기와 서버 기록을 다시 확인하세요.");
    return false;
   }
   const hash=cloudSafetyFingerprint(local);
   if(cloudSafetyFingerprint(state)!==hash){
    try{localStorage.setItem(cloudSafetyKey(),JSON.stringify({userId:uid,revision:data.updated_at,fingerprint:hash,at:new Date().toISOString()}))}catch(_){ }
-   cpaV28SaveBase(data.payload,data.updated_at);
+   if(typeof rememberCloudRow==="function")rememberCloudRow(ackPayload,data.updated_at);
+   cpaV28SaveBase(ackPayload,data.updated_at);
    cloudSafetyLastSaved=data.updated_at;
    cloudSafetyStatus("변경 사항 대기","저장 중 새 기록이 추가되어 이어서 저장합니다.");
    setTimeout(()=>queueCloudSave(),500);return true;
   }
-  cloudSafetyAcknowledge(data.payload,data.updated_at);
+  cloudSafetyAcknowledge(ackPayload,data.updated_at);
   syncMsg("자동 동기화 완료 · "+new Date(data.updated_at).toLocaleString("ko-KR"));
   return true;
  }catch(e){
@@ -7561,20 +7605,23 @@ async function pullCloudState(allowReuse=false){
     }else cloudSafetyConflict(current.payload,current.updated_at,"같은 기록의 수정·삭제 또는 설정 충돌");
    }
   }else{cloudSafetyConflict(null,null,"클라우드에 기록이 없음 · 최초 업로드 승인 필요")}
-  if(sbChannel)await sbClient.removeChannel(sbChannel);
-  sbChannel=sbClient.channel("cpa-user-"+sbUser.id)
-   .on("postgres_changes",{event:"*",schema:"public",table:"user_data",filter:"user_id=eq."+sbUser.id},payload=>{
-    if(!payload.new||!payload.new.payload||payload.new.user_id!==sbUser.id||passwordRecoveryMode)return;
-     const meta=cloudSafetyMeta();
-     if(cloudSafetyAcknowledge(payload.new.payload,payload.new.updated_at))return;
-    // Do not race an in-flight upload. Its conditional server write will detect the revision.
-    if(cloudSafetyBusy){setTimeout(()=>cpaV28AutoCheck(true),650);return}
-    if(!cloudSafetyPending&&meta.userId===sbUser.id&&meta.fingerprint===cloudSafetyFingerprint(state)){
-     setTimeout(()=>cpaV28AutoCheck(true),200);
-    }else if(!cloudSafetyPending){
-     setTimeout(()=>cpaV28AutoCheck(true),200);
-    }
-   }).subscribe(status=>{if(status==="CHANNEL_ERROR")syncMsg("실시간 알림 연결 오류. 서버 저장·불러오기 상태를 다시 확인하세요.")});
+  if(!sbChannel||sbChannelUid!==sbUser.id||sbChannelClient!==sbClient){
+   if(sbChannel)await sbClient.removeChannel(sbChannel);
+   sbChannelUid=sbUser.id;sbChannelClient=sbClient;
+   sbChannel=sbClient.channel("cpa-user-"+sbUser.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:"user_data",filter:"user_id=eq."+sbUser.id},payload=>{
+     if(!payload.new||!payload.new.payload||payload.new.user_id!==sbUser.id||passwordRecoveryMode)return;
+      const meta=cloudSafetyMeta();
+      if(cloudSafetyAcknowledge(payload.new.payload,payload.new.updated_at))return;
+     // Do not race an in-flight upload. Its conditional server write will detect the revision.
+     if(cloudSafetyBusy){setTimeout(()=>cpaV28AutoCheck(true),650);return}
+     if(!cloudSafetyPending&&meta.userId===sbUser.id&&meta.fingerprint===cloudSafetyFingerprint(state)){
+      setTimeout(()=>cpaV28AutoCheck(true),200);
+     }else if(!cloudSafetyPending){
+      setTimeout(()=>cpaV28AutoCheck(true),200);
+     }
+    }).subscribe(status=>{if(status==="CHANNEL_ERROR")syncMsg("실시간 알림 연결 오류. 서버 저장·불러오기 상태를 다시 확인하세요.")});
+  }
   if(!cloudSafetyPending)syncBadge("클라우드 연결됨",true);
  }catch(e){
   applyingCloud=false;syncBadge("동기화 오류");syncMsg("클라우드 연결/불러오기 실패: "+(e.message||String(e)));
@@ -7589,7 +7636,7 @@ async function cloudSafetyResolve(direction){
  document.getElementById("cloudSafetyUseRemote").disabled=true;
  document.getElementById("cloudSafetyUseLocal").disabled=true;
  try{
-  const current=await cloudSafetyFetch();
+  const current=await cloudSafetyFetch(false);
   const pending=cloudSafetyPending;
   if((current?.updated_at||null)!==pending.updatedAt){
    cloudSafetyConflict(current?.payload||null,current?.updated_at||null,"확인 중 서버 기록이 변경됨 · 다시 확인 필요");return;
@@ -7682,7 +7729,7 @@ async function connectSupabase(){
   showRecoveryForm(recoverySessionReady?"인증된 계정: "+(recoveryAuthenticatedEmail||"확인됨")+". 새 비밀번호를 입력하세요.":"아직 복구 인증을 확인하지 못했습니다. 새 비밀번호 저장 전 재설정 이메일의 최신 링크를 이 기기에서 다시 열어주세요.");
   return; // Crucial: never pull or push study records from a recovery session.
  }
- if(data.session){sbUser=data.session.user;await pullCloudState();window.dispatchEvent(new Event("cpa:auth-updated"))}else{syncBadge("설정 저장됨");syncMsg("설정 저장 완료. 회원가입 또는 로그인을 진행하세요.")}
+ if(data.session){sbUser=data.session.user;await pullCloudState(true);window.dispatchEvent(new Event("cpa:auth-updated"))}else{syncBadge("설정 저장됨");syncMsg("설정 저장 완료. 회원가입 또는 로그인을 진행하세요.")}
 }
 async function authAction(kind){
  if(passwordRecoveryMode){syncMsg("비밀번호 재설정 중입니다. 먼저 새 비밀번호를 설정하세요.");return}
@@ -7691,7 +7738,7 @@ async function authAction(kind){
  if(!email||!password){syncMsg("이메일과 비밀번호를 입력하세요.");return}
  const result=kind==="signup"?await sbClient.auth.signUp({email,password}):await sbClient.auth.signInWithPassword({email,password});
  if(result.error){syncMsg(result.error.message);return}
- if(result.data.session){sbUser=result.data.user;await pullCloudState();window.dispatchEvent(new Event("cpa:auth-updated"))}else syncMsg("회원가입 요청 완료. 이메일 인증 후 로그인하세요.")
+ if(result.data.session){sbUser=result.data.user;await pullCloudState(true);window.dispatchEvent(new Event("cpa:auth-updated"))}else syncMsg("회원가입 요청 완료. 이메일 인증 후 로그인하세요.")
 }
 async function requestPasswordReset(){
  const email=document.getElementById("sbEmail").value.trim();
@@ -7737,7 +7784,7 @@ async function updateRecoveredPassword(){
   document.getElementById("sbNewPassword").value="";
   document.getElementById("sbNewPasswordConfirm").value="";
   recoverySessionReady=false;passwordRecoveryMode=false;
-  cloudConfirmedRow=null;sbUser=null;clearTimeout(cloudSaveTimer);cloudSaveTimer=null;
+  cloudConfirmedRow=null;sbUser=null;sbChannelUid=null;sbChannelClient=null;clearTimeout(cloudSaveTimer);cloudSaveTimer=null;
   clearRecoveryUrl();
   // Sign out only on this browser; never invalidate other devices' sessions.
   let signoutError=null;
@@ -7766,10 +7813,9 @@ document.getElementById('cpaV79SyncNow')?.addEventListener('click',async()=>{
  btn.disabled=true;btn.textContent='서버 확인 중…';cpaV79SaveIndicator('클라우드 서버 응답을 확인하고 있습니다.');
  try{
   clearTimeout(cloudSaveTimer);cloudSaveTimer=null;
-  cloudConfirmedRow=null; // Explicit sync always reads the server in full.
   const meta=cloudSafetyMeta();
   if(!meta.fingerprint||meta.fingerprint!==cloudSafetyFingerprint(state))await pushCloudState();
-  else await pullCloudState();
+  else await pullCloudState(true);
  }catch(e){syncMsg('수동 동기화 오류: '+(e.message||String(e)));cpaV79SaveIndicator('서버 확인 실패 · 동기화 설정에서 오류를 확인해 주세요.','error')}
  finally{btn.disabled=false;btn.textContent='클라우드 지금 저장'}
 });
@@ -7777,7 +7823,7 @@ document.getElementById("sbClose").addEventListener("click",()=>showSyncPanel(fa
 document.getElementById("sbConnect").addEventListener("click",connectSupabase);
 document.getElementById("sbSignup").addEventListener("click",()=>authAction("signup"));
 document.getElementById("sbLogin").addEventListener("click",()=>authAction("login"));
-document.getElementById("sbLogout").addEventListener("click",async()=>{if(sbClient)await sbClient.auth.signOut();cloudConfirmedRow=null;clearTimeout(cloudSaveTimer);cloudSaveTimer=null;sbUser=null;sbChannel=null;cloudSafetyPending=null;document.getElementById("cloudSafetyDecision").classList.add("hidden");cloudSafetyStatus("로그아웃됨","이 기기의 기록은 그대로 남아 있습니다.");syncBadge("기기 내 저장");syncMsg("로그아웃했습니다. 이 기기의 기록은 유지됩니다.");window.dispatchEvent(new Event("cpa:auth-updated"))});
+document.getElementById("sbLogout").addEventListener("click",async()=>{if(sbClient)await sbClient.auth.signOut();cloudConfirmedRow=null;clearTimeout(cloudSaveTimer);cloudSaveTimer=null;sbUser=null;sbChannel=null;sbChannelUid=null;sbChannelClient=null;cloudSafetyPending=null;document.getElementById("cloudSafetyDecision").classList.add("hidden");cloudSafetyStatus("로그아웃됨","이 기기의 기록은 그대로 남아 있습니다.");syncBadge("기기 내 저장");syncMsg("로그아웃했습니다. 이 기기의 기록은 유지됩니다.");window.dispatchEvent(new Event("cpa:auth-updated"))});
 (async()=>{const c=readSbConfig();if(c.url&&c.key){document.getElementById("sbUrl").value=c.url;document.getElementById("sbKey").value=c.key;await connectSupabase()}})();
 
 
@@ -8914,7 +8960,8 @@ v73RestoreDraft();
  if(!btn||!enable)return;
  const PREFIX="cpa_calendar_sync_enabled_v1:";
  const status=$("calCloudStatus"),detail=$("calCloudDetail"),metrics=$("calCloudMetrics");
- let busy=false,pending=false,timer=null;
+ let busy=false,pending=false,timer=null,lastAutoSyncAt=0;
+ const CAL_AUTO_COOLDOWN_MS=120000;
  const who=()=>!passwordRecoveryMode&&sbClient&&sbUser?.id?sbUser.id:null;
  const enabled=()=>!!who()&&localStorage.getItem(PREFIX+who())==="yes";
  function show(msg,description,error=false){status.textContent=msg;status.style.color=error?"#b92e37":"";if(description)detail.textContent=description;btn.disabled=busy||!enabled();enable.disabled=busy||enabled()}
@@ -8965,11 +9012,12 @@ v73RestoreDraft();
    renderCalendar();
    metrics.textContent="기기 일정 "+calendarEvents.length+"건 · 서버에서 수신 "+incoming.length+"건 · 서버에 반영 "+outgoing.length+"건 · 삭제 이력 "+Object.keys(calendarTombstones).length+"건";
    show("동기화 완료","마지막 성공: "+new Date().toLocaleString("ko-KR")+" · 같은 Supabase 계정의 다른 기기에서도 동기화를 실행하세요.");
+   lastAutoSyncAt=Date.now();
   }catch(err){console.warn("일정 클라우드 동기화 실패",err);show("동기화 확인 필요",(err.message||String(err))+" · 로컬 일정은 보존되었습니다.",true)}
-  finally{busy=false;btn.disabled=!enabled();enable.disabled=enabled();if(pending){pending=false;schedule()}}
+  finally{busy=false;btn.disabled=!enabled();enable.disabled=enabled();if(pending){pending=false;schedule(true)}}
  }
- function schedule(){if(!enabled()||busy)return;clearTimeout(timer);timer=setTimeout(sync,1300)}
- function refresh(){if(!who()){show("로그인 필요","기존 Supabase 계정에 로그인해야 합니다.");return}if(enabled()){show("동기화 활성화됨","현재 기기에서 개인 일정·학습 계획 동기화가 활성화되어 있습니다.");schedule()}else show("동기화 비활성","처음 사용하려면 백업 후 동기화를 활성화하세요.")}
+ function schedule(immediate=true){if(!enabled()||busy)return;if(!immediate&&Date.now()-lastAutoSyncAt<CAL_AUTO_COOLDOWN_MS)return;clearTimeout(timer);timer=setTimeout(sync,1300)}
+ function refresh(){if(!who()){show("로그인 필요","기존 Supabase 계정에 로그인해야 합니다.");return}if(enabled()){show("동기화 활성화됨","현재 기기에서 개인 일정·학습 계획 동기화가 활성화되어 있습니다.");schedule(false)}else show("동기화 비활성","처음 사용하려면 백업 후 동기화를 활성화하세요.")}
  enable.addEventListener("click",()=>{const account=who();if(!account){refresh();return}if(enabled())return;
   if(!confirm("현재 기기의 개인 일정·학습 계획을 JSON으로 백업하고, 같은 계정의 서버 일정과 병합할까요? 서버의 기존 일정은 자동 삭제하지 않습니다."))return;
   try{backup();localStorage.setItem(PREFIX+account,"yes");refresh()}catch(err){show("활성화 실패","백업·저장 상태를 확인하세요: "+err.message,true)}
@@ -8977,9 +9025,9 @@ v73RestoreDraft();
  btn.addEventListener("click",sync);
  $("calCloudBackup").addEventListener("click",backup);
  window.addEventListener("cpa:auth-updated",refresh);
- window.addEventListener("cpa:calendar-local-change",schedule);
- window.addEventListener("online",schedule);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule()});
+ window.addEventListener("cpa:calendar-local-change",()=>schedule(true));
+ window.addEventListener("online",()=>schedule(false));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(false)});
  refresh();
 })();
 
@@ -9330,6 +9378,7 @@ if ("serviceWorker" in navigator) {
    if(history.length+newRecords.length>3000)throw Error("기록 3,000건 제한을 초과하므로 자동 병합을 중단했습니다. 먼저 JSON 백업을 보관해 주세요.");
    // Upload only locally new rows. Ignore duplicate IDs inserted concurrently by another device.
    const upload=history.filter(x=>!byId.has(x.id)&&!deleted[x.id]);
+   let wroteRemote=upload.length>0;
    for(let i=0;i<upload.length;i+=100){
     const records=upload.slice(i,i+100).map(x=>({user_id:account,id:x.id,payload:x}));
     const {error}=await sbClient.from("cpa_timer_results").upsert(records,{onConflict:"user_id,id",ignoreDuplicates:true});
@@ -9341,16 +9390,18 @@ if ("serviceWorker" in navigator) {
     const time=typeof deleted[id]==="string"&&Number.isFinite(Date.parse(deleted[id]))?deleted[id]:new Date().toISOString();
     if(byId.has(id)){
      if(!byId.get(id).deleted_at){
+      wroteRemote=true;
       const {error}=await sbClient.from("cpa_timer_results").update({deleted_at:time}).eq("user_id",account).eq("id",id).is("deleted_at",null);
       if(error)throw error;
      }
     }else{
+     wroteRemote=true;
      const {error}=await sbClient.from("cpa_timer_results").upsert([{user_id:account,id,payload:{id},deleted_at:time}],{onConflict:"user_id,id",ignoreDuplicates:true});
      if(error)throw error;
     }
    }
-   // Re-fetch after writes: protects against a concurrent first upload/deletion.
-   const latest=await fetchTimerCloud();
+   // Re-fetch only after remote writes to avoid duplicate full scans when unchanged.
+   const latest=wroteRemote?await fetchTimerCloud():remote;
    if(account!==cloudAccount())throw Error("동기화 중 계정이 변경되어 적용을 중단했습니다.");
    const merged=new Map([...history,...newRecords].map(x=>[x.id,x]));
    for(const x of latest){
@@ -10485,11 +10536,13 @@ window.cpaNoticeRenderAgenda=()=>{
  const link=officialUrl(d.source_url);if(link){const a=document.createElement('a');a.href=link;a.rel='noopener noreferrer';a.target='_blank';a.textContent='공식 원문 확인';a.className='cal-event-meta';body.append(a)}
  card.append(body);fragment.append(card)}container.prepend(fragment);
 };
-async function load(){
+let lastNoticeLoadAt=0,lastNoticeUid=null;
+async function load(force=false){
  const sb=client();if(!sb){setStatus('Supabase 연결 필요');return}
+ const u=user(),uid=u?.id||null;
+ if(!force&&lastNoticeLoadAt&&lastNoticeUid===uid&&Date.now()-lastNoticeLoadAt<600000)return;
  if(loading)return;loading=true;setStatus('공고 확인 중');
  try{
-  const u=user();
   const [a,b,o,h,x]=await Promise.all([
    sb.from('cpa_official_notices').select('id,title,source,url,published_at,first_seen_at').order('published_at',{ascending:false,nullsFirst:false}).order('first_seen_at',{ascending:false}).limit(300),
    sb.from('cpa_official_deadlines').select('id,event_date,title,source_url,review_status').order('event_date',{ascending:true}).limit(200),
@@ -10510,7 +10563,7 @@ async function load(){
   updateHealth();
   notices=(a.data||[]).sort(publishedSort);deadlines=b.data?.filter(d=>isoDate(d.event_date))||[];
   if(getSeen()===null){try{localStorage.setItem(dashboardSeenKey(),JSON.stringify(notices.map(n=>String(n.id))))}catch{}}
-  setStatus('공고 '+visibleOfficialNotices().length+'건 표시 · 숨김 '+hiddenNotices.size+'건 · 게시일 최신순');renderLists();renderDashboardNotices();
+  setStatus('공고 '+visibleOfficialNotices().length+'건 표시 · 숨김 '+hiddenNotices.size+'건 · 게시일 최신순');lastNoticeLoadAt=Date.now();lastNoticeUid=uid;renderLists();renderDashboardNotices();
  }catch(err){setStatus('설정 확인 필요');$('cpaNoticeList').textContent='공고 조회 실패: '+(err.message||err);$('dashOfficialNoticeList').textContent='공고를 불러오지 못했습니다. 통합 캘린더에서 연결 상태를 확인해 주세요.'}finally{loading=false}
 }
 async function loadPrefs(){
@@ -10568,12 +10621,12 @@ $('dashOfficialMore').addEventListener('click',()=>{
  const panel=$('cpaNoticePanel');$('cpaNoticeDisclosure').open=true;
  requestAnimationFrame(()=>panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
 });
-$('cpaNoticeRefresh').addEventListener('click',load);
+$('cpaNoticeRefresh').addEventListener('click',()=>load(true));
 $('cpaNoticeSavePrefs').addEventListener('click',savePrefs);
 $('cpaNoticePush').addEventListener('click',subscribe);
 $('cpaNoticeUnsubscribe').addEventListener('click',unsubscribe);
 window.addEventListener('cpa:auth-updated',loadPrefs);
-loadPrefs();
+if(client())loadPrefs();
 })();
 </script>
 <script>
@@ -10618,7 +10671,7 @@ const $=id=>document.getElementById(id);
 const options=[...subjects];
 $('stSubject').innerHTML=options.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
 $('stSwitchTo').innerHTML=options.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
-let current=null,revision=0,busy=false,switchBusy=false,lastAccount=null,lastCompletedFetch=0;
+let current=null,revision=0,busy=false,switchBusy=false,lastAccount=null,lastCompletedFetch=0,latestCompletedAt=null;
 let importedAccount=null,channel=null,lastRefresh=0;
 const msg=t=>{$('stMessage').textContent=t};
 const status=t=>{$('stCloudStatus').textContent=t};
@@ -10713,19 +10766,19 @@ async function importCompleted(manual=false){
  if(!client()||!user()||(!manual&&cloudQuotaPaused()))return;
  lastCompletedFetch=Date.now();
  if(cloudSafetyPending){if(manual)msg('학습 기록 동기화 충돌이 있습니다. 클라우드 기록 보호에서 충돌을 해결한 후 다시 가져오세요.');return}
- try{const account=user();const {data,error}=await client().from('cpa_study_timer_completed').select('session_id,subject,minutes,parts,created_at').eq('user_id',account).order('created_at',{ascending:false}).limit(300);if(error)throw error;if(account!==user()||cloudSafetyPending)return;
- let count=0;for(const s of (data||[]).reverse()){if((state.logs||[]).some(x=>x.timerSessionId===s.session_id))continue;
+ try{const account=user();let query=client().from('cpa_study_timer_completed').select('session_id,subject,minutes,parts,created_at').eq('user_id',account).order('created_at',{ascending:false}).limit(300);if(!manual&&typeof latestCompletedAt==='string'&&latestCompletedAt)query=query.gt('created_at',latestCompletedAt);const {data,error}=await query;if(error)throw error;if(account!==user()||cloudSafetyPending)return;
+ let count=0;for(const s of (data||[]).reverse()){if(s?.created_at&&(!latestCompletedAt||s.created_at>latestCompletedAt))latestCompletedAt=s.created_at;if((state.logs||[]).some(x=>x.timerSessionId===s.session_id))continue;
  const chunks=allocate(s.parts||[]);let days=Object.entries(chunks).sort(([a],[b])=>a.localeCompare(b));if(!days.length)days=[[dayOf(Date.parse(s.created_at)),1]];const denom=days.reduce((n,[,ms])=>n+ms,0);let used=0;
  days.forEach(([day,ms],i)=>{const value=i===days.length-1?Number(s.minutes)-used:Math.round(Number(s.minutes)*ms/denom);used+=value;if(value>0){state.logs.push({id:`study-timer-${s.session_id}-${day}`,date:day,subject:s.subject,minutes:value,questions:0,correct:null,type:'이론',memo:'과목별 학습 스톱워치 측정',source:'트래커 타이머',timerSessionId:s.session_id});count++}})
  }
  if(count){save();msg(`${count}건의 종료 기록을 일일 기록에 반영했습니다. 상단 클라우드 동기화 완료 여부를 확인하세요.`)}else if(manual)msg('새롭게 가져올 종료 기록이 없습니다.');lastCompletedFetch=Date.now();render();
  }catch(e){if(manual)msg('완료 기록 불러오기 실패: '+e.message)}}
-async function reconnect(){const account=user();if(!account){lastAccount=null;current=null;revision=0;status('Supabase 로그인 필요');render();return}
- if(account!==lastAccount){lastAccount=account;current=null;revision=0;lastCompletedFetch=0;await loadPushChoice();await refresh(true);await importCompleted(false);if(channel)await client().removeChannel(channel);
+async function reconnect(){const account=user();if(!account){lastAccount=null;current=null;revision=0;latestCompletedAt=null;status('Supabase 로그인 필요');render();return}
+ if(account!==lastAccount){lastAccount=account;current=null;revision=0;lastCompletedFetch=0;latestCompletedAt=null;await loadPushChoice();await refresh(true);await importCompleted(false);if(channel)await client().removeChannel(channel);
  channel=client().channel('cpa-study-timer-'+account).on('postgres_changes',{event:'*',schema:'public',table:'cpa_study_timer_active',filter:'user_id=eq.'+account},()=>refresh(true)).subscribe();}
  }
- setInterval(()=>{if(document.visibilityState!=='visible')return;render();if(user()&&!busy&&!cloudQuotaPaused()){if(Date.now()-lastRefresh>12000)refresh(true);if(Date.now()-lastCompletedFetch>60000)importCompleted(false)}if(user()!==lastAccount)reconnect()},1000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){reconnect();refresh(true);importCompleted(false)}});
+ setInterval(()=>{if(document.visibilityState!=='visible')return;render();if(user()&&!busy&&!cloudQuotaPaused()){const refreshGap=typeof current!=='undefined'&&current?.status==='running'?60000:300000;if(!lastRefresh||Date.now()-lastRefresh>refreshGap)refresh(true);if(!lastCompletedFetch||Date.now()-lastCompletedFetch>300000)importCompleted(false)}if(user()!==lastAccount)reconnect()},1000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){reconnect();if(Date.now()-lastRefresh>15000)refresh(true);if(Date.now()-lastCompletedFetch>60000)importCompleted(false)}});
  window.addEventListener('cpa:auth-updated',reconnect);
  reconnect();render();
 })();
@@ -12383,10 +12436,21 @@ render();
  }
  async function fetchConfirmedServer(){
   if(!sbClient||!sbUser||cloudSafetyPending||cloudSafetyBusy||passwordRecoveryMode)throw Error('동기화 확정 후 사용 가능합니다.');
-  const uid=account();const {data,error}=await sbClient.from('user_data').select('payload,updated_at').eq('user_id',uid).maybeSingle();
+  const uid=account();
+  const meta=cloudSafetyMeta();
+  const row=typeof cloudRowForSession==='function'?cloudRowForSession():null;
+  if(row&&meta.userId===uid&&meta.revision&&row.revision===meta.revision&&meta.fingerprint===cloudSafetyFingerprint(state)){
+   const probe=await sbClient.from('user_data').select('updated_at').eq('user_id',uid).maybeSingle();
+   if(probe.error)throw probe.error;
+   if(account()!==uid)throw Error('조회 도중 로그인 계정이 변경되었습니다.');
+   if(probe.data?.updated_at===meta.revision){
+    const payload=JSON.parse(row.raw);
+    if(cpaV28RemoteMatches(state,payload))return {uid,revision:probe.data.updated_at,payload};
+   }
+  }
+  const {data,error}=await sbClient.from('user_data').select('payload,updated_at').eq('user_id',uid).maybeSingle();
   if(error)throw error;if(!data?.payload)throw Error('서버 학습 데이터가 없습니다. 먼저 동기화를 완료해 주세요.');
   if(account()!==uid)throw Error('조회 도중 로그인 계정이 변경되었습니다.');
-  const meta=cloudSafetyMeta();
   if(meta.userId!==uid||meta.revision!==data.updated_at||!cpaV28RemoteMatches(state,data.payload)){
    throw Error('기기·서버 변경사항이 일치하지 않습니다. 동기화가 완료된 뒤 다시 시도해 주세요.');
   }
@@ -12396,12 +12460,14 @@ render();
   if(busy)return false;
   busy=true;
   try{
-   const rec=await fetchConfirmedServer();
+   const uid=account();
+   if(!sbClient||!uid||cloudSafetyPending||cloudSafetyBusy||passwordRecoveryMode)throw Error('동기화 확정 후 사용 가능합니다.');
    if(mode==='auto'){
-    const {data,error}=await sbClient.from(BACKUP_TABLE).select('id,created_at').eq('user_id',rec.uid).eq('backup_day',localDay()).eq('origin','auto').limit(1);
+    const {data,error}=await sbClient.from(BACKUP_TABLE).select('id,created_at').eq('user_id',uid).eq('backup_day',localDay()).eq('origin','auto').limit(1);
     if(error)throw error;
-    if(data?.length){try{localStorage.setItem(lastGoodPrefix+rec.uid,localDay())}catch(_){};setLast(data[0].created_at);backupStatus('오늘 자동 백업은 이미 완료됨');return true;}
+    if(data?.length){try{localStorage.setItem(lastGoodPrefix+uid,localDay())}catch(_){};setLast(data[0].created_at);backupStatus('오늘 자동 백업은 이미 완료됨');return true;}
    }
+   const rec=await fetchConfirmedServer();
    const {data,error}=await sbClient.from(BACKUP_TABLE).insert({user_id:rec.uid,backup_day:localDay(),origin:mode,source_updated_at:rec.revision,payload:rec.payload,record_counts:counts(rec.payload)}).select('id,created_at').single();
    if(error){
     if(mode==='auto'&&String(error.code||'')==='23505'){try{localStorage.setItem(lastGoodPrefix+rec.uid,localDay())}catch(_){};backupStatus('오늘 다른 기기에서 자동 백업 완료');return true;}

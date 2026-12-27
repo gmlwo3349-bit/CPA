@@ -1,6 +1,14 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
-## V206.0.2 서버 사용 제한 대응 (PR 후보)
+## V206.0.3 PostgREST 전송량 근본 최적화 (PR 후보)
+
+- 브랜치 `perf/v206-0-3-postgrest-egress` (`origin/main` `2c855a0`, PR #113 병합본 기준). PR #113(`v206.0.2`, 402 일시 중지) 위에 중복 작업 없이 PostgREST 최적화만 독립 적용했습니다.
+- `pushCloudState()` `UPDATE` 응답을 `.select("user_id,updated_at")`로 축소(~96B)하고 `expectedRevision` 기준 낙관적 동시성·`user_id` 일치·`updated_at` 증가 검증을 유지합니다.
+- `cloudSafetyFetch()`는 5분 TTL 만료를 제거하고 메모리/IndexedDB baseline(`cpaV28LoadBase`)/무변경 로컬 `state`와 서버 `SELECT updated_at`을 우선 비교합니다. `cpaV28AutoCheck(force, fullFetch)`로 쿨다운 우회와 강제 전체 조회를 분리했습니다.
+- 일일 자동 백업(`snapshot('auto')`), 스톱워치 완료 증분 커서, 캘린더 120초 쿨다운, 문제풀이 타이머 무변경 2차 조회 생략, 공고 시작 중복 조회 제거를 적용했습니다.
+- 회귀 테스트: `node --test tests/postgrest-egress-optimization.test.cjs tests/supabase-egress.test.cjs tests/supabase-acknowledgment.test.cjs`. 분석 문서: `docs/V206_POSTGREST_EGRESS_ANALYSIS.md`. 운영 DB/DDL 변경·PR 병합·배포는 소유자 승인 대기.
+
+## V206.0.2 서버 사용 제한 대응 (PR #113 병합 완료)
 
 - Supabase REST 402 응답 시 해당 클라이언트의 자동 동기화와 타이머 조회를 15분간 보류한다. 기기 기록 백업 안내와 수동 재확인을 제공한다.
 - 타이머 조회 실패 시에도 조회 간격을 유지한다. 로컬 학습 저장, 동기화 충돌 보호, CAMO 규칙과 DB 스키마는 유지한다.
