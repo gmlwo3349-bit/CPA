@@ -136,7 +136,7 @@
 
  /* Read-only mirror of v82DueQueue + v125SupplementQueue (no rollover, no extra practice, no state writes).
     Distinguishes target-met vs shortfall vs blocked-ox, and preserves due items practiced today that still need regular review. */
- function buildMandatoryQueue(state,asOf,{priorityMode='smart',activeReviewId=null}={}){
+ function buildMandatoryQueue(state,asOf,{priorityMode='balanced',activeReviewId=null}={}){
   const rawMistakes=Array.isArray(state?.mistakes)?state.mistakes:[];
   const target=dailyTargetFor(state,asOf);
   const v125=asOf>=CPA_V125_START;
@@ -177,7 +177,7 @@
   let rankedDue;
   if(coverage?.enabled(asOf)){
    const byItem=new Map(readyDue.map(e=>[e.m,e]));
-   rankedDue=coverage.rank([...byItem.keys()],uniqueEntries.map(e=>e.m),asOf,byDate).map(m=>byItem.get(m));
+   rankedDue=coverage.rank([...byItem.keys()],uniqueEntries.map(e=>e.m),asOf,byDate,priorityMode==='balanced').map(m=>byItem.get(m));
   }else rankedDue=byDate?readyDue:fairQueue(readyDue,asOf);
   const readyDueIds=new Set(readyDue.map(e=>e.id));
 
