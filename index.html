@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v206.0.0" name="cpa-tracker-version"/>
+<meta content="v206.0.1" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -6836,6 +6836,7 @@ function showSyncPanel(show){document.getElementById("syncPanel").style.display=
 function recoveryMsg(message){const el=document.getElementById("sbRecoveryMessage");if(el)el.textContent=message}
 function showRecoveryForm(message){
  passwordRecoveryMode=true;
+ cloudConfirmedRow=null;
  sbUser=null; // Never upload local data during a recovery callback.
  clearTimeout(cloudSaveTimer);
  document.getElementById("sbRecoveryPanel").classList.remove("hidden");
@@ -6856,6 +6857,22 @@ function clearRecoveryUrl(){
 }
 /* Cloud safety: per-user revision markers; never placed in the learning payload. */
 const CLOUD_SAFETY_PREFIX="cpaPassTrackerCloudSafetyV1:";
+// One verified server response in memory, never a local edit or a persistent cache.
+// The existing write protocol uses updated_at as the compare-and-swap revision.
+let cloudConfirmedRow=null;
+function rememberCloudRow(payload,revision){
+ if(!sbUser||!sbClient||!revision||!payload)return;
+ const previous=cloudConfirmedRow,raw=JSON.stringify(payload);
+ if(previous?.revision===revision&&previous.uid===sbUser.id&&previous.client===sbClient){
+  if(previous.raw===raw)return; // Don't extend freshness on a cache hit.
+ }
+ cloudConfirmedRow={uid:sbUser.id,client:sbClient,revision,raw,until:Date.now()+300000};
+}
+const CLOUD_BATCH_MIN_CHARS=512*1024;
+function cloudRowForSession(){
+ const row=cloudConfirmedRow;
+ return row&&row.client===sbClient&&row.uid===sbUser?.id?row:null;
+}
 let cloudSafetyPending=null,cloudSafetyBusy=false,cloudSafetyLastSaved="",cloudSafetyLastChecked="",cpaV84Pulling=false;
 // v83: only a backup export initiated for the current conflict can authorize the
 // manual fallback when an iPhone cannot allocate another local recovery snapshot.
@@ -7205,7 +7222,7 @@ async function cpaV28AutoCheck(force=false){
  if(document.hidden||!navigator.onLine||passwordRecoveryMode||!sbClient||!sbUser||cloudSafetyPending||cloudSafetyBusy||cpaV28Checking)return;
  if(!force&&Date.now()-cpaV28CheckAt<45000)return;
  cpaV28Checking=true;cpaV28CheckAt=Date.now();
- try{await pullCloudState()}finally{cpaV28Checking=false}
+ try{await pullCloudState(!force)}finally{cpaV28Checking=false}
 }
 window.addEventListener("online",()=>{setTimeout(()=>cpaV28AutoCheck(true),350)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>cpaV28AutoCheck(),350)});
@@ -7227,12 +7244,13 @@ function cloudSafetyStatus(status,message,warning=false){
 }
 function cloudSafetyOnLocalSave(){
  if(!sbUser)return;
- cloudSafetyStatus(cloudSafetyPending?"충돌 보호 중":"변경 사항 대기",cloudSafetyPending?"로컬 변경은 저장됐지만 클라우드 업로드를 중지했습니다.":"이 기기에서 변경한 기록을 서버에 확인 후 업로드합니다.",!!cloudSafetyPending);
+ cloudSafetyStatus(cloudSafetyPending?"충돌 보호 중":"변경 사항 대기",cloudSafetyPending?"로컬 변경은 저장됐지만 클라우드 업로드를 중지했습니다.":(cloudRowForSession()?.raw.length>=CLOUD_BATCH_MIN_CHARS?"기기에 저장됨 · 20초간 추가 변경이 없거나 첫 변경 1분 후 자동 전송합니다. 기기 전환 전에는 지금 저장을 눌러 주세요.":"이 기기에서 변경한 기록을 서버에 확인 후 업로드합니다."),!!cloudSafetyPending);
 }
 function cloudSafetyAcknowledge(remote,updatedAt){
  if(!sbUser||!cpaV28RemoteMatches(state,remote))return false;
  const meta={userId:sbUser.id,revision:updatedAt||null,fingerprint:cloudSafetyFingerprint(state),at:new Date().toISOString()};
  try{localStorage.setItem(cloudSafetyKey(),JSON.stringify(meta))}catch(e){console.warn("동기화 상태 기록 실패",e)}
+ rememberCloudRow(remote,updatedAt);
  cpaV28SaveBase(remote||state,updatedAt);
  cloudSafetyLastSaved=updatedAt||meta.at;
  cloudSafetyLastChecked=new Date().toISOString();
@@ -7286,11 +7304,26 @@ function cloudSafetyDownloadBackup(){
  }finally{setTimeout(()=>URL.revokeObjectURL(url),15000)}
  cloudSafetyStatus(cloudSafetyPending?"확인 필요":"백업 요청 완료","다운로드 요청 완료. iPhone '파일' 앱 > 다운로드에서 JSON 파일이 실제 존재하는지 확인한 뒤 확인란을 선택해 주세요.",!!cloudSafetyPending);
 }
-async function cloudSafetyFetch(){
- const uid=sbUser?.id;await cpaV84PrepareStorage();
- if(!uid||uid!==sbUser?.id)throw Error('조회 중 계정 변경');
- const {data,error}=await sbClient.from("user_data").select("payload,updated_at").eq("user_id",uid).maybeSingle();
- if(uid!==sbUser?.id)throw Error('조회 중 계정 변경');
+async function cloudSafetyFetch(allowReuse=true){
+ const uid=sbUser?.id,client=sbClient;
+ function checkAccount(){
+  if(!uid||uid!==sbUser?.id||client!==sbClient||passwordRecoveryMode)throw Error('조회 중 계정 변경');
+ }
+ await cpaV84PrepareStorage();
+ checkAccount();
+ const row=cloudRowForSession();
+ if(allowReuse&&!cloudSafetyPending&&row&&Date.now()<row.until){
+  const probe=await client.from("user_data").select("updated_at").eq("user_id",uid).maybeSingle();
+  checkAccount();
+  if(probe.error){cloudConfirmedRow=null;throw probe.error}
+  if(probe.data?.updated_at===row.revision&&row===cloudConfirmedRow){
+   cloudSafetyLastChecked=new Date().toISOString();
+   return {payload:JSON.parse(row.raw),updated_at:row.revision};
+  }
+ }
+ cloudConfirmedRow=null;
+ const {data,error}=await client.from("user_data").select("payload,updated_at").eq("user_id",uid).maybeSingle();
+ checkAccount();
  if(error)throw error;
  cloudSafetyLastChecked=new Date().toISOString();
  return data||null;
@@ -7347,10 +7380,22 @@ async function cloudSafetyApplyRemote(remote,revision,manual=false){
  if(!cloudSafetyAcknowledge(remote.payload,updatedAt))cloudSafetyCompleteLegacy(remote.payload,updatedAt);
  return true;
 }
+// Local writes remain synchronous. Only coalesce automatic uploads of large records.
+let cloudBatchDeadline=0;
 function queueCloudSave(){
  if(cpaV85StorageCorrupt)return;
  if(passwordRecoveryMode||!sbClient||!sbUser||applyingCloud||cloudSafetyPending)return;
- clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>pushCloudState(),150);
+ const uid=sbUser.id,client=sbClient,now=Date.now();
+ const batch=cloudRowForSession()?.raw.length>=CLOUD_BATCH_MIN_CHARS&&!document.hidden;
+ if(!cloudSaveTimer||!batch)cloudBatchDeadline=now+60000;
+ const delay=batch?Math.min(20000,Math.max(0,cloudBatchDeadline-now)):150;
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(()=>{
+  cloudSaveTimer=null;
+  if(uid!==sbUser?.id||client!==sbClient)return;
+  if(cloudSafetyBusy){queueCloudSave();return}
+  pushCloudState();
+ },delay);
 }
 // On iOS the app may be suspended almost immediately after leaving the screen.
 // This is best-effort only; the explicit manual button gives a verifiable server acknowledgement.
@@ -7448,13 +7493,13 @@ async function pushCloudState(force=false){
   if(requestCheck)setTimeout(()=>cpaV28AutoCheck(true),400);
  }
 }
-async function pullCloudState(){
+async function pullCloudState(allowReuse=false){
  if(passwordRecoveryMode||!sbClient||!sbUser||cloudSafetyBusy||cpaV84Pulling)return;
  cpaV84Pulling=true;
  if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
  const localAtStart=cloudSafetyFingerprint(state);
  try{
-  const current=await cloudSafetyFetch();
+  const current=await cloudSafetyFetch(allowReuse);
   if(passwordRecoveryMode)return;
   if(cloudSafetyBusy||localAtStart!==cloudSafetyFingerprint(state)){
    // A new local edit landed during the fetch: do not apply an outdated server snapshot.
@@ -7656,7 +7701,7 @@ async function updateRecoveredPassword(){
   document.getElementById("sbNewPassword").value="";
   document.getElementById("sbNewPasswordConfirm").value="";
   recoverySessionReady=false;passwordRecoveryMode=false;
-  sbUser=null;clearTimeout(cloudSaveTimer);
+  cloudConfirmedRow=null;sbUser=null;clearTimeout(cloudSaveTimer);cloudSaveTimer=null;
   clearRecoveryUrl();
   // Sign out only on this browser; never invalidate other devices' sessions.
   let signoutError=null;
@@ -7684,6 +7729,8 @@ document.getElementById('cpaV79SyncNow')?.addEventListener('click',async()=>{
  if(cloudSafetyBusy){cpaV79SaveIndicator('클라우드 저장 처리 중 · 잠시 후 상태를 확인하세요.');return}
  btn.disabled=true;btn.textContent='서버 확인 중…';cpaV79SaveIndicator('클라우드 서버 응답을 확인하고 있습니다.');
  try{
+  clearTimeout(cloudSaveTimer);cloudSaveTimer=null;
+  cloudConfirmedRow=null; // Explicit sync always reads the server in full.
   const meta=cloudSafetyMeta();
   if(!meta.fingerprint||meta.fingerprint!==cloudSafetyFingerprint(state))await pushCloudState();
   else await pullCloudState();
@@ -7694,7 +7741,7 @@ document.getElementById("sbClose").addEventListener("click",()=>showSyncPanel(fa
 document.getElementById("sbConnect").addEventListener("click",connectSupabase);
 document.getElementById("sbSignup").addEventListener("click",()=>authAction("signup"));
 document.getElementById("sbLogin").addEventListener("click",()=>authAction("login"));
-document.getElementById("sbLogout").addEventListener("click",async()=>{if(sbClient)await sbClient.auth.signOut();sbUser=null;sbChannel=null;cloudSafetyPending=null;document.getElementById("cloudSafetyDecision").classList.add("hidden");cloudSafetyStatus("로그아웃됨","이 기기의 기록은 그대로 남아 있습니다.");syncBadge("기기 내 저장");syncMsg("로그아웃했습니다. 이 기기의 기록은 유지됩니다.");window.dispatchEvent(new Event("cpa:auth-updated"))});
+document.getElementById("sbLogout").addEventListener("click",async()=>{if(sbClient)await sbClient.auth.signOut();cloudConfirmedRow=null;clearTimeout(cloudSaveTimer);cloudSaveTimer=null;sbUser=null;sbChannel=null;cloudSafetyPending=null;document.getElementById("cloudSafetyDecision").classList.add("hidden");cloudSafetyStatus("로그아웃됨","이 기기의 기록은 그대로 남아 있습니다.");syncBadge("기기 내 저장");syncMsg("로그아웃했습니다. 이 기기의 기록은 유지됩니다.");window.dispatchEvent(new Event("cpa:auth-updated"))});
 (async()=>{const c=readSbConfig();if(c.url&&c.key){document.getElementById("sbUrl").value=c.url;document.getElementById("sbKey").value=c.key;await connectSupabase()}})();
 
 
