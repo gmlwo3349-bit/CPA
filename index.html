@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v205.0.1" name="cpa-tracker-version"/>
+<meta content="v206.0.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4671,9 +4671,9 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
    <section class="cpa-v122-priority" aria-label="복습 우선순위 설정">
     <div class="cpa-v122-priority-top">
      <div class="cpa-v122-priority-head"><strong>오늘 복습 우선순위</strong><small>5회독 일정·복습 횟수·다음 복습일 변경 없음</small></div>
-     <label class="cpa-v122-priority-field" for="v122PriorityMode"><span>표시 순서</span><select id="v122PriorityMode"><option value="smart">취약 개념 우선</option><option value="date">복습 예정일 우선</option></select></label>
+     <label class="cpa-v122-priority-field" for="v122PriorityMode"><span>표시 순서</span><select id="v122PriorityMode"><option value="balanced">균형 복습</option><option value="smart">취약 개념 우선</option><option value="date">복습 예정일 우선</option></select></label>
     </div>
-    <p id="v122PriorityExplain" class="cpa-v122-explain">재학습 → 첫 복습 하루 80개 우선 → 7일 이상 대기한 복습 순입니다. 기본 300개에 50개를 선택해 추가할 수 있습니다.</p>
+    <p id="v122PriorityExplain" class="cpa-v122-explain">첫 복습과 재학습, 일반·유지 복습을 섞습니다. 기본 300개에 50개를 선택해 추가할 수 있습니다.</p>
    </section>
    <div class="cpa-v88-shortcuts" id="cpaV88Shortcuts"><span>빠른 복습</span><small>PC 단축키: O / X 판단 · 1 정답 · 2 헷갈림 · 3 오답 · N 다음</small><button class="secondary cpa-p1-dedup-hidden" type="button" id="cpaV88JumpRegister" aria-hidden="true" tabindex="-1">오답 등록으로 이동</button></div>
   </div>
@@ -7978,7 +7978,7 @@ function v82DueQueue(){
   // Do not turn an optional early retrieval into a scheduled spaced-repetition review.
   const byDate=document.getElementById('v122PriorityMode')?.value==='date';
   const policy=globalThis.CPA_COVERAGE;
-  const ranked=policy?.enabled(today)?policy.rank(ready,state.mistakes,today,byDate):byDate?ready:cpaV1222FairQueue(ready);
+  const ranked=policy?.enabled(today)?policy.rank(ready,state.mistakes,today,byDate,document.getElementById('v122PriorityMode')?.value==='balanced'):byDate?ready:cpaV1222FairQueue(ready);
   const readyIds=new Set(ready.map(m=>String(m.id)));
   const supplement=v125?v125SupplementQueue(readyIds):[];
   const available=ranked.concat(supplement);
@@ -8001,7 +8001,7 @@ function v82Range(m,desired,today=isoToday()){
  // A wrong answer requires next-day retry; don't trade memory needs for quotas.
  const n=v72Count(m);
  const recovery=m.lastResult==='오답'||m.memoryPlan?.recovery;
- let maxDelay=recovery?0:m.lastResult==='헷갈림'?1:n===0?(globalThis.CPA_COVERAGE?.enabled(today)?2:5):n<5?4:7;
+ let maxDelay=recovery?0:m.lastResult==='헷갈림'?1:n===0?(today>=globalThis.CPA_COVERAGE?.balancedStart?0:globalThis.CPA_COVERAGE?.enabled(today)?2:5):n<5?4:7;
  const next=desired<today?today:desired;
  const last=m.lastReview&&/^\d{4}-\d{2}-\d{2}$/.test(m.lastReview)?m.lastReview:'';
  const minGap=last?Math.max(1,Math.floor(Math.max(1,v72DayDiff(last,next))/2)):1;
@@ -8085,7 +8085,7 @@ function v82RefreshControls(){
     more.disabled=more.disabled||capacity<=0||!!v82ExtraAllowance;
     more.textContent=capacity<=0?'선택 추가 완료':v82ExtraAllowance?'선택 추가 진행 중':'+'+capacity+'문제 선택 추가';
    }
-   if(info)info.textContent+=' · 첫 복습 '+policy.firstDone(state.mistakes,isoToday())+'개 완료 · 기한 도래 '+q.ready.length+'개 남음';
+   if(info)info.textContent+=' · 첫 복습 '+policy.firstDone(state.mistakes,isoToday())+'개 완료 · 기한 도래 '+q.ready.length+'개 남음 · 예정일 경과 '+q.ready.filter(m=>v205Date(m,isoToday())<isoToday()).length+'개';
    if(more&&!more.disabled&&stats.mandatoryRemaining===0&&q.ready.filter(m=>v205Date(m,isoToday())<isoToday()).length>=50)
     more.textContent='+'+capacity+'문제 권장 · 선택 추가';
   }
@@ -13507,12 +13507,17 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   w.document.open();w.document.write(html);w.document.close();
  });
  const mode=$('v122PriorityMode');
- try{if(mode)mode.value=localStorage.getItem('CPA_V122_PRIORITY_MODE')==='date'?'date':'smart'}catch(_){}
- mode?.addEventListener('change',()=>{try{localStorage.setItem('CPA_V122_PRIORITY_MODE',mode.value)}catch(_){}
+ try{const saved=localStorage.getItem('CPA_V206_PRIORITY_MODE');if(mode&&['smart','date','balanced'].includes(saved))mode.value=saved}catch(_){}
+ function explainOrder(){
+  const el=$('v122PriorityExplain');
+  if(el&&mode)el.textContent=mode.value==='balanced'?'등록 다음 날부터 첫 복습을 배정합니다. 첫 복습 60개와 일반·유지 40개를 우선 확보하고 재학습과 섞습니다.':mode.value==='date'?'예정일 순으로 표시합니다. 첫 복습 우선 배정은 적용되지 않습니다.':'재학습 후 첫 복습 80개까지 우선 배정합니다.';
+ }
+ explainOrder();
+ mode?.addEventListener('change',()=>{try{localStorage.setItem('CPA_V206_PRIORITY_MODE',mode.value)}catch(_){}
   // Preserve the current question and its revealed answer; apply new order on next question.
   if(activeReviewId===null&&typeof renderReviewCard==='function')renderReviewCard();
   if(typeof v82RefreshControls==='function')v82RefreshControls();
-  const el=$('v122PriorityExplain');if(el)el.textContent=mode.value==='date'?'예정일 기준 · 현재 문제는 유지하며 다음 문제부터 적용합니다.':'오답 재학습 후 첫 복습을 하루 80개까지 우선 배정하고, 7일 이상 기다린 지문을 앞에 둡니다.';
+  explainOrder();
  });
  const review=$('mistakes');if(review){const observer=new MutationObserver(()=>refresh());observer.observe(review,{childList:true,subtree:true});}
  window.cpaV122MathRefresh=refresh;refresh();previewUpdate();
