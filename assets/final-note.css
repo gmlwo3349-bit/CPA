@@ -1,0 +1,92 @@
+/* The reader inherits the tracker's light and dark tokens. */
+#fnBook [hidden],#fnOpen[hidden],#fnPaper{display:none!important}
+body:has(#fnBook[open]){overflow:hidden}
+body.cpa-v128-app #mistakes #fnOpen{font-size:12px!important;letter-spacing:.025em;min-height:44px;padding:0 10px!important;white-space:nowrap}
+#fnBook,#fnEditor{
+ box-sizing:border-box;margin:auto;border:1px solid var(--cpa-border);border-radius:18px;
+ color:var(--cpa-ink);background:var(--cpa-surface);padding:0;
+ width:min(920px,96vw);max-width:100vw;max-height:92dvh;overscroll-behavior:contain;
+ line-height:1.65;overflow-wrap:anywhere;font-size:15px;
+}
+#fnBook::backdrop,#fnEditor::backdrop{background:rgba(9,21,36,.56)}
+#fnBook :is(button,select,input),#fnEditor :is(input:not([type=checkbox]),textarea,button){
+ box-sizing:border-box;min-width:0;min-height:44px;max-width:100%;border-radius:11px;
+ border:1px solid var(--cpa-border);background:var(--cpa-surface);color:var(--cpa-ink);
+ font-size:14px;line-height:1.35;padding:9px 12px;box-shadow:none;
+}
+#fnBook button:hover,#fnEditor button:hover{border-color:var(--cpa-border-strong)}
+#fnBook :focus-visible,#fnEditor :focus-visible{outline:2px solid var(--cpa-ink);outline-offset:2px}
+#fnBook :is(input,select),#fnEditor :is(input:not([type=checkbox]),textarea){width:100%}
+#fnBook h2,#fnEditor h2,#fnBook h3,#fnBook h4,#fnBook h5{margin:0;color:var(--cpa-ink);line-height:1.4;letter-spacing:-.025em}
+#fnBook h2,#fnEditor h2{font-size:18px}
+#fnBook h3{font-size:22px}
+#fnBook h4,#fnBook h5{font-size:16px}
+#fnBook h5{margin-top:14px}
+#fnBook p,#fnEditor label,#fnCount,#fnStatus,#fnEditStatus{font-size:14px;color:var(--cpa-ink-muted);margin:6px 0 12px}
+#fnBook .fn-bar,.fn-footer,.fn-period,.fn-actions,.fn-meta{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#fnBook .fn-bar{position:sticky;top:0;z-index:2;background:var(--cpa-surface);padding:12px 24px;border-bottom:1px solid var(--cpa-divider)}
+#fnBook .fn-bar h2{margin-right:auto;font-size:15px;letter-spacing:.07em}
+#fnBook .fn-bar button,.fn-period button,#fnBook .fn-actions button{border-color:transparent;background:transparent;padding:6px 8px}
+.fn-body,#fnEditor{padding:24px 28px 30px}
+#fnShelf .fn-period{margin:18px 0 6px}
+#fnShelf .fn-period button{font-size:13px;color:var(--cpa-ink-muted);border:0}
+#fnShelf .fn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#fnShelf .fn-subject{display:grid;gap:8px;text-align:left;padding:17px;background:var(--cpa-surface-soft);font-size:16px}
+#fnShelf .fn-subject small,.fn-meta,#fnBook summary{color:var(--cpa-ink-muted);font-size:13px;font-weight:500}
+#fnBook .fn-all{width:100%;margin:22px 0 8px}
+#fnModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--cpa-surface-soft);border-radius:13px;padding:4px;gap:3px}
+#fnModes button{background:transparent;border:0;padding:6px}
+#fnModes button[aria-pressed=true],#fnBook .fn-all,#fnEditor #fnSave{background:var(--cpa-ink)!important;color:var(--cpa-surface)!important}
+.fn-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+#fnBook summary{cursor:pointer;line-height:44px}
+#fnTools label,#fnEditor label{display:block;margin:14px 0 6px}
+#fnCount{margin:0 0 10px;font-variant-numeric:tabular-nums}
+#fnStatus:empty,#fnEditStatus:empty{display:none}
+#fnBook .fn-chapter h3{border-bottom:2px solid var(--cpa-ink);padding:14px 0 9px}
+#fnBook .fn-chapter h4{margin-top:22px;background:var(--cpa-surface-soft);border-radius:8px;padding:10px 12px}
+.fn-row,.fn-source,.fn-summary,.fn-ground,.fn-trap{white-space:pre-wrap;overflow-wrap:anywhere}
+#fnBook .fn-row{border-bottom:1px solid var(--cpa-divider);padding:14px 2px 3px;line-height:1.8}
+#fnBook .fn-meta{flex-wrap:wrap;gap:3px 12px;margin-bottom:6px}
+#fnBook .fn-summary{color:var(--cpa-ink);font-size:16px}
+.fn-source>div+div,.fn-ground{margin:5px 0;color:var(--cpa-ink-body)}
+#fnBook .fn-warn,#fnBook .fn-trap,#fnEditStatus{color:var(--cpa-warn);font-size:14px;margin-top:10px}
+#fnBook .fn-actions{justify-content:flex-end;align-items:flex-start}
+#fnBook .fn-actions details{flex:1;min-width:0}
+#fnBook .fn-actions details[open]{flex-basis:100%}
+#fnBook .fn-actions:has(details[open]){flex-wrap:wrap}
+#fnBook .fn-actions button{font-size:13px;color:var(--cpa-ink-muted)}
+#fnBook math,#fnEditor math{max-width:100%;overflow-x:auto}
+#fnEditor{width:min(530px,96vw)}
+#fnOriginal{background:var(--cpa-surface-soft);border-radius:11px;padding:12px;margin-top:12px;max-height:24dvh;overflow:auto}
+#fnEditor .fn-check{display:flex;align-items:center;gap:8px;min-height:44px}
+#fnEditor .fn-check input{width:18px;height:18px}
+@media(max-width:700px){
+ #fnBook{width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;border:0;border-radius:0}
+ .fn-body,#fnEditor{padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
+ #fnBook .fn-bar{padding:calc(6px + env(safe-area-inset-top)) 10px 6px;gap:2px}
+ #fnBook .fn-bar button,#fnBook .fn-bar h2,#fnModes button{font-size:13px;letter-spacing:0}
+ #fnBook .fn-bar button{min-width:44px}
+ #fnShelf .fn-grid,.fn-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fnShelf .fn-subject{padding:14px 12px}
+ #fnBook input,#fnEditor :is(input,textarea){font-size:16px}
+ #fnBook select{padding:8px}
+}
+@media(max-width:365px){
+ #fnBook .fn-bar:has(#fnBack:not([hidden])) h2{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ #fnBook #fnBack{margin-right:auto}
+ body.cpa-v128-app #mistakes #cpaV128Toolbar .cpa-v128-toolbar-title{flex-wrap:wrap}
+}
+@media print{
+ @page{size:A4;margin:15mm}
+ body.fn-printing>:not(#fnPaper){display:none!important}
+ body.fn-printing,html:has(.fn-printing){height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;background:#fff!important}
+ body.fn-printing #fnPaper{display:block!important;color:#142237!important;font:11pt/1.65 system-ui,sans-serif}
+ body.fn-printing #fnPaper *{color:#142237!important;background:white!important;box-shadow:none!important}
+ #fnPaper .fn-chapter+.fn-chapter{break-before:page}
+ #fnPaper :is(h2,h3,h4,h5,.fn-warn){break-after:avoid;margin:12pt 0 4pt}
+ #fnPaper h3{border-bottom:1.5pt solid #142237;font-size:16pt}
+ #fnPaper h4{font-size:13pt}
+ #fnPaper .fn-row{break-inside:avoid;border-bottom:.5pt solid #ccc;padding:7pt 0}
+ #fnPaper .fn-meta,#fnPaper .fn-warn{font-size:9pt}
+ #fnPaper math{max-width:100%;overflow-wrap:anywhere}
+}

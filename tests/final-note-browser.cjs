@@ -1,0 +1,112 @@
+// Self-contained test server. No credentials or real records.
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const types={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+(async()=>{
+ for(const engine of [chromium,webkit]){
+ let down=false,failed=0;
+ const server=http.createServer((req,res)=>{
+  if(down){failed++;res.writeHead(503).end();return}
+  const file=new URL(req.url,'http://localhost').pathname.slice(1);
+  if(!/^(assets\/)?[\w.-]+$/.test(file)||!Object.hasOwn(types,path.extname(file))||!fs.existsSync(file)){
+   res.writeHead(404).end();return;
+  }
+  res.setHeader('Content-Type',types[path.extname(file)]);res.end(fs.readFileSync(file));
+ });
+ const browser=await engine.launch();
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port;
+ try{
+ const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(String(e)));
+ page.setDefaultTimeout(15000);
+ const fixture=()=>page.evaluate(()=>{
+  state.mistakes=['경영학','재무관리','경제학','기업법','세법','재무회계','원가관리회계','정부회계'].map((subject,i)=>({
+   id:'fixture'+i,subject,subsubject:'기본 이론',chapter:'적용 조건',statement:'예외 규정을 적용할 수 있다. '+i,
+   actualJudgment:'X',oxMode:true,finalNote:true,explanation:'원칙을 먼저 확인한다. 다만 예외가 있다.',trap:'적용 조건 확인',
+   reviewHistory:[{date:'2026-12-01',result:'오답',schedule:'v72'}],nextReview:'2030-01-01'}));
+  state.mistakes.push({...state.mistakes[3],id:'pair',actualJudgment:'O',explanation:'<img src=x onerror=alert(1)> 반대 지문'});
+  return JSON.stringify(state.mistakes);
+ });
+ const open=async()=>{
+  await page.evaluate(()=>document.querySelector('#tabs [data-tab="mistakes"]').click());
+  await page.waitForSelector('#fnOpen',{state:'visible'});
+  const baseline=await page.evaluate(()=>JSON.stringify(state.mistakes));
+  await page.click('#fnOpen');await page.waitForSelector('#fnBook[open]');return baseline;
+ };
+ await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+ await fixture();const initial=await open();
+ if(process.env.CPA_NOTE_SHOTS)await page.screenshot({path:'/tmp/shelf.png'});
+ assert.equal(await page.locator('.fn-subject').count(),8);
+ const shortcut=()=>page.evaluate(()=>{
+  const panel=document.getElementById('answerPanel'),button=document.getElementById('resultWrong');
+  const wasHidden=panel.classList.contains('hidden'),cls=button.className,disabled=button.disabled;
+  panel.classList.remove('hidden');button.classList.remove('hidden');button.disabled=false;
+  let clicks=0;
+  const block=e=>{e.stopImmediatePropagation();e.preventDefault();clicks++};
+  button.addEventListener('click',block,true);
+  document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'3',bubbles:true}));
+  button.removeEventListener('click',block,true);
+  panel.classList.toggle('hidden',wasHidden);button.className=cls;button.disabled=disabled;
+  return clicks;
+ });
+ assert.equal(await shortcut(),0);
+ await page.click('[data-subject="기업법"]');
+ assert.equal(await page.locator('.fn-row').count(),2);
+ assert.equal(await page.locator('#fnBook img').count(),0);
+ await page.click('[data-mode="eve"]');
+ if(process.env.CPA_NOTE_SHOTS)await page.screenshot({path:'/tmp/edition.png'});
+ await page.locator('.fn-edit').first().click();
+ await page.focus('#fnSave');assert.equal(await shortcut(),0);
+ await page.fill('#fnCue','조건부터 확인');await page.fill('#fnSummary','예외를 주의한다.');
+ await page.check('#fnPin');
+ await page.evaluate(()=>{
+  window.oldNotePut=IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put=function(...args){
+   if(this.transaction.db.name==='CPA_FINAL_BOOK_V1')throw Error('quota');
+   return oldNotePut.apply(this,args);
+  };
+ });
+ await page.click('#fnSave');
+ await page.waitForFunction(()=>document.querySelector('#fnEditStatus').textContent.includes('저장하지 못'));
+ await page.evaluate(()=>{IDBObjectStore.prototype.put=window.oldNotePut});
+ await page.click('#fnSave');
+ await page.waitForSelector('#fnEditor',{state:'hidden'});
+ assert.equal(await page.evaluate(()=>localStorage.getItem('CPA_FINAL_BOOK_V1')),null);
+ await page.click('[data-mode="quick"]');await page.selectOption('#fnScope','pins');
+ assert.equal(await page.locator('.fn-row').count(),1);
+ assert.match(await page.innerText('#fnList'),/조건부터 확인/);
+ assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),initial);
+ await page.locator('#fnTools').evaluate(el=>el.open=true);
+ const pending=page.waitForEvent('download');await page.click('#fnExport');
+ const path=await (await pending).path();
+ page.on('dialog',d=>d.accept());
+ await page.setInputFiles('#fnImport',path);await page.waitForFunction(()=>document.querySelector('#fnStatus').textContent.includes('가져왔습니다'));
+ await page.selectOption('#fnScope','book');
+ await page.selectOption('#fnSubject','p2');
+ assert.equal(await page.locator('.fn-row').count(),3);
+ for(const width of [320,390,1024]){
+  await page.setViewportSize({width,height:844});
+  assert.ok(await page.evaluate(()=>document.querySelector('#fnBook').scrollWidth<=document.querySelector('#fnBook').clientWidth+1));
+ }
+ await page.evaluate(()=>{window.print=()=>{};document.documentElement.dataset.cpaTheme='dark'});
+ await page.click('#fnPrint');
+ assert.equal(await page.locator('#fnPaper .fn-row').count(),3);
+ assert.equal(await page.locator('#fnPaper button').count(),0);
+ if(engine===chromium){
+ const pdf=await page.pdf({preferCSSPageSize:true,path:process.env.CPA_NOTE_PDF});
+ assert.ok(pdf.length>5000);
+ }
+ await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+ assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),initial);
+ await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ down=true;await page.reload({waitUntil:'domcontentloaded',timeout:45000});
+ await fixture();await open();await page.click('[data-subject="기업법"]');
+ await page.click('[data-mode="quick"]');assert.match(await page.innerText('#fnList'),/조건부터 확인/);
+ assert.ok(failed>0);assert.deepEqual(errors,[]);console.log(engine.name(),'PASS: book, safe text, pins, JSON, period, layouts, print, offline, learning integrity');
+ }finally{server.close();await browser.close()}
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});
