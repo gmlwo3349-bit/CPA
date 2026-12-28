@@ -12,6 +12,7 @@
   for(const [v,t] of list)n.add(new Option(t,v));
   return n;
  }
+ const quality=()=>window.CPAQuality.inspect(state.mistakes||[],isoToday(),window.CPA_COVERAGE);
  const modes={exam:'랜덤 모의고사',blank:'핵심 빈칸',fix:'오류 교정',free:'완전 인출'};
  const rows=()=>P.bank(state.mistakes||[],isoToday());
  const notes=()=>new Map(JSON.parse(localStorage.getItem(notesKey)||'[]'));
@@ -33,7 +34,7 @@
    topic.replaceChildren(new Option('전체 단원',''));
    for(const t of new Set(bank.filter(r=>!subject.value||r.subject===subject.value).map(r=>r.topic)))topic.add(new Option(t,t));
   };subject.onchange();
-  const kind=select(Object.entries(modes)),mix=select([['random','완전 랜덤'],['weak','취약도 가중'],['even','균형 출제']]);
+  const kind=select(Object.entries(modes)),mix=select([['random','완전 랜덤'],['weak','취약도 가중'],['even','균형 출제'],['repeat','반복 오답 추천']]);
   const from=input('date'),to=input('date'),min=input('number',0),max=input('number'),count=input('number',10),minutes=input('number',0);
   const instant=input('checkbox'),variants=input('checkbox');
   const grid=el('div');grid.className='p208-grid';
@@ -52,7 +53,9 @@
    }
    mode=kind.value;
    try{
-    items=P.draw(rows(),{mode,multi:size.value==='2',progress:mode==='blank'?P.progress(runs()):null,mix:mix.value,subject:subject.value,topic:topic.value,from:from.value,to:to.value,
+    const ids=mix.value==='repeat'?new Set(quality().repeated.map(x=>x.id)):null;
+    const pool=ids?rows().filter(r=>ids.has(r.id)):rows();
+    items=P.draw(pool,{mode,multi:size.value==='2',progress:mode==='blank'?P.progress(runs()):null,mix:mix.value==='repeat'?'weak':mix.value,subject:subject.value,topic:topic.value,from:from.value,to:to.value,
      min:+min.value,max:max.value?+max.value:Infinity,count:+count.value,variants:variants.checked},notes());
    }catch{message.textContent='검토 자료를 읽지 못했습니다.';return}
    if(!items.length){message.textContent='조건에 맞는 문항이 없습니다. 백지복습은 교정문 또는 해설이 필요합니다.';return}
@@ -60,7 +63,7 @@
    idx=0;running=true;locked=instant.checked;start=last=Date.now();deadline=+minutes.value?start+minutes.value*60000:Infinity;
    timer=setInterval(tick,500);show();
   }
-  page('실전 연습',grid,opts,blanks,message,line(btn('연습 시작',begin),btn('회차 분석',history),btn('핵심어 분석',keywordPage),btn('ChatGPT 자료',exchange)),
+  page('실전 연습',grid,opts,blanks,message,line(btn('연습 시작',begin),btn('회차 분석',history),btn('핵심어 분석',keywordPage),btn('ChatGPT 자료',exchange),btn('학습 품질 · 용량',qualityPage)),
    el('small','기기 전용 · 원본과 복습 일정에는 반영되지 않습니다.'));
  }
  const clock=el('strong');
@@ -136,8 +139,9 @@
   if(!running)return;
   running=false;clearInterval(timer);record();
   const r=P.report(items,mode,Math.round((last-start)/1000)),msg=el('small','이 기기에 저장했습니다.');
-  try{localStorage.setItem(runKey+r.date+Math.random(),JSON.stringify(r))}catch{msg.textContent='저장 실패 · 이 화면에서 결과를 확인하세요.'}
-  const actions=line();
+  let saved=true;try{localStorage.setItem(runKey+r.date+Math.random(),JSON.stringify(r))}catch{saved=false;msg.textContent='기기 저장 실패 · 회차 JSON을 저장한 뒤 화면을 닫으세요.'}
+  const actions=line(btn('회차 JSON 저장',()=>downloadJSON('CPA208-run',{format:'cpa208-run-v1',run:r})));
+  if(!saved)msg.setAttribute('role','alert');
   if(mode!=='exam'&&r.score<items.length)actions.append(btn('실패 문항 재시험',retry),el('small','부분·미응답 포함 · 시간 제한 없음'));
   if(mode==='blank')actions.append(btn('핵심어 분석',keywordPage));
   page('회차 결과',summary(r),msg,actions,line(...['문제지','답안지','해설지'].map(t=>btn(t+' PDF',()=>print(t)))),homeButton(),
@@ -195,6 +199,30 @@
   }
   if(q.multi)box.append(line(...['성공','부분','실패'].map(a=>btn('모두 '+a,()=>set([0,1],a)))));
   return box;
+ }
+ function qualityPage(){
+  const q=quality(),m=q.metrics,b=window.CPAQuality.storageBudget(state,localStorage),fmt=n=>n==null?'미확인':(n/1048576).toFixed(2)+' MiB';
+  const card=(title,lines)=>{const a=el('article');a.append(el('h3',title),...lines.map(x=>el('p',x)));return a};
+  const pct=(a,b)=>b?Math.round(a/b*1000)/10+'%':'표본 없음';
+  const faults=el('details');faults.append(el('summary','확인 필요 문항 '+q.findings.length+'개'));
+  for(const f of q.findings){const a=el('article');a.append(el('small',f.subject+' · '+f.id),el('p',f.statement),el('p',f.flags.join(' · ')));faults.append(a)}
+  const repeats=el('details');repeats.append(el('summary','반복 오답 추천 '+q.repeated.length+'개'));
+  for(const r of q.repeated){const a=el('article');a.append(el('small',r.subject+' · '+r.wrong+'일 오답'+(r.selected?' · FINAL NOTE 지정':'')),el('p',r.statement));repeats.append(a)}
+  const actions=line(btn('회차·검토 자료 백업',()=>{try{downloadJSON('CPA208-device',{format:'cpa208-device-v1',runs:runs(),notes:[...notes()]})}catch{alert('기기 기록을 읽지 못했습니다. 기존 기록은 변경하지 않았습니다.')}}),
+   btn('점검 JSON 저장',()=>downloadJSON('CPA-quality',{format:'cpa-quality-v1',asOf:isoToday(),...q,storage:b})));
+  const storageCard=card('저장용량 · 무료 한도 관리',[
+   '원본 JSON 추정 '+fmt(b.payload)+' · 서버 전체 조회 100회 가정 '+fmt(b.fullReads100),
+   '동일 크기 일일 사본 30개 가정 '+fmt(b.monthBackup)+' (DB 메타데이터·압축 제외)',
+   '기기 원본 키 '+fmt(b.local?.primary)+' · 실전 연습 '+fmt(b.local?.practice)+' · 기타 '+fmt(b.local?.other),
+   '서버 실사용량·무료 잔여 용량은 Supabase Dashboard에서 확인하세요. 이 화면은 추가 서버 조회나 저장을 하지 않습니다.']);
+  page('학습 품질 · 용량',homeButton(),card('복습 진단',[
+   '복습 대상 '+m.active+'개 · 보관 '+m.archived+'개 · 기한 도래 '+m.due+'개',
+   '신규 '+pct(m.firstCorrect,m.firstReviews)+' · 기존 '+pct(m.returnCorrect,m.returnReviews)+' (최근 7일)',
+   '최초 복습 대기 중앙 '+(q.wait.p50??'—')+'일 · P90 '+(q.wait.p90??'—')+'일 · '+q.wait.n+'건 (최근 14일)',
+   '14일 이상 간격 '+q.long.events+'건 · 정답 '+pct(q.long.correct,q.long.events)]),
+   card('숙달 상태',Object.entries(q.states).map(([k,v])=>k+' '+v+'개')),
+   card('확신도 및 중요 문항',['높은 확신 '+q.confidence.high+'건 · 낮은 확신 '+q.confidence.low+'건 · 높은 확신 오답 '+q.confidence.highWrong+'건','중요도 상 보관 '+m.importantArchived+'개 · 계속 복습 표시를 확인하세요.']),
+   storageCard,actions,repeats,faults,el('small','진단 결과는 저장하지 않습니다. 공식 조문 검증은 별도이며 기존 복습·채점 기록을 바꾸지 않습니다. 반복 오답은 출제 방식에서 선택할 수 있습니다.'));
  }
  function history(){
   try{

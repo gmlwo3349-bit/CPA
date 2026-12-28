@@ -1,9 +1,10 @@
 {
-  "version": "v208.1.0",
+  "version": "v209.0.0",
   "releaseDate": "2026-12-29",
   "activationDate": "2026-12-04",
-  "summary": "취약 핵심어 중심 백지복습",
+  "summary": "학습 품질과 기기·서버 용량 점검",
   "changes": [
+    "반복 오답 추천, 읽기 전용 데이터 무결성·숙달도 점검, 저장량 추정 및 회차 JSON 보호를 지원합니다.",
     "단일·복수 빈칸, 핵심어별 인출 분석과 재시험, 취약 핵심어 PDF·JSON 출력을 지원합니다.",
     "독립 회차 분석, 백지복습, 검토형 JSON 교환과 분리 PDF를 지원합니다.",
     "시간별 하루 시작, 누적 오답 필터, 기간별 PDF와 분석 JSON, 오프라인 교재 저장을 지원합니다.",
@@ -73,8 +74,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "5ba6bbf (v208.0.0)",
-  "sourceBranch": "feat/v208-1-recall",
+  "rollbackVersion": "74bb238 (v208.1.0)",
+  "sourceBranch": "feat/v209-learning-quality",
   "limitations": [
     "교재 편집은 기기별 별도 저장입니다. 과목별 선별 기준과 분당 300자 분량은 정규 복습 기록에 적용하는 미보정 참고치입니다.",
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
