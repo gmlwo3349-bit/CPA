@@ -41,8 +41,88 @@
   const terms=unique(text.match(/[가-힣A-Za-z]{2,}/g)||[]);
   return words([...first,...rules,...terms]);
  }
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- function question(r,mode,ai,variants){
+ // Fold local runs newest first, tolerating pre-208.1 reports.
+ function progress(runs){
+  const stats=new Map(),recent=new Map();
+  let round=0;
+  for(const run of runs){
+   if(run.mode!=='blank')continue;
+   for(const d of run.details){
+    if(!d.recall)continue;
+    const {basis,results}=d.recall;
+    if(round<2&&!recent.has(basis))recent.set(basis,2-round);
+    for(const [term,result] of results){
+     const id=JSON.stringify([basis,term]);
+     if(!stats.has(id))stats.set(id,{id:d.id,subject:d.subject,topic:d.topic,term,attempts:0,success:0,failures:0,last:result,date:run.date,round});
+     const s=stats.get(id);
+     s.attempts++;s.success+=Number(result==='성공');s.failures+=Number(result==='실패');
+     s.rate=s.success/s.attempts;
+    }
+   }
+   round++;
+  }
+  return {stats,recent};
+ }
+ function priority(s){
+  if(!s)return 1;
+  return s.rate===1?0:2+(1-s.rate)+(s.last==='실패'?1:0)+s.failures/(100+s.failures);
+ }
+ const math=/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\[\[[\s\S]*?\]\]|\$[^$\n]+\$/g;
+ function safeTerms(text,preferred){
+  const formulas=text.match(math)||[],seen=new Set();
+  const plain=text.replace(math,'\n').replace(/^[^\n;。]*[=＝][^\n;。]*/gm,s=>{formulas.push(s);return '\n'});
+  return candidates(plain,preferred).filter(w=>{
+   const k=key(w);
+   if(!k||w.length>120||seen.has(k)||!plain.includes(w)||formulas.some(f=>key(f).includes(k)))return false;
+   if(/^\d/.test(w)&&text.split(w).slice(0,-1).some(s=>/\d$/.test(s)))return false;
+   if(/[\n\\${}＝=]/.test(w)||!/[가-힣a-z0-9]/i.test(w))return false;
+   seen.add(k);return true;
+  });
+ }
+ function mask(q,terms){
+  const text=q.explanation;
+  const ordered=terms.slice().sort((a,b)=>text.indexOf(a)-text.indexOf(b));
+  let prompt=text;
+  for(const [i,w] of ordered.entries()){
+   const pattern=Array.from(w.replace(/\s/g,''),c=>c.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&')).join('\\s*');
+   const next=prompt.replace(new RegExp(pattern,'giu'),ordered.length===1?'〔　　　　〕':'〔　'+String.fromCharCode(0x2460+i)+'　〕');
+   if(next===prompt)return false;
+   prompt=next;
+  }
+  if(ordered.some(w=>key(prompt.replace(/〔[^〕]*〕/g," ")).includes(key(w)))||!/[가-힣a-z0-9]/i.test(prompt.replace(/〔[^〕]*〕/g,'')))return false;
+  q.terms=ordered;q.prompt=prompt;q.answer=ordered.join(' / ');q.grades=[];q.draft='';
+  return true;
+ }
+ function rotate(q,order){
+  if(!order){
+   const start=q.options.indexOf(q.anchor)+1;
+   order=q.options.slice(start).concat(q.options.slice(0,start));
+  }
+  for(const w of order){
+   if(q.terms?.includes(w))continue;
+   if(!q.multi){if(mask(q,[w])){q.anchor=w;return true}continue}
+   for(const v of order){
+    if(key(w).includes(key(v))||key(v).includes(key(w)))continue;
+    if(mask(q,[w,v])){q.anchor=w;return true}
+   }
+  }
+  return false;
+ }
+ function blank(base,r,truth,preferred,ai,o){
+  const options=safeTerms(truth,preferred);
+  // Compact content revision independent of learning history.
+  let hash=2166136261;
+  for(const c of stamp(r)+truth)hash=Math.imul(hash^c.codePointAt(0),16777619);
+  const basis=JSON.stringify([r.id,hash]);
+  const score=w=>priority(o.progress?.stats.get(JSON.stringify([basis,w])));
+  const ranked=options.map(w=>({w,score:score(w),marked:ai?.keywords?.includes(w)?2:preferred.includes(w)?1:0,jitter:Math.random()}))
+   .sort((a,b)=>b.score-a.score||b.marked-a.marked||a.jitter-b.jitter);
+  const q={...base,basis,explanation:truth,options,multi:!!o.multi,recent:o.progress?.recent.get(basis)||0};
+  if(!rotate(q,ranked.map(x=>x.w)))return null;
+  q.priority=Math.max(...q.terms.map(score));
+  return q;
+ }
+ function question(r,mode,ai,variants,o={}){
   const m=source(r),base={id:r.id,subject:r.subject,topic:r.topic,trap:ai?.trap||m.trap,evidence:ai?.evidence||''};
   if(mode==='exam'){
    const v=variants&&ai?.variant;
@@ -50,21 +130,15 @@
     explanation:v?v.explanation:m.explanation,generated:!!v};
   }
   const correction=ai?.correction||m.correction;
-  const trusted=[correction,m.explanation].filter(s=>s&&(m.answer==='O'||!key(s).includes(key(m.statement))));
-  const truth=[...new Set([...trusted,m.exception].filter(Boolean))].join('\n');
+  const wrong=key(m.statement).replace(/[.!?。]+$/,'');
+  const safe=s=>s&&(m.answer==='O'||!key(s).includes(wrong));
+  const trusted=[correction,m.correction,m.explanation].filter(safe);
+  const truth=[...new Set([...trusted,...[m.exception].filter(safe)])].join('\n');
   if(!trusted.length)return null;
   if(mode==='fix')return m.answer==='X'?{...base,prompt:'틀린 문장입니다. 오류를 바로잡으세요.\n'+m.statement,answer:truth}:null;
   const preferred=[...(ai?.keywords||[]),...m.keywords];
-  const options=candidates(truth,preferred);
-  if(mode==='free'){
-   const hint=options.find(w=>w.length<=20&&/[가-힣A-Za-z]/.test(w)&&!/[=＝]/.test(w));
-   return {...base,prompt:'원칙과 예외를 설명하세요 · '+(hint||r.topic),answer:truth};
-  }
-  if(!options.length)return null;
-  const priority=words(ai?.keywords).filter(w=>options.includes(w));
-  const marked=preferred.filter(w=>options.includes(w));
-  const term=pick(priority.length?priority:marked.length?marked:options);
-  return {...base,prompt:truth.split(term).join('〔　　　　〕'),answer:term,explanation:truth,options};
+  if(mode==='free')return {...base,prompt:'원칙과 예외를 설명하세요 · '+r.topic,answer:truth};
+  return blank(base,r,truth,preferred,ai,o);
  }
  function draw(rows,o,notes){
   let pool=rows.filter(r=>(!o.subject||r.subject===o.subject)&&(!o.topic||r.topic===o.topic)&&
@@ -73,14 +147,14 @@
   const entries=[];
   for(const r of pool){
    const note=notes.get(r.id);
-   const q=question(r,o.mode,note?.basis===stamp(r)?note:null,o.variants);
+   const q=question(r,o.mode,note?.basis===stamp(r)?note:null,o.variants,o);
    if(q)entries.push({r,q,rank:-Math.log(1-Math.random())/(o.mix==='weak'?Math.max(1,1+r.stats.score):1)});
   }
-  entries.sort((a,b)=>a.rank-b.rank);
+  entries.sort((a,b)=>o.mode==='blank'?(a.q.recent-b.q.recent||b.q.priority-a.q.priority||a.rank-b.rank):a.rank-b.rank);
   const unique=new Set(),groups=new Map();
   const reps=new Set(F.group(entries.map(e=>e.r)).map(g=>g.rows[0]));
   for(const {r,q} of entries){
-   const k=key(o.mode==='free'?q.prompt+'\n'+q.answer:q.prompt);
+   const k=key(o.mode==='blank'?q.explanation:o.mode==='free'?q.prompt+'\n'+q.answer:q.prompt);
    if(!reps.has(r)||unique.has(k))continue;
    unique.add(k);
    const bucket=o.mix==='even'?(o.subject?r.topic:r.subject):'all';
@@ -97,9 +171,10 @@
  }
  function report(items,mode,seconds){
   const details=items.map(q=>({id:q.id,subject:q.subject,topic:q.topic,choice:q.choice||'미응답',
-   correct:mode==='exam'?q.answer===q.choice:q.choice==='성공',sure:!!q.sure,seconds:Math.round((q.ms||0)/1000),generated:!!q.generated}));
+   correct:mode==='exam'?q.answer===q.choice:q.choice==='성공',sure:!!q.sure,seconds:Math.round((q.ms||0)/1000),generated:!!q.generated,
+   ...(q.terms?{recall:{basis:q.basis,results:q.terms.flatMap((w,i)=>q.grades[i]?[[w,q.grades[i]]]:[])}}:{})}));
   return {date:new Date().toISOString(),mode,seconds,details,score:details.filter(d=>d.correct).length,
    confident:details.filter(d=>!d.correct&&d.sure).length};
  }
- return {bank,source,stamp,preview,draw,report,candidates,question};
+ return {bank,source,stamp,preview,draw,report,candidates,question,progress,rotate,priority,mask};
 });

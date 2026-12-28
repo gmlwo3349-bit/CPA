@@ -1,9 +1,10 @@
 {
-  "version": "v208.0.0",
-  "releaseDate": "2026-12-28",
+  "version": "v208.1.0",
+  "releaseDate": "2026-12-29",
   "activationDate": "2026-12-04",
-  "summary": "랜덤 모의고사와 백지복습",
+  "summary": "취약 핵심어 중심 백지복습",
   "changes": [
+    "단일·복수 빈칸, 핵심어별 인출 분석과 재시험, 취약 핵심어 PDF·JSON 출력을 지원합니다.",
     "독립 회차 분석, 백지복습, 검토형 JSON 교환과 분리 PDF를 지원합니다.",
     "시간별 하루 시작, 누적 오답 필터, 기간별 PDF와 분석 JSON, 오프라인 교재 저장을 지원합니다.",
     "복습 상단의 하루 시작에서 어제 틀린 지문과 신규 등록 문항을 과목별로 확인합니다. 같은 ID는 한 번만 표시하며 정규 복습에는 반영하지 않습니다.",
@@ -72,8 +73,8 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "4670044 (v207.0.0)",
-  "sourceBranch": "feat/v207-day-start",
+  "rollbackVersion": "5ba6bbf (v208.0.0)",
+  "sourceBranch": "feat/v208-1-recall",
   "limitations": [
     "교재 편집은 기기별 별도 저장입니다. 과목별 선별 기준과 분당 300자 분량은 정규 복습 기록에 적용하는 미보정 참고치입니다.",
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
