@@ -421,9 +421,27 @@
   if(m.correction)el.append(node('div','교정 표현 · '+m.correction));
   if(m.exception)el.append(node('div','예외 · '+m.exception,'fn-trap'));
  }
+ function quickDetails(explanation,lead){
+  // Preserve whole sections so a qualifier on the next line stays with its rule.
+  const sections=String(explanation).replace(/\r\n?/g,'\n').split(/\n(?=[ \t]*(?:\[[^\]\n]+\]|(?:시험 직전|핵심|한 줄 요약|예외|함정|교정 표현|조건)\s*[:：]|다만\b|다만[, ]))/);
+  const kept=[];
+  for(const section of sections){
+   const block=section.trim();
+   if(!block||lead.includes(block))continue;
+   const [first,...rest]=block.split('\n');
+   const title=first.replace(/^(?:\[(?:직전|핵심)\]|(?:시험 직전|핵심|한 줄 요약)\s*[:：])\s*/,'');
+   if(title!==first&&title===lead){
+    if(rest.length)kept.push(rest.join('\n'));
+   }else if(/예외|함정|교정|다만|단서|조건|경우|한하|때|아니|않|없|안\s*된|못|금지|불가|제외|이상|이하|미만|초과|\d/.test(block)){
+    kept.push(block);
+   }
+  }
+  return kept;
+ }
  function paperFor(items,layout){
   const paper=node('div'),toc=node('ol'),split=layout==='split';
   paper.id='fnPaper';paper.className=$('Size').selectedIndex?'tablet':'';
+  if(layout==='quick')paper.classList.add('fn-quick');
   paper.append(node('h2',($('Morning').hidden?'FINAL NOTE':'하루 시작')+' / '+(labels[layout]||'문제·해설 분리')),
    node('p',isoToday()+' · '+items.length+'문항'),node('h3','목차'),toc);
   const sorted=F.select(items,{scope:'all'});
@@ -451,11 +469,7 @@
       const separate=lead!==String(m.explanation??'').trim();
       if(separate)el.append(node('div','핵심 · '+lead));
       if(m.explanation&&layout==='quick'&&separate){
-       // Keep marked exceptions even when the chosen cue replaces the explanation.
-       for(const line of String(m.explanation).split(/\r?\n/).map(s=>s.trim())){
-        if(/^(?:\[(?:예외|함정|교정 표현)\]|(?:예외|함정|교정 표현)\s*[:：]|다만[, ])/u.test(line)&&!lead.includes(line))
-         el.append(node('div',line));
-       }
+       for(const block of quickDetails(m.explanation,lead))el.append(node('div',block));
       }else if(m.explanation)el.append(node('div',m.explanation));
       if(m.trap)el.append(node('div','함정 · '+m.trap));
       annotate(el,m);

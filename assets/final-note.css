@@ -124,6 +124,11 @@ body.cpa-v128-app #mistakes #fnMorningOpen{font-size:12px!important;min-height:4
  body.fn-printing #fnPaper.tablet{page:fnTablet;font-size:12pt}
  #fnPaper{overflow-wrap:anywhere}
  #fnPaper .fn-chapter{break-before:page}
+ #fnPaper.fn-quick .fn-chapter{break-before:auto}
+ #fnPaper.fn-quick .fn-row{break-inside:auto;padding:5pt 0}
+ #fnPaper.fn-quick .fn-row>strong{display:block;break-after:avoid}
+ #fnPaper.fn-quick .fn-row>div:first-of-type{break-after:avoid}
+ #fnPaper.fn-quick :is(h3,h4,h5){margin:7pt 0 3pt}
  #fnPaper :is(article,section,div){height:auto!important;max-height:none!important;overflow:visible!important}
  #fnPaper .fn-row{orphans:2;widows:2}
  #fnPaper a{text-decoration:none}

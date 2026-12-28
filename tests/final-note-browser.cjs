@@ -47,7 +47,8 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
   state.mistakes[3].reviewHistory=[{date:day,schedule:'v72',result:'헷갈림'}];
   state.mistakes[1].reviewHistory=[{date:day,schedule:'practice-v80',result:'정답',wrongAttempts:1}];
   state.mistakes[1].createdAt=day;
-  state.mistakes[1].explanation='DETAILSTART '+('상세 해설을 확인한다. '.repeat(200))+'DETAILEND\n[예외] 별도조건\n[직전] 핵심표현';
+  state.mistakes[1].explanation='DETAILSTART '+('상세 해설을 확인한다. '.repeat(200))+'DETAILEND\n[예외] 별도조건\n신고서를 제출한 자에 한해\n30일 이내 17% 미만이면\n적용하지 않는다.\n[직전] 핵심표현\n승인 필수';
+  state.mistakes[2].explanation='공제 대상이 아니다.\n[수치] 3.5%\n[조건] 사전 동의\n[직전] 공제 확인';
   state.mistakes[1].correction='교정문구';
   state.mistakes[1].exception='예외조항';
   state.mistakes[2].camoReviewClosingV1={[day]:{first:{day,result:'오답'}}};
@@ -108,8 +109,11 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
   const printed=await page.textContent('#fnPaper');
   for(const token of ['MARKA','핵심표현','교정문구','예외조항','별도조건','적용 조건 확인'])assert.ok(printed.includes(token),token);
   assert.equal(printed.includes('DETAILEND'),layout!=='quick');
-  if(engine===chromium&&process.env.CPA_NOTE_PDF)
+  for(const token of ['신고서를 제출한 자에 한해\n30일 이내 17% 미만이면\n적용하지 않는다.','승인 필수','공제 대상이 아니다.','3.5%','사전 동의'])
+   assert.ok(printed.includes(token),token);
+  if(engine===chromium&&process.env.CPA_NOTE_PDF){
    await page.pdf({preferCSSPageSize:true,path:process.env.CPA_NOTE_PDF+'.'+layout+'.pdf'});
+  }
   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
  }
  await page.click('#fnAnalysis summary');
