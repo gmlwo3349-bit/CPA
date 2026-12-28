@@ -41,7 +41,9 @@
    field('등록·복습 시작일',from),field('종료일',to),field('최소 오답',min),field('최대 오답',max),
    field('문항 수',count),field('제한시간 분 · 0 무제한',minutes));
   const opts=line(field('즉시 해설',instant),field('검토한 변형 OX 사용',variants));
-  kind.onchange=()=>opts.hidden=kind.value!=='exam';
+  const size=select([['1','단일 빈칸'],['2','복수 빈칸 · 2개']]);
+  const blanks=el('div');blanks.append(field('빈칸 수',size),el('small','최근 두 회차의 문항은 후순위로 두고 취약 핵심어를 먼저 냅니다.'));
+  kind.onchange=()=>{opts.hidden=kind.value!=='exam';blanks.hidden=kind.value!=='blank'};kind.onchange();
   const message=el('p','백지복습은 핵심 빈칸·오류 교정·완전 인출 중 선택하세요. 균형 출제는 과목별, 단일 과목 선택 시 단원별로 배분합니다.');
   function begin(){
    if([min,max,count,minutes].some(n=>n.validity.badInput||!Number.isSafeInteger(+n.value)||+n.value<0)||
@@ -50,7 +52,7 @@
    }
    mode=kind.value;
    try{
-    items=P.draw(rows(),{mode,mix:mix.value,subject:subject.value,topic:topic.value,from:from.value,to:to.value,
+    items=P.draw(rows(),{mode,multi:size.value==='2',progress:mode==='blank'?P.progress(runs()):null,mix:mix.value,subject:subject.value,topic:topic.value,from:from.value,to:to.value,
      min:+min.value,max:max.value?+max.value:Infinity,count:+count.value,variants:variants.checked},notes());
    }catch{message.textContent='검토 자료를 읽지 못했습니다.';return}
    if(!items.length){message.textContent='조건에 맞는 문항이 없습니다. 백지복습은 교정문 또는 해설이 필요합니다.';return}
@@ -58,7 +60,7 @@
    idx=0;running=true;locked=instant.checked;start=last=Date.now();deadline=+minutes.value?start+minutes.value*60000:Infinity;
    timer=setInterval(tick,500);show();
   }
-  page('실전 연습',grid,opts,message,line(btn('연습 시작',begin),btn('회차 분석',history),btn('ChatGPT 자료',exchange)),
+  page('실전 연습',grid,opts,blanks,message,line(btn('연습 시작',begin),btn('회차 분석',history),btn('핵심어 분석',keywordPage),btn('ChatGPT 자료',exchange)),
    el('small','기기 전용 · 원본과 복습 일정에는 반영되지 않습니다.'));
  }
  const clock=el('strong');
@@ -82,7 +84,7 @@
  function show(){
   if(Date.now()>=deadline)return finish();
   const q=items[idx],exam=mode==='exam',body=el('article'),controls=line(),nav=line();
-  body.append(el('small',q.subject+' › '+q.topic+(q.generated?' · 검토한 AI 변형':'')),el('p',q.prompt));
+  body.append(el('small',q.terms?'핵심어 '+q.terms.length+'개':q.subject+' › '+q.topic+(q.generated?' · 검토한 AI 변형':'')),el('p',q.prompt));
   if(exam){
    if(!q.reveal){
     const sure=input('checkbox');sure.checked=!!q.sure;sure.onchange=()=>q.sure=sure.checked;
@@ -96,12 +98,14 @@
    const draft=el('textarea');draft.placeholder='기억나는 내용을 적거나 말해 보세요';draft.value=q.draft||'';draft.oninput=()=>q.draft=draft.value;
    body.append(draft);
    if(q.options?.length>1)controls.append(btn('다른 빈칸',()=>{
-    const k=(q.options.indexOf(q.answer)+1)%q.options.length;q.answer=q.options[k];q.prompt=q.explanation.split(q.answer).join('〔　　　　〕');q.draft='';show();
+    if(!P.rotate(q)){controls.firstChild.disabled=true;return}
+    show();
    }));
    controls.append(btn('정답 공개',()=>{q.reveal=true;show()}));
   }else{
    if(q.draft)body.append(el('p','내 답 · '+q.draft));
-   for(const a of ['성공','부분','실패'])controls.append(btn((q.choice===a?'✓ ':'')+a,()=>{
+   if(q.terms)body.append(grade(q));
+   else for(const a of ['성공','부분','실패'])controls.append(btn((q.choice===a?'✓ ':'')+a,()=>{
     if(Date.now()>=deadline)return finish();
     q.choice=a;change(Math.min(idx+1,items.length-1));
    }));
@@ -133,22 +137,79 @@
   running=false;clearInterval(timer);record();
   const r=P.report(items,mode,Math.round((last-start)/1000)),msg=el('small','이 기기에 저장했습니다.');
   try{localStorage.setItem(runKey+r.date+Math.random(),JSON.stringify(r))}catch{msg.textContent='저장 실패 · 이 화면에서 결과를 확인하세요.'}
-  page('회차 결과',summary(r),msg,line(...['문제지','답안지','해설지'].map(t=>btn(t+' PDF',()=>print(t)))),homeButton(),
+  const actions=line();
+  if(mode!=='exam'&&r.score<items.length)actions.append(btn('실패 문항 재시험',retry),el('small','부분·미응답 포함 · 시간 제한 없음'));
+  if(mode==='blank')actions.append(btn('핵심어 분석',keywordPage));
+  page('회차 결과',summary(r),msg,actions,line(...['문제지','답안지','해설지'].map(t=>btn(t+' PDF',()=>print(t)))),homeButton(),
    ...items.map((q,i)=>{const n=el('details');n.append(el('summary',(i+1)+'. '+(q.choice||'미응답')+' · '+q.prompt),detail(q));return n}));
+ }
+ const runs=()=>Object.keys(localStorage).filter(k=>k.startsWith(runKey)).sort().reverse().map(k=>JSON.parse(localStorage.getItem(k)));
+ function keywordPage(){
+  try{
+   const progress=P.progress(runs()),saved=notes(),current=new Set();
+   for(const r of rows()){
+    const note=saved.get(r.id);
+    const q=P.question(r,'blank',note?.basis===P.stamp(r)?note:null);
+    if(q)current.add(q.basis);
+   }
+   const all=[...progress.stats].filter(([k])=>current.has(JSON.parse(k)[0])).map(([,s])=>s).sort((a,b)=>P.priority(b)-P.priority(a));
+   const weak=all.filter(s=>s.rate<1);
+   function card(s){
+    const n=el('article');
+    n.append(el('small',s.subject+' › '+s.topic+' · '+s.id),el('h3',s.term),
+     el('p','성공률 '+Math.round(s.rate*100)+'% ('+s.success+'/'+s.attempts+') · 실패 '+s.failures+'회 · 최근 '+s.last+' · '+new Date(s.date).toLocaleDateString()));
+    return n;
+   }
+   const pdf=btn('취약 핵심어 PDF',()=>print('취약 핵심어',weak.map(card)));
+   const json=btn('취약 핵심어 JSON',()=>downloadJSON('CPA208-weak',{format:'cpa208-weak-v1',items:weak}));
+   pdf.disabled=json.disabled=!weak.length;
+   page('핵심어 분석',homeButton(),el('p','취약 '+weak.length+'개 / 전체 '+all.length+'개 · 부분·실패 이력이 있는 핵심어만 출력합니다. 미평가는 제외합니다.'),line(pdf,json),...all.map(card));
+  }catch{page('핵심어 기록을 읽지 못했습니다',homeButton())}
+ }
+ function downloadJSON(name,data){
+  const link=el('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  link.download=name+'-'+isoToday()+'.json';root.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }
+ function retry(){
+  items=items.filter(q=>q.choice!=='성공').map(q=>{
+   const copy={...q,reveal:false,choice:null,ms:0,draft:''};
+   if(q.terms)P.mask(copy,q.terms.filter((_,i)=>q.grades[i]!=='성공'));
+   copy.multi=copy.terms?.length>1;
+   return copy;
+  });
+  idx=0;running=true;start=last=Date.now();deadline=Infinity;timer=setInterval(tick,500);show();
+ }
+ function grade(q){
+  const box=el('div');
+  function set(indices,a){
+   if(Date.now()>=deadline)return finish();
+   for(const i of indices)q.grades[i]=a;
+   const complete=q.terms.every((_,i)=>q.grades[i]);
+   q.choice=complete?(q.grades.includes('실패')?'실패':q.grades.includes('부분')?'부분':'성공'):null;
+   if(complete&&indices.length===q.terms.length)change(Math.min(idx+1,items.length-1));
+   else show();
+  }
+  for(const [i,w] of q.terms.entries()){
+   if(q.multi)box.append(el('strong',(i+1)+'. '+w));
+   box.append(line(...['성공','부분','실패'].map(a=>btn((q.grades[i]===a?'✓ ':'')+a,()=>set([i],a)))));
+  }
+  if(q.multi)box.append(line(...['성공','부분','실패'].map(a=>btn('모두 '+a,()=>set([0,1],a)))));
+  return box;
  }
  function history(){
   try{
-   const runs=Object.keys(localStorage).filter(k=>k.startsWith(runKey)).sort().reverse();
-   page('회차 분석',homeButton(),el('p',runs.length+'회'),...runs.map(k=>summary(JSON.parse(localStorage.getItem(k)))));
+   const records=runs();
+   page('회차 분석',homeButton(),el('p',records.length+'회'),...records.map(summary));
   }catch{page('회차 기록을 읽지 못했습니다',homeButton())}
  }
  function cleanup(){document.getElementById('paper208')?.remove();document.body.classList.remove('printing208')}
  window.addEventListener('afterprint',cleanup);
- function print(type){
+ function print(type,cards){
   cleanup();
-  const paper=el('section');paper.id='paper208';paper.append(el('h2',modes[mode]+' · '+type));
-  items.forEach((q,i)=>{
-   const n=el('article');n.append(el('b',(i+1)+'. '+q.subject+' · '+q.topic));
+  const paper=el('section');paper.id='paper208';paper.append(el('h2',cards?type:modes[mode]+' · '+type));
+  if(cards)paper.append(...cards);
+  else items.forEach((q,i)=>{
+   const n=el('article');n.append(el('b',(i+1)+'. '+(q.terms&&type==='문제지'?'핵심 빈칸':q.subject+' · '+q.topic)));
    if(type!=='답안지')n.append(el('p',q.prompt));
    if(type==='해설지')n.append(detail(q));
    if(type==='답안지')n.append(el('p','정답 '+q.answer+'   /   내 답 '+(q.choice||'미응답')));
@@ -164,8 +225,7 @@
     if(!pending.length){msg.textContent='미분석·수정 문항이 없습니다.';return}
     const data={format:'cpa208-v1',instructions:'각 항목의 id, statement, basis를 그대로 유지하고 keywords(문자열 배열), correction(올바른 교정문), trap, evidence(출제근거), variant({statement,answer: O 또는 X,explanation})를 작성하세요. format과 items를 유지해 JSON만 반환하세요.',
      items:pending.map(r=>({...P.source(r),basis:P.stamp(r)}))};
-    const link=el('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
-    link.download='CPA208-'+isoToday()+'.json';root.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    downloadJSON('CPA208',data);
     msg.textContent=pending.length+'문항 추출';
    }catch{msg.textContent='추출 실패 · 저장소를 확인하세요.'}
   }

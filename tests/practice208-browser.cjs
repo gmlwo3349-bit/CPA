@@ -24,7 +24,7 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  page.setDefaultTimeout(15000);
  const fixture=()=>page.evaluate(()=>{
   state.mistakes=['경영학','재무관리','경제학','기업법','세법','재무회계','원가관리회계','정부회계'].map((subject,i)=>({
-   id:'fixture'+i,subject,subsubject:'기본 이론',chapter:'적용 조건',statement:'예외 규정을 적용할 수 있다. '+i,
+   id:'fixture'+i,subject,practiceKeywords:'원칙 | 예외',subsubject:'기본 이론',chapter:'적용 조건',statement:'예외 규정을 적용할 수 있다. '+i,
    actualJudgment:'X',oxMode:true,finalNote:true,explanation:'원칙을 먼저 확인한다. 다만 예외가 있다.',trap:'적용 조건 확인',
    reviewHistory:[{date:'2021-12-01',result:'오답',schedule:'v72'}],nextReview:'2030-01-01'}));
   state.mistakes.push({...state.mistakes[3],id:'pair',actualJudgment:'O',explanation:'<img src=x onerror=alert(1)> 반대 지문'});
@@ -82,6 +82,33 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  }
  await click('회차 분석');assert.match(await root.innerText(),/4회/);
  await click('설정으로');
+ await page.setViewportSize({width:320,height:740});
+ await root.getByLabel('학습 방식').selectOption('blank');
+ await root.getByLabel('과목',{exact:true}).selectOption('경제학');
+ await root.getByLabel('빈칸 수').selectOption('2');
+ await root.getByLabel('문항 수').fill('1');
+ await click('연습 시작');
+ assert.doesNotMatch(await root.innerText(),/원칙|예외|적용할 수/);
+ await click('문제지 PDF');
+ assert.doesNotMatch(await page.locator('#paper208').textContent(),/원칙|예외/);
+ await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+ await click('정답 공개');
+ assert.ok(await root.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ await root.getByRole('button',{name:'성공',exact:true}).first().click();
+ await root.getByRole('button',{name:'실패',exact:true}).last().click();
+ await click('제출');await click('실패 문항 재시험');
+ assert.match(await root.innerText(),/원칙/);assert.doesNotMatch(await root.innerText(),/예외/);
+ await click('정답 공개');await click('성공');await click('제출');await click('핵심어 분석');
+ const weakDL=page.waitForEvent('download');await click('취약 핵심어 JSON');
+ const weak=JSON.parse(fs.readFileSync(await (await weakDL).path(),'utf8'));
+ assert.deepEqual(weak.items.map(s=>[s.term,s.rate,s.failures,s.last]),[['예외',.5,1,'성공']]);
+ await click('취약 핵심어 PDF');
+ const paper=await page.locator('#paper208').textContent();
+ assert.match(paper,/예외/);assert.doesNotMatch(paper,/원칙/);
+ if(engine===chromium&&process.env.CPA_NOTE_PDF)await page.pdf({path:process.env.CPA_NOTE_PDF+'.weak.pdf'});
+ await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+ await click('설정으로');
+ await page.setViewportSize({width:390,height:844});
  await root.getByLabel('문항 수').fill('1');
  await root.getByLabel('제한시간 분 · 0 무제한').fill('1');
  await root.getByLabel('즉시 해설').check();

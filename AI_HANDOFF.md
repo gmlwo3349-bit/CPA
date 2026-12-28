@@ -1,5 +1,9 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V208.1.0 핵심어별 백지복습 (PR 후보)
+
+main 5ba6bbf에서 분기했습니다. CPA208:run: 회차의 details[].recall에 문항 버전과 핵심어별 평가를 저장합니다. progress는 최신순으로 읽어 성공/평가 횟수, 실패 횟수와 최근 결과를 계산합니다. 부분은 성공률 분모에만 포함하고 미평가는 집계하지 않습니다. 재시험은 미달 빈칸만 시간 제한 없이 다시 냅니다. 수식만 있거나 안전한 후보가 부족하면 출제에서 제외합니다. tests/practice208-browser.cjs는 서버 차단 후 재시험·출력·원본 보존을 검사합니다. 실물 iPhone과 운영 Supabase는 미검증입니다.
+
 ## V208.0.0 모의고사와 백지복습 (PR 후보)
 
 main 4039b71에서 분기했습니다. assets/practice208.js는 FINAL NOTE의 study·range·group을 재사용합니다. practice208-ui.js는 CPA208:run: 및 CPA208:reviewed 로컬 키만 사용합니다. 검토한 자료도 원문 기준이 바뀌면 제외합니다. 정규 복습·CAMO·Supabase 쓰기 경로를 호출하지 않습니다. 선택 필드 practiceKeywords는 기존 문항 편집기를 통해 저장합니다. tests/practice208-browser.cjs는 합성 오프라인 테스트이며 CPA_NOTE_PDF 경로를 지정하면 Chromium PDF 12개를 생성합니다. 실기기 iPhone과 운영 Supabase는 미검증입니다.

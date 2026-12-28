@@ -40,3 +40,31 @@ test('V208 scoring separates confidence, unanswered and elapsed time',()=>{
  const s=P.report([{answer:'X',choice:'O',sure:true,ms:3000},{answer:'O'}],'exam',5);
  a.equal(s.score,0);a.equal(s.confident,1);a.equal(s.details[0].seconds,3);
 });
+test('208.1 independent grades, recency, source revision and weak priority',()=>{
+ const q=P.question(r,'blank',null,false,{multi:true});
+ a.deepEqual(q.terms,['30일','15%']);
+ q.grades=['성공','실패'];
+ const run=P.report([q],'blank',2);
+ const progress=P.progress([run,{mode:'blank',details:[{}]}]);
+ a.equal(progress.stats.size,2);
+ const draw=(bank,history)=>P.draw(bank,{...opts,mode:'blank',mix:'random',progress:history},new Map())[0];
+ a.equal(draw([r],progress).answer,'15%');
+ const other=P.bank([{...m,id:'z',subject:'재무관리',statement:'다른 지문',explanation:'50일 내에 신고한다.'}],day)[0];
+ a.equal(draw([r,other],progress).id,'z');
+ const old=P.progress([{mode:'blank',details:[]},{mode:'blank',details:[]},run]);
+ a.equal(draw([other,r],old).id,'a');
+ q.grades=['부분','성공'];
+ const stats=[...P.progress([P.report([q],'blank',1),run]).stats.values()];
+ a.deepEqual(stats.map(s=>[s.rate,s.failures,s.last]),[[.5,0,'부분'],[.5,1,'성공']]);
+ a.notEqual(draw([{...r,source:{...m,exception:'별도 예외'}}],progress).basis,q.basis);
+});
+test('208.1 repeated answers, math, exceptions and wrong text',()=>{
+ const formula=String.raw`\(x=\frac{3}{4}\)`;
+ const src={...m,practiceKeywords:'ABC | 30일',explanation:'ABC 및 a b c 기준\n'+formula+'\n30일 이내',exception:'다만 휴일은 제외한다.'};
+ const q=P.question({...r,source:src},'blank',null,false,{multi:true});
+ a.deepEqual(q.terms,['ABC','30일']);
+ a.doesNotMatch(q.prompt,/abc|a b c|30일/i);
+ a.ok(q.prompt.includes(formula)&&q.prompt.includes(src.exception));
+ a.equal(P.question({...r,source:{...src,explanation:formula,exception:''}},'blank'),null);
+ a.equal(P.question({...r,source:{...src,explanation:'인용 '+m.statement,exception:m.statement}},'blank'),null);
+});
