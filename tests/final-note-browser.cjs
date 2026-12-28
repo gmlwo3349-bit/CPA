@@ -26,7 +26,7 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
   state.mistakes=['경영학','재무관리','경제학','기업법','세법','재무회계','원가관리회계','정부회계'].map((subject,i)=>({
    id:'fixture'+i,subject,subsubject:'기본 이론',chapter:'적용 조건',statement:'예외 규정을 적용할 수 있다. '+i,
    actualJudgment:'X',oxMode:true,finalNote:true,explanation:'원칙을 먼저 확인한다. 다만 예외가 있다.',trap:'적용 조건 확인',
-   reviewHistory:[{date:'2026-12-01',result:'오답',schedule:'v72'}],nextReview:'2030-01-01'}));
+   reviewHistory:[{date:'2021-12-01',result:'오답',schedule:'v72'}],nextReview:'2030-01-01'}));
   state.mistakes.push({...state.mistakes[3],id:'pair',actualJudgment:'O',explanation:'<img src=x onerror=alert(1)> 반대 지문'});
   return JSON.stringify(state.mistakes);
  });
@@ -37,7 +37,34 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
   await page.click('#fnOpen');await page.waitForSelector('#fnBook[open]');return baseline;
  };
  await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
- await fixture();const initial=await open();
+ await fixture();
+ await page.evaluate(()=>{
+  const day=addDaysISO(isoToday(),-1);
+  state.mistakes[0].createdAt=day;
+  state.mistakes[1].reviewHistory=[{date:day,schedule:'practice-v80',result:'정답',wrongAttempts:1}];
+  state.mistakes[1].createdAt=day;
+  state.mistakes[2].camoReviewClosingV1={[day]:{first:{day,result:'오답'}}};
+  document.querySelector('#tabs [data-tab="mistakes"]').click();
+ });
+ await page.waitForSelector('#fnMorningOpen',{state:'visible'});
+ // The practice tab initializes v72 plans on the next frame.
+ await page.waitForFunction(()=>state.mistakes.every(m=>m.memoryPlan?.kind==='spaced5-v72'));
+ const before=await page.evaluate(()=>JSON.stringify(state.mistakes));
+ await page.click('#fnMorningOpen');
+ if(process.env.CPA_NOTE_SHOTS)await page.screenshot({path:'/tmp/morning-'+engine.name()+'.png'});
+ const morningRows=page.locator('#fnMorningList details');
+ assert.equal(await morningRows.count(),3);
+ assert.equal(await page.locator('#fnMorningList details[open]').count(),0);
+ await morningRows.first().locator('summary').click();
+ assert.match(await morningRows.first().innerText(),/정답 X/);
+ await page.selectOption('#fnMorningScope','wrong');assert.equal(await morningRows.count(),2);
+ await page.selectOption('#fnMorningScope','new');assert.equal(await morningRows.count(),2);
+ await page.selectOption('#fnMorningSubject',{label:'재무관리'});assert.equal(await morningRows.count(),1);
+ await page.click('#fnMorningReveal');
+ assert.equal(await page.locator('#fnMorningList details[open]').count(),1);
+ await page.click('#fnClose');
+ assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),before);
+ const initial=await open();
  if(process.env.CPA_NOTE_SHOTS)await page.screenshot({path:'/tmp/shelf.png'});
  assert.equal(await page.locator('.fn-subject').count(),8);
  const shortcut=()=>page.evaluate(()=>{
@@ -104,9 +131,12 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  down=true;await page.reload({waitUntil:'domcontentloaded',timeout:45000});
- await fixture();await open();await page.click('[data-subject="기업법"]');
+ await fixture();await open();
+ await page.click('#fnMorningShelf');
+ await page.waitForSelector('#fnMorningList p');
+ await page.click('#fnBack');await page.click('[data-subject="기업법"]');
  await page.click('[data-mode="quick"]');assert.match(await page.innerText('#fnList'),/조건부터 확인/);
- assert.ok(failed>0);assert.deepEqual(errors,[]);console.log(engine.name(),'PASS: book, safe text, pins, JSON, period, layouts, print, offline, learning integrity');
+ assert.ok(failed>0);assert.deepEqual(errors,[]);console.log(engine.name(),'PASS: morning list, book, safe text, pins, JSON, period, layouts, print, offline, learning integrity');
  }finally{server.close();await browser.close()}
  }
 })().catch(e=>{console.error(e);process.exitCode=1});

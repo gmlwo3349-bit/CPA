@@ -90,3 +90,22 @@ body.cpa-v128-app #mistakes #fnOpen{font-size:12px!important;letter-spacing:.025
  #fnPaper .fn-meta,#fnPaper .fn-warn{font-size:9pt}
  #fnPaper math{max-width:100%;overflow-wrap:anywhere}
 }
+/* Yesterday is a read-only collection, separate from the scheduled review. */
+#fnLaunchers{display:flex;align-items:center;gap:6px}
+#fnMorningOpen[hidden]{display:none!important}
+body.cpa-v128-app #mistakes #fnMorningOpen{font-size:12px!important;min-height:44px;padding:0 12px!important}
+#fnBook #fnMorningShelf{width:100%;text-align:left;background:var(--cpa-surface-soft)}
+#fnMorning .fn-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fnMorning .fn-period{margin:10px 0;font-size:13px;color:var(--cpa-ink-muted)}
+#fnMorningList details{border-top:1px solid var(--cpa-divider)}
+#fnBook #fnMorningList summary{display:block;padding:14px 0;line-height:1.65;font-size:16px;color:var(--cpa-ink)}
+#fnMorningList summary::-webkit-details-marker{display:none}
+#fnMorningList .fn-meta{font-size:13px;gap:10px;margin-bottom:5px}
+#fnMorningList .fn-meta::after{content:'＋';flex:none}
+#fnMorningList [open] .fn-meta::after{content:'−'}
+#fnMorningList .fn-prompt{white-space:pre-wrap}
+#fnMorningList .fn-source{padding:14px;border-radius:11px;background:var(--cpa-surface-soft);margin-bottom:14px}
+@media(max-width:600px){
+ #fnLaunchers{width:100%}
+ #fnLaunchers button{flex:1}
+}
