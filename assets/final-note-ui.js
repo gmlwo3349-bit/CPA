@@ -78,14 +78,19 @@
   const expanded=box.childElementCount>0&&!box.querySelector('details:not([open])');
   $('MorningReveal').textContent=expanded?'모두 접기':'모두 펼치기';
  }
+ function morningSelection(from,to=from){
+  const subject=$('MorningSubject').value,scope=$('MorningScope').value;
+  const candidates=F.recall(bank,from,$('Unsure').checked,to);
+  const selected=filter(candidates).filter(r=>!subject||r.subject===subject);
+  const pool=selected.filter(r=>scope==='all'||(scope==='new'?r.fresh:r.wrong));
+  return {candidates,selected,pool,shown:F.session(pool,+$('Minutes').value)};
+ }
  function showMorning(){
-  const subject=$('MorningSubject').value,scope=$('MorningScope').value,list=$('MorningList');
-  dayRows=F.recall(bank,addDaysISO(morningDay,-1),$('Unsure').checked);
-  const selected=filter(dayRows).filter(r=>!subject||r.subject===subject);
+  const scope=$('MorningScope').value,list=$('MorningList');
+  const {candidates,selected,pool,shown}=morningSelection(addDaysISO(morningDay,-1));
+  dayRows=candidates;
   const overlap=selected.filter(r=>r.fresh&&r.wrong).length;
   const wrong=selected.filter(r=>r.wrong).length,fresh=selected.filter(r=>r.fresh).length;
-  const pool=selected.filter(r=>scope==='all'||(scope==='new'?r.fresh:r.wrong));
-  const shown=F.session(pool,+$('Minutes').value);
   rows=shown;cross(pool);
   const opts=$('MorningScope').options;
   opts[0].text='전체 '+selected.length;opts[1].text='어제 오답 '+wrong;opts[2].text='신규 등록 '+fresh;
@@ -370,11 +375,11 @@
  function output(){
   const v=$('Range').value,d=isoToday();
   if(v==='view')return rows;
-  const all=filter(bank);
-  if(v==='all')return all;
-  const from=v==='custom'?$('From').value:addDaysISO(d,v==='1'?-1:1-Number(v));
-  const to=v==='custom'?$('To').value:v==='1'?addDaysISO(d,-1):d;
-  return from&&to&&from<=to?F.range(all,from,to):[];
+  const from=v==='all'?'0001-01-01':v==='custom'?$('From').value:addDaysISO(d,v==='1'?-1:1-Number(v));
+  const to=v==='all'?'9999-12-31':v==='custom'?$('To').value:v==='1'?addDaysISO(d,-1):d;
+  if(!from||!to||from>to)return [];
+  if(!$('Morning').hidden)return morningSelection(from,to).shown;
+  return F.select(filter(v==='all'?bank:F.range(bank,from,to)),options());
  }
  function preview(){
   $('Files').replaceChildren();
@@ -443,8 +448,15 @@
      if(part!=='문제'){
       if(!part)el.append(node('div','정답 '+r.answer));
       const lead=layout==='quick'?r.cue:r.summary;
-      if(lead!==m.explanation)el.append(node('div','핵심 · '+lead));
-      if(m.explanation)el.append(node('div',m.explanation));
+      const separate=lead!==String(m.explanation??'').trim();
+      if(separate)el.append(node('div','핵심 · '+lead));
+      if(m.explanation&&layout==='quick'&&separate){
+       // Keep marked exceptions even when the chosen cue replaces the explanation.
+       for(const line of String(m.explanation).split(/\r?\n/).map(s=>s.trim())){
+        if(/^(?:\[(?:예외|함정|교정 표현)\]|(?:예외|함정|교정 표현)\s*[:：]|다만[, ])/u.test(line)&&!lead.includes(line))
+         el.append(node('div',line));
+       }
+      }else if(m.explanation)el.append(node('div',m.explanation));
       if(m.trap)el.append(node('div','함정 · '+m.trap));
       annotate(el,m);
       if(layout!=='quick')el.append(node('small',metric(r)));

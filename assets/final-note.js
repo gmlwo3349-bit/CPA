@@ -262,12 +262,13 @@
    return r;
   });
  }
- function recall(bank,day,include=false){
+ function recall(bank,day,include=false,to=day){
+  const inside=d=>!!d&&d>=day&&d<=to;
   const out=[];
   for(const r of bank){
    if(!text(r.source.statement))continue;
-   const logged=r.history.filter(e=>e.date===day);
-   const wrong=logged.some(e=>e.wrong),fresh=r.registered===day,confused=logged.some(e=>e.unsure);
+   const logged=r.history.filter(e=>inside(e.date));
+   const wrong=logged.some(e=>e.wrong),fresh=inside(r.registered),confused=logged.some(e=>e.unsure);
    if(wrong||fresh||include&&confused)out.push({...r,wrong,fresh,confused});
   }
   return out;

@@ -47,6 +47,9 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
   state.mistakes[3].reviewHistory=[{date:day,schedule:'v72',result:'헷갈림'}];
   state.mistakes[1].reviewHistory=[{date:day,schedule:'practice-v80',result:'정답',wrongAttempts:1}];
   state.mistakes[1].createdAt=day;
+  state.mistakes[1].explanation='DETAILSTART '+('상세 해설을 확인한다. '.repeat(200))+'DETAILEND\n[예외] 별도조건\n[직전] 핵심표현';
+  state.mistakes[1].correction='교정문구';
+  state.mistakes[1].exception='예외조항';
   state.mistakes[2].camoReviewClosingV1={[day]:{first:{day,result:'오답'}}};
   document.querySelector('#tabs [data-tab="mistakes"]').click();
  });
@@ -76,7 +79,21 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  const report=JSON.parse(await fileText('#fnJson'));
  assert.equal(report.items.length,3);
  await page.selectOption('#fnRange','1');
- assert.equal(JSON.parse(await fileText('#fnJson')).items.length,4);
+ const ids=async()=>JSON.parse(await fileText('#fnJson')).items.map(r=>r.id).sort();
+ assert.deepEqual(await ids(),['fixture0','fixture1','fixture2']);
+ await page.check('#fnUnsure');
+ assert.deepEqual(await ids(),['fixture0','fixture1','fixture2','fixture3']);
+ await page.uncheck('#fnUnsure');
+ await page.selectOption('#fnMorningScope','new');
+ assert.deepEqual(await ids(),['fixture0','fixture1']);
+ await page.selectOption('#fnMorningSubject','경영학');
+ assert.deepEqual(await ids(),['fixture0']);
+ await page.selectOption('#fnMorningScope','wrong');
+ assert.ok(await page.isDisabled('#fnJson'));
+ await page.selectOption('#fnRange','all');
+ assert.deepEqual(await ids(),['fixture0']);
+ await page.selectOption('#fnMorningSubject','');
+ await page.selectOption('#fnMorningScope','all');
  await page.selectOption('#fnRange','view');
  const frozen=await fileText('#fnFreeze');
  assert.match(frozen,/MARKQ/);assert.match(frozen,/MARKA/);assert.match(frozen,/<math/);
@@ -84,10 +101,13 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await page.evaluate(()=>{window.print=()=>{}});
  for(const layout of ['full','split','quick','eve']){
   await page.selectOption('#fnLayout',layout);
-  await page.selectOption('#fnSize',{index:Number(['split','quick'].includes(layout))});
+  await page.selectOption('#fnSize',{index:Number(layout==='split')});
   await page.click('#fnPdf');
   assert.equal(await page.locator('#fnPaper .fn-row').count(),layout==='split'?6:3);
   assert.ok(await page.locator('#fnPaper math').count());
+  const printed=await page.textContent('#fnPaper');
+  for(const token of ['MARKA','핵심표현','교정문구','예외조항','별도조건','적용 조건 확인'])assert.ok(printed.includes(token),token);
+  assert.equal(printed.includes('DETAILEND'),layout!=='quick');
   if(engine===chromium&&process.env.CPA_NOTE_PDF)
    await page.pdf({preferCSSPageSize:true,path:process.env.CPA_NOTE_PDF+'.'+layout+'.pdf'});
   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
@@ -143,6 +163,20 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await page.click('[data-mode="quick"]');await page.selectOption('#fnScope','pins');
  assert.equal(await page.locator('.fn-row').count(),1);
  assert.match(await page.innerText('#fnList'),/조건부터 확인/);
+ await page.click('#fnAnalysis summary');
+ await page.selectOption('#fnRange','all');
+ const pinned=await ids();
+ assert.equal(pinned.length,1);
+ await page.selectOption('#fnScope','all');
+ assert.deepEqual(await ids(),['fixture3','pair']);
+ await page.fill('#fnSearch','반대 지문');
+ assert.deepEqual(await ids(),['pair']);
+ await page.selectOption('#fnRange','1');
+ assert.ok(await page.isDisabled('#fnJson'));
+ await page.fill('#fnSearch','');
+ await page.selectOption('#fnScope','pins');
+ await page.selectOption('#fnRange','view');
+ await page.click('#fnAnalysis summary');
  assert.equal(await page.evaluate(()=>JSON.stringify(state.mistakes)),initial);
  await page.locator('#fnTools').evaluate(el=>el.open=true);
  const pending=page.waitForEvent('download');await page.click('#fnExport');
