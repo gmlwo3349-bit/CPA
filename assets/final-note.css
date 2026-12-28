@@ -109,3 +109,22 @@ body.cpa-v128-app #mistakes #fnMorningOpen{font-size:12px!important;min-height:4
  #fnLaunchers{width:100%}
  #fnLaunchers button{flex:1}
 }
+#fnBook .fn-check{display:flex;align-items:center;gap:8px;font-size:14px}
+#fnBook .fn-check input{width:20px;height:20px;min-height:20px}
+#fnBook #fnAnalysis{border-block:1px solid var(--cpa-divider);margin:14px 0;padding:4px 0}
+#fnBook #fnAnalysis summary{line-height:1.6;padding:12px 0;color:var(--cpa-ink);font-weight:650}
+#fnAnalysis button{margin:0 4px 8px 0}
+#fnCross{max-height:32dvh;overflow:auto;margin-bottom:12px}
+#fnCross table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#fnCross :is(th,td){color:var(--cpa-ink);text-align:center;padding:6px;border-bottom:1px solid var(--cpa-divider);min-width:30px}
+#fnCross th:first-child{text-align:left;min-width:110px}
+#fnCross tr:first-child th{position:sticky;top:0;background:var(--cpa-surface-soft)}
+@media print{
+ @page fnTablet{size:160mm 220mm;margin:9mm}
+ body.fn-printing #fnPaper.tablet{page:fnTablet;font-size:12pt}
+ #fnPaper{overflow-wrap:anywhere}
+ #fnPaper .fn-chapter{break-before:page}
+ #fnPaper :is(article,section,div){height:auto!important;max-height:none!important;overflow:visible!important}
+ #fnPaper .fn-row{orphans:2;widows:2}
+ #fnPaper a{text-decoration:none}
+}

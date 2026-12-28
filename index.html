@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v207.1.0" name="cpa-tracker-version"/>
+<meta content="v207.2.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -14045,6 +14045,33 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
   <button type="button" id="fnClose" aria-label="교재 닫기">닫기</button>
  </div>
  <div class="fn-body">
+ <details id="fnAnalysis" hidden>
+  <summary>취약도 분석 · 범위 설정 · PDF / 분석 JSON</summary>
+  <div class="fn-filters">
+   <select id="fnPeriod" aria-label="교시"><option value="">전체 교시</option><option value="1">1교시</option><option value="2">2교시</option><option value="3">3교시</option></select>
+   <select id="fnArea" aria-label="분석 과목"></select>
+   <select id="fnTopic" aria-label="분석 단원"></select>
+   <select id="fnBucket" aria-label="누적 오답"></select>
+  </div>
+  <p>위 조건은 화면과 출력에 함께 적용됩니다. 표는 시간 제한 전 문항 수입니다.</p>
+  <div id="fnCross"></div>
+  <h4>출력 범위</h4>
+  <div class="fn-filters">
+   <select id="fnRange" aria-label="출력 기간"><option value="view">현재 화면 전체</option><option value="1">전날</option><option value="3">최근 3일</option><option value="7">최근 7일</option><option value="30">최근 30일</option><option value="all">전체 기간</option><option value="custom">직접 지정</option></select>
+   <select id="fnLayout" aria-label="출력 형식"><option value="full">전체 원문</option><option value="eve">취약점 압축</option><option value="quick">직전 암기장</option><option value="split">문제·해설 분리</option></select>
+   <input type="date" id="fnFrom" aria-label="시작일" hidden/><input type="date" id="fnTo" aria-label="종료일" hidden/>
+   <select id="fnSize" aria-label="용지"><option>A4</option><option>태블릿</option></select>
+   <select id="fnDepth" aria-label="분석 상세도"><option value="light">경량 · 최근 5개 기록</option><option value="all">상세 · 전체 기록</option></select>
+  </div>
+  <p>기간 선택 시 전체 문항에서 등록·복습일과 위 네 조건으로 다시 고릅니다. 통계는 누적값입니다. 보충 횟수는 일자별 합계입니다.</p>
+  <p id="fnPreview" aria-live="polite"></p>
+  <button id="fnPdf" type="button">PDF 인쇄</button>
+  <button id="fnFreeze" type="button">오프라인 확정본 저장</button>
+  <p>분석 파일에 원문과 메모가 포함됩니다. 공유 전 자유 입력 내용의 개인정보를 확인하세요.</p>
+  <button id="fnJson" type="button">분석 JSON</button>
+  <button id="fnSplit" type="button">과목별 파일</button>
+  <div id="fnFiles"></div>
+ </details>
   <div id="fnShelf"></div>
   <div id="fnMorning" hidden>
    <h3 id="fnMorningTitle">하루 시작</h3>
@@ -14054,6 +14081,10 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
     <select id="fnMorningScope" aria-label="어제 학습 범위">
      <option value="all">전체</option><option value="wrong">어제 오답</option><option value="new">신규 등록</option>
     </select>
+   </div>
+   <div class="fn-filters">
+    <select id="fnMinutes" aria-label="하루 시작 분량"><option value="5">5분</option><option value="10" selected>10분</option><option value="15">15분</option><option value="0">전체</option></select>
+    <label class="fn-check"><input type="checkbox" id="fnUnsure"/> 헷갈림 포함</label>
    </div>
    <div class="fn-period"><span id="fnMorningCount" aria-live="polite"></span>
     <button type="button" id="fnMorningReveal" aria-controls="fnMorningList">모두 펼치기</button>
@@ -14078,7 +14109,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
     <input id="fnSearch" type="search" aria-label="교재 검색" placeholder="단원·내용 검색"/>
    </div>
    <details id="fnTools"><summary>선별 기준 · 교재 파일</summary>
-    <p>정규 복습 기준으로 전체 교재는 오답·헷갈림 이력이 있는 문항, 전날은 최근 오답·반복 헷갈림, 직전은 반복 오답·재오답을 추천합니다. 최근 두 번 연속 정답이거나 마지막 기록이 30일을 넘으면 전체에서만 추천합니다.</p>
+    <p>정규·보충·마감 기록에서 반복 오답과 헷갈림, 재오답을 우선합니다. 교정된 문항은 전체에서 추천합니다. 고정·선택·편집한 지문은 모든 판본에 유지됩니다.</p>
     <p>기존 선택과 편집 문항은 세 모드에 모두 포함합니다. 시간 제한은 분당 300자 추정치이며 직전 고정은 한도를 초과해도 유지합니다. 모든 오답에서 추가로 고정할 수 있습니다.</p>
     <p>편집과 고정은 이 브라우저에만 저장됩니다. 기기를 옮기거나 초기화하기 전에 교재를 내보내세요. 파일에는 현재 범위의 원문과 메모가 들어갑니다. 같은 오답이 있는 기기에서 가져올 수 있습니다.</p>
     <button type="button" id="fnExport">현재 범위 JSON 저장</button>

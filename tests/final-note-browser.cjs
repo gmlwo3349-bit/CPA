@@ -41,6 +41,10 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await page.evaluate(()=>{
   const day=addDaysISO(isoToday(),-1);
   state.mistakes[0].createdAt=day;
+  state.mistakes[0].statement+=' \\(x^2+7\\) MARKQ';
+  state.mistakes[0].explanation+=' MARKA';
+  state.mistakes[0].memo='LONGSTART '+('조건 17% 미만은 제외한다. '.repeat(180))+' LONGEND';
+  state.mistakes[3].reviewHistory=[{date:day,schedule:'v72',result:'헷갈림'}];
   state.mistakes[1].reviewHistory=[{date:day,schedule:'practice-v80',result:'정답',wrongAttempts:1}];
   state.mistakes[1].createdAt=day;
   state.mistakes[2].camoReviewClosingV1={[day]:{first:{day,result:'오답'}}};
@@ -53,8 +57,42 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await page.click('#fnMorningOpen');
  if(process.env.CPA_NOTE_SHOTS)await page.screenshot({path:'/tmp/morning-'+engine.name()+'.png'});
  const morningRows=page.locator('#fnMorningList details');
+ assert.equal(await page.inputValue('#fnMinutes'),'10');
+ await page.selectOption('#fnMinutes','0');
  assert.equal(await morningRows.count(),3);
  assert.equal(await page.locator('#fnMorningList details[open]').count(),0);
+ await page.check('#fnUnsure');assert.equal(await morningRows.count(),4);
+ await page.uncheck('#fnUnsure');
+ await page.click('#fnAnalysis summary');
+ await page.selectOption('#fnPeriod','1');
+ await page.selectOption('#fnBucket','1');
+ assert.equal(await morningRows.count(),2);
+ await page.selectOption('#fnBucket','');
+ await page.selectOption('#fnPeriod','');
+ const fileText=async selector=>{
+  const pending=page.waitForEvent('download');await page.click(selector);
+  return fs.readFileSync(await (await pending).path(),'utf8');
+ };
+ const report=JSON.parse(await fileText('#fnJson'));
+ assert.equal(report.items.length,3);
+ await page.selectOption('#fnRange','1');
+ assert.equal(JSON.parse(await fileText('#fnJson')).items.length,4);
+ await page.selectOption('#fnRange','view');
+ const frozen=await fileText('#fnFreeze');
+ assert.match(frozen,/MARKQ/);assert.match(frozen,/MARKA/);assert.match(frozen,/<math/);
+ assert.doesNotMatch(frozen,/<script/i);
+ await page.evaluate(()=>{window.print=()=>{}});
+ for(const layout of ['full','split','quick','eve']){
+  await page.selectOption('#fnLayout',layout);
+  await page.selectOption('#fnSize',{index:Number(['split','quick'].includes(layout))});
+  await page.click('#fnPdf');
+  assert.equal(await page.locator('#fnPaper .fn-row').count(),layout==='split'?6:3);
+  assert.ok(await page.locator('#fnPaper math').count());
+  if(engine===chromium&&process.env.CPA_NOTE_PDF)
+   await page.pdf({preferCSSPageSize:true,path:process.env.CPA_NOTE_PDF+'.'+layout+'.pdf'});
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+ }
+ await page.click('#fnAnalysis summary');
  await morningRows.first().locator('summary').click();
  assert.match(await morningRows.first().innerText(),/정답 X/);
  await page.selectOption('#fnMorningScope','wrong');assert.equal(await morningRows.count(),2);
