@@ -79,7 +79,7 @@
    if(scope==='stars')return r.star;
    return scope==='all'||r.pin||r.star||!!r.edit||r.level>=min;
   });
-  a.sort((a,b)=>b.pin-a.pin||b.star-a.star||b.level-a.level||b.rate-a.rate||
+  a.sort((a,b)=>b.pin-a.pin||b.star-a.star||b.level-a.level||(b.stats?.score||0)-(a.stats?.score||0)||b.rate-a.rate||
    b.lastDay.localeCompare(a.lastDay)||a.id.localeCompare(b.id));
   const shown=limit>0?a.slice(0,Math.max(limit,a.filter(r=>r.pin).length)):a;
   let remaining=minutes*300;
@@ -88,29 +88,43 @@
    if(!r.pin&&i>0&&n>remaining)return false;
    remaining-=n;return true;
   }):shown;
-  return budgeted.sort((a,b)=>a.order-b.order||a.subject.localeCompare(b.subject,'ko')||a.topic.localeCompare(b.topic,'ko'));
+  return budgeted.sort((a,b)=>(a.period||4)-(b.period||4)||a.order-b.order||a.subject.localeCompare(b.subject,'ko')||a.topic.localeCompare(b.topic,'ko'));
  }
  function cost(r,mode){
   const m=r.source;
-  const parts=mode==='quick'?[r.cue]:mode==='eve'?[r.summary,m.trap]:[m.statement,m.explanation,m.why,m.memo,m.trap,r.edit?.summary];
-  return parts.map(text).join('').length+20;
+  const cue=mode==='quick'?r.cue:r.summary;
+  const parts=mode!=='full'?[m.statement,cue,m.trap,mode==='eve'&&cue!==m.explanation?m.explanation:'']:[m.statement,m.explanation,m.why,m.memo,m.trap,r.edit?.summary];
+  return [...parts,m.exception,m.correction].map(text).join('').length+20;
  }
  function group(rows){
   const chapters=new Map(),groups=[];
+  // Index group representatives only. Skip expensive pair comparisons without six shared trigrams.
   for(const r of rows){
    const key=JSON.stringify([r.subject,r.topic]);
-   if(!chapters.has(key))chapters.set(key,[]);
-   const list=chapters.get(key);
-   const match=list.find(g=>{
-    const first=g.rows[0];
-    if(first.concept||r.concept)return !!r.concept&&first.concept===r.concept;
-    return first.lex&&r.lex&&similar.score(first.lex,r.lex)>=0.7;
-   });
+   if(!chapters.has(key))chapters.set(key,{topics:new Map(),exact:new Map(),grams:new Map()});
+   const {topics,exact,grams}=chapters.get(key);
+   const lex=r.lex;
+   let match=r.concept?topics.get(r.concept):lex&&exact.get(lex.key);
+   if(!match&&!r.concept&&lex?.key.length>=9){
+    const hits=new Map();
+    lex.tokens??=new Set();
+    if(!lex.tokens.size)for(let i=0;i<lex.key.length-2;i++)lex.tokens.add(lex.key.slice(i,i+3));
+    for(const gram of lex.tokens)for(const g of grams.get(gram)||[])hits.set(g,(hits.get(g)||0)+1);
+    for(const [g,n] of hits)if(n>=6&&similar.score(g.rows[0].lex,lex,n)>=0.7){match=g;break}
+   }
    if(match){
     match.rows.push(r);
     if(match.rows[0].answer!==r.answer)match.conflict=true;
    }else{
-    const g={rows:[r],conflict:false};list.push(g);groups.push(g);
+    const g={rows:[r],conflict:false};groups.push(g);
+    if(r.concept)topics.set(r.concept,g);
+    else if(lex){
+     exact.set(lex.key,g);
+     for(const gram of lex.tokens||[]){
+      if(!grams.has(gram))grams.set(gram,[]);
+      grams.get(gram).push(g);
+     }
+    }
    }
   }
   return groups;
@@ -149,27 +163,155 @@
   }
   return '';
  }
- function morning(items,day){
-  const rows=new Map();
-  for(const m of items){
-   const id=text(m?.id);
-   if(!id||!text(m.statement)||m.sample===true||m.sample==='예')continue;
-   const fresh=registered(m)===day;
-   const history=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
-   const missed=history.some(h=>h?.date===day&&(
-    ((h.schedule==null||['legacy','v72','practice-v80'].includes(h.schedule))&&h.result==='오답')||
-    (h.schedule==='practice-v80'&&Number.isSafeInteger(h.wrongAttempts)&&h.wrongAttempts>0)
-   ));
-   const closing=[m.camoReviewClosingV1?.[day],m.camoClosing].some(c=>
-    [c?.first,c?.retry].some(a=>a?.day===day&&a.result==='오답'));
-   const wrong=missed||closing;
-   if(!wrong&&!fresh)continue;
-   const previous=rows.get(id);
-   if(previous){previous.wrong||=wrong;previous.fresh||=fresh;continue}
-   const name=text(m.subject),subject=aliases.get(name)||name||'과목 미지정';
-   rows.set(id,{id,subject,fresh,wrong,source:m});
+ // One practice row holds counters and a final result. Never replay its counters as ordered attempts.
+ function evidence(m,day){
+  const events=new Map(),times=new Map();
+  const valid=d=>typeof d==='string'&&d<=day&&Number.isFinite(dateMs(d))&&new Date(dateMs(d)).toISOString().slice(0,10)===d;
+  function add(h,date,kind){
+   if(!valid(date)||!h)return;
+   const result=['정답','헷갈림','오답'].includes(h.result)?h.result:null;
+   const practice=kind==='practice';
+   const count=(key,label)=>Math.max(Number(result===label),practice&&Number.isSafeInteger(h[key])?h[key]:0);
+   const wrong=count('wrongAttempts','오답'),unsure=count('unsureAttempts','헷갈림'),correct=count('correctAttempts','정답');
+   if(!wrong&&!unsure&&!correct)return;
+   const confidence=h.camoConfidenceV1?.level,t=h.camoTimingV1;
+   const e={date,kind,result,wrong,unsure,correct};
+   if(['low','medium','high'].includes(confidence))e.confidence=confidence;
+   if(t)for(const k of ['totalMs','decisionMs','reviewMs'])if(Number.isSafeInteger(t[k])&&t[k]>=0)e[k]=t[k];
+   if(practice){
+    if(h.attempts!=null&&h.attempts!==wrong+unsure+correct)e.incomplete=true;
+    for(const [k,n] of [['wrongAttempts',wrong],['correctAttempts',correct],['unsureAttempts',unsure]])
+     if(h[k]!=null&&h[k]!==n)e.incomplete=true;
+   }
+   const key=date+kind,prev=events.get(key);
+   if(prev){
+    if(kind.startsWith('closing'))return; // Dated store wins over legacy mirror.
+    for(const k of ['wrong','correct','unsure'])e[k]=Math.max(prev[k],e[k]);
+    if(prev.incomplete)e.incomplete=true;
+    if(kind==='regular'&&prev.result!==result)e.incomplete=true;
+   }
+   if(typeof h.at==='string'&&Number.isFinite(Date.parse(h.at)))times.set(e,Date.parse(h.at));
+   events.set(key,e);
   }
-  return [...rows.values()].sort((a,b)=>b.wrong-a.wrong||a.subject.localeCompare(b.subject,'ko'));
+  for(const h of Array.isArray(m.reviewHistory)?m.reviewHistory:[]){
+   if(!h)continue;
+   if(h.schedule==='practice-v80')add(h,h.date,'practice');
+   else if(h.schedule==null||['legacy','v72'].includes(h.schedule))add(h,h.date,'regular');
+  }
+  function closing(c,d){
+   for(const slot of ['first','retry']){
+    const h=c?.[slot];
+    if(h&&(!d||h.day===d))add(h,h.day,'closing-'+slot);
+   }
+  }
+  for(const [d,c] of Object.entries(m.camoReviewClosingV1||{}))if(valid(d))closing(c,d);
+  closing(m.camoClosing);
+  const history=[...events.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  const wrongDays=new Set(),byKind={};
+  let wrong=0,correct=0,unsure=0,streak=0,relapse=false,corrected=null,last='',recent=0;
+  // Different channels may have no comparable timestamps. Only infer order across days or inside one result.
+  for(let i=0;i<history.length;){
+   const date=history[i].date,start=i;
+   while(history[i]?.date===date)i++;
+   const batch=history.slice(start,i);
+   const timed=batch.every(e=>times.has(e))&&new Set(batch.map(e=>times.get(e))).size===batch.length;
+   if(timed){
+    batch.sort((a,b)=>times.get(a)-times.get(b));
+    batch.forEach((e,k)=>history[start+k]=e);
+   }
+   const ordered=timed||batch.length===1||batch.every(e=>e.kind.startsWith('closing'));
+   let w=0,c=0,u=0;
+   for(const [k,e] of batch.entries()){
+    const s=byKind[e.kind]??={wrong:0,correct:0,unsure:0};
+    if(e.wrong&&(correct||ordered&&c||!e.incomplete&&e.correct&&e.result==='오답'))relapse=true;
+    w+=e.wrong;c+=e.correct;u+=e.unsure;
+    s.wrong+=e.wrong;s.correct+=e.correct;s.unsure+=e.unsure;
+    if(start+k>=history.length-5)recent+=e.wrong+e.unsure;
+    if((wrong||w)&&(e.wrong||e.correct))corrected=e.incomplete||!e.result?null:
+     e.result==='정답'?true:e.result==='오답'?false:null;
+   }
+   if(w)wrongDays.add(date);
+   if(w&&c&&!ordered)corrected=null;
+   streak=w&&!c&&!u?streak+1:0;
+   wrong+=w;correct+=c;unsure+=u;last=date;
+  }
+  const n=wrong+correct+unsure,accuracy=n&&!history.some(e=>e.incomplete)?correct/n:null;
+  const stale=!!last&&dateMs(day)-dateMs(last)>30*86400000;
+  const score=wrong*3+unsure+recent*2+streak*2+Number(relapse)*4+Number(stale)*2+
+   (accuracy===null?0:2*(1-accuracy))-(corrected?3:0);
+  return {history,registered:registered(m),stats:{wrong,correct,unsure,accuracy,wrongDays:[...wrongDays],byKind,
+   streakDays:streak,relapse,corrected,stale,score,bucket:wrong>=5?'5+':wrong?String(wrong):n?'0':'new'}};
  }
- return {subjects,periods,morning,build,select,cost,group,edit,exportBook,parse};
+ function study(items,day,edits=[]){
+  const seen=new Set();
+  return build(items,day,edits).filter(r=>{
+   if(!r.id||seen.has(r.id))return false;
+   seen.add(r.id);return true;
+  }).map(r=>{
+   Object.assign(r,evidence(r.source,day));
+   const s=r.stats;
+   if(s.wrong||s.unsure){
+    let level=1;
+    if(!s.corrected){
+     if(s.relapse||s.wrong>=3||s.streakDays>=2||s.unsure>=3)level=3;
+     else if(s.wrong||s.unsure>=2||s.stale)level=2;
+    }
+    r.level=level;
+    r.reason=s.corrected?'교정 확인':s.relapse?'재오답':s.stale?'장기 미확인':s.wrong>1?'반복 오답':s.wrong?'오답':'헷갈림';
+   }
+   return r;
+  });
+ }
+ function recall(bank,day,include=false,to=day){
+  const inside=d=>!!d&&d>=day&&d<=to;
+  const out=[];
+  for(const r of bank){
+   if(!text(r.source.statement))continue;
+   const logged=r.history.filter(e=>inside(e.date));
+   const wrong=logged.some(e=>e.wrong),fresh=inside(r.registered),confused=logged.some(e=>e.unsure);
+   if(wrong||fresh||include&&confused)out.push({...r,wrong,fresh,confused});
+  }
+  return out;
+ }
+ function morning(items,day,include=false){return recall(study(items,day),day,include)}
+ function session(rows,minutes){
+  const queues=new Map(),out=[];
+  for(const r of [...rows].sort((a,b)=>b.stats.score-a.stats.score)){
+   if(!queues.has(r.subject))queues.set(r.subject,[]);
+   queues.get(r.subject).push(r);
+  }
+  let left=minutes*300;
+  for(let i=0;queues.size;i++)for(const [name,q] of queues){
+   const r=q[i];
+   if(!r){queues.delete(name);continue}
+   const n=cost(r,'full');
+   if(minutes&&out.length&&n>left)continue;
+   out.push(r);left-=n;
+  }
+  return out;
+ }
+ function range(bank,from,to){
+  const inside=d=>!!d&&d>=from&&d<=to;
+  return bank.filter(r=>inside(r.registered)||r.history.some(e=>inside(e.date)));
+ }
+ function analysis(rows,detailed=false){
+  const links=new Map(),related=[];
+  for(const g of group(rows))if(g.rows.length>1){
+   const ids=g.rows.map(r=>r.id);
+   const index=related.push(ids)-1;
+   for(const id of ids)links.set(id,index);
+  }
+  const items=rows.map(r=>{
+   const m=r.source;
+   const item={id:r.id,subject:r.subject,period:r.period,topic:r.topic,answer:r.answer,registered:r.registered,
+    concept:r.concept,selected:r.star,pinned:r.pin,stats:r.stats,history:detailed?r.history:r.history.slice(-5),relatedGroup:links.get(r.id)};
+   for(const k of ['statement','explanation','trap','memo','why','source','book','page','correction','exception'])
+    if(['number','string'].includes(typeof m[k]))item[k]=m[k];
+   if(r.edit){item.summary=r.edit.summary;item.cue=r.edit.cue}
+   return item;
+  });
+  const clean=v=>typeof v==='string'?v.replace(/[\w.+-]+@[\w.-]+\.\w+|(?:\+82[- ]?|0)1\d[- ]?\d{3,4}[- ]?\d{4}|\d{6}-[1-4]\d{6}|(?:bearer\s+|(?:password|token|api[_-]?key|secret|authorization|비밀번호)\s*[:=]\s*)[^\s]+|(?:sk-|sb_secret_)[\w-]{10,}|eyJ[\w-]+\.[\w-]+\.[\w-]+/gi,'[삭제]'):v;
+  return JSON.parse(JSON.stringify({format:'cpa-study-analysis-v1',detailed,related,items},(_,v)=>clean(v)));
+ }
+ return {subjects,periods,morning,study,recall,session,range,analysis,build,select,cost,group,edit,exportBook,parse};
 });

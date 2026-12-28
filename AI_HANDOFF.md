@@ -1,5 +1,11 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V207.2.0 하루 시작과 시험용 확정본 (PR 후보)
+
+PR #117 병합본 672cd47에서 분기했습니다. assets/final-note.js의 study는 기존 교재 편집과 별도로 정규·보충·마감 기록을 투영합니다. 일별 보충 횟수를 순서로 복원하지 않습니다. 경량 JSON은 최근 5개 기록 단위이며 누적 통계는 기간과 무관합니다. 최근 N일은 오늘 포함, 전날은 어제 하루입니다. 기간 지정 시 하루 시작은 기간 안의 기록으로 오답·신규·헷갈림을 판정하고 FINAL NOTE는 기존 선택 옵션을 다시 적용합니다. 두 화면 모두 분량 제한을 유지합니다. PR #118 합성 3문항 A4 Chromium PDF에서 공백 제외 전체 4,703자·6쪽, 압축 2,343자·5쪽, 암기 264자·4쪽을 확인했습니다. Chromium·WebKit에서 JSON 대상 ID를 대조했습니다. 분석 JSON은 교재 가져오기 대상에서 제외합니다.
+
+합성 검증에서 Git LF 사본 Node 491개, Chromium·WebKit 교재 및 오프라인 검사, Chromium PWA 19건이 통과했습니다. Windows CRLF 체크아웃에서 고정 해시 2건이 달라져 LF로 검증했습니다. PDF 5건 25쪽의 텍스트 경계를 검사했습니다. 실기기 iPhone과 운영 Supabase는 확인하지 않았습니다.
+
 ## V207.1.0 하루 시작 (PR 후보)
 
 main 4670044에서 분기한 feat/v207-day-start. assets/final-note.js의 morning은 정규·구형·보충 이력과 보충 wrongAttempts, 일자별 마감 및 구형 마감의 first/retry를 확인합니다. 등록은 createdAt 우선이며 유효한 등록일이 없으면 camoRegisteredAt을 기기 날짜로 환산합니다. 현재 남아 있는 지문만 표시하고 스케줄과 클라우드에는 쓰지 않습니다.
