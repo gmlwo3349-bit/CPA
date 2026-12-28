@@ -1,0 +1,22 @@
+#practice208{box-sizing:border-box;width:min(94vw,700px);max-height:92dvh;margin:auto;padding:clamp(14px,3vw,26px);border-radius:18px;background:var(--cpa-surface);color:var(--cpa-ink);border:1px solid var(--cpa-border);overflow-wrap:anywhere;overscroll-behavior:contain}
+#practice208::backdrop{background:#101d3066}
+#practice208 [hidden],#paper208{display:none!important}
+#practice208 h2{margin:0;font-size:21px}
+#practice208 :is(p,article){white-space:pre-wrap;line-height:1.65}
+#practice208 :is(article,details){padding:12px 0;border-top:1px solid var(--cpa-border);margin-top:12px}
+#practice208 .p208-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#practice208 .p208-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+#practice208 label{display:block;font-size:14px;min-width:0}
+#practice208 :is(button,summary,select,input,textarea){box-sizing:border-box;min-height:44px;font-size:16px;max-width:100%}
+#practice208 :is(select,input:not([type=checkbox]),textarea){width:100%;min-width:0;display:block;margin-top:4px}
+#practice208 input[type=checkbox]{width:22px;margin:0 8px;vertical-align:middle}
+#practice208 textarea{min-height:110px}
+#practice208 button{width:auto;flex:1}
+#practice208 h2+button{flex:none}
+@media(max-width:370px){#practice208 .p208-grid{grid-template-columns:1fr}}
+@media print{
+ body.printing208>:not(#paper208){display:none!important}
+ body.printing208 #paper208{display:block!important;font:11pt/1.65 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}
+ #paper208,#paper208 *{color:black!important;background:white!important;max-height:none!important;overflow:visible!important}
+ #paper208 article{break-inside:avoid;border-top:1px solid #aaa;padding:8pt 0}
+}

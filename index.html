@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v207.2.0" name="cpa-tracker-version"/>
+<meta content="v208.0.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3744,6 +3744,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 </style>
 <link rel="stylesheet" href="./assets/review-observability.css"/>
 <link rel="stylesheet" href="./assets/final-note.css"/>
+<link rel="stylesheet" href="./assets/practice208.css"/>
 <style>
 #cpaRetention summary{font-weight:700;cursor:pointer;line-height:1.6}
 #cpaRetention select{max-width:100%;width:100%;min-height:44px}
@@ -4561,6 +4562,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
   <span class="cpa-p1-mode-badge" id="cpaP1ModeBadge" data-mode="mandatory">오늘 필수 복습</span>
  </div>
  <div id="fnLaunchers">
+  <button id="open208" type="button" class="secondary" hidden>모의고사 · 백지복습</button>
   <button id="fnMorningOpen" type="button" class="secondary" hidden>하루 시작</button>
   <button id="fnOpen" type="button" class="secondary" hidden>FINAL NOTE</button>
  </div>
@@ -4776,6 +4778,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
 <div><label for="mistakeChoice">선지기호</label><input id="mistakeChoice" placeholder="①, ㄱ, ㄹ"/></div>
 </div>
 <label for="mistakeWhy">구체적으로 틀린 이유</label><textarea id="mistakeWhy" rows="2"></textarea>
+<label for="practiceKeywords">핵심어 (선택 · | 구분)</label><input id="practiceKeywords" placeholder="기간 | 금액 | 공식"/>
 <label for="mistakeTrap">틀린 표현·함정</label><textarea id="mistakeTrap" rows="2"></textarea>
 <input type="hidden" id="mistakeImportance" value="중" disabled/><div><label for="mistakeMemo">추가 메모</label><input id="mistakeMemo"/></div>
 <div class="cpa-v72-new-plan"><label for="v72PlanChoice">복습 일정</label><select disabled="" id="v72PlanChoice"><option value="v72">30일 5회독 · 이후 유지 복습 또는 보관</option></select><small class="muted">기존 오답에도 자동 적용합니다. 과거 복습 횟수와 해설은 보존하며, 새 5회독 진행률은 일정 적용일부터 따로 계산합니다.</small></div>
@@ -8745,11 +8748,12 @@ function cpa204Feedback(m,today,answer,choice,confidence){
 }
 
 function cpa204Parse(text){
- const parts=text.replace(/\r\n?/g,'\n').trim().split(/^\[(지문|정답|해설|과목|단원)\][ \t]*/m);
+ const parts=text.replace(/\r\n?/g,'\n').trim().split(/^\[(지문|정답|해설|과목|단원|핵심어|함정)\][ \t]*/m);
  if(parts.shift()!=='')return null;
  const fields=Object.create(null);
  while(parts.length){
   const key=parts.shift(),value=parts.shift().trim();
+  if(!value&&['핵심어','함정'].includes(key))continue;
   if(!value||fields[key])return null;
   fields[key]=value;
  }
@@ -8760,7 +8764,7 @@ document.getElementById('mistakeStatement').addEventListener('paste',e=>{
  const el=id=>document.getElementById(id);
  if(e.defaultPrevented)return;
  const raw=(e.clipboardData?.getData('text/plain')||'').trim();
- if(!/^\[(지문|정답|해설|과목|단원)\]/.test(raw)||!/^\[(정답|해설)\]/m.test(raw))return;
+ if(!/^\[(지문|정답|해설|과목|단원|핵심어|함정)\]/.test(raw)||!/^\[(정답|해설)\]/m.test(raw))return;
  // Never insert an entire answer block into the question on a failed import.
  e.preventDefault();
  if(editingMistakeId!==null){
@@ -8773,7 +8777,7 @@ document.getElementById('mistakeStatement').addEventListener('paste',e=>{
   v73Status('과목 이름을 확인하거나 [과목] 줄을 빼고 붙여넣어 주세요.',true);return;
  }
  // A leftover answer selection or whitespace alone is not a draft.
- if(e.target.value.trim()||el('mistakeExplanation').value.trim()){
+ if(e.target.value.trim()||el('mistakeExplanation').value.trim()||el('practiceKeywords').value.trim()||(fields.함정&&el('mistakeTrap').value.trim())){
   if(!confirm('입력 중인 지문·해설·정답을 새 문항으로 교체할까요?')){
    v73Status('붙여넣기를 취소했습니다. 입력 중인 내용은 유지합니다.');return;
   }
@@ -8786,6 +8790,8 @@ document.getElementById('mistakeStatement').addEventListener('paste',e=>{
  if(fields.단원)topic.value=fields.단원;
  e.target.value=fields.지문;
  el('mistakeExplanation').value=fields.해설;
+ el('practiceKeywords').value=fields.핵심어||'';
+ if(fields.함정)el('mistakeTrap').value=fields.함정;
  v73SetOX(fields.정답);
  for(const node of [e.target,el('mistakeExplanation')])node.dispatchEvent(new Event('input',{bubbles:true}));
  const duplicate=(state.mistakes||[]).find(m=>m?.sample!=='예'&&m?.sample!==true&&String(m?.statement||'').trim()===fields.지문);
@@ -8828,7 +8834,7 @@ function v73Status(message,error=false){
  const n=document.getElementById('v73Status');if(n){n.textContent=message;n.style.color=error?'#b53948':'#2b6850'}
 }
 function v73DraftSnapshot(){
- const ids=['mistakeSubject','mistakeSubsubject','mistakeBook','mistakePage','mistakeNumber','mistakeChoice','mistakeStatement','mistakeMyAnswer','mistakeCorrectAnswer','mistakeWhy','mistakeTrap','mistakeExplanation','mistakeMemo','v72PlanChoice'];
+ const ids=['mistakeSubject','mistakeSubsubject','mistakeBook','mistakePage','mistakeNumber','mistakeChoice','mistakeStatement','mistakeMyAnswer','mistakeCorrectAnswer','mistakeWhy','practiceKeywords','mistakeTrap','mistakeExplanation','mistakeMemo','v72PlanChoice'];
  const values={};for(const id of ids){values[id]=document.getElementById(id)?.value||''}
  return {mode:v73InputMode,answer:document.getElementById('v73OXAnswer').value,values,at:Date.now()};
 }
@@ -8867,7 +8873,7 @@ const mistakeFormFields={
  subject:"mistakeSubject",subsubject:"mistakeSubsubject",
  book:"mistakeBook",page:"mistakePage",number:"mistakeNumber",choice:"mistakeChoice",
  statement:"mistakeStatement",myAnswer:"mistakeMyAnswer",correctAnswer:"mistakeCorrectAnswer",
- why:"mistakeWhy",trap:"mistakeTrap",explanation:"mistakeExplanation",
+ practiceKeywords:"practiceKeywords",why:"mistakeWhy",trap:"mistakeTrap",explanation:"mistakeExplanation",
  memo:"mistakeMemo"
 };
 function setMistakeFormMode(editing){
@@ -9016,6 +9022,7 @@ document.getElementById('addMistake').addEventListener('click',()=>{
   const el=document.getElementById(id);
   values[key]=el?(el.tagName==='SELECT'?el.value:el.value.trim()):'';
  });
+ if(!values.practiceKeywords&&!existing?.practiceKeywords)delete values.practiceKeywords;
  if(existing){
   const original=JSON.parse(JSON.stringify(existing));
   if(!v72Active(existing))v72EnablePlan(existing,isoToday());
@@ -13550,7 +13557,7 @@ activate('subject');
    }else if(action==='clear'){if(confirm('보관된 입력 초안을 삭제할까요?')){sessionStorage.removeItem(storeKey);alert('초안을 삭제했습니다.')}}
   });
  }
- draftPanel('mistakeEditor',['mistakeSubject','mistakeSubsubject','mistakeStatement','mistakeCorrectAnswer','mistakeExplanation','mistakeWhy','mistakeTrap','mistakeMemo'],'mistakes');
+ draftPanel('mistakeEditor',['mistakeSubject','mistakeSubsubject','mistakeStatement','mistakeCorrectAnswer','mistakeExplanation','mistakeWhy','practiceKeywords','mistakeTrap','mistakeMemo'],'mistakes');
  draftPanel('bookEditor',['bookSubject','bookTitle','bookRound','bookProgress'],'books');
 })();
 
@@ -13704,7 +13711,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
  const preview=$('v122MathPreview'),input=$('mistakeStatement');
  const explPreview=$('v122MathExplanationPreview'),explInput=$('mistakeExplanation');
  let focusedEditor=input;
- const editorFields=new Set(['mistakeStatement','mistakeExplanation','mistakeWhy','mistakeTrap','mistakeMemo']);
+ const editorFields=new Set(['mistakeStatement','mistakeExplanation','mistakeWhy','practiceKeywords','mistakeTrap','mistakeMemo']);
  document.getElementById('mistakeEditor')?.addEventListener('focusin',e=>{if(editorFields.has(e.target.id))focusedEditor=e.target});
  function previewOne(field,target){if(!field||!target)return;const t=field.value;if(!/\\\(|\\\[|\$\$|\[\[/.test(t)){if(target.childNodes.length)target.replaceChildren();return;}target.replaceChildren();target.textContent=t;renderMath(target)}
  function previewUpdate(){previewOne(input,preview);previewOne(explInput,explPreview)}
@@ -14162,5 +14169,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/review-observability.js" defer></script>
 <script src="./assets/final-note.js" defer></script>
 <script src="./assets/final-note-ui.js" defer></script>
+<script src="./assets/practice208.js" defer></script>
+<script src="./assets/practice208-ui.js" defer></script>
 </body>
 </html>

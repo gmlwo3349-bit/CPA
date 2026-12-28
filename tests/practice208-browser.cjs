@@ -1,0 +1,97 @@
+// Self-contained test server. No credentials or real records.
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const types={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+(async()=>{
+ for(const engine of [chromium,webkit]){
+ let down=false,failed=0;
+ const server=http.createServer((req,res)=>{
+  if(down){failed++;res.writeHead(503).end();return}
+  const file=new URL(req.url,'http://localhost').pathname.slice(1);
+  if(!/^(assets\/)?[\w.-]+$/.test(file)||!Object.hasOwn(types,path.extname(file))||!fs.existsSync(file)){
+   res.writeHead(404).end();return;
+  }
+  res.setHeader('Content-Type',types[path.extname(file)]);res.end(fs.readFileSync(file));
+ });
+ const browser=await engine.launch();
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port;
+ try{
+ const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(String(e)));
+ page.setDefaultTimeout(15000);
+ const fixture=()=>page.evaluate(()=>{
+  state.mistakes=['경영학','재무관리','경제학','기업법','세법','재무회계','원가관리회계','정부회계'].map((subject,i)=>({
+   id:'fixture'+i,subject,subsubject:'기본 이론',chapter:'적용 조건',statement:'예외 규정을 적용할 수 있다. '+i,
+   actualJudgment:'X',oxMode:true,finalNote:true,explanation:'원칙을 먼저 확인한다. 다만 예외가 있다.',trap:'적용 조건 확인',
+   reviewHistory:[{date:'2021-12-01',result:'오답',schedule:'v72'}],nextReview:'2030-01-01'}));
+  state.mistakes.push({...state.mistakes[3],id:'pair',actualJudgment:'O',explanation:'<img src=x onerror=alert(1)> 반대 지문'});
+  return JSON.stringify(state.mistakes);
+ });
+ await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ down=true;await page.reload({waitUntil:'domcontentloaded'});
+ await fixture();
+ await page.evaluate(()=>document.querySelector('#tabs [data-tab="mistakes"]').click());
+ await page.waitForFunction(()=>state.mistakes.every(m=>m.memoryPlan?.kind==='spaced5-v72'));
+ const snapshot=()=>page.evaluate(()=>JSON.stringify(state.mistakes));
+ const before=await snapshot();
+ page.on('dialog',d=>d.accept());await page.evaluate(()=>window.print=()=>{});
+ const root=page.locator('#practice208'),click=name=>root.getByRole('button',{name,exact:true}).click();
+ await page.click('#open208');
+ for(const width of [320,390,768]){
+  await page.setViewportSize({width,height:844});
+  assert.ok(await root.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ }
+ await page.setViewportSize({width:390,height:844});
+ await click('ChatGPT 자료');
+ const dl=page.waitForEvent('download');await click('미분석·수정 JSON 저장');
+ const data=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
+ const first=data.items[0];data.items=[{...first,keywords:['원칙','예외'],evidence:'근거',variant:{statement:'변형 TEST',answer:'O',explanation:'해설 TEST'}}];
+ await root.locator('input[type=file]').setInputFiles({name:'review.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await root.getByLabel('검토 완료').check();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('CPA208:reviewed')),null);
+ await click('검토한 항목 활성화');await click('설정으로');
+ for(const mode of ['exam','blank','fix','free']){
+  await root.getByLabel('학습 방식').selectOption(mode);
+  await root.getByLabel('과목',{exact:true}).selectOption('경영학');
+  await root.getByLabel('문항 수').fill('1');
+  if(mode==='exam')await root.getByLabel('검토한 변형 OX 사용').check();
+  await click('연습 시작');
+  if(mode==='exam'){
+   assert.match(await root.innerText(),/변형 TEST/);
+   await root.getByLabel('확신').check();await click('X');
+   assert.doesNotMatch(await root.innerText(),/해설 TEST/);
+  }else{
+   if(mode==='blank')await click('다른 빈칸');
+   await click('정답 공개');await click('성공');
+  }
+  await click('제출');
+  if(mode==='exam')assert.match(await root.innerText(),/확신 오답 1개/);
+  if(engine===chromium&&process.env.CPA_NOTE_PDF){
+   for(const [i,label] of ['문제지','답안지','해설지'].entries()){
+    await click(label+' PDF');
+    await page.pdf({preferCSSPageSize:true,path:process.env.CPA_NOTE_PDF+'.'+mode+i+'.pdf'});
+    await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+   }
+  }
+  await click('설정으로');
+ }
+ await click('회차 분석');assert.match(await root.innerText(),/4회/);
+ await click('설정으로');
+ await root.getByLabel('문항 수').fill('1');
+ await root.getByLabel('제한시간 분 · 0 무제한').fill('1');
+ await root.getByLabel('즉시 해설').check();
+ await click('연습 시작');await click('O');
+ await root.getByText('해설 ·',{exact:false}).first().waitFor();
+ await page.evaluate(()=>{const now=Date.now;Date.now=()=>now()+61000});
+ await root.getByText('회차 결과',{exact:true}).waitFor();
+ assert.match(await root.innerText(),/60초/);
+ assert.equal(await snapshot(),before);assert.deepEqual(errors,[]);assert.ok(failed>0);
+ console.log(engine.name(),'V208 PASS');
+ }finally{server.close();await browser.close()}
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});

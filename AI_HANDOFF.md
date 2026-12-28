@@ -1,5 +1,9 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V208.0.0 모의고사와 백지복습 (PR 후보)
+
+main 4039b71에서 분기했습니다. assets/practice208.js는 FINAL NOTE의 study·range·group을 재사용합니다. practice208-ui.js는 CPA208:run: 및 CPA208:reviewed 로컬 키만 사용합니다. 검토한 자료도 원문 기준이 바뀌면 제외합니다. 정규 복습·CAMO·Supabase 쓰기 경로를 호출하지 않습니다. 선택 필드 practiceKeywords는 기존 문항 편집기를 통해 저장합니다. tests/practice208-browser.cjs는 합성 오프라인 테스트이며 CPA_NOTE_PDF 경로를 지정하면 Chromium PDF 12개를 생성합니다. 실기기 iPhone과 운영 Supabase는 미검증입니다.
+
 ## V207.2.0 하루 시작과 시험용 확정본 (PR 후보)
 
 PR #117 병합본 672cd47에서 분기했습니다. assets/final-note.js의 study는 기존 교재 편집과 별도로 정규·보충·마감 기록을 투영합니다. 일별 보충 횟수를 순서로 복원하지 않습니다. 경량 JSON은 최근 5개 기록 단위이며 누적 통계는 기간과 무관합니다. 최근 N일은 오늘 포함, 전날은 어제 하루입니다. 기간 지정 시 하루 시작은 기간 안의 기록으로 오답·신규·헷갈림을 판정하고 FINAL NOTE는 기존 선택 옵션을 다시 적용합니다. 두 화면 모두 분량 제한을 유지합니다. PR #118 합성 3문항 A4 Chromium PDF에서 공백 제외 전체 4,703자·6쪽, 압축 2,343자·5쪽, 암기 264자·4쪽을 확인했습니다. Chromium·WebKit에서 JSON 대상 ID를 대조했습니다. 분석 JSON은 교재 가져오기 대상에서 제외합니다.
