@@ -47,6 +47,17 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
   assert.ok(await root.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
  }
  await page.setViewportSize({width:390,height:844});
+ const qualityBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.startsWith('CPA208:'))));
+ await click('학습 품질 · 용량');
+ assert.match(await root.innerText(),/저장용량 · 무료 한도 관리/);
+ assert.match(await root.innerText(),/추가 서버 조회나 저장을 하지 않습니다/);
+ const qualityDownload=page.waitForEvent('download');await click('점검 JSON 저장');
+ const qualityReport=JSON.parse(fs.readFileSync(await (await qualityDownload).path(),'utf8'));
+ assert.equal(qualityReport.format,'cpa-quality-v1');
+ assert.equal(qualityReport.metrics.total,9);
+ assert.equal(await snapshot(),before);
+ assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.startsWith('CPA208:')))),qualityBefore);
+ await click('설정으로');
  await click('ChatGPT 자료');
  const dl=page.waitForEvent('download');await click('미분석·수정 JSON 저장');
  const data=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));

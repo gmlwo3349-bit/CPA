@@ -1,6 +1,6 @@
 /* CPA PASS TRACKER — network-first app shell, offline fallback, official notice push. */
 'use strict';
-const CACHE_NAME = 'cpa-pass-tracker-network-v208-1-0';
+const CACHE_NAME = 'cpa-pass-tracker-network-v209-0-0';
 const scope = new URL(self.registration.scope);
 const indexURL = new URL('index.html', scope).href;
 const versionURL = new URL('version.json', scope).href;
@@ -17,6 +17,7 @@ const assets = new Set([
   'assets/practice208.css',
   'assets/practice208.js',
   'assets/practice208-ui.js',
+  'assets/learning-quality.js',
   'assets/final-note.css',
   'assets/final-note.js',
   'assets/final-note-ui.js',
