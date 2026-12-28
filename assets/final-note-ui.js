@@ -72,16 +72,81 @@
   const saved=await edition([...next.values()]);
   revision=saved.revision;edits=saved.edits;bank=build();
  }
+ let dayRows=[],morningDay='',rollover;
+ function revealLabel(){
+  const box=$('MorningList');
+  const expanded=box.childElementCount>0&&!box.querySelector('details:not([open])');
+  $('MorningReveal').textContent=expanded?'모두 접기':'모두 펼치기';
+ }
+ function showMorning(){
+  const subject=$('MorningSubject').value,scope=$('MorningScope').value,list=$('MorningList');
+  const selected=dayRows.filter(r=>!subject||r.subject===subject);
+  const wrong=selected.filter(r=>r.wrong).length,fresh=selected.filter(r=>r.fresh).length;
+  const shown=selected.filter(r=>scope==='all'||(scope==='new'?r.fresh:r.wrong));
+  const opts=$('MorningScope').options;
+  opts[0].text='전체 '+selected.length;opts[1].text='어제 오답 '+wrong;opts[2].text='신규 등록 '+fresh;
+  $('MorningCount').textContent=shown.length+'문항'+(scope==='all'&&wrong+fresh>shown.length?' · 중복 '+(wrong+fresh-shown.length)+'개 통합':'');
+  $('MorningReveal').hidden=!shown.length;
+  list.replaceChildren();
+  if(!shown.length){
+   list.append(node('p',dayRows.length?'현재 조건에 해당하는 지문이 없습니다.':'어제 틀리거나 새로 등록한 지문이 없습니다.'));
+   return;
+  }
+  const frag=document.createDocumentFragment();
+  for(const r of shown){
+   const m=r.source,card=node('details'),front=node('summary');
+   const tag=r.wrong&&r.fresh?'오답 · 신규':r.wrong?'오답':'신규';
+   const topic=[r.subject,m.subsubject,m.chapter].filter(Boolean);
+   front.append(node('span',[...new Set(topic)].join(' › ')+'  /  '+tag,'fn-meta'),node('span',m.statement,'fn-prompt'));
+   const answer=node('div',null,'fn-source');
+   answer.append(node('div','정답 '+(v73AnswerOf(m)||m.correctAnswer||'미설정'),'fn-summary'),
+    node('div',m.explanation||'등록된 해설 없음'));
+   if(m.trap)answer.append(node('div','함정 · '+m.trap,'fn-trap'));
+   if(m.why)answer.append(node('div','틀린 이유 · '+m.why));
+   if(m.memo)answer.append(node('div','메모 · '+m.memo));
+   card.append(front,answer);frag.append(card);
+  }
+  list.append(frag);window.cpaV122RenderMath?.(list);revealLabel();
+ }
+ function startMorning(){
+  clearTimeout(rollover);
+  morningDay=isoToday();
+  const day=addDaysISO(morningDay,-1);
+  dayRows=F.morning(state.mistakes||[],day);
+  $('Shelf').hidden=$('Reader').hidden=$('Print').hidden=true;
+  $('Morning').hidden=$('Back').hidden=false;
+  $('MorningTitle').textContent='하루 시작  ·  '+day;
+  $('MorningSubject').replaceChildren(new Option('전체 과목',''));
+  for(const name of new Set(dayRows.map(r=>r.subject)))$('MorningSubject').add(new Option(name,name));
+  $('MorningScope').value='all';showMorning();
+  if(!book.open)book.showModal();
+  book.scrollTop=0;
+  const midnight=new Date();midnight.setHours(24,0,0,0);
+  rollover=setTimeout(()=>{if(book.open&&!$('Morning').hidden)startMorning()},Math.max(100,midnight-Date.now()+100));
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&book.open&&!$('Morning').hidden&&morningDay!==isoToday())startMorning();
+ });
+ $('MorningSubject').onchange=$('MorningScope').onchange=showMorning;
+ $('MorningList').addEventListener('toggle',revealLabel,true);
+ $('MorningReveal').onclick=()=>{
+  const list=$('MorningList'),expand=!!list.querySelector('details:not([open])');
+  for(const card of list.children)card.open=expand;
+  revealLabel();
+ };
+ $('MorningOpen').onclick=startMorning;$('MorningOpen').hidden=false;
  async function shelf(){
   $('Open').disabled=true;$('Back').disabled=true;
   try{await load()}finally{$('Open').disabled=false;$('Back').disabled=false}
   mode='full';$('Scope').value='book';$('Limit').value='0';$('Search').value='';
   $('Tools').open=false;$('Reader').hidden=$('Back').hidden=$('Print').hidden=true;
-  $('Shelf').hidden=false;book.scrollTop=0;
+  $('Morning').hidden=true;clearTimeout(rollover);$('Shelf').hidden=false;book.scrollTop=0;
   const root=$('Shelf'),select=$('Subject');
   const names=[...new Set([...F.subjects,...bank.map(r=>r.subject)])];
   select.replaceChildren(new Option('전체 과목','all'));
   root.replaceChildren(node('h3','과목별 서재'),node('p','과목을 선택해 단권화 교재를 열거나, 교시별로 모아보세요.'));
+  const morningLink=button('하루 시작  ·  어제 오답과 신규 등록  ›','',startMorning);
+  morningLink.id='fnMorningShelf';root.append(morningLink);
   if(blocked)root.append(node('p','저장된 교재를 읽지 못해 오답 원문만 표시합니다.','fn-warn'));
   if(bank.some(r=>r.stale))root.append(node('p','원문이 바뀐 항목에는 기존 요약과 고정을 적용하지 않았습니다.','fn-warn'));
   const selected=F.select(bank,{});
@@ -260,5 +325,5 @@
   window.print();
  };
  window.addEventListener('afterprint',cleanup);
- book.onclose=()=>{cleanup();clearTimeout(timer);$('List').replaceChildren();$('Original').replaceChildren();bank=[];rows=[];edits=[]};
+ book.onclose=()=>{clearTimeout(rollover);dayRows=[];$('MorningList').replaceChildren();cleanup();clearTimeout(timer);$('List').replaceChildren();$('Original').replaceChildren();bank=[];rows=[];edits=[]};
 })();

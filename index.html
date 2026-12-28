@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v207.0.0" name="cpa-tracker-version"/>
+<meta content="v207.1.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -4559,6 +4559,9 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
  <div class="cpa-v128-toolbar-title">
   <span>오늘의 복습</span>
   <span class="cpa-p1-mode-badge" id="cpaP1ModeBadge" data-mode="mandatory">오늘 필수 복습</span>
+ </div>
+ <div id="fnLaunchers">
+  <button id="fnMorningOpen" type="button" class="secondary" hidden>하루 시작</button>
   <button id="fnOpen" type="button" class="secondary" hidden>FINAL NOTE</button>
  </div>
 
@@ -14043,6 +14046,20 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  </div>
  <div class="fn-body">
   <div id="fnShelf"></div>
+  <div id="fnMorning" hidden>
+   <h3 id="fnMorningTitle">하루 시작</h3>
+   <p>먼저 지문을 판단한 뒤 눌러서 정답과 근거를 확인하세요. 복습 횟수와 일정은 그대로입니다.</p>
+   <div class="fn-filters">
+    <select id="fnMorningSubject" aria-label="어제 학습 과목"></select>
+    <select id="fnMorningScope" aria-label="어제 학습 범위">
+     <option value="all">전체</option><option value="wrong">어제 오답</option><option value="new">신규 등록</option>
+    </select>
+   </div>
+   <div class="fn-period"><span id="fnMorningCount" aria-live="polite"></span>
+    <button type="button" id="fnMorningReveal" aria-controls="fnMorningList">모두 펼치기</button>
+   </div>
+   <div id="fnMorningList"></div>
+  </div>
   <div id="fnReader" hidden>
    <div id="fnModes" role="group" aria-label="교재 분량">
     <button type="button" data-mode="full">단권화 교재</button>

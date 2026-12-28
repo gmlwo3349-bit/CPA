@@ -136,5 +136,40 @@
    seen.add(e.id);return edit(r,e);
   });
  }
- return {subjects,periods,build,select,cost,group,edit,exportBook,parse};
+ // Use the same local calendar as isoToday(). A correction never erases an earlier miss.
+ function registered(m){
+  for(const v of [m.createdAt,m.camoRegisteredAt]){
+   if(typeof v!=='string')continue;
+   const stamp=dateMs(v.slice(0,10));
+   if(!Number.isFinite(stamp)||new Date(stamp).toISOString().slice(0,10)!==v.slice(0,10))continue;
+   if(v.length===10)return v;
+   if(!/^\d{4}-\d\d-\d\dT/.test(v)||!Number.isFinite(Date.parse(v)))continue;
+   const d=new Date(v);
+   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  }
+  return '';
+ }
+ function morning(items,day){
+  const rows=new Map();
+  for(const m of items){
+   const id=text(m?.id);
+   if(!id||!text(m.statement)||m.sample===true||m.sample==='예')continue;
+   const fresh=registered(m)===day;
+   const history=Array.isArray(m.reviewHistory)?m.reviewHistory:[];
+   const missed=history.some(h=>h?.date===day&&(
+    ((h.schedule==null||['legacy','v72','practice-v80'].includes(h.schedule))&&h.result==='오답')||
+    (h.schedule==='practice-v80'&&Number.isSafeInteger(h.wrongAttempts)&&h.wrongAttempts>0)
+   ));
+   const closing=[m.camoReviewClosingV1?.[day],m.camoClosing].some(c=>
+    [c?.first,c?.retry].some(a=>a?.day===day&&a.result==='오답'));
+   const wrong=missed||closing;
+   if(!wrong&&!fresh)continue;
+   const previous=rows.get(id);
+   if(previous){previous.wrong||=wrong;previous.fresh||=fresh;continue}
+   const name=text(m.subject),subject=aliases.get(name)||name||'과목 미지정';
+   rows.set(id,{id,subject,fresh,wrong,source:m});
+  }
+  return [...rows.values()].sort((a,b)=>b.wrong-a.wrong||a.subject.localeCompare(b.subject,'ko'));
+ }
+ return {subjects,periods,morning,build,select,cost,group,edit,exportBook,parse};
 });

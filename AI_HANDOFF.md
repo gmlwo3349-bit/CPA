@@ -1,5 +1,11 @@
 # AI_HANDOFF.md — Codex ↔ Antigravity 세션 인수인계 지침
 
+## V207.1.0 하루 시작 (PR 후보)
+
+main 4670044에서 분기한 feat/v207-day-start. assets/final-note.js의 morning은 정규·구형·보충 이력과 보충 wrongAttempts, 일자별 마감 및 구형 마감의 first/retry를 확인합니다. 등록은 createdAt 우선이며 유효한 등록일이 없으면 camoRegisteredAt을 기기 날짜로 환산합니다. 현재 남아 있는 지문만 표시하고 스케줄과 클라우드에는 쓰지 않습니다.
+
+합성 검증에서 Node 487개, Chromium·WebKit의 tests/final-note-browser.cjs와 Chromium PWA 19개 시나리오가 통과했습니다. 실기기 iPhone, 운영 계정과 배포는 확인하지 않았습니다.
+
 ## V207.0.0 FINAL NOTE 과목별 단권화 (PR 후보)
 
 기준 main 5cebccd, 브랜치 feat/v207-final-note. assets/final-note.js는 읽기 전용 선별·그룹화·교환 검증, assets/final-note-ui.js는 서재·편집·인쇄를 담당합니다. v2043 유사도와 기존 MathML 표시를 재사용합니다. IndexedDB CPA_FINAL_BOOK_V1의 books 저장소에서 리비전 비교 후 한 트랜잭션으로 교체합니다. 교재 창에서 복습 단축키 전파를 차단합니다.
