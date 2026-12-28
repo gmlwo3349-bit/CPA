@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#172554" name="theme-color"/>
 <title>CPA PASS TRACKER</title>
-<meta content="v206.0.4" name="cpa-tracker-version"/>
+<meta content="v207.0.0" name="cpa-tracker-version"/>
 <meta name="cpa-release-channel" content="v128-app-ux-stable"/>
 <!-- v120 main: preserve cpaPassTrackerLocalV1 and public.user_data. Trial record-wise migration disabled. -->
 <style>
@@ -3743,6 +3743,7 @@ body.cpa-v128-app #aiQuestions :is(#aiSubject,#aiTopic,#aiType,#aiSource),body.c
 body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ctl-touch)!important}
 </style>
 <link rel="stylesheet" href="./assets/review-observability.css"/>
+<link rel="stylesheet" href="./assets/final-note.css"/>
 <style>
 #cpaRetention summary{font-weight:700;cursor:pointer;line-height:1.6}
 #cpaRetention select{max-width:100%;width:100%;min-height:44px}
@@ -4558,6 +4559,7 @@ body.cpa-v128-app #analytics #cpaV110AnalyticsNav button{min-height:var(--cpa-ct
  <div class="cpa-v128-toolbar-title">
   <span>오늘의 복습</span>
   <span class="cpa-p1-mode-badge" id="cpaP1ModeBadge" data-mode="mandatory">오늘 필수 복습</span>
+  <button id="fnOpen" type="button" class="secondary" hidden>FINAL NOTE</button>
  </div>
 
 </div>
@@ -13783,7 +13785,7 @@ math[display="block"]{display:block;margin:7px 0;max-width:100%;overflow-x:auto;
   explainOrder();
  });
  const review=$('mistakes');if(review){const observer=new MutationObserver(()=>refresh());observer.observe(review,{childList:true,subtree:true});}
- window.cpaV122MathRefresh=refresh;refresh();previewUpdate();
+ window.cpaV122RenderMath=renderMath;window.cpaV122MathRefresh=refresh;refresh();previewUpdate();
 })();
 </script>
 <style id="cpa-v1222-layout">
@@ -14032,6 +14034,58 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
  if(document.querySelector('#tabs button[data-tab="analytics"].active'))window.addEventListener('DOMContentLoaded',render,{once:true});
 })();
 </script>
+<dialog id="fnBook" aria-labelledby="fnHeading">
+ <div class="fn-bar">
+  <button type="button" id="fnBack" hidden>‹ 서재</button>
+  <h2 id="fnHeading">FINAL NOTE</h2>
+  <button type="button" id="fnPrint" hidden>인쇄 / PDF</button>
+  <button type="button" id="fnClose" aria-label="교재 닫기">닫기</button>
+ </div>
+ <div class="fn-body">
+  <div id="fnShelf"></div>
+  <div id="fnReader" hidden>
+   <div id="fnModes" role="group" aria-label="교재 분량">
+    <button type="button" data-mode="full">단권화 교재</button>
+    <button type="button" data-mode="eve">전날 압축</button>
+    <button type="button" data-mode="quick">시험 직전</button>
+   </div>
+   <div class="fn-filters">
+    <select id="fnSubject" aria-label="과목과 교시"></select>
+    <select id="fnScope" aria-label="수록 범위">
+     <option value="book">선택 + 추천</option><option value="stars">기존 선택만</option>
+     <option value="pins">직전 고정만</option><option value="all">모든 오답</option>
+    </select>
+    <select id="fnLimit" aria-label="분량 제한">
+     <option value="0">제한 없음</option><option value="5">5분 분량</option><option value="10">10분 분량</option><option value="20">20분 분량</option>
+    </select>
+    <input id="fnSearch" type="search" aria-label="교재 검색" placeholder="단원·내용 검색"/>
+   </div>
+   <details id="fnTools"><summary>선별 기준 · 교재 파일</summary>
+    <p>정규 복습 기준으로 전체 교재는 오답·헷갈림 이력이 있는 문항, 전날은 최근 오답·반복 헷갈림, 직전은 반복 오답·재오답을 추천합니다. 최근 두 번 연속 정답이거나 마지막 기록이 30일을 넘으면 전체에서만 추천합니다.</p>
+    <p>기존 선택과 편집 문항은 세 모드에 모두 포함합니다. 시간 제한은 분당 300자 추정치이며 직전 고정은 한도를 초과해도 유지합니다. 모든 오답에서 추가로 고정할 수 있습니다.</p>
+    <p>편집과 고정은 이 브라우저에만 저장됩니다. 기기를 옮기거나 초기화하기 전에 교재를 내보내세요. 파일에는 현재 범위의 원문과 메모가 들어갑니다. 같은 오답이 있는 기기에서 가져올 수 있습니다.</p>
+    <button type="button" id="fnExport">현재 범위 JSON 저장</button>
+    <label for="fnImport">교재 JSON 가져오기</label><input id="fnImport" type="file" accept=".json,application/json"/>
+   </details>
+   <div id="fnStatus" role="status"></div>
+   <div id="fnCount" aria-live="polite"></div>
+   <div id="fnList"></div>
+  </div>
+ </div>
+</dialog>
+<dialog id="fnEditor" aria-labelledby="fnEditHeading">
+ <h2 id="fnEditHeading">교재 편집</h2>
+ <div id="fnOriginal"></div>
+ <label for="fnConcept">논점 · 같은 단원에서 이름이 같으면 묶음</label>
+ <input id="fnConcept" maxlength="100" placeholder="선택 입력"/>
+ <label for="fnSummary">전날 핵심 정리</label>
+ <textarea id="fnSummary" maxlength="2000" rows="4" placeholder="비우면 등록된 핵심 또는 해설 표시"></textarea>
+ <label for="fnCue">시험 직전 한 줄</label>
+ <textarea id="fnCue" maxlength="500" rows="2" placeholder="비우면 전날 핵심 정리 표시"></textarea>
+ <label class="fn-check"><input type="checkbox" id="fnPin"/> 시험 직전 고정</label>
+ <p id="fnEditStatus" role="alert"></p>
+ <div class="fn-footer"><button type="button" id="fnCancel">취소</button><button type="button" id="fnSave">이 기기에 저장</button></div>
+</dialog>
 <script src="./assets/v126-core.js" defer></script>
 <script src="./assets/v127-shadow.js" defer></script>
 <script src="./assets/v128-app.js" defer></script>
@@ -14058,5 +14112,7 @@ body:has(#mistakes:not(.hidden)) #uxJumpLinks button:nth-child(-n+3){display:non
 <script src="./assets/v2015-study.js" defer></script>
 <script src="./assets/v2015-strategy-ui.js" defer></script>
 <script src="./assets/review-observability.js" defer></script>
+<script src="./assets/final-note.js" defer></script>
+<script src="./assets/final-note-ui.js" defer></script>
 </body>
 </html>

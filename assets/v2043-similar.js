@@ -100,7 +100,7 @@
   do{step=it.next()}while(!step.done);
   return step.value;
  }
- if(typeof module!=='undefined'&&module.exports){module.exports={find,pairs,wrongDays};return}
+ if(typeof module!=='undefined'&&module.exports){module.exports={find,pairs,wrongDays,row,score};return}
  const el=id=>document.getElementById(id);
  function node(tag,text){
   const n=document.createElement(tag);n.textContent=text;return n;
@@ -144,7 +144,7 @@
  el('mistakeStatement').addEventListener('input',schedule);
  el('mistakeSubject').addEventListener('change',schedule);
  document.querySelectorAll('[data-v73-answer]').forEach(b=>b.addEventListener('click',schedule));
- window.cpaSimilar={reset,clear:()=>review.replaceChildren(),reveal:m=>{
+ window.cpaSimilar={row,score,reset,clear:()=>review.replaceChildren(),reveal:m=>{
   requestAnimationFrame(()=>{
    if(activeReviewId===m.id&&v73ReviewChoice&&!el('answerPanel').classList.contains('hidden'))display(review,m);
   });

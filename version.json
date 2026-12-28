@@ -1,9 +1,10 @@
 {
-  "version": "v206.0.4",
+  "version": "v207.0.0",
   "releaseDate": "2026-12-28",
   "activationDate": "2026-12-04",
-  "summary": "보안 안정화 (XSS·세션만료·비밀키차단·안전복원)",
+  "summary": "FINAL NOTE · 과목별 단권화 교재",
   "changes": [
+    "복습 상단 FINAL NOTE에서 과목·교시별 추천, 전날 및 직전 압축, 기기별 편집과 고정, 교재 파일 교환 및 인쇄를 지원합니다.",
     "성적·학습기록·YPT·차트·목표설정 출력의 XSS 및 동적 인라인 onclick을 제거하고 이벤트 위임으로 전환했습니다. 인증 세션 만료(SIGNED_OUT)·로그아웃 시 Realtime 채널과 타이머를 정리하고(로컬 기록 보존), service_role/sb_secret_ 비밀키 입력을 차단하며, 구형 JSON 가져오기를 기존 원자적 안전 복원 경로로 통합했습니다.",
     "저장(UPDATE) 응답에서 전체 JSON 반환을 제거하고 revision(updated_at) 메타데이터만 확인합니다. 앱 재실행·복귀·자동 백업 시에도 updated_at 우선 검증으로 동일 버전 전체 재조회를 제거하고 타이머·공고·일정 중복 조회를 축소했습니다.",
     "서버가 402를 반환하면 학습 기록 자동 업로드와 타이머 자동 조회를 일시 중지합니다. 기기에서 계속 복습하고 전체 JSON 백업을 보관하세요.",
@@ -68,9 +69,10 @@
   "liveServerSyncMode": "existing_legacy_user_data_only",
   "recordWiseMigrationEnabled": false,
   "productionBranch": "main (PR 병합 후)",
-  "rollbackVersion": "1828449 (v205.0.1)",
-  "sourceBranch": "feat/v206-balanced-retrieval",
+  "rollbackVersion": "5cebccd (v206.0.4)",
+  "sourceBranch": "feat/v207-final-note",
   "limitations": [
+    "교재 편집은 기기별 별도 저장입니다. 과목별 선별 기준과 분당 300자 분량은 정규 복습 기록에 적용하는 미보정 참고치입니다.",
     "시험·학습 입력 시각이 없으면 기록일 기준으로 추정하며, 복습 당시 과목·단원이 없는 이력으로는 M4·M5를 소급 검증하지 않음",
     "실제 iPhone OCR 인식률·처리 지연·메모리 미측정",
     "iPhone Safari/PWA 및 운영 계정 로그인·RLS·PC↔iPhone 동기화 미검증",
