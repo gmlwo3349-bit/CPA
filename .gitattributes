@@ -1,0 +1,4 @@
+# Keep the three sources with byte-pinned regression checks identical on Windows.
+/index.html text eol=lf
+/assets/camo-v1.js text eol=lf
+/assets/review-observability-timing.js text eol=lf

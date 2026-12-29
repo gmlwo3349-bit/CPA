@@ -18,7 +18,18 @@ async function run(type,executablePath){
   window.sbUser={id:'fixture-a'};
   const ms=x=>new Promise(r=>setTimeout(r,x));
   const day=new Date(Date.now()+9*36e5).toISOString().slice(0,10),s=()=>new Date().toISOString(),el=document.getElementById('statement');
-  api.regularShown('legacy',el);await ms(400);api.regularChoice('legacy');await ms(300);api.regularFinish('legacy');
+  // Start the synthetic reading interval after the initial intersection,
+  // so WebKit's first paint does not consume the CAMO decision interval.
+  api.regularShown('legacy',el);
+  await new Promise((resolve,reject)=>{
+   const timeout=setTimeout(()=>{observer.disconnect();reject(Error('statement not visible'))},5000);
+   const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting&&e.intersectionRect.height>0))return;
+    observer.disconnect();clearTimeout(timeout);resolve();
+   });
+   observer.observe(el);
+  });
+  await ms(400);api.regularChoice('legacy');await ms(300);api.regularFinish('legacy');
   const regular={date:day,at:s(),result:'정답',schedule:'legacy'};
   api.regularSaved('legacy',regular);
   api.closingShown('late','first',el);await ms(400);api.closingChoice('late','first');

@@ -10,6 +10,28 @@ test('confidence result and historical answer conflicts separate; long gap exclu
  const q=Q.inspect([m('a',[row('2026-12-01','정답'),row('2026-12-17','정답',{oxChoice:'O',camoConfidenceV1:{level:'high',correct:true}})]),m('b',[row('2026-12-01','정답'),row('2026-12-17','오답'),row('2026-12-17','정답')])],day,C);
  a.equal(q.long.events,1);a.equal(q.long.correct,1);a.ok(q.findings[0].flags.includes('현재 정답과 과거 채점 차이'));a.ok(!q.findings[0].flags.includes('확신도 저장 불일치'));
 });
+test('reject invalid, ambiguous and supplementary attempts without changing FINAL NOTE or original history',()=>{
+ const high={oxChoice:'O',camoConfidenceV1:{level:'high',correct:false}};
+ const h=[row('2026-12-23','오답',high),row('2026-12-24','오답',high),row('2026-12-24','오답',high),
+  row('2026-12-25','오답',{...high,schedule:'practice-v80'}),row('2026-12-26','오답',{...high,oxChoice:null}),
+  row('2026-12-27','기타'),row('2026-12-30','오답',high),null];
+ const items=[m('a',h,{reviewCount:'bad',finalNote:true}),m('b',[h[0],h[1]],{actualJudgment:' x ',finalNote:true,lastResult:'정답'}),
+  m(' c ',[h[0],h[1]]),m('c',[]),m('d',[h[0],h[1]],{statement:' '})];
+ const before=structuredClone(items),q=Q.inspect(items,day,C);
+ a.deepEqual(q.repeated.map(r=>[r.id,r.selected]),[['b',true]]);
+ a.equal(q.confidence.highWrong,7);
+ for(const flag of ['복습 날짜 오류','복습 결과 오류','같은 날 정규 복습 중복','확신도 저장 불일치','복습 횟수 불일치','복습 이력 형식 오류'])a.ok(q.findings[0].flags.includes(flag));
+ a.ok(q.findings[1].flags.includes('최근 복습 정보 불일치'));
+ a.deepEqual(items,before);
+});
+test('historical grade changes and incorrect practice totals are diagnostic only',()=>{
+ const h=[row('2026-12-24','오답',{oxChoice:'X'}),row('2026-12-25','오답'),
+  row(day,'오답',{schedule:'practice-v80',attempts:2,correctAttempts:1,wrongAttempts:0,unsureAttempts:1})];
+ const q=Q.inspect([m('a',h,{reviewCount:2})],day,C);
+ a.deepEqual(q.repeated,[]);
+ a.deepEqual(q.findings[0].flags,['현재 정답과 과거 채점 차이','보충 복습 횟수 불일치']);
+ a.equal(q.metrics.firstReviews+q.metrics.returnReviews,2);
+});
 test('storage estimates UTF-8, never writes or sends data',()=>{
  const map=new Map([['CPA208:run:1','한글'],['cpaPassTrackerLocalV1','원본']]),keys=[...map.keys()];
  const b=Q.storageBudget({s:'한글'},{length:keys.length,key:i=>keys[i],getItem:k=>map.get(k),setItem:()=>{throw Error('write')}});

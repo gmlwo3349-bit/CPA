@@ -5,7 +5,7 @@
  const delta=(a,b)=>(Date.parse(b)-Date.parse(a))/86400000;
  const ox=s=>s==='O'||s==='X';
  const real=m=>m&&m.sample!=='예'&&m.sample!==true;
- const answer=m=>m.oxMode===false?'':ox(m.actualJudgment)?m.actualJudgment:m.oxMode===true&&ox(m.correctAnswer)?m.correctAnswer:'';
+ const normalize=s=>String(s??'').trim().toUpperCase();
  const recent=(d,day,n)=>date(d)&&delta(d,day)>=0&&delta(d,day)<n;
  function inspect(items,day,coverage){
   if(!date(day))throw Error('날짜 확인 필요');
@@ -14,36 +14,59 @@
   for(const m of items||[]){
    if(!real(m))continue;
    metrics.total++;
-   const id=String(m.id||''),flags=new Set();
+   const id=String(m.id??'').trim(),flags=new Set();
+   const actual=normalize(m.actualJudgment),key=normalize(m.correctAnswer);
+   const answer=m.oxMode===false?'':ox(actual)?actual:m.oxMode===true&&ox(key)?key:'';
    if(!id||ids.has(id))flags.add('문항 ID 중복·누락');ids.add(id);
-   if(ox(m.actualJudgment)&&ox(m.correctAnswer)&&m.actualJudgment!==m.correctAnswer)flags.add('정답 필드 불일치');
-   if(m.oxMode===true&&!answer(m))flags.add('정답 미설정');
+   if(ox(actual)&&ox(key)&&actual!==key)flags.add('정답 필드 불일치');
+   if(m.oxMode===true&&!answer)flags.add('정답 미설정');
+   if(!String(m.statement||'').trim())flags.add('지문 누락');
    if(!String(m.explanation||'').trim())flags.add('해설 누락');
    const history=Array.isArray(m.reviewHistory)?m.reviewHistory:[],regular=history.filter(h=>h&&h.schedule!=='practice-v80');
-   if(Number.isFinite(Number(m.reviewCount))&&regular.length!==Number(m.reviewCount))flags.add('복습 횟수 불일치');
-   const byDay=new Map();
-   for(const h of regular){
-    if(h.schedule&&h.schedule!=='v72'&&h.schedule!=='legacy')continue;
-    if(!date(h.date)||h.date>day)continue;
-    if(byDay.has(h.date))byDay.set(h.date,null);else byDay.set(h.date,h);
-   }
+   if(m.reviewCount!=null&&regular.length!==Number(m.reviewCount))flags.add('복습 횟수 불일치');
+   if(m.reviewHistory!=null&&!Array.isArray(m.reviewHistory))flags.add('복습 이력 형식 오류');
+   const byDay=new Map(),changedGrades=new Set();
    for(const h of history){
-    const c=h?.camoConfidenceV1;if(!c)continue;
-    if(c.level==='high'){confidence.high++;if(c.correct===false)confidence.highWrong++}
-    else if(c.level==='low')confidence.low++;
-    if(typeof c.correct!=='boolean'||!['high','low'].includes(c.level)||h.result!==(c.correct?(c.level==='high'?'정답':'헷갈림'):'오답'))flags.add('확신도 저장 불일치');
-    if(answer(m)&&ox(h.oxChoice)&&typeof c.correct==='boolean'&&(answer(m)===h.oxChoice)!==c.correct)flags.add('현재 정답과 과거 채점 차이');
+    if(!h||typeof h!=='object'){flags.add('복습 이력 형식 오류');continue}
+    if(h.schedule&&!['v72','legacy','practice-v80'].includes(h.schedule))continue;
+    if(!date(h.date)||h.date>day){flags.add('복습 날짜 오류');continue}
+    const practice=h.schedule==='practice-v80',c=h.camoConfidenceV1;
+    let valid=['정답','헷갈림','오답'].includes(h.result);
+    if(!valid)flags.add('복습 결과 오류');
+    if(c!=null){
+     if(!ox(h.oxChoice)||typeof c.correct!=='boolean'||!['high','low'].includes(c.level)||h.result!==(c.correct?(c.level==='high'?'정답':'헷갈림'):'오답')){
+      flags.add('확신도 저장 불일치');valid=false;
+     }
+    }
+    const correct=c==null?h.result!=='오답':c.correct;
+    if(valid&&answer&&ox(h.oxChoice)&&(answer===h.oxChoice)!==correct){
+     flags.add('현재 정답과 과거 채점 차이');
+     changedGrades.add(h);
+    }
+    if(practice){
+     const counts=[h.correctAttempts,h.unsureAttempts,h.wrongAttempts];
+     if(h.attempts!=null&&(!Number.isSafeInteger(h.attempts)||h.attempts<1||
+       !counts.every(n=>Number.isSafeInteger(n)&&n>=0)||counts.reduce((a,b)=>a+b,0)!==h.attempts||
+       counts[['정답','헷갈림','오답'].indexOf(h.result)]===0))flags.add('보충 복습 횟수 불일치');
+     continue;
+    }
+    if(byDay.has(h.date)){flags.add('같은 날 정규 복습 중복');byDay.set(h.date,null)}
+    else byDay.set(h.date,valid?h:null);
    }
    const days=[...byDay.keys()].sort(),rows=days.map(d=>byDay.get(d));
-   const wrong=days.filter((d,i)=>recent(d,day,7)&&rows[i]?.result==='오답').length;
-   const latest=rows.at(-1),previous=rows.at(-2),stored=!!coverage?.archived(m,day),due=coverage?.dueDate(m,day)??m.nextReview;
+   const latest=rows.at(-1),previous=rows.at(-2);
+   if(latest&&((m.lastReview&&m.lastReview!==latest.date)||(m.lastResult&&m.lastResult!==latest.result)))flags.add('최근 복습 정보 불일치');
+   const wrong=days.filter((d,i)=>recent(d,day,7)&&rows[i]?.result==='오답'&&!changedGrades.has(rows[i])).length;
+   const stored=!!coverage?.archived(m,day),due=coverage?.dueDate(m,day)??m.nextReview;
    if(stored){metrics.archived++;if(m.importance==='상')metrics.importantArchived++}else{metrics.active++;if(date(due)&&due<=day&&!byDay.has(day))metrics.due++}
    if(!regular.length&&!stored)metrics.firstPending++;
    const first=rows[0],registered=m.createdAt;
    if(first&&recent(first.date,day,14)&&date(registered)&&delta(registered,first.date)>=0)waits.push(delta(registered,first.date));
    let longCorrect=false,longSeen=false;
    for(let i=0;i<rows.length;i++){
-    const h=rows[i];if(!h)continue;
+    const h=rows[i];if(!h){longCorrect=false;continue}
+    const c=h.camoConfidenceV1;
+    if(c){confidence[c.level]++;if(c.level==='high'&&!c.correct)confidence.highWrong++}
     if(recent(h.date,day,7)){
      const count=i?'returnReviews':'firstReviews',correct=i?'returnCorrect':'firstCorrect';
      metrics[count]++;if(h.result==='정답')metrics[correct]++;
@@ -57,7 +80,7 @@
    if(longCorrect&&latest?.result==='정답')stage='장기기억 확인';
    states[stage]=(states[stage]||0)+1;
    if(flags.size)findings.push({id,subject:String(m.subject||''),statement:String(m.statement||''),flags:[...flags]});
-   if(wrong>=2&&!stored&&id&&!seen.has(id)&&!flags.has('정답 필드 불일치')&&!flags.has('정답 미설정')&&!flags.has('해설 누락')&&!flags.has('문항 ID 중복·누락')){
+   if(wrong>=2&&!stored&&answer&&id&&!seen.has(id)&&!flags.has('정답 필드 불일치')&&!flags.has('지문 누락')&&!flags.has('해설 누락')&&!flags.has('문항 ID 중복·누락')){
     seen.add(id);repeated.push({id,wrong,selected:m.finalNote===true,subject:String(m.subject||''),statement:String(m.statement||'')});
    }
   }
