@@ -70,7 +70,8 @@ function createHarness(initialPayload, initialRevision = '2026-12-28T00:00:00.00
                 eq() { return q; },
                 limit() { return q; },
                 async then(resolve) {
-                  const data = backupRows.slice(0, 1);
+                  const data = backupRows.slice(0, 1).map(row =>
+                    Object.fromEntries(fields.split(',').map(k => [k.trim(), row[k.trim()]])));
                   recordResp('GET', table, fields, data);
                   resolve({ data, error: null });
                 }
@@ -254,7 +255,9 @@ function createHarness(initialPayload, initialRevision = '2026-12-28T00:00:00.00
     notAvailable(e) { throw e; }
   });
 
-  const api = vm.runInContext('function account(){return sbUser?.id||null;}\n' + syncSource + `
+  // Bind the VM's own Math once. Repeated global proxy lookups dominate
+  // the per-character fingerprint loop on the large synthetic payload.
+  const api = vm.runInContext('const Math=globalThis.Math; function account(){return sbUser?.id||null;}\n' + syncSource + `
     ({
       setSession(c, u) { sbClient = c; sbUser = u; },
       clearMemoryCache() { cloudConfirmedRow = null; },
@@ -513,7 +516,7 @@ test('secondary PostgREST paths: incremental timer import, calendar cooldown, si
   assert.match(html, /if\(client\(\)\)loadPrefs\(\);/);
 });
 
-test('P2 quantitative simulation: 325 reviews/day + 4 device switches + 10 reopens stays well under 1GB/30d', async () => {
+test('P2 quantitative simulation: 325 reviews/day + 4 device switches + 10 reopens stays well under 1GB/30d', async t => {
   // Synthetic >512KB payload triggers the real large-payload batching path (CLOUD_BATCH_MIN_CHARS=524,288)
   // while keeping Node VM runtime fast; we verify both synthetic bytes and exact 5.52MB production scaling.
   const prodPayloadBytes = Math.round(5.52 * 1024 * 1024);
@@ -615,11 +618,15 @@ test('P2 quantitative simulation: 325 reviews/day + 4 device switches + 10 reope
   assert.ok(patches.length > 0 && patches.length < 180, `expected coalesced writes (got ${patches.length})`);
   assert.ok(patches.every(r => r.fields === 'user_id,updated_at' && r.rawBytes < 200));
   assert.ok(revProbes.every(r => r.rawBytes < 120));
+  const backups = h.requests.filter(r => r.table === 'cpa_tracker_backups');
+  assert.deepEqual(backups.map(r => r.op), ['GET', 'POST', 'GET']);
+  assert.ok(backups.every(r => r.fields === 'id,created_at' && r.rawBytes < 200));
 
   const dayRawMB = scaledDayRawBytes / (1024 * 1024);
   const monthRawGB = (dayRawMB * 30) / 1024;
   // Estimated HTTP gzip transfer (~31% ratio calibrated to 2026-12-26 measured 1.228GB)
   const monthGzipGB = monthRawGB * 0.31;
+  t.diagnostic(`Synthetic day: ${fullGets.length} full reads, ${revProbes.length} probes, ${patches.length} updates, ${metadataBytes} metadata bytes. At 5.52 MiB per read: ${(dayRawMB*30).toFixed(2)} MiB raw over 30 days.`);
 
   assert.ok(monthRawGB < 1.0, `even raw uncompressed 30d user_data egress should be < 1.0GB, got ${monthRawGB.toFixed(3)}GB`);
   assert.ok(monthGzipGB < 0.35, `estimated gzip 30d user_data egress should be < 0.35GB, got ${monthGzipGB.toFixed(3)}GB`);

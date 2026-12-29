@@ -37,6 +37,13 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await fixture();
  await page.evaluate(()=>document.querySelector('#tabs [data-tab="mistakes"]').click());
  await page.waitForFunction(()=>state.mistakes.every(m=>m.memoryPlan?.kind==='spaced5-v72'));
+ await page.evaluate(()=>{
+  const day=Date.parse(isoToday());
+  const recent=[6,1].map(n=>({date:new Date(day-n*86400000).toISOString().slice(0,10),schedule:'v72',result:'오답'}));
+  state.mistakes[0].reviewHistory.push(...recent);
+  state.mistakes[1].reviewHistory.push(...recent);
+  state.mistakes[1].correctAnswer='O';
+ });
  const snapshot=()=>page.evaluate(()=>JSON.stringify(state.mistakes));
  const before=await snapshot();
  page.on('dialog',d=>d.accept());await page.evaluate(()=>window.print=()=>{});
@@ -55,6 +62,8 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  const qualityReport=JSON.parse(fs.readFileSync(await (await qualityDownload).path(),'utf8'));
  assert.equal(qualityReport.format,'cpa-quality-v1');
  assert.equal(qualityReport.metrics.total,9);
+ assert.deepEqual(qualityReport.repeated.map(r=>[r.id,r.selected,r.wrong]),[['fixture0',true,2]]);
+ assert.ok(qualityReport.findings.some(r=>r.id==='fixture1'&&r.flags.includes('정답 필드 불일치')));
  assert.equal(await snapshot(),before);
  assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.startsWith('CPA208:')))),qualityBefore);
  await click('설정으로');
@@ -128,6 +137,11 @@ const types={'.js':'application/javascript','.css':'text/css','.html':'text/html
  await page.evaluate(()=>{const now=Date.now;Date.now=()=>now()+61000});
  await root.getByText('회차 결과',{exact:true}).waitFor();
  assert.match(await root.innerText(),/60초/);
+ await click('설정으로');
+ await root.getByLabel('출제 방식').selectOption('repeat');
+ await click('연습 시작');
+ assert.match(await root.innerText(),/예외 규정을 적용할 수 있다\. 0/);
+ await click('X');await click('제출');
  assert.equal(await snapshot(),before);assert.deepEqual(errors,[]);assert.ok(failed>0);
  console.log(engine.name(),'V208 PASS');
  }finally{server.close();await browser.close()}

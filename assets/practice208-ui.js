@@ -12,7 +12,12 @@
   for(const [v,t] of list)n.add(new Option(t,v));
   return n;
  }
- const quality=()=>window.CPAQuality.inspect(state.mistakes||[],isoToday(),window.CPA_COVERAGE);
+ function quality(bank){
+  const q=window.CPAQuality.inspect(state.mistakes||[],isoToday(),window.CPA_COVERAGE);
+  const eligible=new Set(bank.map(r=>r.id));
+  q.repeated=q.repeated.filter(r=>eligible.has(r.id));
+  return q;
+ }
  const modes={exam:'랜덤 모의고사',blank:'핵심 빈칸',fix:'오류 교정',free:'완전 인출'};
  const rows=()=>P.bank(state.mistakes||[],isoToday());
  const notes=()=>new Map(JSON.parse(localStorage.getItem(notesKey)||'[]'));
@@ -53,8 +58,8 @@
    }
    mode=kind.value;
    try{
-    const ids=mix.value==='repeat'?new Set(quality().repeated.map(x=>x.id)):null;
-    const pool=ids?rows().filter(r=>ids.has(r.id)):rows();
+    const bank=rows(),ids=mix.value==='repeat'?new Set(quality(bank).repeated.map(x=>x.id)):null;
+    const pool=ids?bank.filter(r=>ids.has(r.id)):bank;
     items=P.draw(pool,{mode,multi:size.value==='2',progress:mode==='blank'?P.progress(runs()):null,mix:mix.value==='repeat'?'weak':mix.value,subject:subject.value,topic:topic.value,from:from.value,to:to.value,
      min:+min.value,max:max.value?+max.value:Infinity,count:+count.value,variants:variants.checked},notes());
    }catch{message.textContent='검토 자료를 읽지 못했습니다.';return}
@@ -201,12 +206,13 @@
   return box;
  }
  function qualityPage(){
-  const q=quality(),m=q.metrics,b=window.CPAQuality.storageBudget(state,localStorage),fmt=n=>n==null?'미확인':(n/1048576).toFixed(2)+' MiB';
+  const q=quality(rows()),m=q.metrics,b=window.CPAQuality.storageBudget(state,localStorage),fmt=n=>n==null?'미확인':(n/1048576).toFixed(2)+' MiB';
   const card=(title,lines)=>{const a=el('article');a.append(el('h3',title),...lines.map(x=>el('p',x)));return a};
   const pct=(a,b)=>b?Math.round(a/b*1000)/10+'%':'표본 없음';
   const faults=el('details');faults.append(el('summary','확인 필요 문항 '+q.findings.length+'개'));
   for(const f of q.findings){const a=el('article');a.append(el('small',f.subject+' · '+f.id),el('p',f.statement),el('p',f.flags.join(' · ')));faults.append(a)}
   const repeats=el('details');repeats.append(el('summary','반복 오답 추천 '+q.repeated.length+'개'));
+  repeats.append(el('p','최근 7일 중 서로 다른 2일 이상 정규 복습에서 틀린 문항입니다. 같은 날 중복된 정규 기록과 현재 정답에 맞지 않는 채점은 제외합니다.'));
   for(const r of q.repeated){const a=el('article');a.append(el('small',r.subject+' · '+r.wrong+'일 오답'+(r.selected?' · FINAL NOTE 지정':'')),el('p',r.statement));repeats.append(a)}
   const actions=line(btn('회차·검토 자료 백업',()=>{try{downloadJSON('CPA208-device',{format:'cpa208-device-v1',runs:runs(),notes:[...notes()]})}catch{alert('기기 기록을 읽지 못했습니다. 기존 기록은 변경하지 않았습니다.')}}),
    btn('점검 JSON 저장',()=>downloadJSON('CPA-quality',{format:'cpa-quality-v1',asOf:isoToday(),...q,storage:b})));
@@ -221,7 +227,7 @@
    '최초 복습 대기 중앙 '+(q.wait.p50??'—')+'일 · P90 '+(q.wait.p90??'—')+'일 · '+q.wait.n+'건 (최근 14일)',
    '14일 이상 간격 '+q.long.events+'건 · 정답 '+pct(q.long.correct,q.long.events)]),
    card('숙달 상태',Object.entries(q.states).map(([k,v])=>k+' '+v+'개')),
-   card('확신도 및 중요 문항',['높은 확신 '+q.confidence.high+'건 · 낮은 확신 '+q.confidence.low+'건 · 높은 확신 오답 '+q.confidence.highWrong+'건','중요도 상 보관 '+m.importantArchived+'개 · 계속 복습 표시를 확인하세요.']),
+   card('정규 복습 확신도 및 중요 문항',['높은 확신 '+q.confidence.high+'건 · 낮은 확신 '+q.confidence.low+'건 · 높은 확신 오답 '+q.confidence.highWrong+'건','중요도 상 보관 '+m.importantArchived+'개 · 계속 복습 표시를 확인하세요.']),
    storageCard,actions,repeats,faults,el('small','진단 결과는 저장하지 않습니다. 공식 조문 검증은 별도이며 기존 복습·채점 기록을 바꾸지 않습니다. 반복 오답은 출제 방식에서 선택할 수 있습니다.'));
  }
  function history(){
